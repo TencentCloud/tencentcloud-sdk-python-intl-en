@@ -14,8 +14,38 @@
 # limitations under the License.
 
 
+# CAM signature/authentication error.
+AUTHFAILURE = 'AuthFailure'
+
 # Operation failed.
 FAILEDOPERATION = 'FailedOperation'
 
+# Internal error.
+INTERNALERROR = 'InternalError'
+
+# Parameter error.
+INVALIDPARAMETER = 'InvalidParameter'
+
+# Parameter value error.
+INVALIDPARAMETERVALUE = 'InvalidParameterValue'
+
 # The quota limit is exceeded.
 LIMITEXCEEDED = 'LimitExceeded'
+
+# Operation denied.
+OPERATIONDENIED = 'OperationDenied'
+
+# The standalone DDoS protection resources are being replenished. If you need to subscribe urgently, contact us for support.
+OPERATIONDENIED_SECURITYLACKOFRESOURCES = 'OperationDenied.SecurityLackOfResources'
+
+# The resource is occupied.
+RESOURCEINUSE = 'ResourceInUse'
+
+# Resources do not exist.
+RESOURCENOTFOUND = 'ResourceNotFound'
+
+# Unauthorized operation.
+UNAUTHORIZEDOPERATION = 'UnauthorizedOperation'
+
+# The operation is not supported.
+UNSUPPORTEDOPERATION = 'UnsupportedOperation'

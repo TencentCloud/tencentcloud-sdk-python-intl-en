@@ -73,9 +73,8 @@ class SmsClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CallbackStatusStatisticsResponse:
         """
-        This API is used to collect statistics on user receipts.
-        >- Note: because of the improved security of **TencentCloud API 3.0**, **API authentication** is more complicated. We recommend you use the Tencent Cloud SMS service with the SDK.
-        >- You can run this API directly in [API 3.0 Explorer](https://console.cloud.tencent.com/api/explorer?Product=sms&Version=2021-01-11&Action=SendSms), which eliminates the signature calculation steps. After it is executed successfully, API Explorer can **automatically generate** SDK code samples.
+        This API (CallbackStatusStatistics) is used to query receipt statistics.
+        >- Note: This API does not support Global SMS. It previously supported Chinese mainland SMS.
         """
         
         kwargs = {}

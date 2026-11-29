@@ -40811,14 +40811,20 @@ class HTTPUpstreamTimeoutParameters(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResponseTimeout: <p>HTTP response timeout.</p><p>Value range: [5, 600]</p><p>Unit: seconds</p><p>Default value: 15</p>
+        :param _ResponseTimeout: <p>HTTP response timeout.</p><p>Valid values: [5, 600]</p><p>Unit: seconds</p><p>Default value: 15</p><p>The node starts timing after sending the request to the origin server. If no data is returned by the origin server within the specified time, a timeout is determined. After the response starts to be received, if the interval between two consecutive data receptions exceeds the specified value, a timeout is also determined. When the node uploads the request body to the origin server, the interval between two consecutive data transmissions is also limited by this value. This value does not limit the total duration of the entire response. As long as the origin server keeps returning data, large file downloads will not be interrupted.<br>Note: This parameter is not returned in the output when it is not set.</p>
         :type ResponseTimeout: int
+        :param _TCPConnectTimeout: <p>Timeout for establishing a TCP connection to the origin server.</p><p>Valid values: [5, 120]</p><p>Unit: seconds</p><p>Default value: 5</p><p>After the node initiates a TCP connection to the origin server, if the origin server does not complete the response within the specified time, the connection establishment is determined to have timed out. This value only constrains the TCP connection establishment itself. The time to wait for the origin server response after the connection is established is controlled by ResponseTimeout.<br>Note: This parameter is not returned in the output when it is not set.</p>
+        :type TCPConnectTimeout: int
+        :param _KeepaliveTimeout: <p>Idle timeout for persistent connections to the origin server.</p><p>Valid values: [5, 600]</p><p>Unit: seconds</p><p>After an origin-pull request is completed, the connection between the node and the origin server is returned to the connection pool and enters the idle state. If no new origin-pull request reuses this connection within the specified time, the node actively closes the connection. This parameter only applies to connections that directly connect to the origin server. Internal connections between EdgeOne nodes are not affected. This parameter only takes effect for HTTP/1.x connections. HTTP/2 and HTTP/3 (QUIC) connections are not affected. It is recommended that this value be smaller than the persistent connection timeout of the origin server (for example, the default keepalive_timeout of Nginx is 75 seconds). Otherwise, the node may reuse a connection that has been closed by the origin server, causing origin-pull failure or retries.<br>Note: This parameter is not returned in the output when it is not set.</p>
+        :type KeepaliveTimeout: int
         """
         self._ResponseTimeout = None
+        self._TCPConnectTimeout = None
+        self._KeepaliveTimeout = None
 
     @property
     def ResponseTimeout(self):
-        r"""<p>HTTP response timeout.</p><p>Value range: [5, 600]</p><p>Unit: seconds</p><p>Default value: 15</p>
+        r"""<p>HTTP response timeout.</p><p>Valid values: [5, 600]</p><p>Unit: seconds</p><p>Default value: 15</p><p>The node starts timing after sending the request to the origin server. If no data is returned by the origin server within the specified time, a timeout is determined. After the response starts to be received, if the interval between two consecutive data receptions exceeds the specified value, a timeout is also determined. When the node uploads the request body to the origin server, the interval between two consecutive data transmissions is also limited by this value. This value does not limit the total duration of the entire response. As long as the origin server keeps returning data, large file downloads will not be interrupted.<br>Note: This parameter is not returned in the output when it is not set.</p>
         :rtype: int
         """
         return self._ResponseTimeout
@@ -40827,9 +40833,33 @@ class HTTPUpstreamTimeoutParameters(AbstractModel):
     def ResponseTimeout(self, ResponseTimeout):
         self._ResponseTimeout = ResponseTimeout
 
+    @property
+    def TCPConnectTimeout(self):
+        r"""<p>Timeout for establishing a TCP connection to the origin server.</p><p>Valid values: [5, 120]</p><p>Unit: seconds</p><p>Default value: 5</p><p>After the node initiates a TCP connection to the origin server, if the origin server does not complete the response within the specified time, the connection establishment is determined to have timed out. This value only constrains the TCP connection establishment itself. The time to wait for the origin server response after the connection is established is controlled by ResponseTimeout.<br>Note: This parameter is not returned in the output when it is not set.</p>
+        :rtype: int
+        """
+        return self._TCPConnectTimeout
+
+    @TCPConnectTimeout.setter
+    def TCPConnectTimeout(self, TCPConnectTimeout):
+        self._TCPConnectTimeout = TCPConnectTimeout
+
+    @property
+    def KeepaliveTimeout(self):
+        r"""<p>Idle timeout for persistent connections to the origin server.</p><p>Valid values: [5, 600]</p><p>Unit: seconds</p><p>After an origin-pull request is completed, the connection between the node and the origin server is returned to the connection pool and enters the idle state. If no new origin-pull request reuses this connection within the specified time, the node actively closes the connection. This parameter only applies to connections that directly connect to the origin server. Internal connections between EdgeOne nodes are not affected. This parameter only takes effect for HTTP/1.x connections. HTTP/2 and HTTP/3 (QUIC) connections are not affected. It is recommended that this value be smaller than the persistent connection timeout of the origin server (for example, the default keepalive_timeout of Nginx is 75 seconds). Otherwise, the node may reuse a connection that has been closed by the origin server, causing origin-pull failure or retries.<br>Note: This parameter is not returned in the output when it is not set.</p>
+        :rtype: int
+        """
+        return self._KeepaliveTimeout
+
+    @KeepaliveTimeout.setter
+    def KeepaliveTimeout(self, KeepaliveTimeout):
+        self._KeepaliveTimeout = KeepaliveTimeout
+
 
     def _deserialize(self, params):
         self._ResponseTimeout = params.get("ResponseTimeout")
+        self._TCPConnectTimeout = params.get("TCPConnectTimeout")
+        self._KeepaliveTimeout = params.get("KeepaliveTimeout")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

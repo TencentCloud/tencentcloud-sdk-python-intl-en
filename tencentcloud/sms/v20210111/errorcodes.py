@@ -278,9 +278,6 @@ UNAUTHORIZEDOPERATION_SMSSDKAPPIDVERIFYFAIL = 'UnauthorizedOperation.SmsSdkAppId
 # Operation not supported.
 UNSUPPORTEDOPERATION = 'UnsupportedOperation'
 
-# The request is not supported.
-UNSUPPORTEDOPERATION_ = 'UnsupportedOperation.'
-
 # A Chinese Mainland SMS template cannot be used to sent messages to global numbers. Please use a Global SMS template instead.
 UNSUPPORTEDOPERATION_CHINESEMAINLANDTEMPLATETOGLOBALPHONE = 'UnsupportedOperation.ChineseMainlandTemplateToGlobalPhone'
 
