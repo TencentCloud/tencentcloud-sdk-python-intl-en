@@ -25,42 +25,38 @@ class CreateProductSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Credential name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens, and underscores and must begin with a letter or digit.
+        :param _SecretName: <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
         :type SecretName: str
-        :param _UserNamePrefix: Prefix of the user account name, which is specified by you and can contain up to 8 characters.
-Supported character sets include:
-Digits: [0, 9].
-Lowercase letters: [a, z].
-Uppercase letters: [A, Z].
-Special symbols: underscore.
-The prefix must begin with a letter.
+        :param _UserNamePrefix: <p>Prefix of the user account name, specified by the user. It can contain up to 8 characters.<br>Valid characters:<br>Digits: [0, 9]<br>Lowercase letters: [a, z]<br>Uppercase letters: [A, Z]<br>Special characters (English symbols): Underscore (_)<br>The prefix must start with an uppercase or lowercase letter.</p>
         :type UserNamePrefix: str
-        :param _ProductName: Name of the Tencent Cloud service bound to the credential, such as `Mysql`. The `DescribeSupportedProducts` API can be used to get the names of the supported Tencent Cloud services.
+        :param _ProductName: <p>Name of the cloud service bound to the credential, such as Mysql. You can call the DescribeSupportedProducts API to obtain the supported cloud service names.</p>
         :type ProductName: str
-        :param _InstanceID: Tencent Cloud service instance ID.
+        :param _InstanceID: <p>Cloud service instance ID.</p>
         :type InstanceID: str
-        :param _Domains: Domain name of the account in the form of IP. You can enter `%`.
+        :param _Domains: <p>Domain name of the account, in IP format. % is supported.</p>
         :type Domains: list of str
-        :param _PrivilegesList: List of permissions that need to be granted when the credential is bound to a Tencent Cloud service.
+        :param _PrivilegesList: <p>List of permissions to grant when binding the credential to a cloud service instance.</p>
         :type PrivilegesList: list of ProductPrivilegeUnit
-        :param _Description: Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
+        :param _Description: <p>Description used to describe the purpose in detail, up to 2048 bytes.</p>
         :type Description: str
-        :param _KmsKeyId: Specifies the KMS CMK that encrypts the credential.
-If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-You can also specify a custom KMS CMK created in the same region for encryption.
+        :param _KmsKeyId: <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
         :type KmsKeyId: str
-        :param _Tags: List of tags.
+        :param _Tags: <p>Tag list.</p>
         :type Tags: list of Tag
-        :param _RotationBeginTime: User-Defined rotation start time in the format of 2006-01-02 15:04:05.
-When `EnableRotation` is `True`, this parameter is required.
+        :param _RotationBeginTime: <p>User-defined rotation start time in the format of 2006-01-02 15:04:05.<br>This parameter is required when EnableRotation is True.</p>
         :type RotationBeginTime: str
-        :param _EnableRotation: Specifies whether to enable rotation
-True - enable
-False - do not enable
-If this parameter is not specified, `False` will be used by default.
+        :param _EnableRotation: <p>Specifies whether to enable rotation.<br>True: Enable<br>False: Disable<br>If this parameter is not specified, False is used by default.</p>
         :type EnableRotation: bool
-        :param _RotationFrequency: Rotation frequency in days. Default value: 1 day.
+        :param _RotationFrequency: <p>Rotation period in days. Default value: 1.</p>
         :type RotationFrequency: int
+        :param _KmsHsmClusterId: <p>ID of the dedicated KMS cluster. This parameter is valid when KmsKeyId is empty and a valid HsmClusterId exists in the user's KMS.</p>
+        :type KmsHsmClusterId: str
+        :param _AccountRemark: <p>Account remarks</p>
+        :type AccountRemark: str
+        :param _AccountType: <p>Database account type. This parameter is used only when creating SQL Server credentials. Only L3 is supported.</p><p>Valid values:</p><ul><li>L3: Account with regular permissions</li></ul>
+        :type AccountType: str
+        :param _EncryptType: <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+        :type EncryptType: int
         """
         self._SecretName = None
         self._UserNamePrefix = None
@@ -74,10 +70,14 @@ If this parameter is not specified, `False` will be used by default.
         self._RotationBeginTime = None
         self._EnableRotation = None
         self._RotationFrequency = None
+        self._KmsHsmClusterId = None
+        self._AccountRemark = None
+        self._AccountType = None
+        self._EncryptType = None
 
     @property
     def SecretName(self):
-        r"""Credential name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens, and underscores and must begin with a letter or digit.
+        r"""<p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
         :rtype: str
         """
         return self._SecretName
@@ -88,13 +88,7 @@ If this parameter is not specified, `False` will be used by default.
 
     @property
     def UserNamePrefix(self):
-        r"""Prefix of the user account name, which is specified by you and can contain up to 8 characters.
-Supported character sets include:
-Digits: [0, 9].
-Lowercase letters: [a, z].
-Uppercase letters: [A, Z].
-Special symbols: underscore.
-The prefix must begin with a letter.
+        r"""<p>Prefix of the user account name, specified by the user. It can contain up to 8 characters.<br>Valid characters:<br>Digits: [0, 9]<br>Lowercase letters: [a, z]<br>Uppercase letters: [A, Z]<br>Special characters (English symbols): Underscore (_)<br>The prefix must start with an uppercase or lowercase letter.</p>
         :rtype: str
         """
         return self._UserNamePrefix
@@ -105,7 +99,7 @@ The prefix must begin with a letter.
 
     @property
     def ProductName(self):
-        r"""Name of the Tencent Cloud service bound to the credential, such as `Mysql`. The `DescribeSupportedProducts` API can be used to get the names of the supported Tencent Cloud services.
+        r"""<p>Name of the cloud service bound to the credential, such as Mysql. You can call the DescribeSupportedProducts API to obtain the supported cloud service names.</p>
         :rtype: str
         """
         return self._ProductName
@@ -116,7 +110,7 @@ The prefix must begin with a letter.
 
     @property
     def InstanceID(self):
-        r"""Tencent Cloud service instance ID.
+        r"""<p>Cloud service instance ID.</p>
         :rtype: str
         """
         return self._InstanceID
@@ -127,7 +121,7 @@ The prefix must begin with a letter.
 
     @property
     def Domains(self):
-        r"""Domain name of the account in the form of IP. You can enter `%`.
+        r"""<p>Domain name of the account, in IP format. % is supported.</p>
         :rtype: list of str
         """
         return self._Domains
@@ -138,7 +132,7 @@ The prefix must begin with a letter.
 
     @property
     def PrivilegesList(self):
-        r"""List of permissions that need to be granted when the credential is bound to a Tencent Cloud service.
+        r"""<p>List of permissions to grant when binding the credential to a cloud service instance.</p>
         :rtype: list of ProductPrivilegeUnit
         """
         return self._PrivilegesList
@@ -149,7 +143,7 @@ The prefix must begin with a letter.
 
     @property
     def Description(self):
-        r"""Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
+        r"""<p>Description used to describe the purpose in detail, up to 2048 bytes.</p>
         :rtype: str
         """
         return self._Description
@@ -160,9 +154,7 @@ The prefix must begin with a letter.
 
     @property
     def KmsKeyId(self):
-        r"""Specifies the KMS CMK that encrypts the credential.
-If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-You can also specify a custom KMS CMK created in the same region for encryption.
+        r"""<p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
         :rtype: str
         """
         return self._KmsKeyId
@@ -173,7 +165,7 @@ You can also specify a custom KMS CMK created in the same region for encryption.
 
     @property
     def Tags(self):
-        r"""List of tags.
+        r"""<p>Tag list.</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -184,8 +176,7 @@ You can also specify a custom KMS CMK created in the same region for encryption.
 
     @property
     def RotationBeginTime(self):
-        r"""User-Defined rotation start time in the format of 2006-01-02 15:04:05.
-When `EnableRotation` is `True`, this parameter is required.
+        r"""<p>User-defined rotation start time in the format of 2006-01-02 15:04:05.<br>This parameter is required when EnableRotation is True.</p>
         :rtype: str
         """
         return self._RotationBeginTime
@@ -196,10 +187,7 @@ When `EnableRotation` is `True`, this parameter is required.
 
     @property
     def EnableRotation(self):
-        r"""Specifies whether to enable rotation
-True - enable
-False - do not enable
-If this parameter is not specified, `False` will be used by default.
+        r"""<p>Specifies whether to enable rotation.<br>True: Enable<br>False: Disable<br>If this parameter is not specified, False is used by default.</p>
         :rtype: bool
         """
         return self._EnableRotation
@@ -210,7 +198,7 @@ If this parameter is not specified, `False` will be used by default.
 
     @property
     def RotationFrequency(self):
-        r"""Rotation frequency in days. Default value: 1 day.
+        r"""<p>Rotation period in days. Default value: 1.</p>
         :rtype: int
         """
         return self._RotationFrequency
@@ -218,6 +206,50 @@ If this parameter is not specified, `False` will be used by default.
     @RotationFrequency.setter
     def RotationFrequency(self, RotationFrequency):
         self._RotationFrequency = RotationFrequency
+
+    @property
+    def KmsHsmClusterId(self):
+        r"""<p>ID of the dedicated KMS cluster. This parameter is valid when KmsKeyId is empty and a valid HsmClusterId exists in the user's KMS.</p>
+        :rtype: str
+        """
+        return self._KmsHsmClusterId
+
+    @KmsHsmClusterId.setter
+    def KmsHsmClusterId(self, KmsHsmClusterId):
+        self._KmsHsmClusterId = KmsHsmClusterId
+
+    @property
+    def AccountRemark(self):
+        r"""<p>Account remarks</p>
+        :rtype: str
+        """
+        return self._AccountRemark
+
+    @AccountRemark.setter
+    def AccountRemark(self, AccountRemark):
+        self._AccountRemark = AccountRemark
+
+    @property
+    def AccountType(self):
+        r"""<p>Database account type. This parameter is used only when creating SQL Server credentials. Only L3 is supported.</p><p>Valid values:</p><ul><li>L3: Account with regular permissions</li></ul>
+        :rtype: str
+        """
+        return self._AccountType
+
+    @AccountType.setter
+    def AccountType(self, AccountType):
+        self._AccountType = AccountType
+
+    @property
+    def EncryptType(self):
+        r"""<p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+        :rtype: int
+        """
+        return self._EncryptType
+
+    @EncryptType.setter
+    def EncryptType(self, EncryptType):
+        self._EncryptType = EncryptType
 
 
     def _deserialize(self, params):
@@ -243,6 +275,10 @@ If this parameter is not specified, `False` will be used by default.
         self._RotationBeginTime = params.get("RotationBeginTime")
         self._EnableRotation = params.get("EnableRotation")
         self._RotationFrequency = params.get("RotationFrequency")
+        self._KmsHsmClusterId = params.get("KmsHsmClusterId")
+        self._AccountRemark = params.get("AccountRemark")
+        self._AccountType = params.get("AccountType")
+        self._EncryptType = params.get("EncryptType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -260,16 +296,13 @@ class CreateProductSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the created credential.
+        :param _SecretName: <p>Name of the created secret.</p>
         :type SecretName: str
-        :param _TagCode: Tag operation return code. 0: success; 1: internal error; 2: business processing error.
-Note: this field may return null, indicating that no valid values can be obtained.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _TagCode: <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error.</p>
         :type TagCode: int
-        :param _TagMsg: Tag operation return message.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _TagMsg: <p>Return message of the tag operation.</p>
         :type TagMsg: str
-        :param _FlowID: ID of the created Tencent Cloud service credential async task.
+        :param _FlowID: <p>ID of the asynchronous task for creating the cloud product secret.</p>
         :type FlowID: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -282,7 +315,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def SecretName(self):
-        r"""Name of the created credential.
+        r"""<p>Name of the created secret.</p>
         :rtype: str
         """
         return self._SecretName
@@ -293,9 +326,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def TagCode(self):
-        r"""Tag operation return code. 0: success; 1: internal error; 2: business processing error.
-Note: this field may return null, indicating that no valid values can be obtained.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error.</p>
         :rtype: int
         """
         return self._TagCode
@@ -306,8 +337,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def TagMsg(self):
-        r"""Tag operation return message.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>Return message of the tag operation.</p>
         :rtype: str
         """
         return self._TagMsg
@@ -318,7 +348,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def FlowID(self):
-        r"""ID of the created Tencent Cloud service credential async task.
+        r"""<p>ID of the asynchronous task for creating the cloud product secret.</p>
         :rtype: int
         """
         return self._FlowID
@@ -354,20 +384,22 @@ class CreateSSHKeyPairSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Secret name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens and underscores and must begin with a letter or digit.
+        :param _SecretName: <p>Credential name. It must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
         :type SecretName: str
-        :param _ProjectId: ID of the project to which the created SSH key belongs.
+        :param _ProjectId: <p>ID of the project to which the SSH key pair belongs after creation.</p>
         :type ProjectId: int
-        :param _Description: Description, such as what it is used for. It contains up to 2,048 bytes.
+        :param _Description: <p>Description used to describe the purpose and other details. It can contain up to 2,048 bytes.</p>
         :type Description: str
-        :param _KmsKeyId: Specifies a KMS CMK to encrypt the secret.
-If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-You can also specify a custom KMS CMK created in the same region for encryption.
+        :param _KmsKeyId: <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
         :type KmsKeyId: str
-        :param _Tags: List of tags.
+        :param _Tags: <p>Tag list.</p>
         :type Tags: list of Tag
-        :param _SSHKeyName: Name of the SSH key pair, which only contains digits, letters and underscores and must start with a digit or letter. The maximum length is 25 characters.
+        :param _SSHKeyName: <p>User-defined name of the SSH key pair. It can contain digits, letters, and underscores (_), must start with a digit or letter, and can contain up to 25 characters.</p>
         :type SSHKeyName: str
+        :param _KmsHsmClusterId: <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and a valid HsmClusterId exists in KMS.</p>
+        :type KmsHsmClusterId: str
+        :param _EncryptType: <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+        :type EncryptType: int
         """
         self._SecretName = None
         self._ProjectId = None
@@ -375,10 +407,12 @@ You can also specify a custom KMS CMK created in the same region for encryption.
         self._KmsKeyId = None
         self._Tags = None
         self._SSHKeyName = None
+        self._KmsHsmClusterId = None
+        self._EncryptType = None
 
     @property
     def SecretName(self):
-        r"""Secret name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens and underscores and must begin with a letter or digit.
+        r"""<p>Credential name. It must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
         :rtype: str
         """
         return self._SecretName
@@ -389,7 +423,7 @@ You can also specify a custom KMS CMK created in the same region for encryption.
 
     @property
     def ProjectId(self):
-        r"""ID of the project to which the created SSH key belongs.
+        r"""<p>ID of the project to which the SSH key pair belongs after creation.</p>
         :rtype: int
         """
         return self._ProjectId
@@ -400,7 +434,7 @@ You can also specify a custom KMS CMK created in the same region for encryption.
 
     @property
     def Description(self):
-        r"""Description, such as what it is used for. It contains up to 2,048 bytes.
+        r"""<p>Description used to describe the purpose and other details. It can contain up to 2,048 bytes.</p>
         :rtype: str
         """
         return self._Description
@@ -411,9 +445,7 @@ You can also specify a custom KMS CMK created in the same region for encryption.
 
     @property
     def KmsKeyId(self):
-        r"""Specifies a KMS CMK to encrypt the secret.
-If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-You can also specify a custom KMS CMK created in the same region for encryption.
+        r"""<p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
         :rtype: str
         """
         return self._KmsKeyId
@@ -424,7 +456,7 @@ You can also specify a custom KMS CMK created in the same region for encryption.
 
     @property
     def Tags(self):
-        r"""List of tags.
+        r"""<p>Tag list.</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -435,7 +467,7 @@ You can also specify a custom KMS CMK created in the same region for encryption.
 
     @property
     def SSHKeyName(self):
-        r"""Name of the SSH key pair, which only contains digits, letters and underscores and must start with a digit or letter. The maximum length is 25 characters.
+        r"""<p>User-defined name of the SSH key pair. It can contain digits, letters, and underscores (_), must start with a digit or letter, and can contain up to 25 characters.</p>
         :rtype: str
         """
         return self._SSHKeyName
@@ -443,6 +475,28 @@ You can also specify a custom KMS CMK created in the same region for encryption.
     @SSHKeyName.setter
     def SSHKeyName(self, SSHKeyName):
         self._SSHKeyName = SSHKeyName
+
+    @property
+    def KmsHsmClusterId(self):
+        r"""<p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and a valid HsmClusterId exists in KMS.</p>
+        :rtype: str
+        """
+        return self._KmsHsmClusterId
+
+    @KmsHsmClusterId.setter
+    def KmsHsmClusterId(self, KmsHsmClusterId):
+        self._KmsHsmClusterId = KmsHsmClusterId
+
+    @property
+    def EncryptType(self):
+        r"""<p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+        :rtype: int
+        """
+        return self._EncryptType
+
+    @EncryptType.setter
+    def EncryptType(self, EncryptType):
+        self._EncryptType = EncryptType
 
 
     def _deserialize(self, params):
@@ -457,6 +511,8 @@ You can also specify a custom KMS CMK created in the same region for encryption.
                 obj._deserialize(item)
                 self._Tags.append(obj)
         self._SSHKeyName = params.get("SSHKeyName")
+        self._KmsHsmClusterId = params.get("KmsHsmClusterId")
+        self._EncryptType = params.get("EncryptType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -474,17 +530,15 @@ class CreateSSHKeyPairSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the created secret.
+        :param _SecretName: <p>Name of the created credential.</p>
         :type SecretName: str
-        :param _SSHKeyID: ID of the created SSH key.
+        :param _SSHKeyID: <p>ID of the created SSH key.</p>
         :type SSHKeyID: str
-        :param _SSHKeyName: Name of the created SSH key.
+        :param _SSHKeyName: <p>Name of the created SSH key.</p>
         :type SSHKeyName: str
-        :param _TagCode: Tag return code. `0`: success; `1`: internal error; `2`: business processing error.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        :param _TagCode: <p>Return code for tag operation. 0: Success; 1: Internal error; 2: Business processing error</p>
         :type TagCode: int
-        :param _TagMsg: Tag return message.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        :param _TagMsg: <p>Return message for tag operation.</p>
         :type TagMsg: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -498,7 +552,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def SecretName(self):
-        r"""Name of the created secret.
+        r"""<p>Name of the created credential.</p>
         :rtype: str
         """
         return self._SecretName
@@ -509,7 +563,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def SSHKeyID(self):
-        r"""ID of the created SSH key.
+        r"""<p>ID of the created SSH key.</p>
         :rtype: str
         """
         return self._SSHKeyID
@@ -520,7 +574,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def SSHKeyName(self):
-        r"""Name of the created SSH key.
+        r"""<p>Name of the created SSH key.</p>
         :rtype: str
         """
         return self._SSHKeyName
@@ -531,8 +585,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def TagCode(self):
-        r"""Tag return code. `0`: success; `1`: internal error; `2`: business processing error.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        r"""<p>Return code for tag operation. 0: Success; 1: Internal error; 2: Business processing error</p>
         :rtype: int
         """
         return self._TagCode
@@ -543,8 +596,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def TagMsg(self):
-        r"""Tag return message.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        r"""<p>Return message for tag operation.</p>
         :rtype: str
         """
         return self._TagMsg
@@ -581,24 +633,28 @@ class CreateSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Secret name, which must be unique in the same region. It can contain 128 bytes ([a-z], [A-Z], [0-9], [-_]). It must begin with a letter or digit. Note that it cannot be modified once created. 
+        :param _SecretName: <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and the first character must be a letter or digit. Once created, it cannot be modified.</p>
         :type SecretName: str
-        :param _VersionId: Secret version. It can contain up to 64 bytes ([a-z], [A-Z], [0-9], [-_.]). It must begin with a letter or digit. `SecretName` and `VersionId` are used to query the Secret information. If it is left empty, the initial Secret version number is used by default.
+        :param _VersionId: <p>Credential version, which is used together with SecretName to query credential information. It can contain up to 64 bytes and can contain only letters, digits, hyphens (-), underscores (_), and periods (.), and must start with a letter or digit. If it is empty, the default initial credential version is used. This parameter is optional. If it is empty or the credential is a cloud product credential, the version defaults to SSM_Current.</p>
         :type VersionId: str
-        :param _Description: Description information, such as the detailed use cases. It can be up to 2048 bytes.
+        :param _Description: <p>Description, which is used to describe the purpose in detail. It can contain up to 2048 bytes.</p>
         :type Description: str
-        :param _KmsKeyId: KMS CMK used for Secret encryption. If this parameter is left empty, SecretsManager will create a CMK by default. You can also specify a KMS CMK that is created in the same region.
+        :param _KmsKeyId: <p>Specifies the KMS CMK used to encrypt the credential. If it is empty, the CMK created by Secrets Manager by default is used for encryption. You can also specify a KMS CMK created by yourself in the same region for encryption.</p>
         :type KmsKeyId: str
-        :param _SecretType: Secret type. It defaults to `custom`.
+        :param _SecretType: <p>Credential type. The default value is 0, which indicates a custom credential.</p>
         :type SecretType: int
-        :param _SecretBinary: Base64-encoded plaintext of a binary secret. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+        :param _SecretBinary: <p>Plaintext of the binary credential after base64 encoding. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
         :type SecretBinary: str
-        :param _SecretString: The plaintext of a Secret in text format. It does not require base64 encoding. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+        :param _SecretString: <p>Plaintext of the text credential, which does not need to be base64 encoded. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
         :type SecretString: str
-        :param _AdditionalConfig: Additional configuration of the Secret in JSON format
+        :param _AdditionalConfig: <p>JSON string used to specify additional configuration for a specific credential type.</p>
         :type AdditionalConfig: str
-        :param _Tags: List of tags.
+        :param _Tags: <p>Tag list.</p>
         :type Tags: list of Tag
+        :param _KmsHsmClusterId: <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and the user's KMS has a valid HsmClusterId.</p>
+        :type KmsHsmClusterId: str
+        :param _EncryptType: <p>Credential encryption type.</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Software key encryption</li></ul>
+        :type EncryptType: int
         """
         self._SecretName = None
         self._VersionId = None
@@ -609,10 +665,12 @@ class CreateSecretRequest(AbstractModel):
         self._SecretString = None
         self._AdditionalConfig = None
         self._Tags = None
+        self._KmsHsmClusterId = None
+        self._EncryptType = None
 
     @property
     def SecretName(self):
-        r"""Secret name, which must be unique in the same region. It can contain 128 bytes ([a-z], [A-Z], [0-9], [-_]). It must begin with a letter or digit. Note that it cannot be modified once created. 
+        r"""<p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and the first character must be a letter or digit. Once created, it cannot be modified.</p>
         :rtype: str
         """
         return self._SecretName
@@ -623,7 +681,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""Secret version. It can contain up to 64 bytes ([a-z], [A-Z], [0-9], [-_.]). It must begin with a letter or digit. `SecretName` and `VersionId` are used to query the Secret information. If it is left empty, the initial Secret version number is used by default.
+        r"""<p>Credential version, which is used together with SecretName to query credential information. It can contain up to 64 bytes and can contain only letters, digits, hyphens (-), underscores (_), and periods (.), and must start with a letter or digit. If it is empty, the default initial credential version is used. This parameter is optional. If it is empty or the credential is a cloud product credential, the version defaults to SSM_Current.</p>
         :rtype: str
         """
         return self._VersionId
@@ -634,7 +692,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""Description information, such as the detailed use cases. It can be up to 2048 bytes.
+        r"""<p>Description, which is used to describe the purpose in detail. It can contain up to 2048 bytes.</p>
         :rtype: str
         """
         return self._Description
@@ -645,7 +703,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def KmsKeyId(self):
-        r"""KMS CMK used for Secret encryption. If this parameter is left empty, SecretsManager will create a CMK by default. You can also specify a KMS CMK that is created in the same region.
+        r"""<p>Specifies the KMS CMK used to encrypt the credential. If it is empty, the CMK created by Secrets Manager by default is used for encryption. You can also specify a KMS CMK created by yourself in the same region for encryption.</p>
         :rtype: str
         """
         return self._KmsKeyId
@@ -656,7 +714,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def SecretType(self):
-        r"""Secret type. It defaults to `custom`.
+        r"""<p>Credential type. The default value is 0, which indicates a custom credential.</p>
         :rtype: int
         """
         return self._SecretType
@@ -667,7 +725,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def SecretBinary(self):
-        r"""Base64-encoded plaintext of a binary secret. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+        r"""<p>Plaintext of the binary credential after base64 encoding. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
         :rtype: str
         """
         return self._SecretBinary
@@ -678,7 +736,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def SecretString(self):
-        r"""The plaintext of a Secret in text format. It does not require base64 encoding. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+        r"""<p>Plaintext of the text credential, which does not need to be base64 encoded. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
         :rtype: str
         """
         return self._SecretString
@@ -689,7 +747,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def AdditionalConfig(self):
-        r"""Additional configuration of the Secret in JSON format
+        r"""<p>JSON string used to specify additional configuration for a specific credential type.</p>
         :rtype: str
         """
         return self._AdditionalConfig
@@ -700,7 +758,7 @@ class CreateSecretRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""List of tags.
+        r"""<p>Tag list.</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -708,6 +766,28 @@ class CreateSecretRequest(AbstractModel):
     @Tags.setter
     def Tags(self, Tags):
         self._Tags = Tags
+
+    @property
+    def KmsHsmClusterId(self):
+        r"""<p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and the user's KMS has a valid HsmClusterId.</p>
+        :rtype: str
+        """
+        return self._KmsHsmClusterId
+
+    @KmsHsmClusterId.setter
+    def KmsHsmClusterId(self, KmsHsmClusterId):
+        self._KmsHsmClusterId = KmsHsmClusterId
+
+    @property
+    def EncryptType(self):
+        r"""<p>Credential encryption type.</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Software key encryption</li></ul>
+        :rtype: int
+        """
+        return self._EncryptType
+
+    @EncryptType.setter
+    def EncryptType(self, EncryptType):
+        self._EncryptType = EncryptType
 
 
     def _deserialize(self, params):
@@ -725,6 +805,8 @@ class CreateSecretRequest(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._KmsHsmClusterId = params.get("KmsHsmClusterId")
+        self._EncryptType = params.get("EncryptType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -742,15 +824,13 @@ class CreateSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the new Secret.
+        :param _SecretName: <p>Name of the newly created credential.</p>
         :type SecretName: str
-        :param _VersionId: ID of the new Secret version.
+        :param _VersionId: <p>Newly created credential version.</p>
         :type VersionId: str
-        :param _TagCode: Return code of tag operation. `0`: success; `1`: internal error; `2`: business processing error
-Note: This field may return `null`, indicating that no valid value was found.
+        :param _TagCode: <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error</p>
         :type TagCode: int
-        :param _TagMsg: Return message of tag operation.
-Note: This field may return `null`, indicating that no valid value was found.
+        :param _TagMsg: <p>Return message of the tag operation</p>
         :type TagMsg: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -763,7 +843,7 @@ Note: This field may return `null`, indicating that no valid value was found.
 
     @property
     def SecretName(self):
-        r"""Name of the new Secret.
+        r"""<p>Name of the newly created credential.</p>
         :rtype: str
         """
         return self._SecretName
@@ -774,7 +854,7 @@ Note: This field may return `null`, indicating that no valid value was found.
 
     @property
     def VersionId(self):
-        r"""ID of the new Secret version.
+        r"""<p>Newly created credential version.</p>
         :rtype: str
         """
         return self._VersionId
@@ -785,8 +865,7 @@ Note: This field may return `null`, indicating that no valid value was found.
 
     @property
     def TagCode(self):
-        r"""Return code of tag operation. `0`: success; `1`: internal error; `2`: business processing error
-Note: This field may return `null`, indicating that no valid value was found.
+        r"""<p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error</p>
         :rtype: int
         """
         return self._TagCode
@@ -797,8 +876,7 @@ Note: This field may return `null`, indicating that no valid value was found.
 
     @property
     def TagMsg(self):
-        r"""Return message of tag operation.
-Note: This field may return `null`, indicating that no valid value was found.
+        r"""<p>Return message of the tag operation</p>
         :rtype: str
         """
         return self._TagMsg
@@ -827,6 +905,115 @@ Note: This field may return `null`, indicating that no valid value was found.
         self._RequestId = params.get("RequestId")
 
 
+class CreateServiceRequest(AbstractModel):
+    r"""CreateService request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PayMode: <p>Only PostPay is supported. It is case-sensitive.</p><p>Valid values:</p><ul><li>PostPay: Postpaid pay-as-you-go billing mode</li></ul><p>Only PostPay is supported. It is case-sensitive.</p>
+        :type PayMode: str
+        :param _ClientToken: <p>Creation request identifier generated by the client. The same value must be used when retrying the same logical creation.</p><p>Parameter format: 1 to 64 visible ASCII characters (from ! to ~).</p><p>Input restrictions: required. It cannot contain spaces, Chinese characters, or control characters. It is recommended to use ssm-&lt;UUID&gt; and not to include keys or personal information.</p><p>Default value: Leave it empty. It is generated by the caller. Do not set a fixed default value.</p><p>SSM passes it through to the billing side and does not store or return it. If the order status is unknown, verify the order first before deciding whether to retry with the original value.</p>
+        :type ClientToken: str
+        """
+        self._PayMode = None
+        self._ClientToken = None
+
+    @property
+    def PayMode(self):
+        r"""<p>Only PostPay is supported. It is case-sensitive.</p><p>Valid values:</p><ul><li>PostPay: Postpaid pay-as-you-go billing mode</li></ul><p>Only PostPay is supported. It is case-sensitive.</p>
+        :rtype: str
+        """
+        return self._PayMode
+
+    @PayMode.setter
+    def PayMode(self, PayMode):
+        self._PayMode = PayMode
+
+    @property
+    def ClientToken(self):
+        r"""<p>Creation request identifier generated by the client. The same value must be used when retrying the same logical creation.</p><p>Parameter format: 1 to 64 visible ASCII characters (from ! to ~).</p><p>Input restrictions: required. It cannot contain spaces, Chinese characters, or control characters. It is recommended to use ssm-&lt;UUID&gt; and not to include keys or personal information.</p><p>Default value: Leave it empty. It is generated by the caller. Do not set a fixed default value.</p><p>SSM passes it through to the billing side and does not store or return it. If the order status is unknown, verify the order first before deciding whether to retry with the original value.</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
+
+
+    def _deserialize(self, params):
+        self._PayMode = params.get("PayMode")
+        self._ClientToken = params.get("ClientToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateServiceResponse(AbstractModel):
+    r"""CreateService response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceId: <p>SSM service resource ID, which is saved by the caller to identify the service resource.</p><p>Parameter format: For postpaid services in phase 1, the ID is ssm_ plus AppId, for example, ssm_1250000000.</p><p>Default value: Leave it empty.</p><p>When returned, the resource may still be being provisioned, which does not mean that the service is available.</p>
+        :type ResourceId: str
+        :param _OrderId: <p>Billing transaction order number, which is used to verify the activation order.</p><p>Parameter format: Leave it empty. No fixed length or pure numeric format is guaranteed.</p><p>Default value: Leave it empty.</p><p>Order number returned by the billing system. The formation of an order does not mean that the provisioning is complete.</p>
+        :type OrderId: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._ResourceId = None
+        self._OrderId = None
+        self._RequestId = None
+
+    @property
+    def ResourceId(self):
+        r"""<p>SSM service resource ID, which is saved by the caller to identify the service resource.</p><p>Parameter format: For postpaid services in phase 1, the ID is ssm_ plus AppId, for example, ssm_1250000000.</p><p>Default value: Leave it empty.</p><p>When returned, the resource may still be being provisioned, which does not mean that the service is available.</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def OrderId(self):
+        r"""<p>Billing transaction order number, which is used to verify the activation order.</p><p>Parameter format: Leave it empty. No fixed length or pure numeric format is guaranteed.</p><p>Default value: Leave it empty.</p><p>Order number returned by the billing system. The formation of an order does not mean that the provisioning is complete.</p>
+        :rtype: str
+        """
+        return self._OrderId
+
+    @OrderId.setter
+    def OrderId(self, OrderId):
+        self._OrderId = OrderId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ResourceId = params.get("ResourceId")
+        self._OrderId = params.get("OrderId")
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteSecretRequest(AbstractModel):
     r"""DeleteSecret request structure.
 
@@ -834,23 +1021,23 @@ class DeleteSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret to be deleted.
+        :param _SecretName: <p>Specifies the name of the credential to delete.</p>
         :type SecretName: str
-        :param _RecoveryWindowInDays: Scheduled deletion time (in days), indicating the number of retention days for the secret. Value range: 0-30. If it is `0`, the secret is deleted immediately.
-For an SSH key secret, this field can only be `0`.
+        :param _RecoveryWindowInDays: <p>Specifies the scheduled deletion date, in days. 0 (default) indicates immediate deletion, and 1-30 indicates the number of days to retain before permanent deletion.<br>When the credential type is SSH key pair credential, this field can only be set to 0.</p>
         :type RecoveryWindowInDays: int
-        :param _CleanSSHKey: Specifies whether to delete the SSH key from both the secret and the SSH key list in the CVM console. This field is only valid for SSH key secrets. Valid values:
-`True`: deletes SSH key from both the secret and SSH key list in the CVM console. Note that the deletion will fail if the SSH key is already bound to a CVM instance.
-`False`: only deletes the SSH key information in the secret.
+        :param _CleanSSHKey: <p>This field is valid when the credential type is SSH key pair credential. Valid values:<br>True -- Cleans up not only the SSH key information stored in this credential, but also the SSH key pair on the CVM side. Note that if the SSH key is bound to a CVM instance at this time, the cleanup will fail.<br>False -- Cleans up only the SSH key information stored in this credential, and does not clean up on the CVM side.</p>
         :type CleanSSHKey: bool
+        :param _DeleteMode: <p>Deletion mode</p><p>Valid values:</p><ul><li>0: Deletes only the credential.</li><li>1: Deletes both the credential and the account.</li></ul>
+        :type DeleteMode: int
         """
         self._SecretName = None
         self._RecoveryWindowInDays = None
         self._CleanSSHKey = None
+        self._DeleteMode = None
 
     @property
     def SecretName(self):
-        r"""Name of the Secret to be deleted.
+        r"""<p>Specifies the name of the credential to delete.</p>
         :rtype: str
         """
         return self._SecretName
@@ -861,8 +1048,7 @@ For an SSH key secret, this field can only be `0`.
 
     @property
     def RecoveryWindowInDays(self):
-        r"""Scheduled deletion time (in days), indicating the number of retention days for the secret. Value range: 0-30. If it is `0`, the secret is deleted immediately.
-For an SSH key secret, this field can only be `0`.
+        r"""<p>Specifies the scheduled deletion date, in days. 0 (default) indicates immediate deletion, and 1-30 indicates the number of days to retain before permanent deletion.<br>When the credential type is SSH key pair credential, this field can only be set to 0.</p>
         :rtype: int
         """
         return self._RecoveryWindowInDays
@@ -873,9 +1059,7 @@ For an SSH key secret, this field can only be `0`.
 
     @property
     def CleanSSHKey(self):
-        r"""Specifies whether to delete the SSH key from both the secret and the SSH key list in the CVM console. This field is only valid for SSH key secrets. Valid values:
-`True`: deletes SSH key from both the secret and SSH key list in the CVM console. Note that the deletion will fail if the SSH key is already bound to a CVM instance.
-`False`: only deletes the SSH key information in the secret.
+        r"""<p>This field is valid when the credential type is SSH key pair credential. Valid values:<br>True -- Cleans up not only the SSH key information stored in this credential, but also the SSH key pair on the CVM side. Note that if the SSH key is bound to a CVM instance at this time, the cleanup will fail.<br>False -- Cleans up only the SSH key information stored in this credential, and does not clean up on the CVM side.</p>
         :rtype: bool
         """
         return self._CleanSSHKey
@@ -884,11 +1068,23 @@ For an SSH key secret, this field can only be `0`.
     def CleanSSHKey(self, CleanSSHKey):
         self._CleanSSHKey = CleanSSHKey
 
+    @property
+    def DeleteMode(self):
+        r"""<p>Deletion mode</p><p>Valid values:</p><ul><li>0: Deletes only the credential.</li><li>1: Deletes both the credential and the account.</li></ul>
+        :rtype: int
+        """
+        return self._DeleteMode
+
+    @DeleteMode.setter
+    def DeleteMode(self, DeleteMode):
+        self._DeleteMode = DeleteMode
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._RecoveryWindowInDays = params.get("RecoveryWindowInDays")
         self._CleanSSHKey = params.get("CleanSSHKey")
+        self._DeleteMode = params.get("DeleteMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -906,20 +1102,23 @@ class DeleteSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of deleted Secret.
+        :param _SecretName: <p>Specifies the name of the secret to delete.</p>
         :type SecretName: str
-        :param _DeleteTime: Secret deletion time, formatted as a Unix timestamp.
+        :param _DeleteTime: <p>Date when the secret is deleted, in unix timestamp.</p>
         :type DeleteTime: int
+        :param _FlowID: <p>Asynchronous deletion task ID.</p>
+        :type FlowID: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._SecretName = None
         self._DeleteTime = None
+        self._FlowID = None
         self._RequestId = None
 
     @property
     def SecretName(self):
-        r"""Name of deleted Secret.
+        r"""<p>Specifies the name of the secret to delete.</p>
         :rtype: str
         """
         return self._SecretName
@@ -930,7 +1129,7 @@ class DeleteSecretResponse(AbstractModel):
 
     @property
     def DeleteTime(self):
-        r"""Secret deletion time, formatted as a Unix timestamp.
+        r"""<p>Date when the secret is deleted, in unix timestamp.</p>
         :rtype: int
         """
         return self._DeleteTime
@@ -938,6 +1137,17 @@ class DeleteSecretResponse(AbstractModel):
     @DeleteTime.setter
     def DeleteTime(self, DeleteTime):
         self._DeleteTime = DeleteTime
+
+    @property
+    def FlowID(self):
+        r"""<p>Asynchronous deletion task ID.</p>
+        :rtype: int
+        """
+        return self._FlowID
+
+    @FlowID.setter
+    def FlowID(self, FlowID):
+        self._FlowID = FlowID
 
     @property
     def RequestId(self):
@@ -954,6 +1164,7 @@ class DeleteSecretResponse(AbstractModel):
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._DeleteTime = params.get("DeleteTime")
+        self._FlowID = params.get("FlowID")
         self._RequestId = params.get("RequestId")
 
 
@@ -964,9 +1175,9 @@ class DeleteSecretVersionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: <p>Specifies the credential name.</p>
         :type SecretName: str
-        :param _VersionId: ID of the Secret version to be deleted.
+        :param _VersionId: <p>Specifies the version number of the credential to delete under this name.</p><p>Only custom credential versions can be deleted. If the target version holds the Stage_Current label, FailedOperation is returned. You must first migrate the label to another existing version through UpdateSecret. If there are concurrent writes or rotations and the shared write lock is not obtained, OperationDenied is returned.</p>
         :type VersionId: str
         """
         self._SecretName = None
@@ -974,7 +1185,7 @@ class DeleteSecretVersionRequest(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""<p>Specifies the credential name.</p>
         :rtype: str
         """
         return self._SecretName
@@ -985,7 +1196,7 @@ class DeleteSecretVersionRequest(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""ID of the Secret version to be deleted.
+        r"""<p>Specifies the version number of the credential to delete under this name.</p><p>Only custom credential versions can be deleted. If the target version holds the Stage_Current label, FailedOperation is returned. You must first migrate the label to another existing version through UpdateSecret. If there are concurrent writes or rotations and the shared write lock is not obtained, OperationDenied is returned.</p>
         :rtype: str
         """
         return self._VersionId
@@ -1015,9 +1226,9 @@ class DeleteSecretVersionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: <p>Secret name.</p>
         :type SecretName: str
-        :param _VersionId: Version ID of the Secret.
+        :param _VersionId: <p>Secret version number.</p>
         :type VersionId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -1028,7 +1239,7 @@ class DeleteSecretVersionResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""<p>Secret name.</p>
         :rtype: str
         """
         return self._SecretName
@@ -1039,7 +1250,7 @@ class DeleteSecretVersionResponse(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""Version ID of the Secret.
+        r"""<p>Secret version number.</p>
         :rtype: str
         """
         return self._VersionId
@@ -1109,7 +1320,7 @@ class DescribeAsyncRequestInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskStatus: 0: processing, 1: processing succeeded, 2: processing failed
+        :param _TaskStatus: 0: Processing, 1: Succeeded, 2: Failed
         :type TaskStatus: int
         :param _Description: Task description.
         :type Description: str
@@ -1122,7 +1333,7 @@ class DescribeAsyncRequestInfoResponse(AbstractModel):
 
     @property
     def TaskStatus(self):
-        r"""0: processing, 1: processing succeeded, 2: processing failed
+        r"""0: Processing, 1: Succeeded, 2: Failed
         :rtype: int
         """
         return self._TaskStatus
@@ -1167,14 +1378,14 @@ class DescribeRotationDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Specifies the name of the credential for which to get the credential rotation details.
+        :param _SecretName: Specifies the name of the credential whose rotation details are to be obtained.
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Specifies the name of the credential for which to get the credential rotation details.
+        r"""Specifies the name of the credential whose rotation details are to be obtained.
         :rtype: str
         """
         return self._SecretName
@@ -1203,16 +1414,13 @@ class DescribeRotationDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EnableRotation: Whether to enable rotation. `true`: enabled; `false`: disabled.
+        :param _EnableRotation: Indicates whether rotation is allowed. true indicates that rotation is enabled, and false indicates that rotation is disabled.
         :type EnableRotation: bool
-        :param _Frequency: Rotation frequency in days. Default value: 1 day.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _Frequency: Rotation frequency, in days. Default value: 1 day.
         :type Frequency: int
-        :param _LatestRotateTime: Last rotation time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _LatestRotateTime: Time of the latest rotation, displayed as a time string in the format of 2006-01-02 15:04:05.
         :type LatestRotateTime: str
-        :param _NextRotateBeginTime: Next rotation start time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _NextRotateBeginTime: Time when the next rotation starts, displayed as a time string in the format of 2006-01-02 15:04:05.
         :type NextRotateBeginTime: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -1225,7 +1433,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def EnableRotation(self):
-        r"""Whether to enable rotation. `true`: enabled; `false`: disabled.
+        r"""Indicates whether rotation is allowed. true indicates that rotation is enabled, and false indicates that rotation is disabled.
         :rtype: bool
         """
         return self._EnableRotation
@@ -1236,8 +1444,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def Frequency(self):
-        r"""Rotation frequency in days. Default value: 1 day.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""Rotation frequency, in days. Default value: 1 day.
         :rtype: int
         """
         return self._Frequency
@@ -1248,8 +1455,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def LatestRotateTime(self):
-        r"""Last rotation time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""Time of the latest rotation, displayed as a time string in the format of 2006-01-02 15:04:05.
         :rtype: str
         """
         return self._LatestRotateTime
@@ -1260,8 +1466,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def NextRotateBeginTime(self):
-        r"""Next rotation start time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""Time when the next rotation starts, displayed as a time string in the format of 2006-01-02 15:04:05.
         :rtype: str
         """
         return self._NextRotateBeginTime
@@ -1297,14 +1502,14 @@ class DescribeRotationHistoryRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Specifies the name of the credential for which to get the credential rotation records.
+        :param _SecretName: <p>Specifies the name of the credential whose rotation history is to be obtained.</p>
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Specifies the name of the credential for which to get the credential rotation records.
+        r"""<p>Specifies the name of the credential whose rotation history is to be obtained.</p>
         :rtype: str
         """
         return self._SecretName
@@ -1333,20 +1538,23 @@ class DescribeRotationHistoryResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _VersionIDs: List of version numbers.
+        :param _VersionIDs: <p>List of version numbers</p>
         :type VersionIDs: list of str
-        :param _TotalCount: Number of version numbers. The maximum number of version numbers that can be shown to users is 10.
+        :param _TotalCount: <p>Number of version numbers. The maximum number of version numbers that can be displayed to users is 10.</p>
         :type TotalCount: int
+        :param _AccountInfoList: <p>Information about the account associated with the secret</p>
+        :type AccountInfoList: list of SecretAccountInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._VersionIDs = None
         self._TotalCount = None
+        self._AccountInfoList = None
         self._RequestId = None
 
     @property
     def VersionIDs(self):
-        r"""List of version numbers.
+        r"""<p>List of version numbers</p>
         :rtype: list of str
         """
         return self._VersionIDs
@@ -1357,7 +1565,7 @@ class DescribeRotationHistoryResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""Number of version numbers. The maximum number of version numbers that can be shown to users is 10.
+        r"""<p>Number of version numbers. The maximum number of version numbers that can be displayed to users is 10.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -1365,6 +1573,17 @@ class DescribeRotationHistoryResponse(AbstractModel):
     @TotalCount.setter
     def TotalCount(self, TotalCount):
         self._TotalCount = TotalCount
+
+    @property
+    def AccountInfoList(self):
+        r"""<p>Information about the account associated with the secret</p>
+        :rtype: list of SecretAccountInfo
+        """
+        return self._AccountInfoList
+
+    @AccountInfoList.setter
+    def AccountInfoList(self, AccountInfoList):
+        self._AccountInfoList = AccountInfoList
 
     @property
     def RequestId(self):
@@ -1381,6 +1600,12 @@ class DescribeRotationHistoryResponse(AbstractModel):
     def _deserialize(self, params):
         self._VersionIDs = params.get("VersionIDs")
         self._TotalCount = params.get("TotalCount")
+        if params.get("AccountInfoList") is not None:
+            self._AccountInfoList = []
+            for item in params.get("AccountInfoList"):
+                obj = SecretAccountInfo()
+                obj._deserialize(item)
+                self._AccountInfoList.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -1391,14 +1616,14 @@ class DescribeSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of a Secret whose detailed information is to be obtained.
+        :param _SecretName: <p>Specifies the name of the credential whose details are to be obtained.</p>
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Name of a Secret whose detailed information is to be obtained.
+        r"""<p>Specifies the name of the credential whose details are to be obtained.</p>
         :rtype: str
         """
         return self._SecretName
@@ -1427,49 +1652,50 @@ class DescribeSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: <p>Credential name.</p>
         :type SecretName: str
-        :param _Description: Description of the Secret.
+        :param _Description: <p>Credential description.</p>
         :type Description: str
-        :param _KmsKeyId: ID of the KMS CMK used for encryption.
+        :param _KmsKeyId: <p>KMS CMK ID used for encryption.</p>
         :type KmsKeyId: str
-        :param _CreateUin: Creator UIN.
+        :param _CreateUin: <p>Creator UIN.</p>
         :type CreateUin: int
-        :param _Status: Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+        :param _Status: <p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.</p>
         :type Status: str
-        :param _DeleteTime: Deletion time, formatted as a Unix timestamp. For a Secret that is not in `PendingDelete` status, this value is 0.
+        :param _DeleteTime: <p>Deletion date, Unix timestamp. The value is 0 for credentials not in the pending deletion status.</p>
         :type DeleteTime: int
-        :param _CreateTime: Creation time.
+        :param _CreateTime: <p>Creation date.</p>
         :type CreateTime: int
-        :param _SecretType: 0: custom secret; 1: database credential; 2: SSH key secret; 3: cloud API key (AKSK) secret (To use this function, you need to contact the cloud assistant to activate the allowlist separately); 4: Redis secret.Note: This field may return `null`, indicating no valid value can be obtained.
+        :param _SecretType: <p>0 -- user-defined credential type; 1 -- database credential type; 2 -- SSH key pair credential type; 3 -- cloud API key (AKSK) credential type (to use this feature, contact cloud assistant to enable the allowlist separately); 4 -- Redis credential type.</p>
         :type SecretType: int
-        :param _ProductName: Tencent Cloud service name.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _ProductName: <p>Cloud product name.</p>
         :type ProductName: str
-        :param _ResourceID: Tencent Cloud service instance ID.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _ResourceID: <p>Cloud product instance ID.</p>
         :type ResourceID: str
-        :param _RotationStatus: Whether to enable rotation. `True`: enable rotation; `False`: disable rotation.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        :param _RotationStatus: <p>Whether to enable rotation: True -- enable rotation; False -- disable rotation.</p>
         :type RotationStatus: bool
-        :param _RotationFrequency: Rotation frequency in days by default.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _RotationFrequency: <p>Rotation period, in days by default.</p>
         :type RotationFrequency: int
-        :param _ResourceName: Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _ResourceName: <p>This field is valid when the credential type is SSH key pair credential, and it indicates the name of the SSH key pair credential.</p>
         :type ResourceName: str
-        :param _ProjectID: Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _ProjectID: <p>This field is valid when the credential type is SSH key pair credential, and it indicates the project ID to which the SSH key pair belongs.</p>
         :type ProjectID: int
-        :param _AssociatedInstanceIDs: ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _AssociatedInstanceIDs: <p>This field is valid when the credential type is SSH key pair credential, and it indicates the ID of the CVM instance associated with the SSH key pair.</p>
         :type AssociatedInstanceIDs: list of str
-        :param _TargetUin: UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _TargetUin: <p>This field is valid when the credential type is cloud API key pair credential, and it indicates the UIN of the user to which the cloud API key pair belongs.</p>
         :type TargetUin: int
-        :param _AdditionalConfig: Additional configuration of the Secret
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _AdditionalConfig: <p>Additional credential configuration</p>
         :type AdditionalConfig: str
+        :param _EncryptType: <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+        :type EncryptType: int
+        :param _EncryptSwitching: <p>Credential update status</p>
+        :type EncryptSwitching: bool
+        :param _CreateUinString: <p>Creator uin string</p>
+        :type CreateUinString: str
+        :param _TargetUinString: <p>UIN string of the user</p>
+        :type TargetUinString: str
+        :param _AccountInfoList: <p>Account information of the corresponding cloud product</p>
+        :type AccountInfoList: list of SecretAccountInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
@@ -1490,11 +1716,16 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._AssociatedInstanceIDs = None
         self._TargetUin = None
         self._AdditionalConfig = None
+        self._EncryptType = None
+        self._EncryptSwitching = None
+        self._CreateUinString = None
+        self._TargetUinString = None
+        self._AccountInfoList = None
         self._RequestId = None
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""<p>Credential name.</p>
         :rtype: str
         """
         return self._SecretName
@@ -1505,7 +1736,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Description(self):
-        r"""Description of the Secret.
+        r"""<p>Credential description.</p>
         :rtype: str
         """
         return self._Description
@@ -1516,7 +1747,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def KmsKeyId(self):
-        r"""ID of the KMS CMK used for encryption.
+        r"""<p>KMS CMK ID used for encryption.</p>
         :rtype: str
         """
         return self._KmsKeyId
@@ -1527,7 +1758,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def CreateUin(self):
-        r"""Creator UIN.
+        r"""<p>Creator UIN.</p>
         :rtype: int
         """
         return self._CreateUin
@@ -1538,7 +1769,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Status(self):
-        r"""Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+        r"""<p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.</p>
         :rtype: str
         """
         return self._Status
@@ -1549,7 +1780,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def DeleteTime(self):
-        r"""Deletion time, formatted as a Unix timestamp. For a Secret that is not in `PendingDelete` status, this value is 0.
+        r"""<p>Deletion date, Unix timestamp. The value is 0 for credentials not in the pending deletion status.</p>
         :rtype: int
         """
         return self._DeleteTime
@@ -1560,7 +1791,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def CreateTime(self):
-        r"""Creation time.
+        r"""<p>Creation date.</p>
         :rtype: int
         """
         return self._CreateTime
@@ -1571,7 +1802,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def SecretType(self):
-        r"""0: custom secret; 1: database credential; 2: SSH key secret; 3: cloud API key (AKSK) secret (To use this function, you need to contact the cloud assistant to activate the allowlist separately); 4: Redis secret.Note: This field may return `null`, indicating no valid value can be obtained.
+        r"""<p>0 -- user-defined credential type; 1 -- database credential type; 2 -- SSH key pair credential type; 3 -- cloud API key (AKSK) credential type (to use this feature, contact cloud assistant to enable the allowlist separately); 4 -- Redis credential type.</p>
         :rtype: int
         """
         return self._SecretType
@@ -1582,8 +1813,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def ProductName(self):
-        r"""Tencent Cloud service name.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>Cloud product name.</p>
         :rtype: str
         """
         return self._ProductName
@@ -1594,8 +1824,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def ResourceID(self):
-        r"""Tencent Cloud service instance ID.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>Cloud product instance ID.</p>
         :rtype: str
         """
         return self._ResourceID
@@ -1606,8 +1835,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def RotationStatus(self):
-        r"""Whether to enable rotation. `True`: enable rotation; `False`: disable rotation.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        r"""<p>Whether to enable rotation: True -- enable rotation; False -- disable rotation.</p>
         :rtype: bool
         """
         return self._RotationStatus
@@ -1618,8 +1846,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def RotationFrequency(self):
-        r"""Rotation frequency in days by default.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>Rotation period, in days by default.</p>
         :rtype: int
         """
         return self._RotationFrequency
@@ -1630,8 +1857,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def ResourceName(self):
-        r"""Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>This field is valid when the credential type is SSH key pair credential, and it indicates the name of the SSH key pair credential.</p>
         :rtype: str
         """
         return self._ResourceName
@@ -1642,8 +1868,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def ProjectID(self):
-        r"""Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>This field is valid when the credential type is SSH key pair credential, and it indicates the project ID to which the SSH key pair belongs.</p>
         :rtype: int
         """
         return self._ProjectID
@@ -1654,8 +1879,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def AssociatedInstanceIDs(self):
-        r"""ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>This field is valid when the credential type is SSH key pair credential, and it indicates the ID of the CVM instance associated with the SSH key pair.</p>
         :rtype: list of str
         """
         return self._AssociatedInstanceIDs
@@ -1666,8 +1890,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def TargetUin(self):
-        r"""UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>This field is valid when the credential type is cloud API key pair credential, and it indicates the UIN of the user to which the cloud API key pair belongs.</p>
         :rtype: int
         """
         return self._TargetUin
@@ -1678,8 +1901,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def AdditionalConfig(self):
-        r"""Additional configuration of the Secret
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Additional credential configuration</p>
         :rtype: str
         """
         return self._AdditionalConfig
@@ -1687,6 +1909,61 @@ Note: This field may return null, indicating that no valid values can be obtaine
     @AdditionalConfig.setter
     def AdditionalConfig(self, AdditionalConfig):
         self._AdditionalConfig = AdditionalConfig
+
+    @property
+    def EncryptType(self):
+        r"""<p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+        :rtype: int
+        """
+        return self._EncryptType
+
+    @EncryptType.setter
+    def EncryptType(self, EncryptType):
+        self._EncryptType = EncryptType
+
+    @property
+    def EncryptSwitching(self):
+        r"""<p>Credential update status</p>
+        :rtype: bool
+        """
+        return self._EncryptSwitching
+
+    @EncryptSwitching.setter
+    def EncryptSwitching(self, EncryptSwitching):
+        self._EncryptSwitching = EncryptSwitching
+
+    @property
+    def CreateUinString(self):
+        r"""<p>Creator uin string</p>
+        :rtype: str
+        """
+        return self._CreateUinString
+
+    @CreateUinString.setter
+    def CreateUinString(self, CreateUinString):
+        self._CreateUinString = CreateUinString
+
+    @property
+    def TargetUinString(self):
+        r"""<p>UIN string of the user</p>
+        :rtype: str
+        """
+        return self._TargetUinString
+
+    @TargetUinString.setter
+    def TargetUinString(self, TargetUinString):
+        self._TargetUinString = TargetUinString
+
+    @property
+    def AccountInfoList(self):
+        r"""<p>Account information of the corresponding cloud product</p>
+        :rtype: list of SecretAccountInfo
+        """
+        return self._AccountInfoList
+
+    @AccountInfoList.setter
+    def AccountInfoList(self, AccountInfoList):
+        self._AccountInfoList = AccountInfoList
 
     @property
     def RequestId(self):
@@ -1718,6 +1995,16 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._AssociatedInstanceIDs = params.get("AssociatedInstanceIDs")
         self._TargetUin = params.get("TargetUin")
         self._AdditionalConfig = params.get("AdditionalConfig")
+        self._EncryptType = params.get("EncryptType")
+        self._EncryptSwitching = params.get("EncryptSwitching")
+        self._CreateUinString = params.get("CreateUinString")
+        self._TargetUinString = params.get("TargetUinString")
+        if params.get("AccountInfoList") is not None:
+            self._AccountInfoList = []
+            for item in params.get("AccountInfoList"):
+                obj = SecretAccountInfo()
+                obj._deserialize(item)
+                self._AccountInfoList.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -1734,10 +2021,14 @@ class DescribeSupportedProductsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Products: List of all supported Tencent Cloud products.
-The correspondence between each cloud product and secrets type is as follows:When `SecretType` is 1, the list of supported cloud products includes: Mysql, Tdsql-mysql, Tdsql_C_Mysql;When `SecretType` is 2, the supported product list is: Cvm;When `SecretType` is 3, the supported product list is: Cam (To use this function, you need to contact the cloud assistant to activate the allowlist separately);When `SecretType` is 4, the supported product list is: Redis.
+        :param _Products: List of all supported cloud products.
+The mapping between each cloud product and credential type is as follows:
+When SecretType is 1, the supported cloud products include: Mysql, Tdsql-mysql, and Tdsql_C_Mysql;
+When SecretType is 2, the supported product list is: Cvm;
+When SecretType is 3, the supported product list is: Cam (to use this feature, contact Cloud Assistant to enable the allowlist separately);
+When SecretType is 4, the supported product list is: Redis.
         :type Products: list of str
-        :param _TotalCount: Number of supported services
+        :param _TotalCount: Number of supported products
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -1748,8 +2039,12 @@ The correspondence between each cloud product and secrets type is as follows:Whe
 
     @property
     def Products(self):
-        r"""List of all supported Tencent Cloud products.
-The correspondence between each cloud product and secrets type is as follows:When `SecretType` is 1, the list of supported cloud products includes: Mysql, Tdsql-mysql, Tdsql_C_Mysql;When `SecretType` is 2, the supported product list is: Cvm;When `SecretType` is 3, the supported product list is: Cam (To use this function, you need to contact the cloud assistant to activate the allowlist separately);When `SecretType` is 4, the supported product list is: Redis.
+        r"""List of all supported cloud products.
+The mapping between each cloud product and credential type is as follows:
+When SecretType is 1, the supported cloud products include: Mysql, Tdsql-mysql, and Tdsql_C_Mysql;
+When SecretType is 2, the supported product list is: Cvm;
+When SecretType is 3, the supported product list is: Cam (to use this feature, contact Cloud Assistant to enable the allowlist separately);
+When SecretType is 4, the supported product list is: Redis.
         :rtype: list of str
         """
         return self._Products
@@ -1760,7 +2055,7 @@ The correspondence between each cloud product and secrets type is as follows:Whe
 
     @property
     def TotalCount(self):
-        r"""Number of supported services
+        r"""Number of supported products
         :rtype: int
         """
         return self._TotalCount
@@ -1794,14 +2089,14 @@ class DisableSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret to be disabled.
+        :param _SecretName: Specifies the name of the secret to disable.
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Name of the Secret to be disabled.
+        r"""Specifies the name of the secret to disable.
         :rtype: str
         """
         return self._SecretName
@@ -1830,7 +2125,7 @@ class DisableSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the disabled Secret.
+        :param _SecretName: Name of the disabled credential.
         :type SecretName: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -1840,7 +2135,7 @@ class DisableSecretResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the disabled Secret.
+        r"""Name of the disabled credential.
         :rtype: str
         """
         return self._SecretName
@@ -1873,14 +2168,14 @@ class EnableSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret to be enabled.
+        :param _SecretName: Specifies the name of the secret to enable.
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Name of the Secret to be enabled.
+        r"""Specifies the name of the secret to enable.
         :rtype: str
         """
         return self._SecretName
@@ -1909,7 +2204,7 @@ class EnableSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the enabled Secret.
+        :param _SecretName: Name of the enabled credential.
         :type SecretName: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -1919,7 +2214,7 @@ class EnableSecretResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the enabled Secret.
+        r"""Name of the enabled credential.
         :rtype: str
         """
         return self._SecretName
@@ -2001,9 +2296,9 @@ class GetSSHKeyPairValueRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Secret name. This field is only valid for SSH key secrets.
+        :param _SecretName: Secret name. This secret can only be of the SSH key pair secret type.
         :type SecretName: str
-        :param _SSHKeyId: ID of the key pair, which is the unique identifier of the key pair in the CVM.
+        :param _SSHKeyId: SSH key pair ID, which is the unique identifier of the SSH key pair in CVM.
         :type SSHKeyId: str
         """
         self._SecretName = None
@@ -2011,7 +2306,7 @@ class GetSSHKeyPairValueRequest(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Secret name. This field is only valid for SSH key secrets.
+        r"""Secret name. This secret can only be of the SSH key pair secret type.
         :rtype: str
         """
         return self._SecretName
@@ -2022,7 +2317,7 @@ class GetSSHKeyPairValueRequest(AbstractModel):
 
     @property
     def SSHKeyId(self):
-        r"""ID of the key pair, which is the unique identifier of the key pair in the CVM.
+        r"""SSH key pair ID, which is the unique identifier of the SSH key pair in CVM.
         :rtype: str
         """
         return self._SSHKeyId
@@ -2052,19 +2347,19 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SSHKeyID: ID of the SSH key.
+        :param _SSHKeyID: SSH key pair ID.
         :type SSHKeyID: str
-        :param _PublicKey: Plaintext value of the Base64-encoded public key.
+        :param _PublicKey: Public key in plaintext, encoded in base64.
         :type PublicKey: str
-        :param _PrivateKey: Plaintext value of the Base64-encoded private key.
+        :param _PrivateKey: Private key in plaintext, encoded in base64.
         :type PrivateKey: str
-        :param _ProjectID: ID of the project to which the SSH key belongs.
+        :param _ProjectID: ID of the project to which the key pair belongs.
         :type ProjectID: int
-        :param _SSHKeyDescription: Description of the SSH key.
-The description can be modified in the CVM console.
+        :param _SSHKeyDescription: Description of the SSH key pair.
+Users can modify the description of the key pair in the CVM console.
         :type SSHKeyDescription: str
-        :param _SSHKeyName: Name of the SSH key.
-The name can be modified in the CVM console.
+        :param _SSHKeyName: Name of the SSH key pair.
+Users can modify the name of the key pair in the CVM console.
         :type SSHKeyName: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2079,7 +2374,7 @@ The name can be modified in the CVM console.
 
     @property
     def SSHKeyID(self):
-        r"""ID of the SSH key.
+        r"""SSH key pair ID.
         :rtype: str
         """
         return self._SSHKeyID
@@ -2090,7 +2385,7 @@ The name can be modified in the CVM console.
 
     @property
     def PublicKey(self):
-        r"""Plaintext value of the Base64-encoded public key.
+        r"""Public key in plaintext, encoded in base64.
         :rtype: str
         """
         return self._PublicKey
@@ -2101,7 +2396,7 @@ The name can be modified in the CVM console.
 
     @property
     def PrivateKey(self):
-        r"""Plaintext value of the Base64-encoded private key.
+        r"""Private key in plaintext, encoded in base64.
         :rtype: str
         """
         return self._PrivateKey
@@ -2112,7 +2407,7 @@ The name can be modified in the CVM console.
 
     @property
     def ProjectID(self):
-        r"""ID of the project to which the SSH key belongs.
+        r"""ID of the project to which the key pair belongs.
         :rtype: int
         """
         return self._ProjectID
@@ -2123,8 +2418,8 @@ The name can be modified in the CVM console.
 
     @property
     def SSHKeyDescription(self):
-        r"""Description of the SSH key.
-The description can be modified in the CVM console.
+        r"""Description of the SSH key pair.
+Users can modify the description of the key pair in the CVM console.
         :rtype: str
         """
         return self._SSHKeyDescription
@@ -2135,8 +2430,8 @@ The description can be modified in the CVM console.
 
     @property
     def SSHKeyName(self):
-        r"""Name of the SSH key.
-The name can be modified in the CVM console.
+        r"""Name of the SSH key pair.
+Users can modify the name of the key pair in the CVM console.
         :rtype: str
         """
         return self._SSHKeyName
@@ -2174,18 +2469,26 @@ class GetSecretValueRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of a Secret.
+        :param _SecretName: <p>Specifies the name of the credential.</p>
         :type SecretName: str
-        :param _VersionId: Specifies the version number of the corresponding credential.
-For Tencent Cloud service credentials such as MySQL credentials, this API is used to get the plaintext information of a previously rotated credential by specifying the credential name and historical version number. If you want to get the plaintext of the credential version currently in use, you need to specify the version number as `SSM_Current`.
+        :param _VersionId: <p>Specifies the version ID of the credential to read. If only VersionId is passed, the specified version is read. For cloud product credentials and Redis/MongoDB credentials, the current version can be read through SSM_Current.</p><p>Input limits: If VersionStage is also specified, both must point to the same version; Otherwise, ResourceNotFound is returned.</p><p>For custom, cloud product, and Redis/MongoDB credentials, if neither VersionId nor VersionStage is specified, the version pointed to by the Stage_Current tag is read by default. If this tag is not set, InvalidParameterValue is returned, and it does not fall back to SSM_Current.</p>
         :type VersionId: str
+        :param _EncryptionPublicKey: <p>PEM-format public key used to encrypt the returned credential value. RSA 2048 and SM2 are supported. If not specified, the credential value is returned in the original way.</p>
+        :type EncryptionPublicKey: str
+        :param _EncryptionAlgorithm: <p>Asymmetric encryption algorithm. It takes effect only when EncryptionPublicKey is specified. Supported algorithms: SM2, SM2_C1C3C2_ASN1, RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. The default value is SM2.</p>
+        :type EncryptionAlgorithm: str
+        :param _VersionStage: <p>Tag used to select the credential version. It supports custom, cloud product, and Redis/MongoDB credentials.</p><p>Valid values:</p><ul><li>Stage_Current: Reads the version bound to the current version tag set by the user. The tag is not set automatically and does not migrate with the account.</li></ul><p>Only Stage_Current is supported, and it is case-sensitive. If only the tag is passed, the value is obtained based on the binding relationship. If it is passed together with VersionId, both must point to the same version. If neither is passed, Stage_Current is resolved by default. If this tag is not set, InvalidParameterValue is returned.</p>
+        :type VersionStage: str
         """
         self._SecretName = None
         self._VersionId = None
+        self._EncryptionPublicKey = None
+        self._EncryptionAlgorithm = None
+        self._VersionStage = None
 
     @property
     def SecretName(self):
-        r"""Name of a Secret.
+        r"""<p>Specifies the name of the credential.</p>
         :rtype: str
         """
         return self._SecretName
@@ -2196,8 +2499,7 @@ For Tencent Cloud service credentials such as MySQL credentials, this API is use
 
     @property
     def VersionId(self):
-        r"""Specifies the version number of the corresponding credential.
-For Tencent Cloud service credentials such as MySQL credentials, this API is used to get the plaintext information of a previously rotated credential by specifying the credential name and historical version number. If you want to get the plaintext of the credential version currently in use, you need to specify the version number as `SSM_Current`.
+        r"""<p>Specifies the version ID of the credential to read. If only VersionId is passed, the specified version is read. For cloud product credentials and Redis/MongoDB credentials, the current version can be read through SSM_Current.</p><p>Input limits: If VersionStage is also specified, both must point to the same version; Otherwise, ResourceNotFound is returned.</p><p>For custom, cloud product, and Redis/MongoDB credentials, if neither VersionId nor VersionStage is specified, the version pointed to by the Stage_Current tag is read by default. If this tag is not set, InvalidParameterValue is returned, and it does not fall back to SSM_Current.</p>
         :rtype: str
         """
         return self._VersionId
@@ -2206,10 +2508,46 @@ For Tencent Cloud service credentials such as MySQL credentials, this API is use
     def VersionId(self, VersionId):
         self._VersionId = VersionId
 
+    @property
+    def EncryptionPublicKey(self):
+        r"""<p>PEM-format public key used to encrypt the returned credential value. RSA 2048 and SM2 are supported. If not specified, the credential value is returned in the original way.</p>
+        :rtype: str
+        """
+        return self._EncryptionPublicKey
+
+    @EncryptionPublicKey.setter
+    def EncryptionPublicKey(self, EncryptionPublicKey):
+        self._EncryptionPublicKey = EncryptionPublicKey
+
+    @property
+    def EncryptionAlgorithm(self):
+        r"""<p>Asymmetric encryption algorithm. It takes effect only when EncryptionPublicKey is specified. Supported algorithms: SM2, SM2_C1C3C2_ASN1, RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. The default value is SM2.</p>
+        :rtype: str
+        """
+        return self._EncryptionAlgorithm
+
+    @EncryptionAlgorithm.setter
+    def EncryptionAlgorithm(self, EncryptionAlgorithm):
+        self._EncryptionAlgorithm = EncryptionAlgorithm
+
+    @property
+    def VersionStage(self):
+        r"""<p>Tag used to select the credential version. It supports custom, cloud product, and Redis/MongoDB credentials.</p><p>Valid values:</p><ul><li>Stage_Current: Reads the version bound to the current version tag set by the user. The tag is not set automatically and does not migrate with the account.</li></ul><p>Only Stage_Current is supported, and it is case-sensitive. If only the tag is passed, the value is obtained based on the binding relationship. If it is passed together with VersionId, both must point to the same version. If neither is passed, Stage_Current is resolved by default. If this tag is not set, InvalidParameterValue is returned.</p>
+        :rtype: str
+        """
+        return self._VersionStage
+
+    @VersionStage.setter
+    def VersionStage(self, VersionStage):
+        self._VersionStage = VersionStage
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._VersionId = params.get("VersionId")
+        self._EncryptionPublicKey = params.get("EncryptionPublicKey")
+        self._EncryptionAlgorithm = params.get("EncryptionAlgorithm")
+        self._VersionStage = params.get("VersionStage")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2227,15 +2565,13 @@ class GetSecretValueResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: <p>Credential name.</p>
         :type SecretName: str
-        :param _VersionId: ID of the Secret version.
+        :param _VersionId: <p>Version number of the credential.</p>
         :type VersionId: str
-        :param _SecretBinary: When creating a credential (CreateSecret), if you specify binary data, this field will be the Base64-encoded returned result. The application needs to Base64-decode the result to get the original data.
-Either `SecretBinary` or `SecretString` cannot be empty.
+        :param _SecretBinary: <p>If binary data is specified when creating a credential (CreateSecret), this field is returned and encoded in base64. The application needs to decode the base64 data to obtain the original data.<br>Only one of SecretBinary and SecretString is not empty.</p>
         :type SecretBinary: str
-        :param _SecretString: When creating a credential (CreateSecret), if you specify general text data, this field will be the returned result.
-Either `SecretBinary` or `SecretString` cannot be empty.
+        :param _SecretString: <p>If plaintext data is specified when creating a credential (CreateSecret), this field is returned.<br>Only one of SecretBinary and SecretString is not empty.</p>
         :type SecretString: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2248,7 +2584,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""<p>Credential name.</p>
         :rtype: str
         """
         return self._SecretName
@@ -2259,7 +2595,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
 
     @property
     def VersionId(self):
-        r"""ID of the Secret version.
+        r"""<p>Version number of the credential.</p>
         :rtype: str
         """
         return self._VersionId
@@ -2270,8 +2606,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
 
     @property
     def SecretBinary(self):
-        r"""When creating a credential (CreateSecret), if you specify binary data, this field will be the Base64-encoded returned result. The application needs to Base64-decode the result to get the original data.
-Either `SecretBinary` or `SecretString` cannot be empty.
+        r"""<p>If binary data is specified when creating a credential (CreateSecret), this field is returned and encoded in base64. The application needs to decode the base64 data to obtain the original data.<br>Only one of SecretBinary and SecretString is not empty.</p>
         :rtype: str
         """
         return self._SecretBinary
@@ -2282,8 +2617,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
 
     @property
     def SecretString(self):
-        r"""When creating a credential (CreateSecret), if you specify general text data, this field will be the returned result.
-Either `SecretBinary` or `SecretString` cannot be empty.
+        r"""<p>If plaintext data is specified when creating a credential (CreateSecret), this field is returned.<br>Only one of SecretBinary and SecretString is not empty.</p>
         :rtype: str
         """
         return self._SecretString
@@ -2325,24 +2659,47 @@ class GetServiceStatusResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ServiceEnabled: `true`: The service is activated; `false`: The service is not activated.
+        :param _ServiceEnabled: <p>true indicates that the service is activated, and false indicates that the service is not activated.</p>
         :type ServiceEnabled: bool
-        :param _InvalidType: Invalid service type. `0`: not purchased; `1`: normal; `2`: suspended due to arrears; `3`: resource released
+        :param _InvalidType: <p>Service unavailability type. Valid values: 0 - not purchased; 1 - normal; 2 - service suspended due to overdue payment; 3 - resource released.</p>
         :type InvalidType: int
-        :param _AccessKeyEscrowEnabled: `true`: Allow SSM to manage Tencent Cloud API key secrets.
-`false`: Forbid SSM to manage Tencent Cloud API key secrets.
+        :param _AccessKeyEscrowEnabled: <p>true indicates that the user can use the key escrow feature, and <br>false indicates that the user cannot use the key escrow feature for the time being.</p>
         :type AccessKeyEscrowEnabled: bool
+        :param _ExpireTime: <p>Expiration time.</p>
+        :type ExpireTime: str
+        :param _QPSLimit: <p>Computing performance limit.</p>
+        :type QPSLimit: int
+        :param _SecretLimit: <p>Credential quantity limit.</p>
+        :type SecretLimit: int
+        :param _PayModel: <p>Billing mode.</p>
+        :type PayModel: str
+        :param _RenewFlag: <p>Auto-renewal flag. Valid values: 0 - Manual renewal; 1 - Auto-renewal; 2 - No renewal upon expiration.</p>
+        :type RenewFlag: int
+        :param _ResourceId: <p>Resource ID.</p>
+        :type ResourceId: str
+        :param _TotalCount: <p>Number of managed credentials.</p>
+        :type TotalCount: int
+        :param _ResourceRegion: <p>Region ID of the prepaid SSM resource.</p>
+        :type ResourceRegion: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._ServiceEnabled = None
         self._InvalidType = None
         self._AccessKeyEscrowEnabled = None
+        self._ExpireTime = None
+        self._QPSLimit = None
+        self._SecretLimit = None
+        self._PayModel = None
+        self._RenewFlag = None
+        self._ResourceId = None
+        self._TotalCount = None
+        self._ResourceRegion = None
         self._RequestId = None
 
     @property
     def ServiceEnabled(self):
-        r"""`true`: The service is activated; `false`: The service is not activated.
+        r"""<p>true indicates that the service is activated, and false indicates that the service is not activated.</p>
         :rtype: bool
         """
         return self._ServiceEnabled
@@ -2353,7 +2710,7 @@ class GetServiceStatusResponse(AbstractModel):
 
     @property
     def InvalidType(self):
-        r"""Invalid service type. `0`: not purchased; `1`: normal; `2`: suspended due to arrears; `3`: resource released
+        r"""<p>Service unavailability type. Valid values: 0 - not purchased; 1 - normal; 2 - service suspended due to overdue payment; 3 - resource released.</p>
         :rtype: int
         """
         return self._InvalidType
@@ -2364,8 +2721,7 @@ class GetServiceStatusResponse(AbstractModel):
 
     @property
     def AccessKeyEscrowEnabled(self):
-        r"""`true`: Allow SSM to manage Tencent Cloud API key secrets.
-`false`: Forbid SSM to manage Tencent Cloud API key secrets.
+        r"""<p>true indicates that the user can use the key escrow feature, and <br>false indicates that the user cannot use the key escrow feature for the time being.</p>
         :rtype: bool
         """
         return self._AccessKeyEscrowEnabled
@@ -2373,6 +2729,94 @@ class GetServiceStatusResponse(AbstractModel):
     @AccessKeyEscrowEnabled.setter
     def AccessKeyEscrowEnabled(self, AccessKeyEscrowEnabled):
         self._AccessKeyEscrowEnabled = AccessKeyEscrowEnabled
+
+    @property
+    def ExpireTime(self):
+        r"""<p>Expiration time.</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
+    def QPSLimit(self):
+        r"""<p>Computing performance limit.</p>
+        :rtype: int
+        """
+        return self._QPSLimit
+
+    @QPSLimit.setter
+    def QPSLimit(self, QPSLimit):
+        self._QPSLimit = QPSLimit
+
+    @property
+    def SecretLimit(self):
+        r"""<p>Credential quantity limit.</p>
+        :rtype: int
+        """
+        return self._SecretLimit
+
+    @SecretLimit.setter
+    def SecretLimit(self, SecretLimit):
+        self._SecretLimit = SecretLimit
+
+    @property
+    def PayModel(self):
+        r"""<p>Billing mode.</p>
+        :rtype: str
+        """
+        return self._PayModel
+
+    @PayModel.setter
+    def PayModel(self, PayModel):
+        self._PayModel = PayModel
+
+    @property
+    def RenewFlag(self):
+        r"""<p>Auto-renewal flag. Valid values: 0 - Manual renewal; 1 - Auto-renewal; 2 - No renewal upon expiration.</p>
+        :rtype: int
+        """
+        return self._RenewFlag
+
+    @RenewFlag.setter
+    def RenewFlag(self, RenewFlag):
+        self._RenewFlag = RenewFlag
+
+    @property
+    def ResourceId(self):
+        r"""<p>Resource ID.</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def TotalCount(self):
+        r"""<p>Number of managed credentials.</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ResourceRegion(self):
+        r"""<p>Region ID of the prepaid SSM resource.</p>
+        :rtype: int
+        """
+        return self._ResourceRegion
+
+    @ResourceRegion.setter
+    def ResourceRegion(self, ResourceRegion):
+        self._ResourceRegion = ResourceRegion
 
     @property
     def RequestId(self):
@@ -2390,6 +2834,14 @@ class GetServiceStatusResponse(AbstractModel):
         self._ServiceEnabled = params.get("ServiceEnabled")
         self._InvalidType = params.get("InvalidType")
         self._AccessKeyEscrowEnabled = params.get("AccessKeyEscrowEnabled")
+        self._ExpireTime = params.get("ExpireTime")
+        self._QPSLimit = params.get("QPSLimit")
+        self._SecretLimit = params.get("SecretLimit")
+        self._PayModel = params.get("PayModel")
+        self._RenewFlag = params.get("RenewFlag")
+        self._ResourceId = params.get("ResourceId")
+        self._TotalCount = params.get("TotalCount")
+        self._ResourceRegion = params.get("ResourceRegion")
         self._RequestId = params.get("RequestId")
 
 
@@ -2400,14 +2852,14 @@ class ListSecretVersionIdsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: Credential name
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""Credential name
         :rtype: str
         """
         return self._SecretName
@@ -2436,10 +2888,9 @@ class ListSecretVersionIdsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: Credential name.
         :type SecretName: str
-        :param _Versions: `VersionId` list.
-Note: This field may return `null`, indicating that no valid value was found.
+        :param _Versions: List of VersionIds.
         :type Versions: list of VersionInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2450,7 +2901,7 @@ Note: This field may return `null`, indicating that no valid value was found.
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""Credential name.
         :rtype: str
         """
         return self._SecretName
@@ -2461,8 +2912,7 @@ Note: This field may return `null`, indicating that no valid value was found.
 
     @property
     def Versions(self):
-        r"""`VersionId` list.
-Note: This field may return `null`, indicating that no valid value was found.
+        r"""List of VersionIds.
         :rtype: list of VersionInfo
         """
         return self._Versions
@@ -2501,33 +2951,26 @@ class ListSecretsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: Starting position of the list, starting at 0. If not specified, 0 is used by default.
+        :param _Offset: <p>Start position of the query list, starting from 0. The default value is 0 if not set.</p>
         :type Offset: int
-        :param _Limit: Maximum number of returned Secrets in a query. If not set or set to 0, 20 is used by default.
+        :param _Limit: <p>Maximum number of results returned for a single query. The default value is 20 if it is set to 0 or not set.</p>
         :type Limit: int
-        :param _OrderType: Sorting order according to the creation time. If not set or set to 0, descending order is used; if set to 1, ascending order is used.
+        :param _OrderType: <p>Sorting method by creation time. The default value is 0, which indicates descending order. 1 indicates ascending order.</p>
         :type OrderType: int
-        :param _State: Filter based on credential status.
-The default value is 0, indicating to query all.
-1: query the list of credentials in `Enabled` status.
-2: query the list of credentials in `Disabled` status.
-3: query the list of credentials in `PendingDelete` status.
-4: query the list of credentials in `PendingCreate` status.
-5: query the list of credentials in `CreateFailed` status.
-The `PendingCreate` and `CreateFailed` status only take effect when `SecretType` is Tencent Cloud service credential
+        :param _State: <p>Filters by credential status.<br>The default value is 0, which indicates querying all.<br>1 -- Indicates querying the list of Enabled credentials.<br>2 -- Indicates querying the list of Disabled credentials.<br>3 -- Indicates querying the list of PendingDelete credentials.<br>4 -- Indicates PendingCreate.<br>5 -- Indicates CreateFailed.<br>The PendingCreate and CreateFailed statuses only take effect when SecretType is a cloud product credential.</p>
         :type State: int
-        :param _SearchSecretName: Filter according to Secret names. If left empty, this filter is not applied.
+        :param _SearchSecretName: <p>Filters by credential name. An empty value indicates no filtering.</p>
         :type SearchSecretName: str
-        :param _TagFilters: Tag filter.
+        :param _TagFilters: <p>Tag filter condition.</p>
         :type TagFilters: list of TagFilter
-        :param _SecretType: `0` (default): user-defined secret.
-`1`: Tencent Cloud services secret.
-`2`: SSH key secret.
-`3`: Tencent Cloud API key secret.
+        :param _SecretType: <p>0 -- Indicates a user-defined credential. The default value is 0.<br>1 -- Indicates a user cloud product credential.<br>2 -- Indicates an SSH key pair credential.<br>3 -- Indicates a cloud API key pair credential.</p>
         :type SecretType: int
-        :param _ProductName: This parameter only takes effect when the value of the SecretType parameter is 1.\nWhen the value of SecretType is `1`:
-If the ProductName value is empty, it means querying all types of Tencent Cloud product secrets;If the ProductName value is a specific cloud product value such as MySQL, it means querying MySQL database credential;If the ProductName value is multiple cloud product values, such as: Mysql, Tdsql-mysql, Tdsql_C_Mysql (multiple values are separated by commas in English), it means querying the secrets of three cloud product types;To query the list of supported cloud products, use the interface: `DescribeSupportedProducts`.
+        :param _ProductName: <p>This parameter only takes effect when the SecretType parameter value is 1.<br>When the SecretType value is 1:<br>If the ProductName value is empty, it indicates querying all types of cloud product credentials.<br>If the ProductName value is a specified cloud product value such as Mysql, it indicates querying Mysql database credentials.<br>If the ProductName value contains multiple cloud product values, such as Mysql,Tdsql-mysql,Tdsql_C_Mysql (multiple values separated by commas), it indicates querying credentials of three cloud product types.<br>For the supported cloud product list, call the DescribeSupportedProducts API.</p>
         :type ProductName: str
+        :param _EncryptType: <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+        :type EncryptType: int
+        :param _InstanceID: <p>Cloud product instance ID</p>
+        :type InstanceID: str
         """
         self._Offset = None
         self._Limit = None
@@ -2537,10 +2980,12 @@ If the ProductName value is empty, it means querying all types of Tencent Cloud 
         self._TagFilters = None
         self._SecretType = None
         self._ProductName = None
+        self._EncryptType = None
+        self._InstanceID = None
 
     @property
     def Offset(self):
-        r"""Starting position of the list, starting at 0. If not specified, 0 is used by default.
+        r"""<p>Start position of the query list, starting from 0. The default value is 0 if not set.</p>
         :rtype: int
         """
         return self._Offset
@@ -2551,7 +2996,7 @@ If the ProductName value is empty, it means querying all types of Tencent Cloud 
 
     @property
     def Limit(self):
-        r"""Maximum number of returned Secrets in a query. If not set or set to 0, 20 is used by default.
+        r"""<p>Maximum number of results returned for a single query. The default value is 20 if it is set to 0 or not set.</p>
         :rtype: int
         """
         return self._Limit
@@ -2562,7 +3007,7 @@ If the ProductName value is empty, it means querying all types of Tencent Cloud 
 
     @property
     def OrderType(self):
-        r"""Sorting order according to the creation time. If not set or set to 0, descending order is used; if set to 1, ascending order is used.
+        r"""<p>Sorting method by creation time. The default value is 0, which indicates descending order. 1 indicates ascending order.</p>
         :rtype: int
         """
         return self._OrderType
@@ -2573,14 +3018,7 @@ If the ProductName value is empty, it means querying all types of Tencent Cloud 
 
     @property
     def State(self):
-        r"""Filter based on credential status.
-The default value is 0, indicating to query all.
-1: query the list of credentials in `Enabled` status.
-2: query the list of credentials in `Disabled` status.
-3: query the list of credentials in `PendingDelete` status.
-4: query the list of credentials in `PendingCreate` status.
-5: query the list of credentials in `CreateFailed` status.
-The `PendingCreate` and `CreateFailed` status only take effect when `SecretType` is Tencent Cloud service credential
+        r"""<p>Filters by credential status.<br>The default value is 0, which indicates querying all.<br>1 -- Indicates querying the list of Enabled credentials.<br>2 -- Indicates querying the list of Disabled credentials.<br>3 -- Indicates querying the list of PendingDelete credentials.<br>4 -- Indicates PendingCreate.<br>5 -- Indicates CreateFailed.<br>The PendingCreate and CreateFailed statuses only take effect when SecretType is a cloud product credential.</p>
         :rtype: int
         """
         return self._State
@@ -2591,7 +3029,7 @@ The `PendingCreate` and `CreateFailed` status only take effect when `SecretType`
 
     @property
     def SearchSecretName(self):
-        r"""Filter according to Secret names. If left empty, this filter is not applied.
+        r"""<p>Filters by credential name. An empty value indicates no filtering.</p>
         :rtype: str
         """
         return self._SearchSecretName
@@ -2602,7 +3040,7 @@ The `PendingCreate` and `CreateFailed` status only take effect when `SecretType`
 
     @property
     def TagFilters(self):
-        r"""Tag filter.
+        r"""<p>Tag filter condition.</p>
         :rtype: list of TagFilter
         """
         return self._TagFilters
@@ -2613,10 +3051,7 @@ The `PendingCreate` and `CreateFailed` status only take effect when `SecretType`
 
     @property
     def SecretType(self):
-        r"""`0` (default): user-defined secret.
-`1`: Tencent Cloud services secret.
-`2`: SSH key secret.
-`3`: Tencent Cloud API key secret.
+        r"""<p>0 -- Indicates a user-defined credential. The default value is 0.<br>1 -- Indicates a user cloud product credential.<br>2 -- Indicates an SSH key pair credential.<br>3 -- Indicates a cloud API key pair credential.</p>
         :rtype: int
         """
         return self._SecretType
@@ -2627,8 +3062,7 @@ The `PendingCreate` and `CreateFailed` status only take effect when `SecretType`
 
     @property
     def ProductName(self):
-        r"""This parameter only takes effect when the value of the SecretType parameter is 1.\nWhen the value of SecretType is `1`:
-If the ProductName value is empty, it means querying all types of Tencent Cloud product secrets;If the ProductName value is a specific cloud product value such as MySQL, it means querying MySQL database credential;If the ProductName value is multiple cloud product values, such as: Mysql, Tdsql-mysql, Tdsql_C_Mysql (multiple values are separated by commas in English), it means querying the secrets of three cloud product types;To query the list of supported cloud products, use the interface: `DescribeSupportedProducts`.
+        r"""<p>This parameter only takes effect when the SecretType parameter value is 1.<br>When the SecretType value is 1:<br>If the ProductName value is empty, it indicates querying all types of cloud product credentials.<br>If the ProductName value is a specified cloud product value such as Mysql, it indicates querying Mysql database credentials.<br>If the ProductName value contains multiple cloud product values, such as Mysql,Tdsql-mysql,Tdsql_C_Mysql (multiple values separated by commas), it indicates querying credentials of three cloud product types.<br>For the supported cloud product list, call the DescribeSupportedProducts API.</p>
         :rtype: str
         """
         return self._ProductName
@@ -2636,6 +3070,28 @@ If the ProductName value is empty, it means querying all types of Tencent Cloud 
     @ProductName.setter
     def ProductName(self, ProductName):
         self._ProductName = ProductName
+
+    @property
+    def EncryptType(self):
+        r"""<p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+        :rtype: int
+        """
+        return self._EncryptType
+
+    @EncryptType.setter
+    def EncryptType(self, EncryptType):
+        self._EncryptType = EncryptType
+
+    @property
+    def InstanceID(self):
+        r"""<p>Cloud product instance ID</p>
+        :rtype: str
+        """
+        return self._InstanceID
+
+    @InstanceID.setter
+    def InstanceID(self, InstanceID):
+        self._InstanceID = InstanceID
 
 
     def _deserialize(self, params):
@@ -2652,6 +3108,8 @@ If the ProductName value is empty, it means querying all types of Tencent Cloud 
                 self._TagFilters.append(obj)
         self._SecretType = params.get("SecretType")
         self._ProductName = params.get("ProductName")
+        self._EncryptType = params.get("EncryptType")
+        self._InstanceID = params.get("InstanceID")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2669,9 +3127,9 @@ class ListSecretsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: Number of filtered Secrets according to `State` and `SearchSecretName`.
+        :param _TotalCount: <p>Total number of credentials filtered by State and SearchSecretName.</p>
         :type TotalCount: int
-        :param _SecretMetadatas: List of Secret information.
+        :param _SecretMetadatas: <p>Returns the list of credential information.</p>
         :type SecretMetadatas: list of SecretMetadata
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2682,7 +3140,7 @@ class ListSecretsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""Number of filtered Secrets according to `State` and `SearchSecretName`.
+        r"""<p>Total number of credentials filtered by State and SearchSecretName.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -2693,7 +3151,7 @@ class ListSecretsResponse(AbstractModel):
 
     @property
     def SecretMetadatas(self):
-        r"""List of Secret information.
+        r"""<p>Returns the list of credential information.</p>
         :rtype: list of SecretMetadata
         """
         return self._SecretMetadatas
@@ -2726,67 +3184,95 @@ class ListSecretsResponse(AbstractModel):
 
 
 class ProductPrivilegeUnit(AbstractModel):
-    r"""Permission granted when the credential is associated with the service
+    r"""Permissions granted to the credential when it is associated with a product.
 
     """
 
     def __init__(self):
         r"""
-        :param _PrivilegeName: Permission name. Valid values:
+        :param _PrivilegeName: Permission name. Currently supported options:
 GlobalPrivileges
 DatabasePrivileges
 TablePrivileges
 ColumnPrivileges
 
-When the permission is `DatabasePrivileges`, the database name must be specified by the `Database` parameter;
+When the permission is DatabasePrivileges, the database name must be specified through the Database parameter;
 
-When the permission is `TablePrivileges`, the database name and the table name in the database must be specified by the `Database` and `TableName` parameters;
+When the permission is TablePrivileges, the database name and the table name in the database must be specified through the Database and TableName parameters;
 
-When the permission is `ColumnPrivileges`, the database name, table name in the database, and column name in the table must be specified by the `Database`, `TableName`, and `ColumnName` parameters.
+When the permission is ColumnPrivileges, the database, the table name in the database, and the column name in the table must be specified through the Database, TableName, and CoulmnName parameters.
         :type PrivilegeName: str
-        :param _Privileges: Permission list.
-For the `Mysql` service, optional permission values are:
+        :param _Privileges: List of permissions.
+For Mysql, the optional permission values are:
 
-1. Valid values of `GlobalPrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+1. For GlobalPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-2. Valid values of `DatabasePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+2. For DatabasePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-3. Valid values of `TablePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+3. For TablePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-4. Valid values of `ColumnPrivileges`: "SELECT","INSERT","UPDATE","REFERENCES".
-Note: if this parameter is not passed in, it means to clear the permission.
+4. For ColumnPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","REFERENCES".
+Note: If this parameter is not passed, the permission will be cleared.
         :type Privileges: list of str
-        :param _Database: This value takes effect only when `PrivilegeName` is `DatabasePrivileges`.
+        :param _Database: This value is valid only when PrivilegeName is DatabasePrivileges.
         :type Database: str
-        :param _TableName: This value takes effect only when `PrivilegeName` is `TablePrivileges`, and the `Database` parameter is required in this case to explicitly indicate the database instance.
+        :param _TableName: This value is valid only when PrivilegeName is TablePrivileges, and in this case, Database must be filled in to explicitly specify the database instance.
         :type TableName: str
-        :param _ColumnName: This value takes effect only when `PrivilegeName` is `ColumnPrivileges`, and the following parameters are required in this case:
-Database: explicitly indicate the database instance.
-TableName: explicitly indicate the table
+        :param _ColumnName: This value is valid only when PrivilegeName is ColumnPrivileges, and in this case, the following must be filled in:
+Database - explicitly specifies the database instance.
+TableName - explicitly specifies the table.
         :type ColumnName: str
+        :param _SchemaName: This value is valid only when PrivilegeName is SchemaPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :type SchemaName: str
+        :param _SequenceName: This value is valid only when PrivilegeName is SequencePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :type SequenceName: str
+        :param _ProcedureName: This value is valid only when PrivilegeName is ProcedurePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :type ProcedureName: str
+        :param _TypeName: This value is valid only when PrivilegeName is TypePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :type TypeName: str
+        :param _FunctionName: This value is valid only when PrivilegeName is FunctionPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :type FunctionName: str
+        :param _ViewName: This value is valid only when PrivilegeName is ViewPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :type ViewName: str
+        :param _MatviewName: This value is valid only when PrivilegeName is MatviewPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :type MatviewName: str
         """
         self._PrivilegeName = None
         self._Privileges = None
         self._Database = None
         self._TableName = None
         self._ColumnName = None
+        self._SchemaName = None
+        self._SequenceName = None
+        self._ProcedureName = None
+        self._TypeName = None
+        self._FunctionName = None
+        self._ViewName = None
+        self._MatviewName = None
 
     @property
     def PrivilegeName(self):
-        r"""Permission name. Valid values:
+        r"""Permission name. Currently supported options:
 GlobalPrivileges
 DatabasePrivileges
 TablePrivileges
 ColumnPrivileges
 
-When the permission is `DatabasePrivileges`, the database name must be specified by the `Database` parameter;
+When the permission is DatabasePrivileges, the database name must be specified through the Database parameter;
 
-When the permission is `TablePrivileges`, the database name and the table name in the database must be specified by the `Database` and `TableName` parameters;
+When the permission is TablePrivileges, the database name and the table name in the database must be specified through the Database and TableName parameters;
 
-When the permission is `ColumnPrivileges`, the database name, table name in the database, and column name in the table must be specified by the `Database`, `TableName`, and `ColumnName` parameters.
+When the permission is ColumnPrivileges, the database, the table name in the database, and the column name in the table must be specified through the Database, TableName, and CoulmnName parameters.
         :rtype: str
         """
         return self._PrivilegeName
@@ -2797,20 +3283,20 @@ When the permission is `ColumnPrivileges`, the database name, table name in the 
 
     @property
     def Privileges(self):
-        r"""Permission list.
-For the `Mysql` service, optional permission values are:
+        r"""List of permissions.
+For Mysql, the optional permission values are:
 
-1. Valid values of `GlobalPrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+1. For GlobalPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-2. Valid values of `DatabasePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+2. For DatabasePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-3. Valid values of `TablePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+3. For TablePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-4. Valid values of `ColumnPrivileges`: "SELECT","INSERT","UPDATE","REFERENCES".
-Note: if this parameter is not passed in, it means to clear the permission.
+4. For ColumnPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","REFERENCES".
+Note: If this parameter is not passed, the permission will be cleared.
         :rtype: list of str
         """
         return self._Privileges
@@ -2821,7 +3307,7 @@ Note: if this parameter is not passed in, it means to clear the permission.
 
     @property
     def Database(self):
-        r"""This value takes effect only when `PrivilegeName` is `DatabasePrivileges`.
+        r"""This value is valid only when PrivilegeName is DatabasePrivileges.
         :rtype: str
         """
         return self._Database
@@ -2832,7 +3318,7 @@ Note: if this parameter is not passed in, it means to clear the permission.
 
     @property
     def TableName(self):
-        r"""This value takes effect only when `PrivilegeName` is `TablePrivileges`, and the `Database` parameter is required in this case to explicitly indicate the database instance.
+        r"""This value is valid only when PrivilegeName is TablePrivileges, and in this case, Database must be filled in to explicitly specify the database instance.
         :rtype: str
         """
         return self._TableName
@@ -2843,9 +3329,9 @@ Note: if this parameter is not passed in, it means to clear the permission.
 
     @property
     def ColumnName(self):
-        r"""This value takes effect only when `PrivilegeName` is `ColumnPrivileges`, and the following parameters are required in this case:
-Database: explicitly indicate the database instance.
-TableName: explicitly indicate the table
+        r"""This value is valid only when PrivilegeName is ColumnPrivileges, and in this case, the following must be filled in:
+Database - explicitly specifies the database instance.
+TableName - explicitly specifies the table.
         :rtype: str
         """
         return self._ColumnName
@@ -2854,6 +3340,90 @@ TableName: explicitly indicate the table
     def ColumnName(self, ColumnName):
         self._ColumnName = ColumnName
 
+    @property
+    def SchemaName(self):
+        r"""This value is valid only when PrivilegeName is SchemaPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :rtype: str
+        """
+        return self._SchemaName
+
+    @SchemaName.setter
+    def SchemaName(self, SchemaName):
+        self._SchemaName = SchemaName
+
+    @property
+    def SequenceName(self):
+        r"""This value is valid only when PrivilegeName is SequencePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :rtype: str
+        """
+        return self._SequenceName
+
+    @SequenceName.setter
+    def SequenceName(self, SequenceName):
+        self._SequenceName = SequenceName
+
+    @property
+    def ProcedureName(self):
+        r"""This value is valid only when PrivilegeName is ProcedurePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :rtype: str
+        """
+        return self._ProcedureName
+
+    @ProcedureName.setter
+    def ProcedureName(self, ProcedureName):
+        self._ProcedureName = ProcedureName
+
+    @property
+    def TypeName(self):
+        r"""This value is valid only when PrivilegeName is TypePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :rtype: str
+        """
+        return self._TypeName
+
+    @TypeName.setter
+    def TypeName(self, TypeName):
+        self._TypeName = TypeName
+
+    @property
+    def FunctionName(self):
+        r"""This value is valid only when PrivilegeName is FunctionPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :rtype: str
+        """
+        return self._FunctionName
+
+    @FunctionName.setter
+    def FunctionName(self, FunctionName):
+        self._FunctionName = FunctionName
+
+    @property
+    def ViewName(self):
+        r"""This value is valid only when PrivilegeName is ViewPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :rtype: str
+        """
+        return self._ViewName
+
+    @ViewName.setter
+    def ViewName(self, ViewName):
+        self._ViewName = ViewName
+
+    @property
+    def MatviewName(self):
+        r"""This value is valid only when PrivilegeName is MatviewPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+        :rtype: str
+        """
+        return self._MatviewName
+
+    @MatviewName.setter
+    def MatviewName(self, MatviewName):
+        self._MatviewName = MatviewName
+
 
     def _deserialize(self, params):
         self._PrivilegeName = params.get("PrivilegeName")
@@ -2861,6 +3431,13 @@ TableName: explicitly indicate the table
         self._Database = params.get("Database")
         self._TableName = params.get("TableName")
         self._ColumnName = params.get("ColumnName")
+        self._SchemaName = params.get("SchemaName")
+        self._SequenceName = params.get("SequenceName")
+        self._ProcedureName = params.get("ProcedureName")
+        self._TypeName = params.get("TypeName")
+        self._FunctionName = params.get("FunctionName")
+        self._ViewName = params.get("ViewName")
+        self._MatviewName = params.get("MatviewName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2878,24 +3455,26 @@ class PutSecretValueRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of a Secret where the version is added to.
+        :param _SecretName: <p>Specifies the name of the secret to which a version is to be added.</p>
         :type SecretName: str
-        :param _VersionId: ID of the new Secret version. It can be up to 64 bytes, contain letters, digits, hyphens (-), and underscores (_), and must begin with a letter or digit.
+        :param _VersionId: <p>Specifies the version number of the new secret version. This parameter is optional. If not specified, the system generates a UUID v4 and returns it through the response field VersionId.</p><p>Format: Up to 64 bytes, consisting of letters, digits, or a combination of - _ . and starting with a letter or digit.</p><p>Each call that omits VersionId generates a new version. To identify the same version or handle retries, the caller should generate and reuse VersionId. If the version number already exists, ResourceInUse.VersionIdExists is returned.</p>
         :type VersionId: str
-        :param _SecretBinary: Base64-encoded binary credential information.
-Either `SecretBinary` or `SecretString` must be set.
+        :param _SecretBinary: <p>Binary secret information, encoded in base64.<br>You must set either SecretBinary or SecretString, but not both.</p>
         :type SecretBinary: str
-        :param _SecretString: Secret information plaintext in text format, base64 encoding is not needed. Either `SecretBinary` or `SecretString` must be set.
+        :param _SecretString: <p>Plaintext of the text secret information (base64 encoding is not required). You must set either SecretBinary or SecretString, but not both.</p>
         :type SecretString: str
+        :param _VersionStage: <p>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only.</p><p>Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</p>
+        :type VersionStage: str
         """
         self._SecretName = None
         self._VersionId = None
         self._SecretBinary = None
         self._SecretString = None
+        self._VersionStage = None
 
     @property
     def SecretName(self):
-        r"""Name of a Secret where the version is added to.
+        r"""<p>Specifies the name of the secret to which a version is to be added.</p>
         :rtype: str
         """
         return self._SecretName
@@ -2906,7 +3485,7 @@ Either `SecretBinary` or `SecretString` must be set.
 
     @property
     def VersionId(self):
-        r"""ID of the new Secret version. It can be up to 64 bytes, contain letters, digits, hyphens (-), and underscores (_), and must begin with a letter or digit.
+        r"""<p>Specifies the version number of the new secret version. This parameter is optional. If not specified, the system generates a UUID v4 and returns it through the response field VersionId.</p><p>Format: Up to 64 bytes, consisting of letters, digits, or a combination of - _ . and starting with a letter or digit.</p><p>Each call that omits VersionId generates a new version. To identify the same version or handle retries, the caller should generate and reuse VersionId. If the version number already exists, ResourceInUse.VersionIdExists is returned.</p>
         :rtype: str
         """
         return self._VersionId
@@ -2917,8 +3496,7 @@ Either `SecretBinary` or `SecretString` must be set.
 
     @property
     def SecretBinary(self):
-        r"""Base64-encoded binary credential information.
-Either `SecretBinary` or `SecretString` must be set.
+        r"""<p>Binary secret information, encoded in base64.<br>You must set either SecretBinary or SecretString, but not both.</p>
         :rtype: str
         """
         return self._SecretBinary
@@ -2929,7 +3507,7 @@ Either `SecretBinary` or `SecretString` must be set.
 
     @property
     def SecretString(self):
-        r"""Secret information plaintext in text format, base64 encoding is not needed. Either `SecretBinary` or `SecretString` must be set.
+        r"""<p>Plaintext of the text secret information (base64 encoding is not required). You must set either SecretBinary or SecretString, but not both.</p>
         :rtype: str
         """
         return self._SecretString
@@ -2938,12 +3516,24 @@ Either `SecretBinary` or `SecretString` must be set.
     def SecretString(self, SecretString):
         self._SecretString = SecretString
 
+    @property
+    def VersionStage(self):
+        r"""<p>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only.</p><p>Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</p>
+        :rtype: str
+        """
+        return self._VersionStage
+
+    @VersionStage.setter
+    def VersionStage(self, VersionStage):
+        self._VersionStage = VersionStage
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._VersionId = params.get("VersionId")
         self._SecretBinary = params.get("SecretBinary")
         self._SecretString = params.get("SecretString")
+        self._VersionStage = params.get("VersionStage")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2961,9 +3551,9 @@ class PutSecretValueResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: <p>Secret name.</p>
         :type SecretName: str
-        :param _VersionId: Version ID that is newly added.
+        :param _VersionId: <p>Newly added version number.</p>
         :type VersionId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2974,7 +3564,7 @@ class PutSecretValueResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""<p>Secret name.</p>
         :rtype: str
         """
         return self._SecretName
@@ -2985,7 +3575,7 @@ class PutSecretValueResponse(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""Version ID that is newly added.
+        r"""<p>Newly added version number.</p>
         :rtype: str
         """
         return self._VersionId
@@ -3019,14 +3609,14 @@ class RestoreSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret to be restored.
+        :param _SecretName: Specifies the name of the credential to restore.
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Name of the Secret to be restored.
+        r"""Specifies the name of the credential to restore.
         :rtype: str
         """
         return self._SecretName
@@ -3055,7 +3645,7 @@ class RestoreSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: Secret name.
         :type SecretName: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3065,7 +3655,7 @@ class RestoreSecretResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""Secret name.
         :rtype: str
         """
         return self._SecretName
@@ -3098,14 +3688,14 @@ class RotateProductSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the credential to be rotated.
+        :param _SecretName: Name of the credential to rotate.
         :type SecretName: str
         """
         self._SecretName = None
 
     @property
     def SecretName(self):
-        r"""Name of the credential to be rotated.
+        r"""Name of the credential to rotate.
         :rtype: str
         """
         return self._SecretName
@@ -3134,7 +3724,7 @@ class RotateProductSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowID: Asynchronous rotation task ID. This field is valid when `SecretType` is `1` (i.e., the secret type is Tencent Cloud services secret, such as MySQL/TDSQL credentials).
+        :param _FlowID: This field is valid when the secret type is a cloud product secret (that is, SecretType is 1, such as MySQL, Tdsql, and other managed secrets). It returns the ID of the asynchronous rotation task.
         :type FlowID: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3144,7 +3734,7 @@ class RotateProductSecretResponse(AbstractModel):
 
     @property
     def FlowID(self):
-        r"""Asynchronous rotation task ID. This field is valid when `SecretType` is `1` (i.e., the secret type is Tencent Cloud services secret, such as MySQL/TDSQL credentials).
+        r"""This field is valid when the secret type is a cloud product secret (that is, SecretType is 1, such as MySQL, Tdsql, and other managed secrets). It returns the ID of the asynchronous rotation task.
         :rtype: int
         """
         return self._FlowID
@@ -3170,61 +3760,140 @@ class RotateProductSecretResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
-class SecretMetadata(AbstractModel):
-    r"""Basic information of the Secret.
+class SecretAccountInfo(AbstractModel):
+    r"""Account information corresponding to the credential (username, host, version, and rotation time)
 
     """
 
     def __init__(self):
         r"""
-        :param _SecretName: Credential name
+        :param _AccountName: <p>Account name</p>
+        :type AccountName: str
+        :param _Host: <p>Host for account login</p>
+        :type Host: list of str
+        :param _Version: <p>Account status (active/pending rotation)</p>
+        :type Version: str
+        :param _RotatedTime: <p>Account rotation time</p>
+        :type RotatedTime: str
+        """
+        self._AccountName = None
+        self._Host = None
+        self._Version = None
+        self._RotatedTime = None
+
+    @property
+    def AccountName(self):
+        r"""<p>Account name</p>
+        :rtype: str
+        """
+        return self._AccountName
+
+    @AccountName.setter
+    def AccountName(self, AccountName):
+        self._AccountName = AccountName
+
+    @property
+    def Host(self):
+        r"""<p>Host for account login</p>
+        :rtype: list of str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def Version(self):
+        r"""<p>Account status (active/pending rotation)</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def RotatedTime(self):
+        r"""<p>Account rotation time</p>
+        :rtype: str
+        """
+        return self._RotatedTime
+
+    @RotatedTime.setter
+    def RotatedTime(self, RotatedTime):
+        self._RotatedTime = RotatedTime
+
+
+    def _deserialize(self, params):
+        self._AccountName = params.get("AccountName")
+        self._Host = params.get("Host")
+        self._Version = params.get("Version")
+        self._RotatedTime = params.get("RotatedTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SecretMetadata(AbstractModel):
+    r"""Basic information of the credential
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SecretName: <p>Credential name</p>
         :type SecretName: str
-        :param _Description: Credential description
+        :param _Description: <p>Description of the credential</p>
         :type Description: str
-        :param _KmsKeyId: KMS `KeyId` used to encrypt the credential
+        :param _KmsKeyId: <p>KMS KeyId used to encrypt the credential</p>
         :type KmsKeyId: str
-        :param _CreateUin: Creator UIN
+        :param _CreateUin: <p>Creator UIN</p>
         :type CreateUin: int
-        :param _Status: Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+        :param _Status: <p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed</p>
         :type Status: str
-        :param _DeleteTime: Credential deletion date, which takes effect for credentials in `PendingDelete` status and is in UNIX timestamp format
+        :param _DeleteTime: <p>Deletion date of the credential, valid when the status is PendingDelete, in unix timestamp</p>
         :type DeleteTime: int
-        :param _CreateTime: Credential creation time in UNIX timestamp format
+        :param _CreateTime: <p>Creation time of the credential, in unix timestamp</p>
         :type CreateTime: int
-        :param _KmsKeyType: Type of the KMS CMK used to encrypt the credential. `DEFAULT` represents the default key created by Secrets Manager, and `CUSTOMER` represents the user-specified key
+        :param _KmsKeyType: <p>KMS CMK type used to encrypt the credential. DEFAULT indicates the default key created by SecretsManager, and CUSTOMER indicates a user-specified key</p>
         :type KmsKeyType: str
-        :param _RotationStatus: 1: enable rotation; 0: disable rotation
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _RotationStatus: <p>1: -- Rotation enabled; 0: -- Rotation disabled</p>
         :type RotationStatus: int
-        :param _NextRotationTime: Start time of the next rotation in UNIX timestamp format
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _NextRotationTime: <p>Start time of the next rotation, in unix timestamp</p>
         :type NextRotationTime: int
-        :param _SecretType: 0: custom secret;1: database credential;2: SSH key secret;3: cloud API key secret;4: Redis secret;Note: This field may return `null`, indicating no valid value can be obtained.
+        :param _SecretType: <p>0: -- User-defined credential; <br>1: -- Cloud product credential; <br>2: -- SSH key pair credential; <br>3: -- Cloud API key pair credential; <br>4: -- Redis credential;</p>
         :type SecretType: int
-        :param _ProductName: Tencent Cloud service name, which takes effect only when `SecretType` is 1 (Tencent Cloud service credential)
-Note: this field may return null, indicating that no valid values can be obtained.
+        :param _ProductName: <p>Cloud product name, effective only when SecretType is 1, that is, the credential type is cloud product credential</p>
         :type ProductName: str
-        :param _ResourceName: Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        :param _ResourceName: <p>Effective when the credential type is SSH key pair credential, used to indicate the name of the SSH key pair credential.</p>
         :type ResourceName: str
-        :param _ProjectID: Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        :param _ProjectID: <p>Effective when the credential type is SSH key pair credential, used to indicate the project ID to which the SSH key pair belongs.</p>
         :type ProjectID: int
-        :param _AssociatedInstanceIDs: ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        :param _AssociatedInstanceIDs: <p>Effective when the credential type is SSH key pair credential, used to indicate the ID of the CVM instance associated with the SSH key pair.</p>
         :type AssociatedInstanceIDs: list of str
-        :param _TargetUin: UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        :param _TargetUin: <p>Effective when the credential type is cloud API key pair credential, used to indicate the UIN of the user to which the cloud API key pair belongs.</p>
         :type TargetUin: int
-        :param _RotationFrequency: Rotation frequency in days. It takes effect when the rotation feature is enabled. 
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _RotationFrequency: <p>Rotation frequency, in days, effective when rotation is enabled.</p>
         :type RotationFrequency: int
-        :param _ResourceID: ID of Tencent Cloud resource corresponding with the Secret. 
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _ResourceID: <p>ID of the cloud product instance corresponding to the cloud product credential.</p>
         :type ResourceID: str
-        :param _RotationBeginTime: The rotation start time.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _RotationBeginTime: <p>User-specified start time of rotation.</p>
         :type RotationBeginTime: str
+        :param _EncryptType: <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+        :type EncryptType: int
+        :param _EncryptSwitching: <p>Credential key encryption switching in progress</p>
+        :type EncryptSwitching: bool
+        :param _CreateUinString: <p>Creator UIN string</p>
+        :type CreateUinString: str
+        :param _TargetUinString: <p>Owner UIN string</p><p>Used for compatibility with uint64 to prevent precision loss</p>
+        :type TargetUinString: str
         """
         self._SecretName = None
         self._Description = None
@@ -3245,10 +3914,14 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._RotationFrequency = None
         self._ResourceID = None
         self._RotationBeginTime = None
+        self._EncryptType = None
+        self._EncryptSwitching = None
+        self._CreateUinString = None
+        self._TargetUinString = None
 
     @property
     def SecretName(self):
-        r"""Credential name
+        r"""<p>Credential name</p>
         :rtype: str
         """
         return self._SecretName
@@ -3259,7 +3932,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Description(self):
-        r"""Credential description
+        r"""<p>Description of the credential</p>
         :rtype: str
         """
         return self._Description
@@ -3270,7 +3943,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def KmsKeyId(self):
-        r"""KMS `KeyId` used to encrypt the credential
+        r"""<p>KMS KeyId used to encrypt the credential</p>
         :rtype: str
         """
         return self._KmsKeyId
@@ -3281,7 +3954,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def CreateUin(self):
-        r"""Creator UIN
+        r"""<p>Creator UIN</p>
         :rtype: int
         """
         return self._CreateUin
@@ -3292,7 +3965,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Status(self):
-        r"""Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+        r"""<p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed</p>
         :rtype: str
         """
         return self._Status
@@ -3303,7 +3976,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def DeleteTime(self):
-        r"""Credential deletion date, which takes effect for credentials in `PendingDelete` status and is in UNIX timestamp format
+        r"""<p>Deletion date of the credential, valid when the status is PendingDelete, in unix timestamp</p>
         :rtype: int
         """
         return self._DeleteTime
@@ -3314,7 +3987,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def CreateTime(self):
-        r"""Credential creation time in UNIX timestamp format
+        r"""<p>Creation time of the credential, in unix timestamp</p>
         :rtype: int
         """
         return self._CreateTime
@@ -3325,7 +3998,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def KmsKeyType(self):
-        r"""Type of the KMS CMK used to encrypt the credential. `DEFAULT` represents the default key created by Secrets Manager, and `CUSTOMER` represents the user-specified key
+        r"""<p>KMS CMK type used to encrypt the credential. DEFAULT indicates the default key created by SecretsManager, and CUSTOMER indicates a user-specified key</p>
         :rtype: str
         """
         return self._KmsKeyType
@@ -3336,8 +4009,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def RotationStatus(self):
-        r"""1: enable rotation; 0: disable rotation
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>1: -- Rotation enabled; 0: -- Rotation disabled</p>
         :rtype: int
         """
         return self._RotationStatus
@@ -3348,8 +4020,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def NextRotationTime(self):
-        r"""Start time of the next rotation in UNIX timestamp format
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>Start time of the next rotation, in unix timestamp</p>
         :rtype: int
         """
         return self._NextRotationTime
@@ -3360,7 +4031,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def SecretType(self):
-        r"""0: custom secret;1: database credential;2: SSH key secret;3: cloud API key secret;4: Redis secret;Note: This field may return `null`, indicating no valid value can be obtained.
+        r"""<p>0: -- User-defined credential; <br>1: -- Cloud product credential; <br>2: -- SSH key pair credential; <br>3: -- Cloud API key pair credential; <br>4: -- Redis credential;</p>
         :rtype: int
         """
         return self._SecretType
@@ -3371,8 +4042,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def ProductName(self):
-        r"""Tencent Cloud service name, which takes effect only when `SecretType` is 1 (Tencent Cloud service credential)
-Note: this field may return null, indicating that no valid values can be obtained.
+        r"""<p>Cloud product name, effective only when SecretType is 1, that is, the credential type is cloud product credential</p>
         :rtype: str
         """
         return self._ProductName
@@ -3383,8 +4053,7 @@ Note: this field may return null, indicating that no valid values can be obtaine
 
     @property
     def ResourceName(self):
-        r"""Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        r"""<p>Effective when the credential type is SSH key pair credential, used to indicate the name of the SSH key pair credential.</p>
         :rtype: str
         """
         return self._ResourceName
@@ -3395,8 +4064,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def ProjectID(self):
-        r"""Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        r"""<p>Effective when the credential type is SSH key pair credential, used to indicate the project ID to which the SSH key pair belongs.</p>
         :rtype: int
         """
         return self._ProjectID
@@ -3407,8 +4075,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def AssociatedInstanceIDs(self):
-        r"""ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        r"""<p>Effective when the credential type is SSH key pair credential, used to indicate the ID of the CVM instance associated with the SSH key pair.</p>
         :rtype: list of str
         """
         return self._AssociatedInstanceIDs
@@ -3419,8 +4086,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def TargetUin(self):
-        r"""UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+        r"""<p>Effective when the credential type is cloud API key pair credential, used to indicate the UIN of the user to which the cloud API key pair belongs.</p>
         :rtype: int
         """
         return self._TargetUin
@@ -3431,8 +4097,7 @@ Note: this field may return `null`, indicating that no valid values can be obtai
 
     @property
     def RotationFrequency(self):
-        r"""Rotation frequency in days. It takes effect when the rotation feature is enabled. 
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Rotation frequency, in days, effective when rotation is enabled.</p>
         :rtype: int
         """
         return self._RotationFrequency
@@ -3443,8 +4108,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def ResourceID(self):
-        r"""ID of Tencent Cloud resource corresponding with the Secret. 
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>ID of the cloud product instance corresponding to the cloud product credential.</p>
         :rtype: str
         """
         return self._ResourceID
@@ -3455,8 +4119,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def RotationBeginTime(self):
-        r"""The rotation start time.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>User-specified start time of rotation.</p>
         :rtype: str
         """
         return self._RotationBeginTime
@@ -3464,6 +4127,50 @@ Note: This field may return null, indicating that no valid values can be obtaine
     @RotationBeginTime.setter
     def RotationBeginTime(self, RotationBeginTime):
         self._RotationBeginTime = RotationBeginTime
+
+    @property
+    def EncryptType(self):
+        r"""<p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+        :rtype: int
+        """
+        return self._EncryptType
+
+    @EncryptType.setter
+    def EncryptType(self, EncryptType):
+        self._EncryptType = EncryptType
+
+    @property
+    def EncryptSwitching(self):
+        r"""<p>Credential key encryption switching in progress</p>
+        :rtype: bool
+        """
+        return self._EncryptSwitching
+
+    @EncryptSwitching.setter
+    def EncryptSwitching(self, EncryptSwitching):
+        self._EncryptSwitching = EncryptSwitching
+
+    @property
+    def CreateUinString(self):
+        r"""<p>Creator UIN string</p>
+        :rtype: str
+        """
+        return self._CreateUinString
+
+    @CreateUinString.setter
+    def CreateUinString(self, CreateUinString):
+        self._CreateUinString = CreateUinString
+
+    @property
+    def TargetUinString(self):
+        r"""<p>Owner UIN string</p><p>Used for compatibility with uint64 to prevent precision loss</p>
+        :rtype: str
+        """
+        return self._TargetUinString
+
+    @TargetUinString.setter
+    def TargetUinString(self, TargetUinString):
+        self._TargetUinString = TargetUinString
 
 
     def _deserialize(self, params):
@@ -3486,6 +4193,10 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._RotationFrequency = params.get("RotationFrequency")
         self._ResourceID = params.get("ResourceID")
         self._RotationBeginTime = params.get("RotationBeginTime")
+        self._EncryptType = params.get("EncryptType")
+        self._EncryptSwitching = params.get("EncryptSwitching")
+        self._CreateUinString = params.get("CreateUinString")
+        self._TargetUinString = params.get("TargetUinString")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3503,9 +4214,9 @@ class Tag(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TagKey: Tag key
+        :param _TagKey: Tag key.
         :type TagKey: str
-        :param _TagValue: Tag value
+        :param _TagValue: Tag value.
         :type TagValue: str
         """
         self._TagKey = None
@@ -3513,7 +4224,7 @@ class Tag(AbstractModel):
 
     @property
     def TagKey(self):
-        r"""Tag key
+        r"""Tag key.
         :rtype: str
         """
         return self._TagKey
@@ -3524,7 +4235,7 @@ class Tag(AbstractModel):
 
     @property
     def TagValue(self):
-        r"""Tag value
+        r"""Tag value.
         :rtype: str
         """
         return self._TagValue
@@ -3548,15 +4259,15 @@ class Tag(AbstractModel):
 
 
 class TagFilter(AbstractModel):
-    r"""Tag filter.
+    r"""Tag filter
 
     """
 
     def __init__(self):
         r"""
-        :param _TagKey: Tag key
+        :param _TagKey: Tag key.
         :type TagKey: str
-        :param _TagValue: Tag value
+        :param _TagValue: Tag value.
         :type TagValue: list of str
         """
         self._TagKey = None
@@ -3564,7 +4275,7 @@ class TagFilter(AbstractModel):
 
     @property
     def TagKey(self):
-        r"""Tag key
+        r"""Tag key.
         :rtype: str
         """
         return self._TagKey
@@ -3575,7 +4286,7 @@ class TagFilter(AbstractModel):
 
     @property
     def TagValue(self):
-        r"""Tag value
+        r"""Tag value.
         :rtype: list of str
         """
         return self._TagValue
@@ -3605,9 +4316,9 @@ class UpdateDescriptionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of a Secret whose description is to be updated.
+        :param _SecretName: Specifies the name of the credential whose description is to be updated.
         :type SecretName: str
-        :param _Description: New description information, which can be up to 2048 bytes.
+        :param _Description: New description, with a maximum length of 2048 bytes.
         :type Description: str
         """
         self._SecretName = None
@@ -3615,7 +4326,7 @@ class UpdateDescriptionRequest(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of a Secret whose description is to be updated.
+        r"""Specifies the name of the credential whose description is to be updated.
         :rtype: str
         """
         return self._SecretName
@@ -3626,7 +4337,7 @@ class UpdateDescriptionRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""New description information, which can be up to 2048 bytes.
+        r"""New description, with a maximum length of 2048 bytes.
         :rtype: str
         """
         return self._Description
@@ -3656,7 +4367,7 @@ class UpdateDescriptionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: Secret name.
         :type SecretName: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3666,7 +4377,7 @@ class UpdateDescriptionResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""Secret name.
         :rtype: str
         """
         return self._SecretName
@@ -3699,16 +4410,16 @@ class UpdateRotationStatusRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Tencent Cloud service credential name.
+        :param _SecretName: Name of the cloud product credential.
         :type SecretName: str
-        :param _EnableRotation: Specifies whether to enable rotation.
-`true`: enables rotation.
-`false`: disables rotation.
+        :param _EnableRotation: Indicates whether rotation is enabled.
+true -- rotation is enabled;
+false -- rotation is disabled.
         :type EnableRotation: bool
-        :param _Frequency: Rotation frequency in days. Value range: 30–365.
+        :param _Frequency: Rotation period in days. Valid range: 30 to 365.
         :type Frequency: int
-        :param _RotationBeginTime: User-defined rotation start time in the format of 2006-01-02 15:04:05.
-When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the current time will be entered by default.
+        :param _RotationBeginTime: User-defined expected rotation start time in the format of 2006-01-02 15:04:05.
+If EnableRotation is true and RotationBeginTime is not specified, the current time is used by default.
         :type RotationBeginTime: str
         """
         self._SecretName = None
@@ -3718,7 +4429,7 @@ When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the curre
 
     @property
     def SecretName(self):
-        r"""Tencent Cloud service credential name.
+        r"""Name of the cloud product credential.
         :rtype: str
         """
         return self._SecretName
@@ -3729,9 +4440,9 @@ When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the curre
 
     @property
     def EnableRotation(self):
-        r"""Specifies whether to enable rotation.
-`true`: enables rotation.
-`false`: disables rotation.
+        r"""Indicates whether rotation is enabled.
+true -- rotation is enabled;
+false -- rotation is disabled.
         :rtype: bool
         """
         return self._EnableRotation
@@ -3742,7 +4453,7 @@ When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the curre
 
     @property
     def Frequency(self):
-        r"""Rotation frequency in days. Value range: 30–365.
+        r"""Rotation period in days. Valid range: 30 to 365.
         :rtype: int
         """
         return self._Frequency
@@ -3753,8 +4464,8 @@ When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the curre
 
     @property
     def RotationBeginTime(self):
-        r"""User-defined rotation start time in the format of 2006-01-02 15:04:05.
-When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the current time will be entered by default.
+        r"""User-defined expected rotation start time in the format of 2006-01-02 15:04:05.
+If EnableRotation is true and RotationBeginTime is not specified, the current time is used by default.
         :rtype: str
         """
         return self._RotationBeginTime
@@ -3814,24 +4525,26 @@ class UpdateSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of a Secret whose content is to be updated.
+        :param _SecretName: <p>Specifies the name of the credential content to update.</p>
         :type SecretName: str
-        :param _VersionId: ID of the Secret version whose content is to be updated.
+        :param _VersionId: <p>Specifies the existing version number whose content is to be updated or version label is to be set. This parameter is required.</p><p>If VersionStage is specified, the label is migrated to this version. If the target version does not exist, ResourceNotFound is returned. If the credential is in the PendingCreate or CreateFailed state, FailedOperation is returned.</p>
         :type VersionId: str
-        :param _SecretBinary: This field should be used and Base64-encoded if the content of the new credential is binary.
-Either `SecretBinary` or `SecretString` cannot be empty.
+        :param _SecretBinary: <p>New binary credential content, which must be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
         :type SecretBinary: str
-        :param _SecretString: This field should be used without being Base64-encoded if the content of the new credential is text. Either `SecretBinary` or `SecretString` cannot be empty.
+        :param _SecretString: <p>New text credential content, which does not need to be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
         :type SecretString: str
+        :param _VersionStage: <p>Sets or migrates the Stage_Current label to the existing version specified by VersionId. This parameter is case-sensitive.</p><p>Input limits: This parameter supports custom credentials, cloud product credentials, and Redis/MongoDB credentials. VersionId is required.</p><p>For custom credentials, you can set only the label or update the content at the same time. SecretString and SecretBinary cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, only label operations are supported, and both content fields must be omitted. The label is bound to the version number, and the original rotation process remains unchanged. Binding a historical version does not guarantee that the account and password are still valid.</p>
+        :type VersionStage: str
         """
         self._SecretName = None
         self._VersionId = None
         self._SecretBinary = None
         self._SecretString = None
+        self._VersionStage = None
 
     @property
     def SecretName(self):
-        r"""Name of a Secret whose content is to be updated.
+        r"""<p>Specifies the name of the credential content to update.</p>
         :rtype: str
         """
         return self._SecretName
@@ -3842,7 +4555,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
 
     @property
     def VersionId(self):
-        r"""ID of the Secret version whose content is to be updated.
+        r"""<p>Specifies the existing version number whose content is to be updated or version label is to be set. This parameter is required.</p><p>If VersionStage is specified, the label is migrated to this version. If the target version does not exist, ResourceNotFound is returned. If the credential is in the PendingCreate or CreateFailed state, FailedOperation is returned.</p>
         :rtype: str
         """
         return self._VersionId
@@ -3853,8 +4566,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
 
     @property
     def SecretBinary(self):
-        r"""This field should be used and Base64-encoded if the content of the new credential is binary.
-Either `SecretBinary` or `SecretString` cannot be empty.
+        r"""<p>New binary credential content, which must be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
         :rtype: str
         """
         return self._SecretBinary
@@ -3865,7 +4577,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
 
     @property
     def SecretString(self):
-        r"""This field should be used without being Base64-encoded if the content of the new credential is text. Either `SecretBinary` or `SecretString` cannot be empty.
+        r"""<p>New text credential content, which does not need to be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
         :rtype: str
         """
         return self._SecretString
@@ -3874,12 +4586,24 @@ Either `SecretBinary` or `SecretString` cannot be empty.
     def SecretString(self, SecretString):
         self._SecretString = SecretString
 
+    @property
+    def VersionStage(self):
+        r"""<p>Sets or migrates the Stage_Current label to the existing version specified by VersionId. This parameter is case-sensitive.</p><p>Input limits: This parameter supports custom credentials, cloud product credentials, and Redis/MongoDB credentials. VersionId is required.</p><p>For custom credentials, you can set only the label or update the content at the same time. SecretString and SecretBinary cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, only label operations are supported, and both content fields must be omitted. The label is bound to the version number, and the original rotation process remains unchanged. Binding a historical version does not guarantee that the account and password are still valid.</p>
+        :rtype: str
+        """
+        return self._VersionStage
+
+    @VersionStage.setter
+    def VersionStage(self, VersionStage):
+        self._VersionStage = VersionStage
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._VersionId = params.get("VersionId")
         self._SecretBinary = params.get("SecretBinary")
         self._SecretString = params.get("SecretString")
+        self._VersionStage = params.get("VersionStage")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3897,9 +4621,9 @@ class UpdateSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: Name of the Secret.
+        :param _SecretName: <p>Credential name.</p>
         :type SecretName: str
-        :param _VersionId: Version ID of the Secret.
+        :param _VersionId: <p>Credential version number.</p>
         :type VersionId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3910,7 +4634,7 @@ class UpdateSecretResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""Name of the Secret.
+        r"""<p>Credential name.</p>
         :rtype: str
         """
         return self._SecretName
@@ -3921,7 +4645,7 @@ class UpdateSecretResponse(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""Version ID of the Secret.
+        r"""<p>Credential version number.</p>
         :rtype: str
         """
         return self._VersionId
@@ -3949,23 +4673,26 @@ class UpdateSecretResponse(AbstractModel):
 
 
 class VersionInfo(AbstractModel):
-    r"""List of version ID information.
+    r"""List of secret version numbers
 
     """
 
     def __init__(self):
         r"""
-        :param _VersionId: Version ID.
+        :param _VersionId: <p>Version number</p>
         :type VersionId: str
-        :param _CreateTime: Creation time, formatted as a Unix timestamp.
+        :param _CreateTime: <p>Creation time, unix timestamp.</p>
         :type CreateTime: int
+        :param _VersionStages: <p>List of public version tags held by this version, used to view tag targets.</p><p>Custom, cloud product, and Redis/MongoDB secrets return this field in the version list, containing only Stage_Current. An empty array [] is returned when there are no tags.</p>
+        :type VersionStages: list of str
         """
         self._VersionId = None
         self._CreateTime = None
+        self._VersionStages = None
 
     @property
     def VersionId(self):
-        r"""Version ID.
+        r"""<p>Version number</p>
         :rtype: str
         """
         return self._VersionId
@@ -3976,7 +4703,7 @@ class VersionInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""Creation time, formatted as a Unix timestamp.
+        r"""<p>Creation time, unix timestamp.</p>
         :rtype: int
         """
         return self._CreateTime
@@ -3985,10 +4712,22 @@ class VersionInfo(AbstractModel):
     def CreateTime(self, CreateTime):
         self._CreateTime = CreateTime
 
+    @property
+    def VersionStages(self):
+        r"""<p>List of public version tags held by this version, used to view tag targets.</p><p>Custom, cloud product, and Redis/MongoDB secrets return this field in the version list, containing only Stage_Current. An empty array [] is returned when there are no tags.</p>
+        :rtype: list of str
+        """
+        return self._VersionStages
+
+    @VersionStages.setter
+    def VersionStages(self, VersionStages):
+        self._VersionStages = VersionStages
+
 
     def _deserialize(self, params):
         self._VersionId = params.get("VersionId")
         self._CreateTime = params.get("CreateTime")
+        self._VersionStages = params.get("VersionStages")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

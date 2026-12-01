@@ -32,6 +32,9 @@ INVALIDPARAMETERVALUE = 'InvalidParameterValue'
 # The quota limit is exceeded.
 LIMITEXCEEDED = 'LimitExceeded'
 
+# Missing parameter error.
+MISSINGPARAMETER = 'MissingParameter'
+
 # Operation denied.
 OPERATIONDENIED = 'OperationDenied'
 
@@ -46,6 +49,9 @@ RESOURCENOTFOUND = 'ResourceNotFound'
 
 # Unauthorized operation.
 UNAUTHORIZEDOPERATION = 'UnauthorizedOperation'
+
+# Unknown parameter error.
+UNKNOWNPARAMETER = 'UnknownParameter'
 
 # The operation is not supported.
 UNSUPPORTEDOPERATION = 'UnsupportedOperation'

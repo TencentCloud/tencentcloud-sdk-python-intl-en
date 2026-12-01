@@ -96,6 +96,29 @@ class AntiddosClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeDDoSProtectionPolicy(self, request):
+        r"""<p>This API is used to query the details of L3/4 DDoS protection policies under a protection instance by instance ID.</p>
+
+        :param request: Request instance for DescribeDDoSProtectionPolicy.
+        :type request: :class:`tencentcloud.antiddos.v20250903.models.DescribeDDoSProtectionPolicyRequest`
+        :rtype: :class:`tencentcloud.antiddos.v20250903.models.DescribeDDoSProtectionPolicyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDDoSProtectionPolicy", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDDoSProtectionPolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProtectionResources(self, request):
         r"""<p>This API is used to query the protected resources bound to a protection instance by the protection instance ID. Pagination and filtering by resource type are supported.</p>
 
@@ -156,6 +179,29 @@ class AntiddosClient(AbstractClient):
             body = self.call("DescribeResourceProtections", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeResourceProtectionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyDDoSProtectionPolicy(self, request):
+        r"""<p>This API is used to modify the L3/4 DDoS protection policy of a protection instance by the protection instance ID.</p>
+
+        :param request: Request instance for ModifyDDoSProtectionPolicy.
+        :type request: :class:`tencentcloud.antiddos.v20250903.models.ModifyDDoSProtectionPolicyRequest`
+        :rtype: :class:`tencentcloud.antiddos.v20250903.models.ModifyDDoSProtectionPolicyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDDoSProtectionPolicy", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDDoSProtectionPolicyResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

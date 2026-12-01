@@ -14,10 +14,10 @@
 # limitations under the License.
 
 
-# Error with CAM signature/authentication.
+# CAM signature/authentication error.
 AUTHFAILURE = 'AuthFailure'
 
-# `DryRun` Operation. It means that the request would have succeeded, but the `DryRun` parameter was used.
+# DryRun operation means the request will be successful, but the DryRun parameter is passed.
 DRYRUNOPERATION = 'DryRunOperation'
 
 # Operation failed.
@@ -26,19 +26,19 @@ FAILEDOPERATION = 'FailedOperation'
 # KMS operation failed.
 FAILEDOPERATION_ACCESSKMSERROR = 'FailedOperation.AccessKmsError'
 
-# The rotation is prohibited.
+# Credential rotation is disabled.
 FAILEDOPERATION_ROTATIONFORBIDDEN = 'FailedOperation.RotationForbidden'
 
-# An internal error occurred.
+# Internal error.
 INTERNALERROR = 'InternalError'
 
-# Incorrect parameter.
+# Parameter error.
 INVALIDPARAMETER = 'InvalidParameter'
 
-# The parameter value is invalid.
+# Parameter value error.
 INVALIDPARAMETERVALUE = 'InvalidParameterValue'
 
-# The tag keys are duplicated.
+# Duplicate tag key.
 INVALIDPARAMETERVALUE_TAGKEYSDUPLICATED = 'InvalidParameterValue.TagKeysDuplicated'
 
 # The tag key or tag value does not exist.
@@ -47,71 +47,74 @@ INVALIDPARAMETERVALUE_TAGSNOTEXISTED = 'InvalidParameterValue.TagsNotExisted'
 # The quota limit is exceeded.
 LIMITEXCEEDED = 'LimitExceeded'
 
-# Missing parameter.
+# Missing parameter error.
 MISSINGPARAMETER = 'MissingParameter'
 
 # Operation denied.
 OPERATIONDENIED = 'OperationDenied'
 
-# Reached the upper limit of access keys.
+# The AccessKey quota has been reached.
 OPERATIONDENIED_ACCESSKEYOVERLIMIT = 'OperationDenied.AccessKeyOverLimit'
 
-# It is not allowed to manually update credentials with automatic rotation enabled.
+# Credentials with automatic rotation cannot be updated manually.
 OPERATIONDENIED_AUTOROTATEDRESOURCE = 'OperationDenied.AutoRotatedResource'
 
-# The role does not exist.
+# Role does not exist.
 OPERATIONDENIED_ROLENOTEXIST = 'OperationDenied.RoleNotExist'
 
-# The secret is not owned by the current account. 
+# The key being operated does not match the account.
 OPERATIONDENIED_UINNOTMATCH = 'OperationDenied.UinNotMatch'
 
 # The number of requests exceeds the frequency limit.
 REQUESTLIMITEXCEEDED = 'RequestLimitExceeded'
 
-# The resource is in use.
+# The resource is occupied.
 RESOURCEINUSE = 'ResourceInUse'
 
-# The Secret name already exists.
+# The credential name already exists.
 RESOURCEINUSE_SECRETEXISTS = 'ResourceInUse.SecretExists'
 
-# The Version ID already exists.
+# The service has already been activated.
+RESOURCEINUSE_SERVICEALREADYENABLED = 'ResourceInUse.ServiceAlreadyEnabled'
+
+# The version number already exists.
 RESOURCEINUSE_VERSIONIDEXISTS = 'ResourceInUse.VersionIdExists'
 
-# Insufficient resource.
+# Insufficient resources.
 RESOURCEINSUFFICIENT = 'ResourceInsufficient'
 
-# The resource does not exist.
+# Resources do not exist.
 RESOURCENOTFOUND = 'ResourceNotFound'
 
-# The secret does not exist.
+# The credential does not exist.
 RESOURCENOTFOUND_SECRETNOTEXIST = 'ResourceNotFound.SecretNotExist'
 
 # The resource is unavailable.
 RESOURCEUNAVAILABLE = 'ResourceUnavailable'
 
-# The service is not purchased.
+# The service has not been purchased.
 RESOURCEUNAVAILABLE_NOTPURCHASED = 'ResourceUnavailable.NotPurchased'
 
-# The Secret is disabled.
+# The credential is disabled.
 RESOURCEUNAVAILABLE_RESOURCEDISABLED = 'ResourceUnavailable.ResourceDisabled'
 
-# The Secret is in `PendingDelete` status.
+# The credential is in the scheduled deletion state.
 RESOURCEUNAVAILABLE_RESOURCEPENDINGDELETED = 'ResourceUnavailable.ResourcePendingDeleted'
 
-# The credential has not been initialized.
+# The credential is not initialized.
 RESOURCEUNAVAILABLE_RESOURCEUNINITIALIZED = 'ResourceUnavailable.ResourceUninitialized'
 
-# The resources have been sold out.
+# Resources have been sold out.
 RESOURCESSOLDOUT = 'ResourcesSoldOut'
 
-# The operation is unauthorized.
+# Unauthorized operation.
 UNAUTHORIZEDOPERATION = 'UnauthorizedOperation'
 
 # Failed to access KMS.
 UNAUTHORIZEDOPERATION_ACCESSKMSERROR = 'UnauthorizedOperation.AccessKmsError'
 
-# Unknown parameter.
+# Unknown parameter error.
 UNKNOWNPARAMETER = 'UnknownParameter'
 
-# Unsupported operation.
+# The operation is not supported.
 UNSUPPORTEDOPERATION = 'UnsupportedOperation'

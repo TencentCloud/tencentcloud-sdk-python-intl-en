@@ -353,39 +353,37 @@ class AutoSnapshotPolicyInfo(AbstractModel):
         r"""
         :param _AutoSnapshotPolicyId: Snapshot policy ID
         :type AutoSnapshotPolicyId: str
-        :param _PolicyName: Snapshot policy name.
+        :param _PolicyName: Snapshot policy name
         :type PolicyName: str
         :param _CreationTime: Snapshot policy creation time
         :type CreationTime: str
-        :param _FileSystemNums: Number of bound file systems
+        :param _FileSystemNums: Number of Associated File Systems
         :type FileSystemNums: int
-        :param _DayOfWeek: The specific day of the week on which to create a snapshot. This parameter is mutually exclusive with `DayOfMonth` and `IntervalDays`.
+        :param _DayOfWeek: Day of the week for scheduled snapshot backups. This parameter is mutually exclusive with DayOfMonth and IntervalDays.
         :type DayOfWeek: str
-        :param _Hour: The hour of a day at which to regularly back up the snapshot
+        :param _Hour: Hour for scheduled snapshot backups
         :type Hour: str
-        :param _IsActivated: Whether the periodic snapshot function is activated; 1 indicates activated, 0 indicates inactive.
+        :param _IsActivated: Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
         :type IsActivated: int
-        :param _NextActiveTime: Next time to trigger snapshot
+        :param _NextActiveTime: Next snapshot trigger time
         :type NextActiveTime: str
-        :param _Status: Snapshot policy status. available represents normal status. only status here.
+        :param _Status: Snapshot policy status. available indicates that the snapshot policy is in a normal state. This is the only status.
         :type Status: str
         :param _AppId: Account ID.
         :type AppId: int
-        :param _AliveDays: Retention period
+        :param _AliveDays: Retention period.
         :type AliveDays: int
-        :param _RegionName: Region
+        :param _RegionName: Region.
         :type RegionName: str
-        :param _FileSystems: File system information
+        :param _FileSystems: File System Information
         :type FileSystems: list of FileSystemByPolicy
-        :param _DayOfMonth: The specific day of the month on which to create a snapshot. This parameter is mutually exclusive with `DayOfWeek` and `IntervalDays`.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _DayOfMonth: Day of the month for scheduled snapshot backups. This parameter is mutually exclusive with DayOfWeek and IntervalDays.
         :type DayOfMonth: str
-        :param _IntervalDays: The snapshot interval (1 to 365 days). This parameter is mutually exclusive with `DayOfWeek` and `DayOfMonth`.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _IntervalDays: Interval in days for scheduled snapshots. The parameter range is 1-365 days. This parameter is mutually exclusive with DayOfMonth and DayOfWeek.
         :type IntervalDays: int
-        :param _CrossRegionsAliveDays: Snapshot retention time for cross-region replication, in days.
+        :param _CrossRegionsAliveDays: Retention period of cross-region snapshot replication, in days.
         :type CrossRegionsAliveDays: int
-        :param _Tags: Snapshot policy tag.
+        :param _Tags: Snapshot policy tag
         :type Tags: list of TagInfo
         """
         self._AutoSnapshotPolicyId = None
@@ -419,7 +417,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def PolicyName(self):
-        r"""Snapshot policy name.
+        r"""Snapshot policy name
         :rtype: str
         """
         return self._PolicyName
@@ -441,7 +439,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def FileSystemNums(self):
-        r"""Number of bound file systems
+        r"""Number of Associated File Systems
         :rtype: int
         """
         return self._FileSystemNums
@@ -452,7 +450,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def DayOfWeek(self):
-        r"""The specific day of the week on which to create a snapshot. This parameter is mutually exclusive with `DayOfMonth` and `IntervalDays`.
+        r"""Day of the week for scheduled snapshot backups. This parameter is mutually exclusive with DayOfMonth and IntervalDays.
         :rtype: str
         """
         return self._DayOfWeek
@@ -463,7 +461,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Hour(self):
-        r"""The hour of a day at which to regularly back up the snapshot
+        r"""Hour for scheduled snapshot backups
         :rtype: str
         """
         return self._Hour
@@ -474,7 +472,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def IsActivated(self):
-        r"""Whether the periodic snapshot function is activated; 1 indicates activated, 0 indicates inactive.
+        r"""Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
         :rtype: int
         """
         return self._IsActivated
@@ -485,7 +483,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def NextActiveTime(self):
-        r"""Next time to trigger snapshot
+        r"""Next snapshot trigger time
         :rtype: str
         """
         return self._NextActiveTime
@@ -496,7 +494,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Status(self):
-        r"""Snapshot policy status. available represents normal status. only status here.
+        r"""Snapshot policy status. available indicates that the snapshot policy is in a normal state. This is the only status.
         :rtype: str
         """
         return self._Status
@@ -518,7 +516,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def AliveDays(self):
-        r"""Retention period
+        r"""Retention period.
         :rtype: int
         """
         return self._AliveDays
@@ -529,7 +527,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def RegionName(self):
-        r"""Region
+        r"""Region.
         :rtype: str
         """
         return self._RegionName
@@ -540,7 +538,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def FileSystems(self):
-        r"""File system information
+        r"""File System Information
         :rtype: list of FileSystemByPolicy
         """
         return self._FileSystems
@@ -551,8 +549,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def DayOfMonth(self):
-        r"""The specific day of the month on which to create a snapshot. This parameter is mutually exclusive with `DayOfWeek` and `IntervalDays`.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""Day of the month for scheduled snapshot backups. This parameter is mutually exclusive with DayOfWeek and IntervalDays.
         :rtype: str
         """
         return self._DayOfMonth
@@ -563,8 +560,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def IntervalDays(self):
-        r"""The snapshot interval (1 to 365 days). This parameter is mutually exclusive with `DayOfWeek` and `DayOfMonth`.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""Interval in days for scheduled snapshots. The parameter range is 1-365 days. This parameter is mutually exclusive with DayOfMonth and DayOfWeek.
         :rtype: int
         """
         return self._IntervalDays
@@ -575,7 +571,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def CrossRegionsAliveDays(self):
-        r"""Snapshot retention time for cross-region replication, in days.
+        r"""Retention period of cross-region snapshot replication, in days.
         :rtype: int
         """
         return self._CrossRegionsAliveDays
@@ -586,7 +582,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Tags(self):
-        r"""Snapshot policy tag.
+        r"""Snapshot policy tag
         :rtype: list of TagInfo
         """
         return self._Tags
@@ -635,15 +631,15 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
 
 class AvailableProtoStatus(AbstractModel):
-    r"""Version control - protocol details.
+    r"""Version Control - Protocol Details
 
     """
 
     def __init__(self):
         r"""
-        :param _SaleStatus: Sale status. Valid values: sale_out (sold out), saling (purchasable), no_saling (non-purchasable)
+        :param _SaleStatus: Sales status. The value can be sale_out, selling, or no_selling. Wherein, "sale_out" indicates Sold Out; "selling" indicates Available for Sale; "no_selling" indicates Not Available for Sale.
         :type SaleStatus: str
-        :param _Protocol: Protocol type. optional values: NFS, CIFS, and TURBO.
+        :param _Protocol: Protocol type. Valid values: NFS, CIFS, and TURBO.
         :type Protocol: str
         """
         self._SaleStatus = None
@@ -651,7 +647,7 @@ class AvailableProtoStatus(AbstractModel):
 
     @property
     def SaleStatus(self):
-        r"""Sale status. Valid values: sale_out (sold out), saling (purchasable), no_saling (non-purchasable)
+        r"""Sales status. The value can be sale_out, selling, or no_selling. Wherein, "sale_out" indicates Sold Out; "selling" indicates Available for Sale; "no_selling" indicates Not Available for Sale.
         :rtype: str
         """
         return self._SaleStatus
@@ -662,7 +658,7 @@ class AvailableProtoStatus(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""Protocol type. optional values: NFS, CIFS, and TURBO.
+        r"""Protocol type. Valid values: NFS, CIFS, and TURBO.
         :rtype: str
         """
         return self._Protocol
@@ -686,21 +682,21 @@ class AvailableProtoStatus(AbstractModel):
 
 
 class AvailableRegion(AbstractModel):
-    r"""Versioning - array of regions
+    r"""Version Control - Zone Array
 
     """
 
     def __init__(self):
         r"""
-        :param _Region: Region name, such as "ap-beijing"
+        :param _Region: Zone name, for example, ap-beijing
         :type Region: str
-        :param _RegionName: Region name, such as "bj"
+        :param _RegionName: Zone name, for example, bj
         :type RegionName: str
-        :param _RegionStatus: Region availability. If a region has at least one AZ where resources are purchasable, this value will be `AVAILABLE`; otherwise, it will be `UNAVAILABLE`
+        :param _RegionStatus: Zone availability. When at least one availability zone in the zone is available for sale, the value is Available. Otherwise, it is Unavailable.
         :type RegionStatus: str
-        :param _Zones: Array of AZs
+        :param _Zones: Availability Zone Array
         :type Zones: list of AvailableZone
-        :param _RegionCnName: Region name, such as "Guangzhou"
+        :param _RegionCnName: Zone name (Chinese), for example, Guangzhou
         :type RegionCnName: str
         """
         self._Region = None
@@ -711,7 +707,7 @@ class AvailableRegion(AbstractModel):
 
     @property
     def Region(self):
-        r"""Region name, such as "ap-beijing"
+        r"""Zone name, for example, ap-beijing
         :rtype: str
         """
         return self._Region
@@ -722,7 +718,7 @@ class AvailableRegion(AbstractModel):
 
     @property
     def RegionName(self):
-        r"""Region name, such as "bj"
+        r"""Zone name, for example, bj
         :rtype: str
         """
         return self._RegionName
@@ -733,7 +729,7 @@ class AvailableRegion(AbstractModel):
 
     @property
     def RegionStatus(self):
-        r"""Region availability. If a region has at least one AZ where resources are purchasable, this value will be `AVAILABLE`; otherwise, it will be `UNAVAILABLE`
+        r"""Zone availability. When at least one availability zone in the zone is available for sale, the value is Available. Otherwise, it is Unavailable.
         :rtype: str
         """
         return self._RegionStatus
@@ -744,7 +740,7 @@ class AvailableRegion(AbstractModel):
 
     @property
     def Zones(self):
-        r"""Array of AZs
+        r"""Availability Zone Array
         :rtype: list of AvailableZone
         """
         return self._Zones
@@ -755,7 +751,7 @@ class AvailableRegion(AbstractModel):
 
     @property
     def RegionCnName(self):
-        r"""Region name, such as "Guangzhou"
+        r"""Zone name (Chinese), for example, Guangzhou
         :rtype: str
         """
         return self._RegionCnName
@@ -787,7 +783,7 @@ class AvailableRegion(AbstractModel):
 
 
 class AvailableType(AbstractModel):
-    r"""Versioning - array of classes
+    r"""Version Control - Type Array
 
     """
 
@@ -795,11 +791,11 @@ class AvailableType(AbstractModel):
         r"""
         :param _Protocols: <p>Protocol and sale details</p>
         :type Protocols: list of AvailableProtoStatus
-        :param _Type: <p>Storage type. In the return value, SD indicates General Standard Storage, HP indicates General Performance Storage, TB indicates Standard Turbo, and TP indicates High-Performance Turbo.</p>
+        :param _Type: <p>Storage type. In the response, SD indicates Standard storage, HP indicates High-Performance storage, TB indicates Standard Turbo storage, and TP indicates High-Performance Turbo storage.</p>
         :type Type: str
-        :param _Prepayment: <p>Support for prepaid. In the return value, true means supported and false means unsupported.</p>
+        :param _Prepayment: <p>Whether prepaid is supported. In the response, true indicates supported, and false indicates not supported.</p>
         :type Prepayment: bool
-        :param _Version: <p>File system version</p><p>Enumeration value:</p><ul><li>v1.5: Universal Series</li><li>v3.1: Universal Series (enhanced)</li><li>v4.0: Turbo series</li></ul>
+        :param _Version: <p>File system version.</p><p>Valid values:</p><ul><li>v1.5: General series</li><li>v3.1: General series (enhanced)</li><li>v4.0: Turbo series</li></ul>
         :type Version: str
         """
         self._Protocols = None
@@ -820,7 +816,7 @@ class AvailableType(AbstractModel):
 
     @property
     def Type(self):
-        r"""<p>Storage type. In the return value, SD indicates General Standard Storage, HP indicates General Performance Storage, TB indicates Standard Turbo, and TP indicates High-Performance Turbo.</p>
+        r"""<p>Storage type. In the response, SD indicates Standard storage, HP indicates High-Performance storage, TB indicates Standard Turbo storage, and TP indicates High-Performance Turbo storage.</p>
         :rtype: str
         """
         return self._Type
@@ -831,7 +827,7 @@ class AvailableType(AbstractModel):
 
     @property
     def Prepayment(self):
-        r"""<p>Support for prepaid. In the return value, true means supported and false means unsupported.</p>
+        r"""<p>Whether prepaid is supported. In the response, true indicates supported, and false indicates not supported.</p>
         :rtype: bool
         """
         return self._Prepayment
@@ -842,7 +838,7 @@ class AvailableType(AbstractModel):
 
     @property
     def Version(self):
-        r"""<p>File system version</p><p>Enumeration value:</p><ul><li>v1.5: Universal Series</li><li>v3.1: Universal Series (enhanced)</li><li>v4.0: Turbo series</li></ul>
+        r"""<p>File system version.</p><p>Valid values:</p><ul><li>v1.5: General series</li><li>v3.1: General series (enhanced)</li><li>v4.0: Turbo series</li></ul>
         :rtype: str
         """
         return self._Version
@@ -873,21 +869,21 @@ class AvailableType(AbstractModel):
 
 
 class AvailableZone(AbstractModel):
-    r"""Versioning - array of AZs
+    r"""Version Control - Availability Zone Array
 
     """
 
     def __init__(self):
         r"""
-        :param _Zone: AZ name
+        :param _Zone: AZ name.
         :type Zone: str
-        :param _ZoneId: AZ ID
+        :param _ZoneId: AZ ID.
         :type ZoneId: int
-        :param _ZoneCnName: Chinese name of an AZ
+        :param _ZoneCnName: AZ Chinese name.
         :type ZoneCnName: str
-        :param _Types: Array of classes
+        :param _Types: Type Array
         :type Types: list of AvailableType
-        :param _ZoneName: Chinese and English names of an AZ
+        :param _ZoneName: AZ name in Chinese and English.
         :type ZoneName: str
         """
         self._Zone = None
@@ -898,7 +894,7 @@ class AvailableZone(AbstractModel):
 
     @property
     def Zone(self):
-        r"""AZ name
+        r"""AZ name.
         :rtype: str
         """
         return self._Zone
@@ -909,7 +905,7 @@ class AvailableZone(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""AZ ID
+        r"""AZ ID.
         :rtype: int
         """
         return self._ZoneId
@@ -920,7 +916,7 @@ class AvailableZone(AbstractModel):
 
     @property
     def ZoneCnName(self):
-        r"""Chinese name of an AZ
+        r"""AZ Chinese name.
         :rtype: str
         """
         return self._ZoneCnName
@@ -931,7 +927,7 @@ class AvailableZone(AbstractModel):
 
     @property
     def Types(self):
-        r"""Array of classes
+        r"""Type Array
         :rtype: list of AvailableType
         """
         return self._Types
@@ -942,7 +938,7 @@ class AvailableZone(AbstractModel):
 
     @property
     def ZoneName(self):
-        r"""Chinese and English names of an AZ
+        r"""AZ name in Chinese and English.
         :rtype: str
         """
         return self._ZoneName
@@ -980,9 +976,9 @@ class BindAutoSnapshotPolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AutoSnapshotPolicyId: List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        :param _AutoSnapshotPolicyId: List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type AutoSnapshotPolicyId: str
-        :param _FileSystemIds: Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        :param _FileSystemIds: ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
         :type FileSystemIds: str
         """
         self._AutoSnapshotPolicyId = None
@@ -990,7 +986,7 @@ class BindAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def AutoSnapshotPolicyId(self):
-        r"""List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        r"""List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._AutoSnapshotPolicyId
@@ -1001,7 +997,7 @@ class BindAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def FileSystemIds(self):
-        r"""Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        r"""ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemIds
@@ -1068,7 +1064,7 @@ class BindAutoSnapshotPolicyResponse(AbstractModel):
 
 
 class BucketInfo(AbstractModel):
-    r"""Bucket information
+    r"""COS bucket
 
     """
 
@@ -1077,7 +1073,6 @@ class BucketInfo(AbstractModel):
         :param _Name: Bucket name
         :type Name: str
         :param _Region: Bucket region
-Note: This field may return null, indicating that no valid values can be obtained.
         :type Region: str
         """
         self._Name = None
@@ -1097,7 +1092,6 @@ Note: This field may return null, indicating that no valid values can be obtaine
     @property
     def Region(self):
         r"""Bucket region
-Note: This field may return null, indicating that no valid values can be obtained.
         :rtype: str
         """
         return self._Region
@@ -1337,19 +1331,19 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Hour: Snapshot repeat time point. value range: 0-23 hr.
+        :param _Hour: Snapshot repeat time point, 0-23, in hours.
         :type Hour: str
-        :param _PolicyName: Policy name, limited to 64 characters, only supports input of chinese, letters, numbers, _, or -.
+        :param _PolicyName: Policy name. It supports up to 64 characters and can only include Chinese characters, letters, digits, underscores (_), or hyphens (-).
         :type PolicyName: str
-        :param _DayOfWeek: Snapshot repeat date, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+        :param _DayOfWeek: Snapshot repeat day, from Monday to Sunday. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
         :type DayOfWeek: str
-        :param _AliveDays: Specifies the snapshot retention duration in days. the default value is 0 (permanent).
+        :param _AliveDays: Snapshot retention period in days. Default value: 0, which indicates permanent retention.
         :type AliveDays: int
-        :param _DayOfMonth: Snapshot monthly recurrence, select a day from the 1st to the 31st of each month, and a snapshot will be automatically created on that day. for example, 1 represents the 1st. choose one of the three: DayOfWeek, IntervalDays.
+        :param _DayOfMonth: Snapshot repeats monthly. Select a day from 1 to 31, and a snapshot will be automatically created on that day each month. For example, 1 indicates the 1st day. Choose one among this parameter, DayOfWeek, and IntervalDays.
         :type DayOfMonth: str
-        :param _IntervalDays: Interval days. choose one of the three with DayOfWeek and DayOfMonth.
+        :param _IntervalDays: Interval in days. Choose one among this parameter, DayOfWeek, and DayOfMonth.
         :type IntervalDays: int
-        :param _ResourceTags: Snapshot policy tag.
+        :param _ResourceTags: Snapshot policy tag
         :type ResourceTags: list of TagInfo
         """
         self._Hour = None
@@ -1362,7 +1356,7 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def Hour(self):
-        r"""Snapshot repeat time point. value range: 0-23 hr.
+        r"""Snapshot repeat time point, 0-23, in hours.
         :rtype: str
         """
         return self._Hour
@@ -1373,7 +1367,7 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def PolicyName(self):
-        r"""Policy name, limited to 64 characters, only supports input of chinese, letters, numbers, _, or -.
+        r"""Policy name. It supports up to 64 characters and can only include Chinese characters, letters, digits, underscores (_), or hyphens (-).
         :rtype: str
         """
         return self._PolicyName
@@ -1384,7 +1378,7 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def DayOfWeek(self):
-        r"""Snapshot repeat date, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+        r"""Snapshot repeat day, from Monday to Sunday. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
         :rtype: str
         """
         return self._DayOfWeek
@@ -1395,7 +1389,7 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def AliveDays(self):
-        r"""Specifies the snapshot retention duration in days. the default value is 0 (permanent).
+        r"""Snapshot retention period in days. Default value: 0, which indicates permanent retention.
         :rtype: int
         """
         return self._AliveDays
@@ -1406,7 +1400,7 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def DayOfMonth(self):
-        r"""Snapshot monthly recurrence, select a day from the 1st to the 31st of each month, and a snapshot will be automatically created on that day. for example, 1 represents the 1st. choose one of the three: DayOfWeek, IntervalDays.
+        r"""Snapshot repeats monthly. Select a day from 1 to 31, and a snapshot will be automatically created on that day each month. For example, 1 indicates the 1st day. Choose one among this parameter, DayOfWeek, and IntervalDays.
         :rtype: str
         """
         return self._DayOfMonth
@@ -1417,7 +1411,7 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def IntervalDays(self):
-        r"""Interval days. choose one of the three with DayOfWeek and DayOfMonth.
+        r"""Interval in days. Choose one among this parameter, DayOfWeek, and DayOfMonth.
         :rtype: int
         """
         return self._IntervalDays
@@ -1428,7 +1422,7 @@ class CreateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def ResourceTags(self):
-        r"""Snapshot policy tag.
+        r"""Snapshot policy tag
         :rtype: list of TagInfo
         """
         return self._ResourceTags
@@ -1531,6 +1525,8 @@ class CreateCfsFileSystemRequest(AbstractModel):
         :type FsName: str
         :param _Encrypted: <p>Indicates whether the file system is encrypted. If this parameter is left empty, the file system is not encrypted by default.</p>
         :type Encrypted: bool
+        :param _KmsKeyId: <p>Encryption key ID</p><p>Required only when encrypting General series file systems. Encryption for General series file systems is an allowlist feature and is not supported in all regions. To use it, submit a ticket.</p>
+        :type KmsKeyId: str
         :param _ResourceTags: <p>File system tag</p>
         :type ResourceTags: list of TagInfo
         :param _ClientToken: <p>String used to ensure the idempotency of the request. This string is generated by the customer and must be unique across different requests, with a maximum length of 64 ASCII characters. If this parameter is not specified, the idempotency of the request cannot be guaranteed. The string used to ensure idempotency expires after 2 hours.</p>
@@ -1564,6 +1560,7 @@ class CreateCfsFileSystemRequest(AbstractModel):
         self._MountIP = None
         self._FsName = None
         self._Encrypted = None
+        self._KmsKeyId = None
         self._ResourceTags = None
         self._ClientToken = None
         self._CcnId = None
@@ -1685,6 +1682,17 @@ class CreateCfsFileSystemRequest(AbstractModel):
     @Encrypted.setter
     def Encrypted(self, Encrypted):
         self._Encrypted = Encrypted
+
+    @property
+    def KmsKeyId(self):
+        r"""<p>Encryption key ID</p><p>Required only when encrypting General series file systems. Encryption for General series file systems is an allowlist feature and is not supported in all regions. To use it, submit a ticket.</p>
+        :rtype: str
+        """
+        return self._KmsKeyId
+
+    @KmsKeyId.setter
+    def KmsKeyId(self, KmsKeyId):
+        self._KmsKeyId = KmsKeyId
 
     @property
     def ResourceTags(self):
@@ -1819,6 +1827,7 @@ class CreateCfsFileSystemRequest(AbstractModel):
         self._MountIP = params.get("MountIP")
         self._FsName = params.get("FsName")
         self._Encrypted = params.get("Encrypted")
+        self._KmsKeyId = params.get("KmsKeyId")
         if params.get("ResourceTags") is not None:
             self._ResourceTags = []
             for item in params.get("ResourceTags"):
@@ -2000,9 +2009,9 @@ class CreateCfsPGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+        :param _Name: Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
         :type Name: str
-        :param _DescInfo: Permission group description, which can contain 1-255 characters
+        :param _DescInfo: Permission group description information. It supports 1–255 characters.
         :type DescInfo: str
         """
         self._Name = None
@@ -2010,7 +2019,7 @@ class CreateCfsPGroupRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+        r"""Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
         :rtype: str
         """
         return self._Name
@@ -2021,7 +2030,7 @@ class CreateCfsPGroupRequest(AbstractModel):
 
     @property
     def DescInfo(self):
-        r"""Permission group description, which can contain 1-255 characters
+        r"""Permission group description information. It supports 1–255 characters.
         :rtype: str
         """
         return self._DescInfo
@@ -2051,15 +2060,15 @@ class CreateCfsPGroupResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID
+        :param _PGroupId: Permission Group ID
         :type PGroupId: str
-        :param _Name: Permission group name
+        :param _Name: Permission Group Name
         :type Name: str
-        :param _DescInfo: Permission group description
+        :param _DescInfo: Permission Group Description Information
         :type DescInfo: str
-        :param _BindCfsNum: The number of file systems bound to this permission group
+        :param _BindCfsNum: Number of File Systems Bound to this Permission Group
         :type BindCfsNum: int
-        :param _CDate: Permission group creation time
+        :param _CDate: Permission Group Creation Time
         :type CDate: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2073,7 +2082,7 @@ class CreateCfsPGroupResponse(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID
+        r"""Permission Group ID
         :rtype: str
         """
         return self._PGroupId
@@ -2084,7 +2093,7 @@ class CreateCfsPGroupResponse(AbstractModel):
 
     @property
     def Name(self):
-        r"""Permission group name
+        r"""Permission Group Name
         :rtype: str
         """
         return self._Name
@@ -2095,7 +2104,7 @@ class CreateCfsPGroupResponse(AbstractModel):
 
     @property
     def DescInfo(self):
-        r"""Permission group description
+        r"""Permission Group Description Information
         :rtype: str
         """
         return self._DescInfo
@@ -2106,7 +2115,7 @@ class CreateCfsPGroupResponse(AbstractModel):
 
     @property
     def BindCfsNum(self):
-        r"""The number of file systems bound to this permission group
+        r"""Number of File Systems Bound to this Permission Group
         :rtype: int
         """
         return self._BindCfsNum
@@ -2117,7 +2126,7 @@ class CreateCfsPGroupResponse(AbstractModel):
 
     @property
     def CDate(self):
-        r"""Permission group creation time
+        r"""Permission Group Creation Time
         :rtype: str
         """
         return self._CDate
@@ -2154,19 +2163,19 @@ class CreateCfsRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        :param _PGroupId: Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :type PGroupId: str
-        :param _AuthClientIp: You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+        :param _AuthClientIp: Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
         :type AuthClientIp: str
-        :param _Priority: Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+        :param _Priority: Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
         :type Priority: int
-        :param _RWPermission: Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+        :param _RWPermission: Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
         :type RWPermission: str
-        :param _UserPermission: User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+        :param _UserPermission: User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+all_squash: All access users (including root) are mapped to anonymous users or user groups.
+no_all_squash: All access users (including root) retain their original UID/GID information.
+root_squash: Maps the root user to an anonymous user or user group, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as no_all_squash. All access users (including root) retain their original UID/GID information.
 
         :type UserPermission: str
         """
@@ -2178,7 +2187,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def PGroupId(self):
-        r"""Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        r"""Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :rtype: str
         """
         return self._PGroupId
@@ -2189,7 +2198,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def AuthClientIp(self):
-        r"""You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+        r"""Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
         :rtype: str
         """
         return self._AuthClientIp
@@ -2200,7 +2209,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def Priority(self):
-        r"""Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+        r"""Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
         :rtype: int
         """
         return self._Priority
@@ -2211,7 +2220,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def RWPermission(self):
-        r"""Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+        r"""Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
         :rtype: str
         """
         return self._RWPermission
@@ -2222,11 +2231,11 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def UserPermission(self):
-        r"""User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+        r"""User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+all_squash: All access users (including root) are mapped to anonymous users or user groups.
+no_all_squash: All access users (including root) retain their original UID/GID information.
+root_squash: Maps the root user to an anonymous user or user group, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as no_all_squash. All access users (including root) retain their original UID/GID information.
 
         :rtype: str
         """
@@ -2262,11 +2271,11 @@ class CreateCfsRuleResponse(AbstractModel):
         r"""
         :param _RuleId: Rule ID
         :type RuleId: str
-        :param _PGroupId: Permission group ID
+        :param _PGroupId: Permission Group ID
         :type PGroupId: str
         :param _AuthClientIp: Client IP
         :type AuthClientIp: str
-        :param _RWPermission: Read & write permissions
+        :param _RWPermission: Read-write permission
         :type RWPermission: str
         :param _UserPermission: User permission
         :type UserPermission: str
@@ -2296,7 +2305,7 @@ class CreateCfsRuleResponse(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID
+        r"""Permission Group ID
         :rtype: str
         """
         return self._PGroupId
@@ -2318,7 +2327,7 @@ class CreateCfsRuleResponse(AbstractModel):
 
     @property
     def RWPermission(self):
-        r"""Read & write permissions
+        r"""Read-write permission
         :rtype: str
         """
         return self._RWPermission
@@ -2378,9 +2387,9 @@ class CreateCfsSnapshotRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _SnapshotName: Snapshot name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+        :param _SnapshotName: Snapshot name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
         :type SnapshotName: str
         :param _ResourceTags: Snapshot tag
         :type ResourceTags: list of TagInfo
@@ -2391,7 +2400,7 @@ class CreateCfsSnapshotRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -2402,7 +2411,7 @@ class CreateCfsSnapshotRequest(AbstractModel):
 
     @property
     def SnapshotName(self):
-        r"""Snapshot name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+        r"""Snapshot name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
         :rtype: str
         """
         return self._SnapshotName
@@ -2449,7 +2458,7 @@ class CreateCfsSnapshotResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SnapshotId: File system snapshot ID
+        :param _SnapshotId: File system snapshot id.
         :type SnapshotId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2459,7 +2468,7 @@ class CreateCfsSnapshotResponse(AbstractModel):
 
     @property
     def SnapshotId(self):
-        r"""File system snapshot ID
+        r"""File system snapshot id.
         :rtype: str
         """
         return self._SnapshotId
@@ -3091,7 +3100,7 @@ class CreateLifecyclePolicyDownloadTaskRequest(AbstractModel):
         r"""
         :param _TaskId: Task ID
         :type TaskId: str
-        :param _Type: Download file type, including FileSuccessList, FileTotalList, FileFailedList.
+        :param _Type: Type of the file to download. Valid values: FileSuccessList, FileTotalList, and FileFailedList.
         :type Type: str
         """
         self._TaskId = None
@@ -3110,7 +3119,7 @@ class CreateLifecyclePolicyDownloadTaskRequest(AbstractModel):
 
     @property
     def Type(self):
-        r"""Download file type, including FileSuccessList, FileTotalList, FileFailedList.
+        r"""Type of the file to download. Valid values: FileSuccessList, FileTotalList, and FileFailedList.
         :rtype: str
         """
         return self._Type
@@ -3140,7 +3149,7 @@ class CreateLifecyclePolicyDownloadTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DownloadAddress: Download path.
+        :param _DownloadAddress: Download path
         :type DownloadAddress: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3150,7 +3159,7 @@ class CreateLifecyclePolicyDownloadTaskResponse(AbstractModel):
 
     @property
     def DownloadAddress(self):
-        r"""Download path.
+        r"""Download path
         :rtype: str
         """
         return self._DownloadAddress
@@ -3183,7 +3192,7 @@ class CreateLifecyclePolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LifecyclePolicyName: Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+        :param _LifecyclePolicyName: Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
         :type LifecyclePolicyName: str
         :param _LifecycleRules: List of management rules associated with the lifecycle management policy.
         :type LifecycleRules: list of LifecycleRule
@@ -3193,7 +3202,7 @@ class CreateLifecyclePolicyRequest(AbstractModel):
 
     @property
     def LifecyclePolicyName(self):
-        r"""Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+        r"""Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
         :rtype: str
         """
         return self._LifecyclePolicyName
@@ -3580,48 +3589,41 @@ class CreateMigrationTaskResponse(AbstractModel):
 
 
 class DataFlowInfo(AbstractModel):
-    r"""Data flow information.
+    r"""Data flow information
 
     """
 
     def __init__(self):
         r"""
-        :param _DataFlowId: Data flow manage ID.
+        :param _DataFlowId: <p>Data flow management ID</p>
         :type DataFlowId: str
-        :param _DataFlowName: Data flow name.
+        :param _DataFlowName: <p>Data flow name</p>
         :type DataFlowName: str
-        :param _SourceStorageType: Source data type.
+        :param _SourceStorageType: <p>Source data type</p>
         :type SourceStorageType: str
-        :param _SourceStorageAddress: Source storage address.
+        :param _SourceStorageAddress: <p>Source storage address</p>
         :type SourceStorageAddress: str
-        :param _SourcePath: Source path.
+        :param _SourcePath: <p>Source path</p>
         :type SourcePath: str
-        :param _TargetPath: Directory path.
+        :param _TargetPath: <p>Target path in the file system specified when setting data flow. It must start with /cfs/ and represents a logical path inside the file storage instance, not a local mount point path.<br>Example:</p><ul><li>If the CFS root directory / is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/test1/test2.</li><li>If the CFS subdirectory /subdir is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/subdir/test1/test2.</li></ul>
         :type TargetPath: str
-        :param _Status: available: effective.
-pending: configuring.
-unavailable.
-Deleting: deleting.
+        :param _Status: <p>available: effective<br>pending: configuring<br>unavailable: ineffective<br>deleting: deleting</p>
         :type Status: str
-        :param _CreationTime: Creation time.
+        :param _CreationTime: <p>Creation time.</p>
         :type CreationTime: str
-        :param _FileSystemId: File system ID
+        :param _FileSystemId: <p>File system ID</p>
         :type FileSystemId: str
-        :param _AutoRefresh: 0: disable auto-update.
-
-1: enable auto-update.
+        :param _AutoRefresh: <p>0: Disable automatic update.</p><p>1: Enable automatic update.</p>
         :type AutoRefresh: int
-        :param _UserKafkaTopic: Topic Parameter used by KafkaConsumer during consumption
+        :param _UserKafkaTopic: <p>Topic parameter used by KafkaConsumer for consumption</p>
         :type UserKafkaTopic: str
-        :param _ServerAddr: Service address.
+        :param _ServerAddr: <p>Service address</p>
         :type ServerAddr: str
-        :param _UserName: Kafka consuming user name.
+        :param _UserName: <p>Kafka consumer username</p>
         :type UserName: str
-        :param _AutoRefreshStatus: Auto refresh status, available: in effect.
-pending: configuring.
-unavailable.
+        :param _AutoRefreshStatus: <p>Status of automatic refresh. available: effective<br>pending: configuring<br>unavailable: ineffective</p>
         :type AutoRefreshStatus: str
-        :param _AutoRefreshTime: Automatically refresh start time.
+        :param _AutoRefreshTime: <p>Time when automatic refresh is enabled</p>
         :type AutoRefreshTime: str
         """
         self._DataFlowId = None
@@ -3642,7 +3644,7 @@ unavailable.
 
     @property
     def DataFlowId(self):
-        r"""Data flow manage ID.
+        r"""<p>Data flow management ID</p>
         :rtype: str
         """
         return self._DataFlowId
@@ -3653,7 +3655,7 @@ unavailable.
 
     @property
     def DataFlowName(self):
-        r"""Data flow name.
+        r"""<p>Data flow name</p>
         :rtype: str
         """
         return self._DataFlowName
@@ -3664,7 +3666,7 @@ unavailable.
 
     @property
     def SourceStorageType(self):
-        r"""Source data type.
+        r"""<p>Source data type</p>
         :rtype: str
         """
         return self._SourceStorageType
@@ -3675,7 +3677,7 @@ unavailable.
 
     @property
     def SourceStorageAddress(self):
-        r"""Source storage address.
+        r"""<p>Source storage address</p>
         :rtype: str
         """
         return self._SourceStorageAddress
@@ -3686,7 +3688,7 @@ unavailable.
 
     @property
     def SourcePath(self):
-        r"""Source path.
+        r"""<p>Source path</p>
         :rtype: str
         """
         return self._SourcePath
@@ -3697,7 +3699,7 @@ unavailable.
 
     @property
     def TargetPath(self):
-        r"""Directory path.
+        r"""<p>Target path in the file system specified when setting data flow. It must start with /cfs/ and represents a logical path inside the file storage instance, not a local mount point path.<br>Example:</p><ul><li>If the CFS root directory / is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/test1/test2.</li><li>If the CFS subdirectory /subdir is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/subdir/test1/test2.</li></ul>
         :rtype: str
         """
         return self._TargetPath
@@ -3708,10 +3710,7 @@ unavailable.
 
     @property
     def Status(self):
-        r"""available: effective.
-pending: configuring.
-unavailable.
-Deleting: deleting.
+        r"""<p>available: effective<br>pending: configuring<br>unavailable: ineffective<br>deleting: deleting</p>
         :rtype: str
         """
         return self._Status
@@ -3722,7 +3721,7 @@ Deleting: deleting.
 
     @property
     def CreationTime(self):
-        r"""Creation time.
+        r"""<p>Creation time.</p>
         :rtype: str
         """
         return self._CreationTime
@@ -3733,7 +3732,7 @@ Deleting: deleting.
 
     @property
     def FileSystemId(self):
-        r"""File system ID
+        r"""<p>File system ID</p>
         :rtype: str
         """
         return self._FileSystemId
@@ -3744,9 +3743,7 @@ Deleting: deleting.
 
     @property
     def AutoRefresh(self):
-        r"""0: disable auto-update.
-
-1: enable auto-update.
+        r"""<p>0: Disable automatic update.</p><p>1: Enable automatic update.</p>
         :rtype: int
         """
         return self._AutoRefresh
@@ -3757,7 +3754,7 @@ Deleting: deleting.
 
     @property
     def UserKafkaTopic(self):
-        r"""Topic Parameter used by KafkaConsumer during consumption
+        r"""<p>Topic parameter used by KafkaConsumer for consumption</p>
         :rtype: str
         """
         return self._UserKafkaTopic
@@ -3768,7 +3765,7 @@ Deleting: deleting.
 
     @property
     def ServerAddr(self):
-        r"""Service address.
+        r"""<p>Service address</p>
         :rtype: str
         """
         return self._ServerAddr
@@ -3779,7 +3776,7 @@ Deleting: deleting.
 
     @property
     def UserName(self):
-        r"""Kafka consuming user name.
+        r"""<p>Kafka consumer username</p>
         :rtype: str
         """
         return self._UserName
@@ -3790,9 +3787,7 @@ Deleting: deleting.
 
     @property
     def AutoRefreshStatus(self):
-        r"""Auto refresh status, available: in effect.
-pending: configuring.
-unavailable.
+        r"""<p>Status of automatic refresh. available: effective<br>pending: configuring<br>unavailable: ineffective</p>
         :rtype: str
         """
         return self._AutoRefreshStatus
@@ -3803,7 +3798,7 @@ unavailable.
 
     @property
     def AutoRefreshTime(self):
-        r"""Automatically refresh start time.
+        r"""<p>Time when automatic refresh is enabled</p>
         :rtype: str
         """
         return self._AutoRefreshTime
@@ -3925,14 +3920,14 @@ class DeleteAutoSnapshotPolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AutoSnapshotPolicyId: Snapshot policy ID, which can be obtained by querying the snapshot policy interface through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        :param _AutoSnapshotPolicyId: Snapshot policy ID, which can be obtained through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) API.
         :type AutoSnapshotPolicyId: str
         """
         self._AutoSnapshotPolicyId = None
 
     @property
     def AutoSnapshotPolicyId(self):
-        r"""Snapshot policy ID, which can be obtained by querying the snapshot policy interface through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        r"""Snapshot policy ID, which can be obtained through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) API.
         :rtype: str
         """
         return self._AutoSnapshotPolicyId
@@ -4068,14 +4063,14 @@ class DeleteCfsPGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        :param _PGroupId: Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :type PGroupId: str
         """
         self._PGroupId = None
 
     @property
     def PGroupId(self):
-        r"""Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        r"""Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :rtype: str
         """
         return self._PGroupId
@@ -4104,9 +4099,9 @@ class DeleteCfsPGroupResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID
+        :param _PGroupId: Permission Group ID
         :type PGroupId: str
-        :param _AppId: User ID
+        :param _AppId: User ID.
         :type AppId: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -4117,7 +4112,7 @@ class DeleteCfsPGroupResponse(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID
+        r"""Permission Group ID
         :rtype: str
         """
         return self._PGroupId
@@ -4128,7 +4123,7 @@ class DeleteCfsPGroupResponse(AbstractModel):
 
     @property
     def AppId(self):
-        r"""User ID
+        r"""User ID.
         :rtype: int
         """
         return self._AppId
@@ -4162,9 +4157,9 @@ class DeleteCfsRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        :param _PGroupId: Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :type PGroupId: str
-        :param _RuleId: Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+        :param _RuleId: Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
         :type RuleId: str
         """
         self._PGroupId = None
@@ -4172,7 +4167,7 @@ class DeleteCfsRuleRequest(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        r"""Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :rtype: str
         """
         return self._PGroupId
@@ -4183,7 +4178,7 @@ class DeleteCfsRuleRequest(AbstractModel):
 
     @property
     def RuleId(self):
-        r"""Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+        r"""Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
         :rtype: str
         """
         return self._RuleId
@@ -4215,7 +4210,7 @@ class DeleteCfsRuleResponse(AbstractModel):
         r"""
         :param _RuleId: Rule ID
         :type RuleId: str
-        :param _PGroupId: Permission group ID
+        :param _PGroupId: Permission Group ID
         :type PGroupId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -4237,7 +4232,7 @@ class DeleteCfsRuleResponse(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID
+        r"""Permission Group ID
         :rtype: str
         """
         return self._PGroupId
@@ -4271,10 +4266,10 @@ class DeleteCfsSnapshotRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SnapshotId: Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        :param _SnapshotId: Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :type SnapshotId: str
-        :param _SnapshotIds: Snapshot ID of the file system snapshot that needs to be deleted. specify either the snapshot ID or the ID list, at least one is required.
-Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        :param _SnapshotIds: List of file system snapshot IDs to delete. Fill in at least one of the snapshot ID and ID list.
+Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :type SnapshotIds: list of str
         """
         self._SnapshotId = None
@@ -4282,7 +4277,7 @@ Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots
 
     @property
     def SnapshotId(self):
-        r"""Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        r"""Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :rtype: str
         """
         return self._SnapshotId
@@ -4293,8 +4288,8 @@ Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots
 
     @property
     def SnapshotIds(self):
-        r"""Snapshot ID of the file system snapshot that needs to be deleted. specify either the snapshot ID or the ID list, at least one is required.
-Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        r"""List of file system snapshot IDs to delete. Fill in at least one of the snapshot ID and ID list.
+Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :rtype: list of str
         """
         return self._SnapshotIds
@@ -4324,7 +4319,7 @@ class DeleteCfsSnapshotResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SnapshotId: File system ID
+        :param _SnapshotId: File system ID.
         :type SnapshotId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -4334,7 +4329,7 @@ class DeleteCfsSnapshotResponse(AbstractModel):
 
     @property
     def SnapshotId(self):
-        r"""File system ID
+        r"""File system ID.
         :rtype: str
         """
         return self._SnapshotId
@@ -4367,9 +4362,9 @@ class DeleteDataFlowRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataFlowId: Data flow manage ID.
+        :param _DataFlowId: Data flow management ID
         :type DataFlowId: str
-        :param _FileSystemId: File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
         """
         self._DataFlowId = None
@@ -4377,7 +4372,7 @@ class DeleteDataFlowRequest(AbstractModel):
 
     @property
     def DataFlowId(self):
-        r"""Data flow manage ID.
+        r"""Data flow management ID
         :rtype: str
         """
         return self._DataFlowId
@@ -4388,7 +4383,7 @@ class DeleteDataFlowRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -4574,14 +4569,14 @@ class DeleteMigrationTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: Migration task ID
+        :param _TaskId: Migration Task ID
         :type TaskId: str
         """
         self._TaskId = None
 
     @property
     def TaskId(self):
-        r"""Migration task ID
+        r"""Migration Task ID
         :rtype: str
         """
         return self._TaskId
@@ -4769,15 +4764,15 @@ class DescribeAutoSnapshotPoliciesRequest(AbstractModel):
         r"""
         :param _AutoSnapshotPolicyId: Snapshot policy ID
         :type AutoSnapshotPolicyId: str
-        :param _Offset: Page offset
+        :param _Offset: Page number.
         :type Offset: int
-        :param _Limit: Page length
+        :param _Limit: Page length.
         :type Limit: int
-        :param _Filters: Filters
+        :param _Filters: Filter criteria.
         :type Filters: list of Filter
-        :param _Order: Ascending or descending order
+        :param _Order: Ascending or descending order.
         :type Order: str
-        :param _OrderField: Sorting field
+        :param _OrderField: Sorting field. Valid values:
         :type OrderField: str
         """
         self._AutoSnapshotPolicyId = None
@@ -4800,7 +4795,7 @@ class DescribeAutoSnapshotPoliciesRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""Page offset
+        r"""Page number.
         :rtype: int
         """
         return self._Offset
@@ -4811,7 +4806,7 @@ class DescribeAutoSnapshotPoliciesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""Page length
+        r"""Page length.
         :rtype: int
         """
         return self._Limit
@@ -4822,7 +4817,7 @@ class DescribeAutoSnapshotPoliciesRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""Filters
+        r"""Filter criteria.
         :rtype: list of Filter
         """
         return self._Filters
@@ -4833,7 +4828,7 @@ class DescribeAutoSnapshotPoliciesRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""Ascending or descending order
+        r"""Ascending or descending order.
         :rtype: str
         """
         return self._Order
@@ -4844,7 +4839,7 @@ class DescribeAutoSnapshotPoliciesRequest(AbstractModel):
 
     @property
     def OrderField(self):
-        r"""Sorting field
+        r"""Sorting field. Valid values:
         :rtype: str
         """
         return self._OrderField
@@ -4952,7 +4947,7 @@ class DescribeAvailableZoneInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RegionZones: <p>Resource sale status in each availability zone as well as supported storage types, storage protocol, etc.</p>
+        :param _RegionZones: <p>Resource availability, supported storage types, storage protocols, and other information of each AZ.</p>
         :type RegionZones: list of AvailableRegion
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -4962,7 +4957,7 @@ class DescribeAvailableZoneInfoResponse(AbstractModel):
 
     @property
     def RegionZones(self):
-        r"""<p>Resource sale status in each availability zone as well as supported storage types, storage protocol, etc.</p>
+        r"""<p>Resource availability, supported storage types, storage protocols, and other information of each AZ.</p>
         :rtype: list of AvailableRegion
         """
         return self._RegionZones
@@ -5000,11 +4995,11 @@ class DescribeBucketListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SrcService: Data source service provider. Valid values: `COS` (Tencent Cloud COS), `OSS` (Alibaba Cloud OSS), and `OBS` (Huawei Cloud OBS).
+        :param _SrcService: Data source service provider. COS: Tencent Cloud COS, OSS: Alibaba Cloud OSS, OBS: Huawei Cloud OBS.
         :type SrcService: str
         :param _SrcSecretId: SecretId of the data source account.
         :type SrcSecretId: str
-        :param _SrcSecretKey: SecretKey of the data source account
+        :param _SrcSecretKey: SecretKey of the data source account.
         :type SrcSecretKey: str
         """
         self._SrcService = None
@@ -5013,7 +5008,7 @@ class DescribeBucketListRequest(AbstractModel):
 
     @property
     def SrcService(self):
-        r"""Data source service provider. Valid values: `COS` (Tencent Cloud COS), `OSS` (Alibaba Cloud OSS), and `OBS` (Huawei Cloud OBS).
+        r"""Data source service provider. COS: Tencent Cloud COS, OSS: Alibaba Cloud OSS, OBS: Huawei Cloud OBS.
         :rtype: str
         """
         return self._SrcService
@@ -5035,7 +5030,7 @@ class DescribeBucketListRequest(AbstractModel):
 
     @property
     def SrcSecretKey(self):
-        r"""SecretKey of the data source account
+        r"""SecretKey of the data source account.
         :rtype: str
         """
         return self._SrcSecretKey
@@ -5129,12 +5124,11 @@ class DescribeCfsFileSystemClientsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+        :param _FileSystemId: File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _Offset: Offset paging number, defaults to 0.
+        :param _Offset: Page Offset. Default value: 0.
         :type Offset: int
-        :param _Limit: Limit page size. default value 10. maximum value 100.
+        :param _Limit: Page size. Default value: 10. Maximum value: 100.
         :type Limit: int
         """
         self._FileSystemId = None
@@ -5143,8 +5137,7 @@ class DescribeCfsFileSystemClientsRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+        r"""File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -5155,7 +5148,7 @@ class DescribeCfsFileSystemClientsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""Offset paging number, defaults to 0.
+        r"""Page Offset. Default value: 0.
         :rtype: int
         """
         return self._Offset
@@ -5166,7 +5159,7 @@ class DescribeCfsFileSystemClientsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""Limit page size. default value 10. maximum value 100.
+        r"""Page size. Default value: 10. Maximum value: 100.
         :rtype: int
         """
         return self._Limit
@@ -5199,7 +5192,7 @@ class DescribeCfsFileSystemClientsResponse(AbstractModel):
         r"""
         :param _ClientList: Client list
         :type ClientList: list of FileSystemClient
-        :param _TotalCount: Total number of file systems.
+        :param _TotalCount: Total number of file systems
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -5221,7 +5214,7 @@ class DescribeCfsFileSystemClientsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""Total number of file systems.
+        r"""Total number of file systems
         :rtype: int
         """
         return self._TotalCount
@@ -5480,7 +5473,7 @@ class DescribeCfsPGroupsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupList: Permission group information list
+        :param _PGroupList: Permission Group Information List
         :type PGroupList: list of PGroupInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -5490,7 +5483,7 @@ class DescribeCfsPGroupsResponse(AbstractModel):
 
     @property
     def PGroupList(self):
-        r"""Permission group information list
+        r"""Permission Group Information List
         :rtype: list of PGroupInfo
         """
         return self._PGroupList
@@ -5528,14 +5521,14 @@ class DescribeCfsRulesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        :param _PGroupId: Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :type PGroupId: str
         """
         self._PGroupId = None
 
     @property
     def PGroupId(self):
-        r"""Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        r"""Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :rtype: str
         """
         return self._PGroupId
@@ -5564,7 +5557,7 @@ class DescribeCfsRulesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleList: List of permission group rules
+        :param _RuleList: Permission Group Rule List
         :type RuleList: list of PGroupRuleInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -5574,7 +5567,7 @@ class DescribeCfsRulesResponse(AbstractModel):
 
     @property
     def RuleList(self):
-        r"""List of permission group rules
+        r"""Permission Group Rule List
         :rtype: list of PGroupRuleInfo
         """
         return self._RuleList
@@ -5618,7 +5611,7 @@ class DescribeCfsServiceStatusResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CfsServiceStatus: Current status of the CFS service for this user. Valid values: none (not activated), creating (activating), created (activated)
+        :param _CfsServiceStatus: The current status of the user's CFS service. "none" indicates Not Activated; "creating" indicates Being Activated; "created" indicates Activated.
         :type CfsServiceStatus: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -5628,7 +5621,7 @@ class DescribeCfsServiceStatusResponse(AbstractModel):
 
     @property
     def CfsServiceStatus(self):
-        r"""Current status of the CFS service for this user. Valid values: none (not activated), creating (activating), created (activated)
+        r"""The current status of the user's CFS service. "none" indicates Not Activated; "creating" indicates Being Activated; "created" indicates Activated.
         :rtype: str
         """
         return self._CfsServiceStatus
@@ -5715,26 +5708,26 @@ class DescribeCfsSnapshotsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _SnapshotId: Snapshot ID.
+        :param _SnapshotId: Snapshot ID
         :type SnapshotId: str
-        :param _Offset: Paging start position, defaults to 0.
+        :param _Offset: Pagination offset. Default value: 0.
         :type Offset: int
-        :param _Limit: Page length. default value 20.
+        :param _Limit: Page size. Default value: 20.
         :type Limit: int
-        :param _Filters: Filter criteria
-SnapshotId - Array of String - required: no - (filter condition) filter by snapshot ID.
-<br>SnapshotName - Array of String - required: no - (filter condition) filter by snapshot name.
-<br>FileSystemId - Array of String - required: no - (filter condition) filter by file system ID.
-<br>FsName - Array of String - required: no - (filtering conditions) filters file system names.
-<br>Status - Array of String - required: no - (filter criteria) filter by snapshot Status. Status classification: creating: under creation | available: running | deleting: deleting | rollbacking_new: being created for new file system | create-failed: creation failed.
-<br>tag-key - Array of String - required: no - (filter condition) filter by tag key.
-<br>tag:tag-key - Array of String - required: no - (filter condition) filter by tag key-value pair. replace tag-key with a specific tag key.
+        :param _Filters: Filter criteria.
+<br>SnapshotId - Array of String - optional - (Filter criteria) Filters by snapshot ID.
+<br>SnapshotName - Array of String - optional - (Filter criteria) Filters by snapshot name.
+<br>FileSystemId - Array of String - optional - (Filter criteria) Filters by file system ID.
+<br>FsName - Array of String - optional - (Filter criteria) Filters by file system name.
+<br>Status - Array of String - optional - (Filter criteria) Filters by snapshot status. Status categories: creating: Creating | available: Running | deleting: Deleting | rollbacking_new: Creating a new file system from the snapshot | create-failed: Failed to create.
+<br>tag-key - Array of String - optional - (Filter criteria) Filters by tag key.
+<br>tag:tag-key - Array of String - optional - (Filter criteria) Filters by tag key-value pair. Replace tag-key with the actual tag key.
         :type Filters: list of Filter
-        :param _OrderField: Sort by creation time to obtain value.
+        :param _OrderField: Sort by creation time.
         :type OrderField: str
-        :param _Order: Sorting order; ascending or descending order.
+        :param _Order: Sort order: ascending or descending.
         :type Order: str
         """
         self._FileSystemId = None
@@ -5747,7 +5740,7 @@ SnapshotId - Array of String - required: no - (filter condition) filter by snaps
 
     @property
     def FileSystemId(self):
-        r"""File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -5758,7 +5751,7 @@ SnapshotId - Array of String - required: no - (filter condition) filter by snaps
 
     @property
     def SnapshotId(self):
-        r"""Snapshot ID.
+        r"""Snapshot ID
         :rtype: str
         """
         return self._SnapshotId
@@ -5769,7 +5762,7 @@ SnapshotId - Array of String - required: no - (filter condition) filter by snaps
 
     @property
     def Offset(self):
-        r"""Paging start position, defaults to 0.
+        r"""Pagination offset. Default value: 0.
         :rtype: int
         """
         return self._Offset
@@ -5780,7 +5773,7 @@ SnapshotId - Array of String - required: no - (filter condition) filter by snaps
 
     @property
     def Limit(self):
-        r"""Page length. default value 20.
+        r"""Page size. Default value: 20.
         :rtype: int
         """
         return self._Limit
@@ -5791,14 +5784,14 @@ SnapshotId - Array of String - required: no - (filter condition) filter by snaps
 
     @property
     def Filters(self):
-        r"""Filter criteria
-SnapshotId - Array of String - required: no - (filter condition) filter by snapshot ID.
-<br>SnapshotName - Array of String - required: no - (filter condition) filter by snapshot name.
-<br>FileSystemId - Array of String - required: no - (filter condition) filter by file system ID.
-<br>FsName - Array of String - required: no - (filtering conditions) filters file system names.
-<br>Status - Array of String - required: no - (filter criteria) filter by snapshot Status. Status classification: creating: under creation | available: running | deleting: deleting | rollbacking_new: being created for new file system | create-failed: creation failed.
-<br>tag-key - Array of String - required: no - (filter condition) filter by tag key.
-<br>tag:tag-key - Array of String - required: no - (filter condition) filter by tag key-value pair. replace tag-key with a specific tag key.
+        r"""Filter criteria.
+<br>SnapshotId - Array of String - optional - (Filter criteria) Filters by snapshot ID.
+<br>SnapshotName - Array of String - optional - (Filter criteria) Filters by snapshot name.
+<br>FileSystemId - Array of String - optional - (Filter criteria) Filters by file system ID.
+<br>FsName - Array of String - optional - (Filter criteria) Filters by file system name.
+<br>Status - Array of String - optional - (Filter criteria) Filters by snapshot status. Status categories: creating: Creating | available: Running | deleting: Deleting | rollbacking_new: Creating a new file system from the snapshot | create-failed: Failed to create.
+<br>tag-key - Array of String - optional - (Filter criteria) Filters by tag key.
+<br>tag:tag-key - Array of String - optional - (Filter criteria) Filters by tag key-value pair. Replace tag-key with the actual tag key.
         :rtype: list of Filter
         """
         return self._Filters
@@ -5809,7 +5802,7 @@ SnapshotId - Array of String - required: no - (filter condition) filter by snaps
 
     @property
     def OrderField(self):
-        r"""Sort by creation time to obtain value.
+        r"""Sort by creation time.
         :rtype: str
         """
         return self._OrderField
@@ -5820,7 +5813,7 @@ SnapshotId - Array of String - required: no - (filter condition) filter by snaps
 
     @property
     def Order(self):
-        r"""Sorting order; ascending or descending order.
+        r"""Sort order: ascending or descending.
         :rtype: str
         """
         return self._Order
@@ -5864,7 +5857,7 @@ class DescribeCfsSnapshotsResponse(AbstractModel):
         :type TotalCount: int
         :param _Snapshots: Snapshot information description
         :type Snapshots: list of SnapshotInfo
-        :param _TotalSize: Total size of snapshots
+        :param _TotalSize: Snapshot list and summary
         :type TotalSize: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -5898,7 +5891,7 @@ class DescribeCfsSnapshotsResponse(AbstractModel):
 
     @property
     def TotalSize(self):
-        r"""Total size of snapshots
+        r"""Snapshot list and summary
         :rtype: int
         """
         return self._TotalSize
@@ -5938,15 +5931,15 @@ class DescribeDataFlowRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _DataFlowId: Data flow ID, returned by creating a data flow.
+        :param _DataFlowId: Data flow ID, which is returned by the data flow creation.
         :type DataFlowId: str
-        :param _Limit: Number of query return values. it is 20 by default, and the maximum value is 100.
+        :param _Limit: Number of returned entries per query. Default value: 20. Maximum value: 100.
         :type Limit: int
         :param _Offset: Offset. Default value: 0.
         :type Offset: int
-        :param _CfsVersion: File system version; version number: v1.5, v3.0, v3.1, v4.0.
+        :param _CfsVersion: File system version. Version numbers: v1.5, v3.0, v3.1, and v4.0.
         :type CfsVersion: str
         """
         self._FileSystemId = None
@@ -5957,7 +5950,7 @@ class DescribeDataFlowRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -5968,7 +5961,7 @@ class DescribeDataFlowRequest(AbstractModel):
 
     @property
     def DataFlowId(self):
-        r"""Data flow ID, returned by creating a data flow.
+        r"""Data flow ID, which is returned by the data flow creation.
         :rtype: str
         """
         return self._DataFlowId
@@ -5979,7 +5972,7 @@ class DescribeDataFlowRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""Number of query return values. it is 20 by default, and the maximum value is 100.
+        r"""Number of returned entries per query. Default value: 20. Maximum value: 100.
         :rtype: int
         """
         return self._Limit
@@ -6001,7 +5994,7 @@ class DescribeDataFlowRequest(AbstractModel):
 
     @property
     def CfsVersion(self):
-        r"""File system version; version number: v1.5, v3.0, v3.1, v4.0.
+        r"""File system version. Version numbers: v1.5, v3.0, v3.1, and v4.0.
         :rtype: str
         """
         return self._CfsVersion
@@ -6034,7 +6027,7 @@ class DescribeDataFlowResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: Total number of queries.
+        :param _TotalCount: Total number of queries
         :type TotalCount: int
         :param _DataFlows: None.
         :type DataFlows: list of DataFlowInfo
@@ -6047,7 +6040,7 @@ class DescribeDataFlowResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""Total number of queries.
+        r"""Total number of queries
         :rtype: int
         """
         return self._TotalCount
@@ -6393,7 +6386,7 @@ class DescribeLifecyclePoliciesResponse(AbstractModel):
         :type PageSize: int
         :param _TotalCount: Total number of lifecycle management policies.
         :type TotalCount: int
-        :param _LifecyclePolicies: Lifecycle management policy list.
+        :param _LifecyclePolicies: List of lifecycle management policies.
         :type LifecyclePolicies: list of LifecyclePolicy
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -6439,7 +6432,7 @@ class DescribeLifecyclePoliciesResponse(AbstractModel):
 
     @property
     def LifecyclePolicies(self):
-        r"""Lifecycle management policy list.
+        r"""List of lifecycle management policies.
         :rtype: list of LifecyclePolicy
         """
         return self._LifecyclePolicies
@@ -6480,11 +6473,11 @@ class DescribeMigrationTasksRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: The pagination offset. Default value: 0.
+        :param _Offset: Page offset. Default value: 0
         :type Offset: int
         :param _Limit: Maximum number of entries per page. Default value: 20. Maximum value: 100.
         :type Limit: int
-        :param _Filters: <br><li> taskId Filters by [migration task id]. type: String required: no<br></li><br><li> taskName does fuzzy search filtering by [migration task name]. type: String required: no the maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>.
+        :param _Filters: <br><li> taskId: Filters by migration task id. Type: String. Optional: No<br></li><br><li> taskName: Filters by migration task name with fuzzy search. Type: String. Optional: No. The maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>
         :type Filters: list of Filter
         """
         self._Offset = None
@@ -6493,7 +6486,7 @@ class DescribeMigrationTasksRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""The pagination offset. Default value: 0.
+        r"""Page offset. Default value: 0
         :rtype: int
         """
         return self._Offset
@@ -6515,7 +6508,7 @@ class DescribeMigrationTasksRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<br><li> taskId Filters by [migration task id]. type: String required: no<br></li><br><li> taskName does fuzzy search filtering by [migration task name]. type: String required: no the maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>.
+        r"""<br><li> taskId: Filters by migration task id. Type: String. Optional: No<br></li><br><li> taskName: Filters by migration task name with fuzzy search. Type: String. Optional: No. The maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>
         :rtype: list of Filter
         """
         return self._Filters
@@ -6553,7 +6546,7 @@ class DescribeMigrationTasksResponse(AbstractModel):
         r"""
         :param _TotalCount: Total number of migration tasks.
         :type TotalCount: int
-        :param _MigrationTasks: Migration task details
+        :param _MigrationTasks: Migration task details.
         :type MigrationTasks: list of MigrationTaskInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -6575,7 +6568,7 @@ class DescribeMigrationTasksResponse(AbstractModel):
 
     @property
     def MigrationTasks(self):
-        r"""Migration task details
+        r"""Migration task details.
         :rtype: list of MigrationTaskInfo
         """
         return self._MigrationTasks
@@ -6614,14 +6607,14 @@ class DescribeMountTargetsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID. you can obtain the ID by querying the file system list through the [describecfsfilesystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1) api.
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
         """
         self._FileSystemId = None
 
     @property
     def FileSystemId(self):
-        r"""File system ID. you can obtain the ID by querying the file system list through the [describecfsfilesystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1) api.
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -6650,9 +6643,9 @@ class DescribeMountTargetsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _MountTargets: Mount target details
+        :param _MountTargets: Mount Point Details
         :type MountTargets: list of MountInfo
-        :param _NumberOfMountTargets: The number of mount targets
+        :param _NumberOfMountTargets: Number of Mount Points
         :type NumberOfMountTargets: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -6663,7 +6656,7 @@ class DescribeMountTargetsResponse(AbstractModel):
 
     @property
     def MountTargets(self):
-        r"""Mount target details
+        r"""Mount Point Details
         :rtype: list of MountInfo
         """
         return self._MountTargets
@@ -6674,7 +6667,7 @@ class DescribeMountTargetsResponse(AbstractModel):
 
     @property
     def NumberOfMountTargets(self):
-        r"""The number of mount targets
+        r"""Number of Mount Points
         :rtype: int
         """
         return self._NumberOfMountTargets
@@ -6713,11 +6706,11 @@ class DescribeSnapshotOperationLogsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SnapshotId: Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        :param _SnapshotId: Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :type SnapshotId: str
-        :param _StartTime: Start time, format "YYYY-MM-DD hh:MM:ss".
+        :param _StartTime: Start time in the format of "YYYY-MM-DD hh:mm:ss".
         :type StartTime: str
-        :param _EndTime: End time, format "YYYY-MM-DD hh:MM:ss".
+        :param _EndTime: End time in the format of "YYYY-MM-DD hh:mm:ss".
         :type EndTime: str
         """
         self._SnapshotId = None
@@ -6726,7 +6719,7 @@ class DescribeSnapshotOperationLogsRequest(AbstractModel):
 
     @property
     def SnapshotId(self):
-        r"""Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        r"""Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :rtype: str
         """
         return self._SnapshotId
@@ -6737,7 +6730,7 @@ class DescribeSnapshotOperationLogsRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""Start time, format "YYYY-MM-DD hh:MM:ss".
+        r"""Start time in the format of "YYYY-MM-DD hh:mm:ss".
         :rtype: str
         """
         return self._StartTime
@@ -6748,7 +6741,7 @@ class DescribeSnapshotOperationLogsRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""End time, format "YYYY-MM-DD hh:MM:ss".
+        r"""End time in the format of "YYYY-MM-DD hh:mm:ss".
         :rtype: str
         """
         return self._EndTime
@@ -7026,25 +7019,25 @@ class ExstraPerformanceInfo(AbstractModel):
 
 
 class FileSystemByPolicy(AbstractModel):
-    r"""Information of the file system bound to the snapshot policy
+    r"""Information About File System Bound with Snapshot Policy
 
     """
 
     def __init__(self):
         r"""
-        :param _CreationToken: File system name
+        :param _CreationToken: File System Name
         :type CreationToken: str
-        :param _FileSystemId: File system ID
+        :param _FileSystemId: File system ID.
         :type FileSystemId: str
-        :param _SizeByte: File system size, in Byte.
+        :param _SizeByte: File system size, in bytes.
         :type SizeByte: int
         :param _StorageType: Storage type. HP: high-performance; SD: standard; TP: high-performance Turbo; TB: standard Turbo; THP: throughput.
         :type StorageType: str
-        :param _TotalSnapshotSize: Total snapshot size in GiB.
+        :param _TotalSnapshotSize: Total snapshot size, in GiB.
         :type TotalSnapshotSize: int
-        :param _CreationTime: File system creation time
+        :param _CreationTime: File System Creation Time
         :type CreationTime: str
-        :param _ZoneId: Region ID of the file system
+        :param _ZoneId: ID of the Zone Where the File System Resides
         :type ZoneId: int
         """
         self._CreationToken = None
@@ -7057,7 +7050,7 @@ class FileSystemByPolicy(AbstractModel):
 
     @property
     def CreationToken(self):
-        r"""File system name
+        r"""File System Name
         :rtype: str
         """
         return self._CreationToken
@@ -7068,7 +7061,7 @@ class FileSystemByPolicy(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID
+        r"""File system ID.
         :rtype: str
         """
         return self._FileSystemId
@@ -7079,7 +7072,7 @@ class FileSystemByPolicy(AbstractModel):
 
     @property
     def SizeByte(self):
-        r"""File system size, in Byte.
+        r"""File system size, in bytes.
         :rtype: int
         """
         return self._SizeByte
@@ -7101,7 +7094,7 @@ class FileSystemByPolicy(AbstractModel):
 
     @property
     def TotalSnapshotSize(self):
-        r"""Total snapshot size in GiB.
+        r"""Total snapshot size, in GiB.
         :rtype: int
         """
         return self._TotalSnapshotSize
@@ -7112,7 +7105,7 @@ class FileSystemByPolicy(AbstractModel):
 
     @property
     def CreationTime(self):
-        r"""File system creation time
+        r"""File System Creation Time
         :rtype: str
         """
         return self._CreationTime
@@ -7123,7 +7116,7 @@ class FileSystemByPolicy(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""Region ID of the file system
+        r"""ID of the Zone Where the File System Resides
         :rtype: int
         """
         return self._ZoneId
@@ -7152,24 +7145,23 @@ class FileSystemByPolicy(AbstractModel):
 
 
 class FileSystemClient(AbstractModel):
-    r"""Information on the file system client
+    r"""File System Client Information
 
     """
 
     def __init__(self):
         r"""
-        :param _CfsVip: IP address of the file system
+        :param _CfsVip: File System IP Address
         :type CfsVip: str
-        :param _ClientIp: Client IP
+        :param _ClientIp: Client IP Address
         :type ClientIp: str
-        :param _VpcId: File system VPCID
+        :param _VpcId: VPCID That File System Belongs to
         :type VpcId: str
-        :param _Zone: Availability zone name, such as ap-beijing-1. see the region and availability zone list in the description [Introduction
-](https://www.tencentcloud.com/zh/document/product/582/50830)
+        :param _Zone: AZ name, for example, ap-beijing-1. For more information, see [Overview](https://www.tencentcloud.com/document/api/582/38144?from_cn_redirect=1).
         :type Zone: str
-        :param _ZoneName: AZ name
+        :param _ZoneName: AZ Chinese name.
         :type ZoneName: str
-        :param _MountDirectory: Path in which the file system is mounted to the client
+        :param _MountDirectory: Path Information About File System Mounted to the Client
         :type MountDirectory: str
         """
         self._CfsVip = None
@@ -7181,7 +7173,7 @@ class FileSystemClient(AbstractModel):
 
     @property
     def CfsVip(self):
-        r"""IP address of the file system
+        r"""File System IP Address
         :rtype: str
         """
         return self._CfsVip
@@ -7192,7 +7184,7 @@ class FileSystemClient(AbstractModel):
 
     @property
     def ClientIp(self):
-        r"""Client IP
+        r"""Client IP Address
         :rtype: str
         """
         return self._ClientIp
@@ -7203,7 +7195,7 @@ class FileSystemClient(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""File system VPCID
+        r"""VPCID That File System Belongs to
         :rtype: str
         """
         return self._VpcId
@@ -7214,8 +7206,7 @@ class FileSystemClient(AbstractModel):
 
     @property
     def Zone(self):
-        r"""Availability zone name, such as ap-beijing-1. see the region and availability zone list in the description [Introduction
-](https://www.tencentcloud.com/zh/document/product/582/50830)
+        r"""AZ name, for example, ap-beijing-1. For more information, see [Overview](https://www.tencentcloud.com/document/api/582/38144?from_cn_redirect=1).
         :rtype: str
         """
         return self._Zone
@@ -7226,7 +7217,7 @@ class FileSystemClient(AbstractModel):
 
     @property
     def ZoneName(self):
-        r"""AZ name
+        r"""AZ Chinese name.
         :rtype: str
         """
         return self._ZoneName
@@ -7237,7 +7228,7 @@ class FileSystemClient(AbstractModel):
 
     @property
     def MountDirectory(self):
-        r"""Path in which the file system is mounted to the client
+        r"""Path Information About File System Mounted to the Client
         :rtype: str
         """
         return self._MountDirectory
@@ -8154,24 +8145,21 @@ class LifecycleDataTaskInfo(AbstractModel):
 
 
 class LifecyclePolicy(AbstractModel):
-    r"""Lifecycle management policy information.
+    r"""Lifecycle management policy information
 
     """
 
     def __init__(self):
         r"""
-        :param _CreateTime: <P>The time when the lifecycle management policy was created</p>.
+        :param _CreateTime: <p>Time when the lifecycle management policy was created.</p>
         :type CreateTime: str
-        :param _LifecyclePolicyID: <p>Lifecycle management policy ID.</p>.
+        :param _LifecyclePolicyID: <p>Lifecycle management policy ID.</p>
         :type LifecyclePolicyID: str
-        :param _LifecyclePolicyName: <P>Lifecycle management policy name</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _LifecyclePolicyName: <p>Lifecycle management policy name.</p>
         :type LifecyclePolicyName: str
-        :param _LifecycleRules: <P>List of management rules associated with the lifecycle management policy.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _LifecycleRules: <p>List of management rules associated with the lifecycle management policy.</p>
         :type LifecycleRules: list of LifecycleRule
-        :param _Paths: <P>List of absolute paths for directories associated with the lifecycle management policy</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _Paths: <p>List of absolute paths of directories associated with the lifecycle management policy.</p>
         :type Paths: list of PathInfo
         """
         self._CreateTime = None
@@ -8182,7 +8170,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def CreateTime(self):
-        r"""<P>The time when the lifecycle management policy was created</p>.
+        r"""<p>Time when the lifecycle management policy was created.</p>
         :rtype: str
         """
         return self._CreateTime
@@ -8193,7 +8181,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def LifecyclePolicyID(self):
-        r"""<p>Lifecycle management policy ID.</p>.
+        r"""<p>Lifecycle management policy ID.</p>
         :rtype: str
         """
         return self._LifecyclePolicyID
@@ -8204,8 +8192,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def LifecyclePolicyName(self):
-        r"""<P>Lifecycle management policy name</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Lifecycle management policy name.</p>
         :rtype: str
         """
         return self._LifecyclePolicyName
@@ -8216,8 +8203,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def LifecycleRules(self):
-        r"""<P>List of management rules associated with the lifecycle management policy.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>List of management rules associated with the lifecycle management policy.</p>
         :rtype: list of LifecycleRule
         """
         return self._LifecycleRules
@@ -8228,8 +8214,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Paths(self):
-        r"""<P>List of absolute paths for directories associated with the lifecycle management policy</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>List of absolute paths of directories associated with the lifecycle management policy.</p>
         :rtype: list of PathInfo
         """
         return self._Paths
@@ -8482,64 +8467,66 @@ class LifecycleRule(AbstractModel):
 
 
 class MigrationTaskInfo(AbstractModel):
-    r"""Information of a CFS data migration task
+    r"""CFS data migration task information
 
     """
 
     def __init__(self):
         r"""
-        :param _TaskName: Migration task name
+        :param _TaskName: <p>Migration task name.</p>
         :type TaskName: str
-        :param _TaskId: Migration task ID
+        :param _TaskId: <p>Migration task ID.</p>
         :type TaskId: str
-        :param _MigrationType: Migration type. Valid values: `0` (bucket) and `1` (list). Default value: `0`.
+        :param _MigrationType: <p>Migration mode flag. Default value: 0. 0: Bucket migration; 1: Inventory migration.</p>
         :type MigrationType: int
-        :param _MigrationMode: Migration mode. Default value: `0` (full migration).
+        :param _MigrationMode: <p>Migration mode. Default value: 0. 0: Full migration.</p>
         :type MigrationMode: int
-        :param _BucketName: Data source bucket name.
+        :param _BucketName: <p>Data source bucket name.</p>
         :type BucketName: str
-        :param _BucketRegion: Source bucket region.
+        :param _BucketRegion: <p>Region of the data source bucket.</p>
         :type BucketRegion: str
-        :param _BucketAddress: Data source bucket address.
+        :param _BucketAddress: <p>Data source bucket address.</p>
         :type BucketAddress: str
-        :param _ListAddress: Checklist address.
+        :param _ListAddress: <p>Inventory address.</p>
         :type ListAddress: str
-        :param _FsName: File system instance name.
+        :param _FsName: <p>File system instance name</p>
         :type FsName: str
-        :param _FileSystemId: File system instance ID
+        :param _FileSystemId: <p>File system instance Id</p>
         :type FileSystemId: str
-        :param _FsPath: File system path
+        :param _FsPath: <p>Directory path in the file system. It does not involve the actual mounted subdirectory or root directory, and does not need to be prefixed with /cfs/.</p>
         :type FsPath: str
-        :param _CoverType: Overwrite policy for files with the same name. Valid values: `0` (retain the file with the latest modified time), `1` (overwrite); and `2` (not overwrite). Default value: `0`.
+        :param _CoverType: <p>Overwrite policy for files with the same name during migration. Default value: 0. 0: The file with the latest modification time takes precedence; 1: Full overwrite; 2: No overwrite.</p>
         :type CoverType: int
-        :param _CreateTime: Creation time
+        :param _CreateTime: <p>Creation time.</p>
         :type CreateTime: int
-        :param _EndTime: Completion/Termination time.
+        :param _EndTime: <p>Completion/termination time.</p>
         :type EndTime: int
-        :param _Status: Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+        :param _Status: <p>Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.</p>
         :type Status: int
-        :param _FileTotalCount: Number of files.
+        :param _FileTotalCount: <p>Number of files</p>
         :type FileTotalCount: int
-        :param _FileMigratedCount: Number of migrated files.
+        :param _FileMigratedCount: <p>Number of migrated files</p>
         :type FileMigratedCount: int
-        :param _FileFailedCount: Number of failed files in migration.
+        :param _FileFailedCount: <p>Number of files that failed to migrate</p>
         :type FileFailedCount: int
-        :param _FileTotalSize: File capacity, in Byte.
+        :param _FileTotalSize: <p>File size, in bytes</p>
         :type FileTotalSize: int
-        :param _FileMigratedSize: Migrated file capacity in Byte.
+        :param _FileMigratedSize: <p>Capacity of migrated files, in bytes</p>
         :type FileMigratedSize: int
-        :param _FileFailedSize: Capacity of failed migration files, in Byte.
+        :param _FileFailedSize: <p>Capacity of files that failed to migrate, in bytes</p>
         :type FileFailedSize: int
-        :param _FileTotalList: Total inventory.
+        :param _FileTotalList: <p>Full inventory.</p>
         :type FileTotalList: str
-        :param _FileCompletedList: File list completed.
+        :param _FileCompletedList: <p>List of completed files.</p>
         :type FileCompletedList: str
-        :param _FileFailedList: Failed file list.
+        :param _FileFailedList: <p>List of failed files.</p>
         :type FileFailedList: str
-        :param _BucketPath: Source bucket path.
+        :param _BucketPath: <p>Source bucket path</p>
         :type BucketPath: str
-        :param _Direction: Migration direction. valid values: 0 (cos migration to file system), 1 (file system migration to cos). default is 0.
+        :param _Direction: <p>Migration direction. 0: From COS to a file system; 1: From a file system to COS. Default value: 0.</p>
         :type Direction: int
+        :param _SrcService: <p>Data source service provider.</p><p>Valid values:</p><ul><li>COS: Tencent Cloud COS</li><li>OSS: Alibaba Cloud OSS</li><li>OBS: Huawei Cloud OBS</li><li>BOS: Baidu Cloud BOS</li><li>TOS: Volcano Engine TOS</li></ul>
+        :type SrcService: str
         """
         self._TaskName = None
         self._TaskId = None
@@ -8567,10 +8554,11 @@ class MigrationTaskInfo(AbstractModel):
         self._FileFailedList = None
         self._BucketPath = None
         self._Direction = None
+        self._SrcService = None
 
     @property
     def TaskName(self):
-        r"""Migration task name
+        r"""<p>Migration task name.</p>
         :rtype: str
         """
         return self._TaskName
@@ -8581,7 +8569,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""Migration task ID
+        r"""<p>Migration task ID.</p>
         :rtype: str
         """
         return self._TaskId
@@ -8592,7 +8580,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def MigrationType(self):
-        r"""Migration type. Valid values: `0` (bucket) and `1` (list). Default value: `0`.
+        r"""<p>Migration mode flag. Default value: 0. 0: Bucket migration; 1: Inventory migration.</p>
         :rtype: int
         """
         return self._MigrationType
@@ -8603,7 +8591,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def MigrationMode(self):
-        r"""Migration mode. Default value: `0` (full migration).
+        r"""<p>Migration mode. Default value: 0. 0: Full migration.</p>
         :rtype: int
         """
         return self._MigrationMode
@@ -8614,7 +8602,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def BucketName(self):
-        r"""Data source bucket name.
+        r"""<p>Data source bucket name.</p>
         :rtype: str
         """
         return self._BucketName
@@ -8625,7 +8613,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def BucketRegion(self):
-        r"""Source bucket region.
+        r"""<p>Region of the data source bucket.</p>
         :rtype: str
         """
         return self._BucketRegion
@@ -8636,7 +8624,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def BucketAddress(self):
-        r"""Data source bucket address.
+        r"""<p>Data source bucket address.</p>
         :rtype: str
         """
         return self._BucketAddress
@@ -8647,7 +8635,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def ListAddress(self):
-        r"""Checklist address.
+        r"""<p>Inventory address.</p>
         :rtype: str
         """
         return self._ListAddress
@@ -8658,7 +8646,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FsName(self):
-        r"""File system instance name.
+        r"""<p>File system instance name</p>
         :rtype: str
         """
         return self._FsName
@@ -8669,7 +8657,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system instance ID
+        r"""<p>File system instance Id</p>
         :rtype: str
         """
         return self._FileSystemId
@@ -8680,7 +8668,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FsPath(self):
-        r"""File system path
+        r"""<p>Directory path in the file system. It does not involve the actual mounted subdirectory or root directory, and does not need to be prefixed with /cfs/.</p>
         :rtype: str
         """
         return self._FsPath
@@ -8691,7 +8679,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def CoverType(self):
-        r"""Overwrite policy for files with the same name. Valid values: `0` (retain the file with the latest modified time), `1` (overwrite); and `2` (not overwrite). Default value: `0`.
+        r"""<p>Overwrite policy for files with the same name during migration. Default value: 0. 0: The file with the latest modification time takes precedence; 1: Full overwrite; 2: No overwrite.</p>
         :rtype: int
         """
         return self._CoverType
@@ -8702,7 +8690,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""Creation time
+        r"""<p>Creation time.</p>
         :rtype: int
         """
         return self._CreateTime
@@ -8713,7 +8701,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""Completion/Termination time.
+        r"""<p>Completion/termination time.</p>
         :rtype: int
         """
         return self._EndTime
@@ -8724,7 +8712,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+        r"""<p>Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.</p>
         :rtype: int
         """
         return self._Status
@@ -8735,7 +8723,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileTotalCount(self):
-        r"""Number of files.
+        r"""<p>Number of files</p>
         :rtype: int
         """
         return self._FileTotalCount
@@ -8746,7 +8734,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileMigratedCount(self):
-        r"""Number of migrated files.
+        r"""<p>Number of migrated files</p>
         :rtype: int
         """
         return self._FileMigratedCount
@@ -8757,7 +8745,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileFailedCount(self):
-        r"""Number of failed files in migration.
+        r"""<p>Number of files that failed to migrate</p>
         :rtype: int
         """
         return self._FileFailedCount
@@ -8768,7 +8756,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileTotalSize(self):
-        r"""File capacity, in Byte.
+        r"""<p>File size, in bytes</p>
         :rtype: int
         """
         return self._FileTotalSize
@@ -8779,7 +8767,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileMigratedSize(self):
-        r"""Migrated file capacity in Byte.
+        r"""<p>Capacity of migrated files, in bytes</p>
         :rtype: int
         """
         return self._FileMigratedSize
@@ -8790,7 +8778,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileFailedSize(self):
-        r"""Capacity of failed migration files, in Byte.
+        r"""<p>Capacity of files that failed to migrate, in bytes</p>
         :rtype: int
         """
         return self._FileFailedSize
@@ -8801,7 +8789,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileTotalList(self):
-        r"""Total inventory.
+        r"""<p>Full inventory.</p>
         :rtype: str
         """
         return self._FileTotalList
@@ -8812,7 +8800,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileCompletedList(self):
-        r"""File list completed.
+        r"""<p>List of completed files.</p>
         :rtype: str
         """
         return self._FileCompletedList
@@ -8823,7 +8811,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def FileFailedList(self):
-        r"""Failed file list.
+        r"""<p>List of failed files.</p>
         :rtype: str
         """
         return self._FileFailedList
@@ -8834,7 +8822,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def BucketPath(self):
-        r"""Source bucket path.
+        r"""<p>Source bucket path</p>
         :rtype: str
         """
         return self._BucketPath
@@ -8845,7 +8833,7 @@ class MigrationTaskInfo(AbstractModel):
 
     @property
     def Direction(self):
-        r"""Migration direction. valid values: 0 (cos migration to file system), 1 (file system migration to cos). default is 0.
+        r"""<p>Migration direction. 0: From COS to a file system; 1: From a file system to COS. Default value: 0.</p>
         :rtype: int
         """
         return self._Direction
@@ -8853,6 +8841,17 @@ class MigrationTaskInfo(AbstractModel):
     @Direction.setter
     def Direction(self, Direction):
         self._Direction = Direction
+
+    @property
+    def SrcService(self):
+        r"""<p>Data source service provider.</p><p>Valid values:</p><ul><li>COS: Tencent Cloud COS</li><li>OSS: Alibaba Cloud OSS</li><li>OBS: Huawei Cloud OBS</li><li>BOS: Baidu Cloud BOS</li><li>TOS: Volcano Engine TOS</li></ul>
+        :rtype: str
+        """
+        return self._SrcService
+
+    @SrcService.setter
+    def SrcService(self, SrcService):
+        self._SrcService = SrcService
 
 
     def _deserialize(self, params):
@@ -8882,6 +8881,7 @@ class MigrationTaskInfo(AbstractModel):
         self._FileFailedList = params.get("FileFailedList")
         self._BucketPath = params.get("BucketPath")
         self._Direction = params.get("Direction")
+        self._SrcService = params.get("SrcService")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9023,25 +9023,25 @@ class ModifyDataFlowRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataFlowId: Data flow manage ID, obtained through the api for querying data flow.
+        :param _DataFlowId: Data flow management ID, obtained through the data flow query API.
         :type DataFlowId: str
-        :param _FileSystemId: File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _DataFlowName: Data flow name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+        :param _DataFlowName: Data flow name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
         :type DataFlowName: str
-        :param _SecretId: Key ID.
+        :param _SecretId: Secret ID.
         :type SecretId: str
-        :param _SecretKey: key.
+        :param _SecretKey: Secret key.
         :type SecretKey: str
         :param _UserKafkaTopic: Topic Parameter used by KafkaConsumer during consumption
         :type UserKafkaTopic: str
-        :param _ServerAddr: Service address.
+        :param _ServerAddr: Service address
         :type ServerAddr: str
         :param _UserName: name
         :type UserName: str
-        :param _Password: Kafka consuming user password.
+        :param _Password: Kafka consumer password
         :type Password: str
-        :param _AutoRefresh: Metadata incremental update switch; 1 enables, 0 disables.
+        :param _AutoRefresh: Metadata incremental update switch. 1: Enable; 0: Disable.
         :type AutoRefresh: int
         """
         self._DataFlowId = None
@@ -9057,7 +9057,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def DataFlowId(self):
-        r"""Data flow manage ID, obtained through the api for querying data flow.
+        r"""Data flow management ID, obtained through the data flow query API.
         :rtype: str
         """
         return self._DataFlowId
@@ -9068,7 +9068,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -9079,7 +9079,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def DataFlowName(self):
-        r"""Data flow name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+        r"""Data flow name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
         :rtype: str
         """
         return self._DataFlowName
@@ -9090,7 +9090,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def SecretId(self):
-        r"""Key ID.
+        r"""Secret ID.
         :rtype: str
         """
         return self._SecretId
@@ -9101,7 +9101,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def SecretKey(self):
-        r"""key.
+        r"""Secret key.
         :rtype: str
         """
         return self._SecretKey
@@ -9123,7 +9123,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def ServerAddr(self):
-        r"""Service address.
+        r"""Service address
         :rtype: str
         """
         return self._ServerAddr
@@ -9145,7 +9145,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def Password(self):
-        r"""Kafka consuming user password.
+        r"""Kafka consumer password
         :rtype: str
         """
         return self._Password
@@ -9156,7 +9156,7 @@ class ModifyDataFlowRequest(AbstractModel):
 
     @property
     def AutoRefresh(self):
-        r"""Metadata incremental update switch; 1 enables, 0 disables.
+        r"""Metadata incremental update switch. 1: Enable; 0: Disable.
         :rtype: int
         """
         return self._AutoRefresh
@@ -9194,7 +9194,7 @@ class ModifyDataFlowResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataFlowId: Data flow manage ID.
+        :param _DataFlowId: Data flow management ID
         :type DataFlowId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -9204,7 +9204,7 @@ class ModifyDataFlowResponse(AbstractModel):
 
     @property
     def DataFlowId(self):
-        r"""Data flow manage ID.
+        r"""Data flow management ID
         :rtype: str
         """
         return self._DataFlowId
@@ -9237,13 +9237,13 @@ class ModifyFileSystemAutoScaleUpRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _ScaleUpThreshold: Threshold for triggering scaling. Value range: 10-90
+        :param _ScaleUpThreshold: Scale-up threshold. The valid range is 10–90.
         :type ScaleUpThreshold: int
-        :param _TargetThreshold: Target threshold after expansion. value range: 10-90. the value must be less than ScaleUpThreshold.
+        :param _TargetThreshold: Target threshold after scale-up. The valid range is 10–90, and this value must be smaller than `ScaleUpThreshold`.
         :type TargetThreshold: int
-        :param _Status: Rule status 0: turn off, 1: turn on; keep the original status if not specified.
+        :param _Status: Rule status. 0: Disabled; 1: Enabled. If this parameter is not passed, the original status is retained.
         :type Status: int
         """
         self._FileSystemId = None
@@ -9253,7 +9253,7 @@ class ModifyFileSystemAutoScaleUpRuleRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -9264,7 +9264,7 @@ class ModifyFileSystemAutoScaleUpRuleRequest(AbstractModel):
 
     @property
     def ScaleUpThreshold(self):
-        r"""Threshold for triggering scaling. Value range: 10-90
+        r"""Scale-up threshold. The valid range is 10–90.
         :rtype: int
         """
         return self._ScaleUpThreshold
@@ -9275,7 +9275,7 @@ class ModifyFileSystemAutoScaleUpRuleRequest(AbstractModel):
 
     @property
     def TargetThreshold(self):
-        r"""Target threshold after expansion. value range: 10-90. the value must be less than ScaleUpThreshold.
+        r"""Target threshold after scale-up. The valid range is 10–90, and this value must be smaller than `ScaleUpThreshold`.
         :rtype: int
         """
         return self._TargetThreshold
@@ -9286,7 +9286,7 @@ class ModifyFileSystemAutoScaleUpRuleRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""Rule status 0: turn off, 1: turn on; keep the original status if not specified.
+        r"""Rule status. 0: Disabled; 1: Enabled. If this parameter is not passed, the original status is retained.
         :rtype: int
         """
         return self._Status
@@ -9318,13 +9318,13 @@ class ModifyFileSystemAutoScaleUpRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID
+        :param _FileSystemId: File System ID
         :type FileSystemId: str
-        :param _Status: Rule status 0: turn off, 1: turn on.
+        :param _Status: Rule status. 0: Disabled; 1: Enabled.
         :type Status: int
-        :param _ScaleUpThreshold: Expansion threshold. value range: 10-90.
+        :param _ScaleUpThreshold: Scale-up threshold. The valid range is 10–90.
         :type ScaleUpThreshold: int
-        :param _TargetThreshold: Reach the threshold after expansion. value range: [10-90].
+        :param _TargetThreshold: Threshold reached after scale-up. The valid range is 10–90.
         :type TargetThreshold: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -9337,7 +9337,7 @@ class ModifyFileSystemAutoScaleUpRuleResponse(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID
+        r"""File System ID
         :rtype: str
         """
         return self._FileSystemId
@@ -9348,7 +9348,7 @@ class ModifyFileSystemAutoScaleUpRuleResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""Rule status 0: turn off, 1: turn on.
+        r"""Rule status. 0: Disabled; 1: Enabled.
         :rtype: int
         """
         return self._Status
@@ -9359,7 +9359,7 @@ class ModifyFileSystemAutoScaleUpRuleResponse(AbstractModel):
 
     @property
     def ScaleUpThreshold(self):
-        r"""Expansion threshold. value range: 10-90.
+        r"""Scale-up threshold. The valid range is 10–90.
         :rtype: int
         """
         return self._ScaleUpThreshold
@@ -9370,7 +9370,7 @@ class ModifyFileSystemAutoScaleUpRuleResponse(AbstractModel):
 
     @property
     def TargetThreshold(self):
-        r"""Reach the threshold after expansion. value range: [10-90].
+        r"""Threshold reached after scale-up. The valid range is 10–90.
         :rtype: int
         """
         return self._TargetThreshold
@@ -9406,7 +9406,7 @@ class ModifyLifecyclePolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LifecyclePolicyName: Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+        :param _LifecyclePolicyName: Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
         :type LifecyclePolicyName: str
         :param _LifecycleRules: List of management rules associated with the lifecycle management policy.
         :type LifecycleRules: list of LifecycleRule
@@ -9419,7 +9419,7 @@ class ModifyLifecyclePolicyRequest(AbstractModel):
 
     @property
     def LifecyclePolicyName(self):
-        r"""Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+        r"""Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
         :rtype: str
         """
         return self._LifecyclePolicyName
@@ -9520,32 +9520,34 @@ class MountInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID
+        :param _FileSystemId: <p>File system ID</p>
         :type FileSystemId: str
-        :param _MountTargetId: Mount target ID
+        :param _MountTargetId: <p>Mount target ID</p>
         :type MountTargetId: str
-        :param _IpAddress: Mount target IP
+        :param _IpAddress: <p>Mount target IP</p>
         :type IpAddress: str
-        :param _FSID: Mount root-directory
+        :param _FSID: <p>Mount root directory</p>
         :type FSID: str
-        :param _LifeCycleState: Mount point status, including creating: under creation; available: running.
-Deleting: deleting.
-Creation failed.
+        :param _LifeCycleState: <p>Mount target status. Creating: Creating; available: Running; <br>Deleting: Deleting; <br>create_failed: Failed to create.</p>
         :type LifeCycleState: str
-        :param _NetworkInterface: Network type, including VPC, CCN.
+        :param _NetworkInterface: <p>Network type. Valid values: VPC and CCN.</p>
         :type NetworkInterface: str
-        :param _VpcId: VPC ID
+        :param _VpcId: <p>VPC ID</p>
         :type VpcId: str
-        :param _VpcName: VPC name
+        :param _VpcName: <p>VPC name</p>
         :type VpcName: str
-        :param _SubnetId: Subnet ID
+        :param _SubnetId: <p>Subnet Id</p>
         :type SubnetId: str
-        :param _SubnetName: Subnet name
+        :param _SubnetName: <p>Subnet name.</p>
         :type SubnetName: str
-        :param _CcnID: CCN instance ID used by CFS Turbo
+        :param _CcnID: <p>CCN ID used by CFS Turbo</p>
         :type CcnID: str
-        :param _CidrBlock: CCN IP range used by CFS Turbo
+        :param _CidrBlock: <p>Subnet used by CFS Turbo in CCN</p>
         :type CidrBlock: str
+        :param _ServerList: <p>List of occupied user IPs</p>
+        :type ServerList: list of str
+        :param _ServerListTruncated: <p>Whether more than 200 IPs are occupied</p>
+        :type ServerListTruncated: bool
         """
         self._FileSystemId = None
         self._MountTargetId = None
@@ -9559,10 +9561,12 @@ Creation failed.
         self._SubnetName = None
         self._CcnID = None
         self._CidrBlock = None
+        self._ServerList = None
+        self._ServerListTruncated = None
 
     @property
     def FileSystemId(self):
-        r"""File system ID
+        r"""<p>File system ID</p>
         :rtype: str
         """
         return self._FileSystemId
@@ -9573,7 +9577,7 @@ Creation failed.
 
     @property
     def MountTargetId(self):
-        r"""Mount target ID
+        r"""<p>Mount target ID</p>
         :rtype: str
         """
         return self._MountTargetId
@@ -9584,7 +9588,7 @@ Creation failed.
 
     @property
     def IpAddress(self):
-        r"""Mount target IP
+        r"""<p>Mount target IP</p>
         :rtype: str
         """
         return self._IpAddress
@@ -9595,7 +9599,7 @@ Creation failed.
 
     @property
     def FSID(self):
-        r"""Mount root-directory
+        r"""<p>Mount root directory</p>
         :rtype: str
         """
         return self._FSID
@@ -9606,9 +9610,7 @@ Creation failed.
 
     @property
     def LifeCycleState(self):
-        r"""Mount point status, including creating: under creation; available: running.
-Deleting: deleting.
-Creation failed.
+        r"""<p>Mount target status. Creating: Creating; available: Running; <br>Deleting: Deleting; <br>create_failed: Failed to create.</p>
         :rtype: str
         """
         return self._LifeCycleState
@@ -9619,7 +9621,7 @@ Creation failed.
 
     @property
     def NetworkInterface(self):
-        r"""Network type, including VPC, CCN.
+        r"""<p>Network type. Valid values: VPC and CCN.</p>
         :rtype: str
         """
         return self._NetworkInterface
@@ -9630,7 +9632,7 @@ Creation failed.
 
     @property
     def VpcId(self):
-        r"""VPC ID
+        r"""<p>VPC ID</p>
         :rtype: str
         """
         return self._VpcId
@@ -9641,7 +9643,7 @@ Creation failed.
 
     @property
     def VpcName(self):
-        r"""VPC name
+        r"""<p>VPC name</p>
         :rtype: str
         """
         return self._VpcName
@@ -9652,7 +9654,7 @@ Creation failed.
 
     @property
     def SubnetId(self):
-        r"""Subnet ID
+        r"""<p>Subnet Id</p>
         :rtype: str
         """
         return self._SubnetId
@@ -9663,7 +9665,7 @@ Creation failed.
 
     @property
     def SubnetName(self):
-        r"""Subnet name
+        r"""<p>Subnet name.</p>
         :rtype: str
         """
         return self._SubnetName
@@ -9674,7 +9676,7 @@ Creation failed.
 
     @property
     def CcnID(self):
-        r"""CCN instance ID used by CFS Turbo
+        r"""<p>CCN ID used by CFS Turbo</p>
         :rtype: str
         """
         return self._CcnID
@@ -9685,7 +9687,7 @@ Creation failed.
 
     @property
     def CidrBlock(self):
-        r"""CCN IP range used by CFS Turbo
+        r"""<p>Subnet used by CFS Turbo in CCN</p>
         :rtype: str
         """
         return self._CidrBlock
@@ -9693,6 +9695,28 @@ Creation failed.
     @CidrBlock.setter
     def CidrBlock(self, CidrBlock):
         self._CidrBlock = CidrBlock
+
+    @property
+    def ServerList(self):
+        r"""<p>List of occupied user IPs</p>
+        :rtype: list of str
+        """
+        return self._ServerList
+
+    @ServerList.setter
+    def ServerList(self, ServerList):
+        self._ServerList = ServerList
+
+    @property
+    def ServerListTruncated(self):
+        r"""<p>Whether more than 200 IPs are occupied</p>
+        :rtype: bool
+        """
+        return self._ServerListTruncated
+
+    @ServerListTruncated.setter
+    def ServerListTruncated(self, ServerListTruncated):
+        self._ServerListTruncated = ServerListTruncated
 
 
     def _deserialize(self, params):
@@ -9708,6 +9732,8 @@ Creation failed.
         self._SubnetName = params.get("SubnetName")
         self._CcnID = params.get("CcnID")
         self._CidrBlock = params.get("CidrBlock")
+        self._ServerList = params.get("ServerList")
+        self._ServerListTruncated = params.get("ServerListTruncated")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9770,7 +9796,7 @@ class PGroup(AbstractModel):
 
 
 class PGroupInfo(AbstractModel):
-    r"""Array of permission groups
+    r"""Permission Group Array
 
     """
 
@@ -9780,11 +9806,11 @@ class PGroupInfo(AbstractModel):
         :type PGroupId: str
         :param _Name: Permission group name
         :type Name: str
-        :param _DescInfo: Description
+        :param _DescInfo: Description information
         :type DescInfo: str
-        :param _CDate: Creation time
+        :param _CDate: Creation time.
         :type CDate: str
-        :param _BindCfsNum: The number of bound file system
+        :param _BindCfsNum: Number of Associated File Systems
         :type BindCfsNum: int
         """
         self._PGroupId = None
@@ -9817,7 +9843,7 @@ class PGroupInfo(AbstractModel):
 
     @property
     def DescInfo(self):
-        r"""Description
+        r"""Description information
         :rtype: str
         """
         return self._DescInfo
@@ -9828,7 +9854,7 @@ class PGroupInfo(AbstractModel):
 
     @property
     def CDate(self):
-        r"""Creation time
+        r"""Creation time.
         :rtype: str
         """
         return self._CDate
@@ -9839,7 +9865,7 @@ class PGroupInfo(AbstractModel):
 
     @property
     def BindCfsNum(self):
-        r"""The number of bound file system
+        r"""Number of Associated File Systems
         :rtype: int
         """
         return self._BindCfsNum
@@ -9866,7 +9892,7 @@ class PGroupInfo(AbstractModel):
 
 
 class PGroupRuleInfo(AbstractModel):
-    r"""List of permission group rules
+    r"""Permission Group Rule List
 
     """
 
@@ -9874,17 +9900,17 @@ class PGroupRuleInfo(AbstractModel):
         r"""
         :param _RuleId: Rule ID
         :type RuleId: str
-        :param _AuthClientIp: Client IP allowed for access
+        :param _AuthClientIp: Accessible Client IP
         :type AuthClientIp: str
-        :param _RWPermission: Read/write permission. ro: read-only; rw: read & write
+        :param _RWPermission: Read-write permissions. Wherein, "RO" indicates read-only and "RW" indicates read-write.
         :type RWPermission: str
-        :param _UserPermission: All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+        :param _UserPermission: all_squash: All access users (including root users) are mapped to anonymous users or groups.
+no_all_squash: All access users (including root users) retain their original UID/GID information.
+root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 
         :type UserPermission: str
-        :param _Priority: Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+        :param _Priority: Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
         :type Priority: int
         """
         self._RuleId = None
@@ -9906,7 +9932,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def AuthClientIp(self):
-        r"""Client IP allowed for access
+        r"""Accessible Client IP
         :rtype: str
         """
         return self._AuthClientIp
@@ -9917,7 +9943,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def RWPermission(self):
-        r"""Read/write permission. ro: read-only; rw: read & write
+        r"""Read-write permissions. Wherein, "RO" indicates read-only and "RW" indicates read-write.
         :rtype: str
         """
         return self._RWPermission
@@ -9928,10 +9954,10 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def UserPermission(self):
-        r"""All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+        r"""all_squash: All access users (including root users) are mapped to anonymous users or groups.
+no_all_squash: All access users (including root users) retain their original UID/GID information.
+root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 
         :rtype: str
         """
@@ -9943,7 +9969,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def Priority(self):
-        r"""Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+        r"""Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
         :rtype: int
         """
         return self._Priority
@@ -10042,9 +10068,9 @@ class ScaleUpFileSystemRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        :param _FileSystemId: File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _TargetCapacity: Target capacity after scale-out (unit GiB).
+        :param _TargetCapacity: Target capacity for scale-out (in GiB)
         :type TargetCapacity: int
         """
         self._FileSystemId = None
@@ -10052,7 +10078,7 @@ class ScaleUpFileSystemRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        r"""File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -10063,7 +10089,7 @@ class ScaleUpFileSystemRequest(AbstractModel):
 
     @property
     def TargetCapacity(self):
-        r"""Target capacity after scale-out (unit GiB).
+        r"""Target capacity for scale-out (in GiB)
         :rtype: int
         """
         return self._TargetCapacity
@@ -10093,9 +10119,9 @@ class ScaleUpFileSystemResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID
+        :param _FileSystemId: File System Id
         :type FileSystemId: str
-        :param _TargetCapacity: Target capacity after scale-out (unit GiB).
+        :param _TargetCapacity: Target capacity for scale-out (in GiB)
         :type TargetCapacity: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -10106,7 +10132,7 @@ class ScaleUpFileSystemResponse(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID
+        r"""File System Id
         :rtype: str
         """
         return self._FileSystemId
@@ -10117,7 +10143,7 @@ class ScaleUpFileSystemResponse(AbstractModel):
 
     @property
     def TargetCapacity(self):
-        r"""Target capacity after scale-out (unit GiB).
+        r"""Target capacity for scale-out (in GiB)
         :rtype: int
         """
         return self._TargetCapacity
@@ -10157,7 +10183,7 @@ class SignUpCfsServiceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CfsServiceStatus: Current status of the CFS service for this user. Valid values: `creating` (activating); `created` (activated)
+        :param _CfsServiceStatus: The current status of the user's CFS service. "creating" indicates Being Activated; "created" indicates Activated.
         :type CfsServiceStatus: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -10167,7 +10193,7 @@ class SignUpCfsServiceResponse(AbstractModel):
 
     @property
     def CfsServiceStatus(self):
-        r"""Current status of the CFS service for this user. Valid values: `creating` (activating); `created` (activated)
+        r"""The current status of the user's CFS service. "creating" indicates Being Activated; "created" indicates Activated.
         :rtype: str
         """
         return self._CfsServiceStatus
@@ -10200,38 +10226,38 @@ class SnapshotInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CreationTime: <P>Snapshot creation time</p>.
+        :param _CreationTime: <p>Snapshot creation time.</p>
         :type CreationTime: str
-        :param _SnapshotName: <P>Snapshot name</p>.
+        :param _SnapshotName: <p>Snapshot name.</p>
         :type SnapshotName: str
-        :param _SnapshotId: <p>Snapshot ID.</p>.
+        :param _SnapshotId: <p>Snapshot ID.</p>
         :type SnapshotId: str
-        :param _Status: <P>Snapshot status: creating - creating; available - running; deleting - deleting; rollbacking-new - creating new file system; create-failed - creation failed.</p>.
+        :param _Status: <p>Snapshot status. creating: Creating; available: Running; deleting: Deleting; rollbacking-new: Creating a new file system; create-failed: Failed to create.</p>
         :type Status: str
-        :param _RegionName: <P>Region name</p>.
+        :param _RegionName: <p>Region name.</p>
         :type RegionName: str
-        :param _FileSystemId: <p>File system ID</p>.
+        :param _FileSystemId: <p>File system ID</p>
         :type FileSystemId: str
-        :param _Size: <p>Snapshot size</p><p>unit: MiB</p>.
+        :param _Size: <p>Snapshot size</p><p>Unit: MiB</p>
         :type Size: int
-        :param _AliveDay: <P>Retention duration days</p>.
+        :param _AliveDay: <p>Retention period in days</p>
         :type AliveDay: int
-        :param _Percent: <P>Snapshot progress percentage. 1 means 1%. value range: 1-100.</p>.
+        :param _Percent: <p>Snapshot progress in percentage. 1 indicates 1%. Value range: 1-100.</p>
         :type Percent: int
-        :param _AppId: <p>Account ID.</p>.
+        :param _AppId: <p>Account ID</p>
         :type AppId: int
-        :param _DeleteTime: <P>Snapshot deletion time</p>.
+        :param _DeleteTime: <p>Snapshot deletion time.</p>
         :type DeleteTime: str
-        :param _FsName: <P>File system name</p>.
+        :param _FsName: <p>File system name</p>
         :type FsName: str
-        :param _Tags: <P>Snapshot tag.</p>.
+        :param _Tags: <p>Snapshot tag</p>
         :type Tags: list of TagInfo
-        :param _SnapshotType: <p>Snapshot type. general indicates a snapshot of the general series. turbo indicates a snapshot of the turbo series.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _SnapshotType: <p>Snapshot type. General: General series snapshot; Turbo: Turbo series snapshot.</p>
         :type SnapshotType: str
-        :param _SnapshotTime: <P>Snapshot time reflects the data of the corresponding file system at a certain moment.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _SnapshotTime: <p>Actual snapshot time, which reflects the data of the file system at a specific point in time.</p>
         :type SnapshotTime: str
+        :param _FinishTime: <p>Snapshot completion time.</p>
+        :type FinishTime: str
         """
         self._CreationTime = None
         self._SnapshotName = None
@@ -10248,10 +10274,11 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._Tags = None
         self._SnapshotType = None
         self._SnapshotTime = None
+        self._FinishTime = None
 
     @property
     def CreationTime(self):
-        r"""<P>Snapshot creation time</p>.
+        r"""<p>Snapshot creation time.</p>
         :rtype: str
         """
         return self._CreationTime
@@ -10262,7 +10289,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def SnapshotName(self):
-        r"""<P>Snapshot name</p>.
+        r"""<p>Snapshot name.</p>
         :rtype: str
         """
         return self._SnapshotName
@@ -10273,7 +10300,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def SnapshotId(self):
-        r"""<p>Snapshot ID.</p>.
+        r"""<p>Snapshot ID.</p>
         :rtype: str
         """
         return self._SnapshotId
@@ -10284,7 +10311,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Status(self):
-        r"""<P>Snapshot status: creating - creating; available - running; deleting - deleting; rollbacking-new - creating new file system; create-failed - creation failed.</p>.
+        r"""<p>Snapshot status. creating: Creating; available: Running; deleting: Deleting; rollbacking-new: Creating a new file system; create-failed: Failed to create.</p>
         :rtype: str
         """
         return self._Status
@@ -10295,7 +10322,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def RegionName(self):
-        r"""<P>Region name</p>.
+        r"""<p>Region name.</p>
         :rtype: str
         """
         return self._RegionName
@@ -10306,7 +10333,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def FileSystemId(self):
-        r"""<p>File system ID</p>.
+        r"""<p>File system ID</p>
         :rtype: str
         """
         return self._FileSystemId
@@ -10317,7 +10344,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Size(self):
-        r"""<p>Snapshot size</p><p>unit: MiB</p>.
+        r"""<p>Snapshot size</p><p>Unit: MiB</p>
         :rtype: int
         """
         return self._Size
@@ -10328,7 +10355,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def AliveDay(self):
-        r"""<P>Retention duration days</p>.
+        r"""<p>Retention period in days</p>
         :rtype: int
         """
         return self._AliveDay
@@ -10339,7 +10366,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Percent(self):
-        r"""<P>Snapshot progress percentage. 1 means 1%. value range: 1-100.</p>.
+        r"""<p>Snapshot progress in percentage. 1 indicates 1%. Value range: 1-100.</p>
         :rtype: int
         """
         return self._Percent
@@ -10350,7 +10377,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def AppId(self):
-        r"""<p>Account ID.</p>.
+        r"""<p>Account ID</p>
         :rtype: int
         """
         return self._AppId
@@ -10361,7 +10388,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def DeleteTime(self):
-        r"""<P>Snapshot deletion time</p>.
+        r"""<p>Snapshot deletion time.</p>
         :rtype: str
         """
         return self._DeleteTime
@@ -10372,7 +10399,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def FsName(self):
-        r"""<P>File system name</p>.
+        r"""<p>File system name</p>
         :rtype: str
         """
         return self._FsName
@@ -10383,7 +10410,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def Tags(self):
-        r"""<P>Snapshot tag.</p>.
+        r"""<p>Snapshot tag</p>
         :rtype: list of TagInfo
         """
         return self._Tags
@@ -10394,8 +10421,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def SnapshotType(self):
-        r"""<p>Snapshot type. general indicates a snapshot of the general series. turbo indicates a snapshot of the turbo series.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Snapshot type. General: General series snapshot; Turbo: Turbo series snapshot.</p>
         :rtype: str
         """
         return self._SnapshotType
@@ -10406,8 +10432,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def SnapshotTime(self):
-        r"""<P>Snapshot time reflects the data of the corresponding file system at a certain moment.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Actual snapshot time, which reflects the data of the file system at a specific point in time.</p>
         :rtype: str
         """
         return self._SnapshotTime
@@ -10415,6 +10440,17 @@ Note: This field may return null, indicating that no valid values can be obtaine
     @SnapshotTime.setter
     def SnapshotTime(self, SnapshotTime):
         self._SnapshotTime = SnapshotTime
+
+    @property
+    def FinishTime(self):
+        r"""<p>Snapshot completion time.</p>
+        :rtype: str
+        """
+        return self._FinishTime
+
+    @FinishTime.setter
+    def FinishTime(self, FinishTime):
+        self._FinishTime = FinishTime
 
 
     def _deserialize(self, params):
@@ -10438,6 +10474,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
                 self._Tags.append(obj)
         self._SnapshotType = params.get("SnapshotType")
         self._SnapshotTime = params.get("SnapshotTime")
+        self._FinishTime = params.get("FinishTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -10456,14 +10493,14 @@ class SnapshotOperateLog(AbstractModel):
     def __init__(self):
         r"""
         :param _Action: Operation type
-CreateCfsSnapshot: create a snapshot.
-DeleteCfsSnapshot: delete snapshot.
-CreateCfsFileSystem: create a file system.
-UpdateCfsSnapshotAttribute: update snapshot.
+CreateCfsSnapshot: Creates a snapshot
+DeleteCfsSnapshot: Deletes a snapshot
+CreateCfsFileSystem: Creates a file system
+UpdateCfsSnapshotAttribute: Updates a snapshot
         :type Action: str
-        :param _ActionTime: Operation time
+        :param _ActionTime: Operation time.
         :type ActionTime: str
-        :param _ActionName: Operation name.
+        :param _ActionName: Operation name
 CreateCfsSnapshot
 DeleteCfsSnapshot
 CreateCfsFileSystem
@@ -10471,7 +10508,7 @@ UpdateCfsSnapshotAttribute
         :type ActionName: str
         :param _Operator: Operator uin.
         :type Operator: str
-        :param _Result: 1- task in progress; 2- task success; 3- task failure.
+        :param _Result: 1-In progress; 2-Succeeded; 3-Failed.
         :type Result: int
         """
         self._Action = None
@@ -10483,10 +10520,10 @@ UpdateCfsSnapshotAttribute
     @property
     def Action(self):
         r"""Operation type
-CreateCfsSnapshot: create a snapshot.
-DeleteCfsSnapshot: delete snapshot.
-CreateCfsFileSystem: create a file system.
-UpdateCfsSnapshotAttribute: update snapshot.
+CreateCfsSnapshot: Creates a snapshot
+DeleteCfsSnapshot: Deletes a snapshot
+CreateCfsFileSystem: Creates a file system
+UpdateCfsSnapshotAttribute: Updates a snapshot
         :rtype: str
         """
         return self._Action
@@ -10497,7 +10534,7 @@ UpdateCfsSnapshotAttribute: update snapshot.
 
     @property
     def ActionTime(self):
-        r"""Operation time
+        r"""Operation time.
         :rtype: str
         """
         return self._ActionTime
@@ -10508,7 +10545,7 @@ UpdateCfsSnapshotAttribute: update snapshot.
 
     @property
     def ActionName(self):
-        r"""Operation name.
+        r"""Operation name
 CreateCfsSnapshot
 DeleteCfsSnapshot
 CreateCfsFileSystem
@@ -10534,7 +10571,7 @@ UpdateCfsSnapshotAttribute
 
     @property
     def Result(self):
-        r"""1- task in progress; 2- task success; 3- task failure.
+        r"""1-In progress; 2-Succeeded; 3-Failed.
         :rtype: int
         """
         return self._Result
@@ -10561,17 +10598,17 @@ UpdateCfsSnapshotAttribute
 
 
 class SnapshotStatistics(AbstractModel):
-    r"""File system snapshot statistics
+    r"""File System Snapshot Statistics
 
     """
 
     def __init__(self):
         r"""
-        :param _Region: Region
+        :param _Region: Region.
         :type Region: str
-        :param _SnapshotNumber: Total number of snapshots
+        :param _SnapshotNumber: Total Number of Snapshots
         :type SnapshotNumber: int
-        :param _SnapshotSize: Total snapshot capacity in MiB.
+        :param _SnapshotSize: Total snapshot capacity, in MiB.
         :type SnapshotSize: int
         """
         self._Region = None
@@ -10580,7 +10617,7 @@ class SnapshotStatistics(AbstractModel):
 
     @property
     def Region(self):
-        r"""Region
+        r"""Region.
         :rtype: str
         """
         return self._Region
@@ -10591,7 +10628,7 @@ class SnapshotStatistics(AbstractModel):
 
     @property
     def SnapshotNumber(self):
-        r"""Total number of snapshots
+        r"""Total Number of Snapshots
         :rtype: int
         """
         return self._SnapshotNumber
@@ -10602,7 +10639,7 @@ class SnapshotStatistics(AbstractModel):
 
     @property
     def SnapshotSize(self):
-        r"""Total snapshot capacity in MiB.
+        r"""Total snapshot capacity, in MiB.
         :rtype: int
         """
         return self._SnapshotSize
@@ -10697,14 +10734,14 @@ class StopMigrationTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: Migration task Id.
+        :param _TaskId: Migration Task Id
         :type TaskId: str
         """
         self._TaskId = None
 
     @property
     def TaskId(self):
-        r"""Migration task Id.
+        r"""Migration Task Id
         :rtype: str
         """
         return self._TaskId
@@ -10733,9 +10770,9 @@ class StopMigrationTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: Migration task ID
+        :param _TaskId: Migration Task Id
         :type TaskId: str
-        :param _Status: Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+        :param _Status: Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.
         :type Status: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -10746,7 +10783,7 @@ class StopMigrationTaskResponse(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""Migration task ID
+        r"""Migration Task Id
         :rtype: str
         """
         return self._TaskId
@@ -10757,7 +10794,7 @@ class StopMigrationTaskResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+        r"""Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.
         :rtype: int
         """
         return self._Status
@@ -10893,9 +10930,9 @@ class UnbindAutoSnapshotPolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemIds: List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        :param _FileSystemIds: List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemIds: str
-        :param _AutoSnapshotPolicyId: Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        :param _AutoSnapshotPolicyId: ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
         :type AutoSnapshotPolicyId: str
         """
         self._FileSystemIds = None
@@ -10903,7 +10940,7 @@ class UnbindAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def FileSystemIds(self):
-        r"""List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+        r"""List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemIds
@@ -10914,7 +10951,7 @@ class UnbindAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def AutoSnapshotPolicyId(self):
-        r"""Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        r"""ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
         :rtype: str
         """
         return self._AutoSnapshotPolicyId
@@ -10987,21 +11024,21 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AutoSnapshotPolicyId: Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        :param _AutoSnapshotPolicyId: ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
         :type AutoSnapshotPolicyId: str
-        :param _PolicyName: Snapshot policy name, no more than 64 characters.
+        :param _PolicyName: Snapshot policy name, up to 64 characters.
         :type PolicyName: str
-        :param _DayOfWeek: Snapshot periodic backup, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+        :param _DayOfWeek: Scheduled snapshot backup by day of the week. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
         :type DayOfWeek: str
-        :param _Hour: The hour of a day at which to regularly back up the snapshot
+        :param _Hour: Hour for scheduled snapshot backups
         :type Hour: str
-        :param _AliveDays: Snapshot retention days.
+        :param _AliveDays: Snapshot retention period in days.
         :type AliveDays: int
-        :param _IsActivated: Whether the periodic snapshot function is activated; 1 indicates activate, 0 indicates inactive.
+        :param _IsActivated: Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
         :type IsActivated: int
-        :param _DayOfMonth: Scheduled snapshot creates a snapshot on the day of the month. this parameter is used in combination with DayOfWeek and IntervalDays. choose one of the three.
+        :param _DayOfMonth: Day of the month for scheduled snapshot creation. Choose one among this parameter, DayOfWeek, and IntervalDays.
         :type DayOfMonth: str
-        :param _IntervalDays: Periodically execute snapshots at interval days. this parameter is used in combination with DayOfWeek and DayOfMonth. choose one of the three.
+        :param _IntervalDays: Interval in days for scheduled snapshots. Choose one among this parameter, DayOfWeek, and DayOfMonth.
         :type IntervalDays: int
         """
         self._AutoSnapshotPolicyId = None
@@ -11015,7 +11052,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def AutoSnapshotPolicyId(self):
-        r"""Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+        r"""ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
         :rtype: str
         """
         return self._AutoSnapshotPolicyId
@@ -11026,7 +11063,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def PolicyName(self):
-        r"""Snapshot policy name, no more than 64 characters.
+        r"""Snapshot policy name, up to 64 characters.
         :rtype: str
         """
         return self._PolicyName
@@ -11037,7 +11074,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def DayOfWeek(self):
-        r"""Snapshot periodic backup, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+        r"""Scheduled snapshot backup by day of the week. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
         :rtype: str
         """
         return self._DayOfWeek
@@ -11048,7 +11085,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def Hour(self):
-        r"""The hour of a day at which to regularly back up the snapshot
+        r"""Hour for scheduled snapshot backups
         :rtype: str
         """
         return self._Hour
@@ -11059,7 +11096,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def AliveDays(self):
-        r"""Snapshot retention days.
+        r"""Snapshot retention period in days.
         :rtype: int
         """
         return self._AliveDays
@@ -11070,7 +11107,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def IsActivated(self):
-        r"""Whether the periodic snapshot function is activated; 1 indicates activate, 0 indicates inactive.
+        r"""Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
         :rtype: int
         """
         return self._IsActivated
@@ -11081,7 +11118,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def DayOfMonth(self):
-        r"""Scheduled snapshot creates a snapshot on the day of the month. this parameter is used in combination with DayOfWeek and IntervalDays. choose one of the three.
+        r"""Day of the month for scheduled snapshot creation. Choose one among this parameter, DayOfWeek, and IntervalDays.
         :rtype: str
         """
         return self._DayOfMonth
@@ -11092,7 +11129,7 @@ class UpdateAutoSnapshotPolicyRequest(AbstractModel):
 
     @property
     def IntervalDays(self):
-        r"""Periodically execute snapshots at interval days. this parameter is used in combination with DayOfWeek and DayOfMonth. choose one of the three.
+        r"""Interval in days for scheduled snapshots. Choose one among this parameter, DayOfWeek, and DayOfMonth.
         :rtype: int
         """
         return self._IntervalDays
@@ -11171,10 +11208,9 @@ class UpdateCfsFileSystemNameRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+        :param _FileSystemId: File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
-        :param _FsName: User-Defined file system name, alphanumeric chinese characters or _,- within 64 bytes. at least one of them or CreationToken must be provided.
+        :param _FsName: User-defined file system name, which consists of Chinese characters, letters, digits, underscores (_), or hyphens (-) within 64 bytes. At least one of this parameter and CreationToken must be specified.
         :type FsName: str
         """
         self._FileSystemId = None
@@ -11182,8 +11218,7 @@ class UpdateCfsFileSystemNameRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+        r"""File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -11194,7 +11229,7 @@ class UpdateCfsFileSystemNameRequest(AbstractModel):
 
     @property
     def FsName(self):
-        r"""User-Defined file system name, alphanumeric chinese characters or _,- within 64 bytes. at least one of them or CreationToken must be provided.
+        r"""User-defined file system name, which consists of Chinese characters, letters, digits, underscores (_), or hyphens (-) within 64 bytes. At least one of this parameter and CreationToken must be specified.
         :rtype: str
         """
         return self._FsName
@@ -11224,11 +11259,11 @@ class UpdateCfsFileSystemNameResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CreationToken: Custom file system name
+        :param _CreationToken: User-Defined File System Name
         :type CreationToken: str
-        :param _FileSystemId: File system ID
+        :param _FileSystemId: File system ID.
         :type FileSystemId: str
-        :param _FsName: Custom file system name
+        :param _FsName: User-Defined File System Name
         :type FsName: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -11240,7 +11275,7 @@ class UpdateCfsFileSystemNameResponse(AbstractModel):
 
     @property
     def CreationToken(self):
-        r"""Custom file system name
+        r"""User-Defined File System Name
         :rtype: str
         """
         return self._CreationToken
@@ -11251,7 +11286,7 @@ class UpdateCfsFileSystemNameResponse(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID
+        r"""File system ID.
         :rtype: str
         """
         return self._FileSystemId
@@ -11262,7 +11297,7 @@ class UpdateCfsFileSystemNameResponse(AbstractModel):
 
     @property
     def FsName(self):
-        r"""Custom file system name
+        r"""User-Defined File System Name
         :rtype: str
         """
         return self._FsName
@@ -11297,10 +11332,9 @@ class UpdateCfsFileSystemPGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        :param _PGroupId: Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :type PGroupId: str
-        :param _FileSystemId: File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+        :param _FileSystemId: File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
         """
         self._PGroupId = None
@@ -11308,7 +11342,7 @@ class UpdateCfsFileSystemPGroupRequest(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        r"""Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :rtype: str
         """
         return self._PGroupId
@@ -11319,8 +11353,7 @@ class UpdateCfsFileSystemPGroupRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+        r"""File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -11350,9 +11383,9 @@ class UpdateCfsFileSystemPGroupResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID
+        :param _PGroupId: Permission Group ID
         :type PGroupId: str
-        :param _FileSystemId: File system ID
+        :param _FileSystemId: File System ID
         :type FileSystemId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -11363,7 +11396,7 @@ class UpdateCfsFileSystemPGroupResponse(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID
+        r"""Permission Group ID
         :rtype: str
         """
         return self._PGroupId
@@ -11374,7 +11407,7 @@ class UpdateCfsFileSystemPGroupResponse(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID
+        r"""File System ID
         :rtype: str
         """
         return self._FileSystemId
@@ -11408,9 +11441,9 @@ class UpdateCfsFileSystemSizeLimitRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FsLimit: File system capacity limit in GB. Value range: 0-1,073,741,824. If 0 is entered, no limit will be imposed on the file system capacity.
+        :param _FsLimit: File system capacity limit, in GB. Value range: 0-1073741824, where 0 indicates no limit on file system capacity.
         :type FsLimit: int
-        :param _FileSystemId: File system ID. this feature requires allowlist for usage. please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. currently only common standard file system supports setting the storage capacity limit. this parameter can be obtained by [querying the file system](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        :param _FileSystemId: File system ID. This feature is not generally available. To use it, please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. Currently, only Standard file systems support setting a storage capacity limit. This parameter can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :type FileSystemId: str
         """
         self._FsLimit = None
@@ -11418,7 +11451,7 @@ class UpdateCfsFileSystemSizeLimitRequest(AbstractModel):
 
     @property
     def FsLimit(self):
-        r"""File system capacity limit in GB. Value range: 0-1,073,741,824. If 0 is entered, no limit will be imposed on the file system capacity.
+        r"""File system capacity limit, in GB. Value range: 0-1073741824, where 0 indicates no limit on file system capacity.
         :rtype: int
         """
         return self._FsLimit
@@ -11429,7 +11462,7 @@ class UpdateCfsFileSystemSizeLimitRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""File system ID. this feature requires allowlist for usage. please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. currently only common standard file system supports setting the storage capacity limit. this parameter can be obtained by [querying the file system](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+        r"""File system ID. This feature is not generally available. To use it, please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. Currently, only Standard file systems support setting a storage capacity limit. This parameter can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
         :rtype: str
         """
         return self._FileSystemId
@@ -11487,11 +11520,11 @@ class UpdateCfsPGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        :param _PGroupId: Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :type PGroupId: str
-        :param _Name: Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+        :param _Name: Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
         :type Name: str
-        :param _DescInfo: Permission group description, 1-255 characters. Name and Descinfo cannot be empty at the same time.
+        :param _DescInfo: Permission group description information. It supports 1–255 characters. Name and Descinfo cannot be empty at the same time.
         :type DescInfo: str
         """
         self._PGroupId = None
@@ -11500,7 +11533,7 @@ class UpdateCfsPGroupRequest(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        r"""Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :rtype: str
         """
         return self._PGroupId
@@ -11511,7 +11544,7 @@ class UpdateCfsPGroupRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+        r"""Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
         :rtype: str
         """
         return self._Name
@@ -11522,7 +11555,7 @@ class UpdateCfsPGroupRequest(AbstractModel):
 
     @property
     def DescInfo(self):
-        r"""Permission group description, 1-255 characters. Name and Descinfo cannot be empty at the same time.
+        r"""Permission group description information. It supports 1–255 characters. Name and Descinfo cannot be empty at the same time.
         :rtype: str
         """
         return self._DescInfo
@@ -11557,7 +11590,7 @@ class UpdateCfsPGroupResponse(AbstractModel):
         :type PGroupId: str
         :param _Name: Permission group name
         :type Name: str
-        :param _DescInfo: Description
+        :param _DescInfo: Description information
         :type DescInfo: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -11591,7 +11624,7 @@ class UpdateCfsPGroupResponse(AbstractModel):
 
     @property
     def DescInfo(self):
-        r"""Description
+        r"""Description information
         :rtype: str
         """
         return self._DescInfo
@@ -11626,22 +11659,22 @@ class UpdateCfsRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        :param _PGroupId: Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :type PGroupId: str
-        :param _RuleId: Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+        :param _RuleId: Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
         :type RuleId: str
-        :param _AuthClientIp: You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+        :param _AuthClientIp: Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
         :type AuthClientIp: str
-        :param _RWPermission: Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+        :param _RWPermission: Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
         :type RWPermission: str
-        :param _UserPermission: User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+        :param _UserPermission: User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+all_squash: All access users (including root users) are mapped to anonymous users or groups.
+no_all_squash: All access users (including root users) retain their original UID/GID information.
+root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 
         :type UserPermission: str
-        :param _Priority: Rule priority. value range: 1-100. among them, 1 is the highest and 100 is the minimum. default value: 100.
+        :param _Priority: Rule priority. The parameter range is 1-100. "1" indicates the highest and "100" indicates the lowest. The default value is 100.
         :type Priority: int
         """
         self._PGroupId = None
@@ -11653,7 +11686,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def PGroupId(self):
-        r"""Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+        r"""Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
         :rtype: str
         """
         return self._PGroupId
@@ -11664,7 +11697,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def RuleId(self):
-        r"""Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+        r"""Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
         :rtype: str
         """
         return self._RuleId
@@ -11675,7 +11708,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def AuthClientIp(self):
-        r"""You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+        r"""Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
         :rtype: str
         """
         return self._AuthClientIp
@@ -11686,7 +11719,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def RWPermission(self):
-        r"""Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+        r"""Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
         :rtype: str
         """
         return self._RWPermission
@@ -11697,11 +11730,11 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def UserPermission(self):
-        r"""User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+        r"""User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+all_squash: All access users (including root users) are mapped to anonymous users or groups.
+no_all_squash: All access users (including root users) retain their original UID/GID information.
+root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 
         :rtype: str
         """
@@ -11713,7 +11746,7 @@ no_root_squash: has the same effect as no_all_squash. all accessing users (inclu
 
     @property
     def Priority(self):
-        r"""Rule priority. value range: 1-100. among them, 1 is the highest and 100 is the minimum. default value: 100.
+        r"""Rule priority. The parameter range is 1-100. "1" indicates the highest and "100" indicates the lowest. The default value is 100.
         :rtype: int
         """
         return self._Priority
@@ -11747,13 +11780,13 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: Permission group ID
+        :param _PGroupId: Permission Group ID
         :type PGroupId: str
         :param _RuleId: Rule ID
         :type RuleId: str
-        :param _AuthClientIp: Client IP or IP range allowed for access
+        :param _AuthClientIp: Accessible Client IPs or IP Ranges
         :type AuthClientIp: str
-        :param _RWPermission: Read & write permission
+        :param _RWPermission: Read-write permission
         :type RWPermission: str
         :param _UserPermission: User permission
         :type UserPermission: str
@@ -11772,7 +11805,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""Permission group ID
+        r"""Permission Group ID
         :rtype: str
         """
         return self._PGroupId
@@ -11794,7 +11827,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def AuthClientIp(self):
-        r"""Client IP or IP range allowed for access
+        r"""Accessible Client IPs or IP Ranges
         :rtype: str
         """
         return self._AuthClientIp
@@ -11805,7 +11838,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def RWPermission(self):
-        r"""Read & write permission
+        r"""Read-write permission
         :rtype: str
         """
         return self._RWPermission
@@ -11865,11 +11898,11 @@ class UpdateCfsSnapshotAttributeRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SnapshotId: Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        :param _SnapshotId: Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :type SnapshotId: str
-        :param _SnapshotName: File system snapshot name, must fill in either this or AliveDays. snapshot name supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+        :param _SnapshotName: File system snapshot name. Either this parameter or AliveDays must be specified. The snapshot name supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
         :type SnapshotName: str
-        :param _AliveDays: File system snapshot retention days. either this or SnapshotName must be specified. if the original setting has permanent retention attribute, it is not allowed to be modified to short-term validity.
+        :param _AliveDays: File system snapshot retention period in days. Either this parameter or SnapshotName must be specified. If the snapshot was originally set to permanent retention, changing it to a short-term retention period is not allowed.
         :type AliveDays: int
         """
         self._SnapshotId = None
@@ -11878,7 +11911,7 @@ class UpdateCfsSnapshotAttributeRequest(AbstractModel):
 
     @property
     def SnapshotId(self):
-        r"""Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+        r"""Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
         :rtype: str
         """
         return self._SnapshotId
@@ -11889,7 +11922,7 @@ class UpdateCfsSnapshotAttributeRequest(AbstractModel):
 
     @property
     def SnapshotName(self):
-        r"""File system snapshot name, must fill in either this or AliveDays. snapshot name supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+        r"""File system snapshot name. Either this parameter or AliveDays must be specified. The snapshot name supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
         :rtype: str
         """
         return self._SnapshotName
@@ -11900,7 +11933,7 @@ class UpdateCfsSnapshotAttributeRequest(AbstractModel):
 
     @property
     def AliveDays(self):
-        r"""File system snapshot retention days. either this or SnapshotName must be specified. if the original setting has permanent retention attribute, it is not allowed to be modified to short-term validity.
+        r"""File system snapshot retention period in days. Either this parameter or SnapshotName must be specified. If the snapshot was originally set to permanent retention, changing it to a short-term retention period is not allowed.
         :rtype: int
         """
         return self._AliveDays

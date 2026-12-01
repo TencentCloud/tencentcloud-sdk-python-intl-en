@@ -80,6 +80,24 @@ class AntiddosClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeDDoSProtectionPolicy(
+            self,
+            request: models.DescribeDDoSProtectionPolicyRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDDoSProtectionPolicyResponse:
+        """
+        <p>This API is used to query the details of L3/4 DDoS protection policies under a protection instance by instance ID.</p>
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDDoSProtectionPolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDDoSProtectionPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProtectionResources(
             self,
             request: models.DescribeProtectionResourcesRequest,
@@ -129,6 +147,24 @@ class AntiddosClient(AbstractClient):
         kwargs["action"] = "DescribeResourceProtections"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeResourceProtectionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyDDoSProtectionPolicy(
+            self,
+            request: models.ModifyDDoSProtectionPolicyRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDDoSProtectionPolicyResponse:
+        """
+        <p>This API is used to modify the L3/4 DDoS protection policy of a protection instance by the protection instance ID.</p>
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDDoSProtectionPolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDDoSProtectionPolicyResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

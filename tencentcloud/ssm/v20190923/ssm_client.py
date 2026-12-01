@@ -27,7 +27,7 @@ class SsmClient(AbstractClient):
 
 
     def CreateProductSecret(self, request):
-        r"""This API is used to create a Tencent Cloud service credential.
+        r"""This API is used to create a cloud product secret.
 
         :param request: Request instance for CreateProductSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.CreateProductSecretRequest`
@@ -50,7 +50,7 @@ class SsmClient(AbstractClient):
 
 
     def CreateSSHKeyPairSecret(self, request):
-        r"""This API is used to create a secret that hosts SSH keys.
+        r"""This API is used to create a secret for hosting an SSH key pair.
 
         :param request: Request instance for CreateSSHKeyPairSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.CreateSSHKeyPairSecretRequest`
@@ -73,7 +73,7 @@ class SsmClient(AbstractClient):
 
 
     def CreateSecret(self, request):
-        r"""This API is used to create a KMS-encrypted Secret. You can create and store up to 1,000 Secrets in each region.
+        r"""This API is used to create a new secret encrypted and protected by KMS. You can create up to 1,000 secrets in each Region.
 
         :param request: Request instance for CreateSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.CreateSecretRequest`
@@ -95,8 +95,31 @@ class SsmClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateService(self, request):
+        r"""This API is used to activate the ssm service.
+
+        :param request: Request instance for CreateService.
+        :type request: :class:`tencentcloud.ssm.v20190923.models.CreateServiceRequest`
+        :rtype: :class:`tencentcloud.ssm.v20190923.models.CreateServiceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateService", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateServiceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteSecret(self, request):
-        r"""This API is used to delete a Secret. You can set whether to delete the Secret immediately or on schedule using the `RecoveryWindowInDays` parameter. For a Secret to be deleted on schedule, its status will be `PendingDelete` before the scheduled deletion time. You can use `RestoreSecret` to restore a deleted Secret during this time. A deleted Secret will not be restorable after the scheduled deletion time. A Secret can only be deleted after being disabled using `DisableSecret`.
+        r"""This API is used to delete the specified secret. You can use the RecoveryWindowInDays parameter to specify immediate deletion or scheduled deletion. For a secret scheduled for deletion, its status will be PendingDelete before the deletion date arrives, and it can be restored by calling RestoreSecret. After the specified deletion date, it will be permanently deleted. You must first disable the secret by calling DisableSecret before you can delete it (or schedule its deletion).
 
         :param request: Request instance for DeleteSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.DeleteSecretRequest`
@@ -119,8 +142,7 @@ class SsmClient(AbstractClient):
 
 
     def DeleteSecretVersion(self, request):
-        r"""This API is used to directly delete a single credential version under the specified credential. The deletion takes effect immediately, and the credential version in all status can be deleted.
-        This API is only applicable to user-defined credentials but not Tencent Cloud service credentials.
+        r"""This API is used to delete a specified custom secret version. The deletion takes effect immediately. A version bound to the Stage_Current label cannot be deleted. Migrate the label to another version through UpdateSecret first.
 
         :param request: Request instance for DeleteSecretVersion.
         :type request: :class:`tencentcloud.ssm.v20190923.models.DeleteSecretVersionRequest`
@@ -166,8 +188,8 @@ class SsmClient(AbstractClient):
 
 
     def DescribeRotationDetail(self, request):
-        r"""This API is used to query the details of a credential rotation policy.
-        This API is only applicable to Tencent Cloud service credentials.
+        r"""This API is used to query the details of a secret rotation policy.
+        This API is only applicable to cloud product secrets.
 
         :param request: Request instance for DescribeRotationDetail.
         :type request: :class:`tencentcloud.ssm.v20190923.models.DescribeRotationDetailRequest`
@@ -190,8 +212,8 @@ class SsmClient(AbstractClient):
 
 
     def DescribeRotationHistory(self, request):
-        r"""This API is used to query the historical versions of a rotated credential.
-        This API is only applicable to Tencent Cloud service credentials.
+        r"""This API is used to query the rotation history versions of a secret.
+        This API is only applicable to cloud product secrets.
 
         :param request: Request instance for DescribeRotationHistory.
         :type request: :class:`tencentcloud.ssm.v20190923.models.DescribeRotationHistoryRequest`
@@ -214,7 +236,7 @@ class SsmClient(AbstractClient):
 
 
     def DescribeSecret(self, request):
-        r"""This API is used to obtain the detailed attribute information of a Secret.
+        r"""This API is used to obtain the detailed attribute information of a credential.
 
         :param request: Request instance for DescribeSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.DescribeSecretRequest`
@@ -237,7 +259,7 @@ class SsmClient(AbstractClient):
 
 
     def DescribeSupportedProducts(self, request):
-        r"""This API is used to query the list of supported Tencent Cloud services.
+        r"""This API is used to query the list of supported cloud products.
 
         :param request: Request instance for DescribeSupportedProducts.
         :type request: :class:`tencentcloud.ssm.v20190923.models.DescribeSupportedProductsRequest`
@@ -260,7 +282,7 @@ class SsmClient(AbstractClient):
 
 
     def DisableSecret(self, request):
-        r"""This API is used to disable a Secret and will change its status to `Disabled`. The plaintext of a disabled Secret cannot be obtained through APIs.
+        r"""This API is used to disable a specified secret. After being disabled, the secret status is Disabled, and its plaintext cannot be obtained through the API.
 
         :param request: Request instance for DisableSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.DisableSecretRequest`
@@ -283,7 +305,7 @@ class SsmClient(AbstractClient):
 
 
     def EnableSecret(self, request):
-        r"""This API is used to enable a Secret and will change its status to `Enabled`. You can call the `GetSecretValue` API to obtain the plaintext of this Secret. Secrets in `PendingDelete` status can only be enabled after being restored by using `RestoreSecret`.
+        r"""This API is used to enable a secret and set its status to Enabled. You can obtain the plaintext of the secret by calling the GetSecretValue API. A secret in the PendingDelete state cannot be enabled directly. You need to restore it by calling the RestoreSecret API before enabling it.
 
         :param request: Request instance for EnableSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.EnableSecretRequest`
@@ -306,7 +328,7 @@ class SsmClient(AbstractClient):
 
 
     def GetRegions(self, request):
-        r"""This API is used to obtain the list of regions displayed on Console.
+        r"""Obtaining the List of Regions Displayed in the Console
 
         :param request: Request instance for GetRegions.
         :type request: :class:`tencentcloud.ssm.v20190923.models.GetRegionsRequest`
@@ -329,7 +351,7 @@ class SsmClient(AbstractClient):
 
 
     def GetSSHKeyPairValue(self, request):
-        r"""This API is used to obtain the plaintext value of the SSH key secret.
+        r"""This API is used to obtain the plaintext information of an SSH key pair credential.
 
         :param request: Request instance for GetSSHKeyPairValue.
         :type request: :class:`tencentcloud.ssm.v20190923.models.GetSSHKeyPairValueRequest`
@@ -352,8 +374,8 @@ class SsmClient(AbstractClient):
 
 
     def GetSecretValue(self, request):
-        r"""For user-defined credentials, this API is used to get the plaintext information of a credential by specifying the credential name and version.
-        For Tencent Cloud service credentials such as MySQL credentials, this API is used to get the plaintext information of a previously rotated credential by specifying the credential name and historical version number. If you want to get the plaintext of the credential version currently in use, you need to specify the version number as `SSM_Current`.
+        r"""For a user-defined secret, this API is used to obtain the plaintext information of the secret by specifying the secret name and version.
+        For a cloud product secret such as a Mysql secret, this API is used to obtain the plaintext information of a historical rotated secret by specifying the secret name and historical version number. To obtain the plaintext of the secret version currently in use, set the version number to SSM_Current.
 
         :param request: Request instance for GetSecretValue.
         :type request: :class:`tencentcloud.ssm.v20190923.models.GetSecretValueRequest`
@@ -376,7 +398,7 @@ class SsmClient(AbstractClient):
 
 
     def GetServiceStatus(self, request):
-        r"""This API is used to obtain the SecretsManager service status of a user.
+        r"""This API is used to obtain the user's SecretsManager service activation status.
 
         :param request: Request instance for GetServiceStatus.
         :type request: :class:`tencentcloud.ssm.v20190923.models.GetServiceStatusRequest`
@@ -399,7 +421,7 @@ class SsmClient(AbstractClient):
 
 
     def ListSecretVersionIds(self, request):
-        r"""This API is used to obtain list of versions of a Secret.
+        r"""This API is used to obtain the version list information of a specified secret.
 
         :param request: Request instance for ListSecretVersionIds.
         :type request: :class:`tencentcloud.ssm.v20190923.models.ListSecretVersionIdsRequest`
@@ -422,7 +444,7 @@ class SsmClient(AbstractClient):
 
 
     def ListSecrets(self, request):
-        r"""This API is used to obtain the detailed information list of all Secrets. You can specify the filter fields and sorting order as needed.
+        r"""This API is used to obtain a detailed list of all credentials. You can specify filter fields, sorting methods, and so on.
 
         :param request: Request instance for ListSecrets.
         :type request: :class:`tencentcloud.ssm.v20190923.models.ListSecretsRequest`
@@ -445,8 +467,8 @@ class SsmClient(AbstractClient):
 
 
     def PutSecretValue(self, request):
-        r"""This API adds the new version of the credential content under the specified credential. One credential can have up to 10 versions. New versions can be added to credentials only in `Enabled` or `Disabled` status.
-        This API is only applicable to user-defined credentials but not Tencent Cloud service credentials.
+        r"""This API is used to create a version under a specified secret. Custom secrets are supported. If VersionId is not specified, the system generates a version number and returns it in the response. You can specify Stage_Current to bind a stage label to the new version.
+        A secret can contain up to 10 versions. You must specify either SecretBinary or SecretString, but not both.
 
         :param request: Request instance for PutSecretValue.
         :type request: :class:`tencentcloud.ssm.v20190923.models.PutSecretValueRequest`
@@ -469,7 +491,7 @@ class SsmClient(AbstractClient):
 
 
     def RestoreSecret(self, request):
-        r"""This API is used to restore a `PendingDelete` Secret, canceling its scheduled deletion. The restored Secret will be in `Disabled` status. You can call the `EnableSecret` API to enable this Secret again.
+        r"""This API is used to restore a secret that is pending deletion (in the PendingDelete state) and cancel its scheduled deletion. A secret whose scheduled deletion is canceled will be in the Disabled state. To resume using it, enable the secret by calling the EnableSecret API.
 
         :param request: Request instance for RestoreSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.RestoreSecretRequest`
@@ -492,8 +514,8 @@ class SsmClient(AbstractClient):
 
 
     def RotateProductSecret(self, request):
-        r"""This API is used to rotate secrets for Tencent Cloud services or Tencent Cloud API key pairs.
-        Note that only the secrets with the "Enabled" status can be rotated.
+        r"""This API is used to rotate a cloud product secret or a cloud API key pair secret.
+        This API is only applicable to cloud product secrets in the Enabled state or cloud API key pair secrets in the Enable state. It is not applicable to cloud product secrets or cloud API key pair secrets in other states, or to user-defined secrets.
 
         :param request: Request instance for RotateProductSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.RotateProductSecretRequest`
@@ -516,7 +538,7 @@ class SsmClient(AbstractClient):
 
 
     def UpdateDescription(self, request):
-        r"""This API is used to update the description of a Secret. This API can only update Secrets in `Enabled` or `Disabled` status.
+        r"""This API is used to modify the description of a specified secret. Only secrets in the Enabled or Disabled state can be modified.
 
         :param request: Request instance for UpdateDescription.
         :type request: :class:`tencentcloud.ssm.v20190923.models.UpdateDescriptionRequest`
@@ -539,9 +561,9 @@ class SsmClient(AbstractClient):
 
 
     def UpdateRotationStatus(self, request):
-        r"""This API is used to set a Tencent Cloud service credential rotation policy, including the following parameters:
-        Specifies whether to enable rotation
-        Rotation frequency
+        r"""This API is used to set the rotation policy for a cloud product secret. You can set:
+        Whether to enable rotation
+        Rotation period
         Rotation start time
 
         :param request: Request instance for UpdateRotationStatus.
@@ -565,8 +587,8 @@ class SsmClient(AbstractClient):
 
 
     def UpdateSecret(self, request):
-        r"""This API is used to update the credential content of the specified credential name and version number. Calling this API will encrypt the content of the new credential and overwrite the old content. Only credentials in `Enabled` or `Disabled` status can be updated.
-        This API is only applicable to user-defined credentials but not Tencent Cloud service credentials.
+        r"""This API is used to update the content of a specified secret version, or to set or migrate the Stage_Current label of an existing version.
+        This API is used to update secret content. It supports custom secrets, and the new content is encrypted and overwrites the original content. Setting version labels supports custom secrets, cloud product secrets, and Redis/MongoDB secrets. Cloud product secrets and Redis/MongoDB secrets only support setting or migrating labels.
 
         :param request: Request instance for UpdateSecret.
         :type request: :class:`tencentcloud.ssm.v20190923.models.UpdateSecretRequest`
