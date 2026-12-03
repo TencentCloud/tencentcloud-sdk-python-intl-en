@@ -1596,7 +1596,7 @@ class TeoClient(AbstractClient):
 
 
     def DeleteLoadBalancer(self, request):
-        r"""This API is used to delete a load balancing instance. If the load balancing instance is referenced by other services, such as a Layer 4 proxy, it cannot be deleted. Remove the reference relationship first. The load balancer feature is in beta test. If you need to use it, contact us (https://www.tencentcloud.com/online?from_cn_redirect=1-service).
+        r"""This API is used to delete a load balancing instance. If the load balancing instance is referenced by other services, such as a Layer 4 proxy, it cannot be deleted. Remove the reference relationship first. The load balancer feature is in beta test. If you need to use it, [contact us](https://www.tencentcloud.com/contact-us).
 
         :param request: Request instance for DeleteLoadBalancer.
         :type request: :class:`tencentcloud.teo.v20220901.models.DeleteLoadBalancerRequest`
