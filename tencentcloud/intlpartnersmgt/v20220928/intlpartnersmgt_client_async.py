@@ -363,6 +363,25 @@ class IntlpartnersmgtClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCustomerOrder(
+            self,
+            request: models.DescribeCustomerOrderRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomerOrderResponse:
+        """
+        This API is used to query the order list of sub-customers.
+        Data before November 20, 2026 does not support querying indirect sub-customer data. When querying direct sub-customer data, the data of both direct and indirect sub-customers is included. Second-level resellers are not supported to query sub-customer data.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomerOrder"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomerOrderResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCustomerOwnCostExplorerFilter(
             self,
             request: models.DescribeCustomerOwnCostExplorerFilterRequest,

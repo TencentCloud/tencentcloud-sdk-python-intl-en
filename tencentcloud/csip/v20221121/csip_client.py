@@ -5953,6 +5953,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCWPMachinePorts(self, request):
+        r"""Host asset fingerprint - port
+
+        :param request: Request instance for DescribeCWPMachinePorts.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePortsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePortsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachinePorts", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachinePortsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCWPMachines(self, request):
         r"""Host list
 

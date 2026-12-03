@@ -12314,7 +12314,7 @@ class CreateInferenceServiceRequest(AbstractModel):
         :type ZoneId: str
         :param _Name: <p>Name of the reasoning service. Length limited to 30 characters. Only lowercase letters, digits, and hyphens are supported. It must start with a letter and end with a number or letter. Repetition is not supported.</p>
         :type Name: str
-        :param _ListenPort: <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+        :param _ListenPort: <p>Model service listening port.</p><p>Valid range: [1024, 9999]</p>
         :type ListenPort: int
         :param _Containers: <p>Container configuration for the inference service. Currently, only support setting 1 container.</p>
         :type Containers: list of InferenceContainerConfig
@@ -12360,7 +12360,7 @@ class CreateInferenceServiceRequest(AbstractModel):
 
     @property
     def ListenPort(self):
-        r"""<p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+        r"""<p>Model service listening port.</p><p>Valid range: [1024, 9999]</p>
         :rtype: int
         """
         return self._ListenPort
@@ -43506,11 +43506,14 @@ class InferenceContainerConfig(AbstractModel):
         :type StartupCommand: str
         :param _EnvironmentVariables: <p>Environment variables for the container runtime. Supports up to 10 variables.</p>
         :type EnvironmentVariables: list of InferenceEnvironmentVariable
+        :param _HealthCheckConfig: <p>Container health check configuration.</p>
+        :type HealthCheckConfig: :class:`tencentcloud.teo.v20220901.models.InferenceHealthCheckConfig`
         """
         self._ImageType = None
         self._TcrRepositoryConfig = None
         self._StartupCommand = None
         self._EnvironmentVariables = None
+        self._HealthCheckConfig = None
 
     @property
     def ImageType(self):
@@ -43556,6 +43559,17 @@ class InferenceContainerConfig(AbstractModel):
     def EnvironmentVariables(self, EnvironmentVariables):
         self._EnvironmentVariables = EnvironmentVariables
 
+    @property
+    def HealthCheckConfig(self):
+        r"""<p>Container health check configuration.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceHealthCheckConfig`
+        """
+        return self._HealthCheckConfig
+
+    @HealthCheckConfig.setter
+    def HealthCheckConfig(self, HealthCheckConfig):
+        self._HealthCheckConfig = HealthCheckConfig
+
 
     def _deserialize(self, params):
         self._ImageType = params.get("ImageType")
@@ -43569,6 +43583,9 @@ class InferenceContainerConfig(AbstractModel):
                 obj = InferenceEnvironmentVariable()
                 obj._deserialize(item)
                 self._EnvironmentVariables.append(obj)
+        if params.get("HealthCheckConfig") is not None:
+            self._HealthCheckConfig = InferenceHealthCheckConfig()
+            self._HealthCheckConfig._deserialize(params.get("HealthCheckConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43580,29 +43597,32 @@ class InferenceContainerConfig(AbstractModel):
 
 
 class InferenceContainerConfigForModify(AbstractModel):
-    r"""Parameter modification for the inference service container configuration.
+    r"""Modification parameters for the inference service container configuration.
 
     """
 
     def __init__(self):
         r"""
-        :param _ImageType: <p>Image type. Valid values: <li>TCR: an image from Tencent Cloud container mirroring service.</li></p>
+        :param _ImageType: <p>Image type. Valid values: <li>TCR: Image from Tencent Cloud Container Registry.</li></p>
         :type ImageType: str
-        :param _TcrRepositoryConfig: <p>TCR image repository info. Required when ImageType is TCR.</p>
+        :param _TcrRepositoryConfig: <p>TCR image repository information. Required when ImageType is TCR.</p>
         :type TcrRepositoryConfig: :class:`tencentcloud.teo.v20220901.models.InferenceTCRRepositoryConfig`
-        :param _StartupCommand: <p>Command executed at container startup. If left empty, the image's Entrypoint/CMD is used by default. Supports up to 1024 characters.</p>
+        :param _StartupCommand: <p>Command executed at container startup. If not specified, the Entrypoint/CMD of the image is used by default. A maximum of 1024 characters is supported.</p>
         :type StartupCommand: str
-        :param _EnvironmentVariables: <p>Environment variables of the container runtime. Supports up to 10 variables.</p>
+        :param _EnvironmentVariables: <p>Environment variables for the container runtime. A maximum of 50 variables is supported.</p>
         :type EnvironmentVariables: list of InferenceEnvironmentVariable
+        :param _HealthCheckConfig: <p>Container health check configuration.</p>
+        :type HealthCheckConfig: :class:`tencentcloud.teo.v20220901.models.InferenceHealthCheckConfig`
         """
         self._ImageType = None
         self._TcrRepositoryConfig = None
         self._StartupCommand = None
         self._EnvironmentVariables = None
+        self._HealthCheckConfig = None
 
     @property
     def ImageType(self):
-        r"""<p>Image type. Valid values: <li>TCR: an image from Tencent Cloud container mirroring service.</li></p>
+        r"""<p>Image type. Valid values: <li>TCR: Image from Tencent Cloud Container Registry.</li></p>
         :rtype: str
         """
         return self._ImageType
@@ -43613,7 +43633,7 @@ class InferenceContainerConfigForModify(AbstractModel):
 
     @property
     def TcrRepositoryConfig(self):
-        r"""<p>TCR image repository info. Required when ImageType is TCR.</p>
+        r"""<p>TCR image repository information. Required when ImageType is TCR.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceTCRRepositoryConfig`
         """
         return self._TcrRepositoryConfig
@@ -43624,7 +43644,7 @@ class InferenceContainerConfigForModify(AbstractModel):
 
     @property
     def StartupCommand(self):
-        r"""<p>Command executed at container startup. If left empty, the image's Entrypoint/CMD is used by default. Supports up to 1024 characters.</p>
+        r"""<p>Command executed at container startup. If not specified, the Entrypoint/CMD of the image is used by default. A maximum of 1024 characters is supported.</p>
         :rtype: str
         """
         return self._StartupCommand
@@ -43635,7 +43655,7 @@ class InferenceContainerConfigForModify(AbstractModel):
 
     @property
     def EnvironmentVariables(self):
-        r"""<p>Environment variables of the container runtime. Supports up to 10 variables.</p>
+        r"""<p>Environment variables for the container runtime. A maximum of 50 variables is supported.</p>
         :rtype: list of InferenceEnvironmentVariable
         """
         return self._EnvironmentVariables
@@ -43643,6 +43663,17 @@ class InferenceContainerConfigForModify(AbstractModel):
     @EnvironmentVariables.setter
     def EnvironmentVariables(self, EnvironmentVariables):
         self._EnvironmentVariables = EnvironmentVariables
+
+    @property
+    def HealthCheckConfig(self):
+        r"""<p>Container health check configuration.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceHealthCheckConfig`
+        """
+        return self._HealthCheckConfig
+
+    @HealthCheckConfig.setter
+    def HealthCheckConfig(self, HealthCheckConfig):
+        self._HealthCheckConfig = HealthCheckConfig
 
 
     def _deserialize(self, params):
@@ -43657,6 +43688,9 @@ class InferenceContainerConfigForModify(AbstractModel):
                 obj = InferenceEnvironmentVariable()
                 obj._deserialize(item)
                 self._EnvironmentVariables.append(obj)
+        if params.get("HealthCheckConfig") is not None:
+            self._HealthCheckConfig = InferenceHealthCheckConfig()
+            self._HealthCheckConfig._deserialize(params.get("HealthCheckConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43945,17 +43979,17 @@ class InferenceHardwareConfig(AbstractModel):
 
 
 class InferenceHardwareConfigForModify(AbstractModel):
-    r"""Parameter modification for the configured resource hardware of the inference service.
+    r"""Modification parameters for the inference service resource hardware configuration.
 
     """
 
     def __init__(self):
         r"""
-        :param _CPUNum: <p>CPU cores per instance allocation for the inference service. Currently only support integer values.</p><p>If left blank, no modification will be made.</p>
+        :param _CPUNum: <p>Number of CPU cores allocated to a single instance of the inference service. Currently, only integer values are supported.</p><p>If not specified, no modification is made.</p>
         :type CPUNum: float
-        :param _MemSize: <p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+        :param _MemSize: <p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
         :type MemSize: int
-        :param _DiskSize: <p>Temporary disk space allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+        :param _DiskSize: <p>Ephemeral disk size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
         :type DiskSize: int
         """
         self._CPUNum = None
@@ -43964,7 +43998,7 @@ class InferenceHardwareConfigForModify(AbstractModel):
 
     @property
     def CPUNum(self):
-        r"""<p>CPU cores per instance allocation for the inference service. Currently only support integer values.</p><p>If left blank, no modification will be made.</p>
+        r"""<p>Number of CPU cores allocated to a single instance of the inference service. Currently, only integer values are supported.</p><p>If not specified, no modification is made.</p>
         :rtype: float
         """
         return self._CPUNum
@@ -43975,7 +44009,7 @@ class InferenceHardwareConfigForModify(AbstractModel):
 
     @property
     def MemSize(self):
-        r"""<p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+        r"""<p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
         :rtype: int
         """
         return self._MemSize
@@ -43986,7 +44020,7 @@ class InferenceHardwareConfigForModify(AbstractModel):
 
     @property
     def DiskSize(self):
-        r"""<p>Temporary disk space allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+        r"""<p>Ephemeral disk size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
         :rtype: int
         """
         return self._DiskSize
@@ -44170,6 +44204,78 @@ class InferenceHardwareSpecification(AbstractModel):
         
 
 
+class InferenceHealthCheckConfig(AbstractModel):
+    r"""Edge inference health check configuration.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StartupProbe: <p>Startup probe.</p><p>If not specified, no startup probe check is configured.</p>
+        :type StartupProbe: :class:`tencentcloud.teo.v20220901.models.InferenceProbe`
+        :param _LivenessProbe: <p>Liveness probe.</p><p>If not specified, no liveness probe check is configured.</p>
+        :type LivenessProbe: :class:`tencentcloud.teo.v20220901.models.InferenceProbe`
+        :param _ReadinessProbe: <p>Readiness probe.</p><p>If not specified, no readiness probe check is configured.</p>
+        :type ReadinessProbe: :class:`tencentcloud.teo.v20220901.models.InferenceProbe`
+        """
+        self._StartupProbe = None
+        self._LivenessProbe = None
+        self._ReadinessProbe = None
+
+    @property
+    def StartupProbe(self):
+        r"""<p>Startup probe.</p><p>If not specified, no startup probe check is configured.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceProbe`
+        """
+        return self._StartupProbe
+
+    @StartupProbe.setter
+    def StartupProbe(self, StartupProbe):
+        self._StartupProbe = StartupProbe
+
+    @property
+    def LivenessProbe(self):
+        r"""<p>Liveness probe.</p><p>If not specified, no liveness probe check is configured.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceProbe`
+        """
+        return self._LivenessProbe
+
+    @LivenessProbe.setter
+    def LivenessProbe(self, LivenessProbe):
+        self._LivenessProbe = LivenessProbe
+
+    @property
+    def ReadinessProbe(self):
+        r"""<p>Readiness probe.</p><p>If not specified, no readiness probe check is configured.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceProbe`
+        """
+        return self._ReadinessProbe
+
+    @ReadinessProbe.setter
+    def ReadinessProbe(self, ReadinessProbe):
+        self._ReadinessProbe = ReadinessProbe
+
+
+    def _deserialize(self, params):
+        if params.get("StartupProbe") is not None:
+            self._StartupProbe = InferenceProbe()
+            self._StartupProbe._deserialize(params.get("StartupProbe"))
+        if params.get("LivenessProbe") is not None:
+            self._LivenessProbe = InferenceProbe()
+            self._LivenessProbe._deserialize(params.get("LivenessProbe"))
+        if params.get("ReadinessProbe") is not None:
+            self._ReadinessProbe = InferenceProbe()
+            self._ReadinessProbe._deserialize(params.get("ReadinessProbe"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class InferenceManualInstanceConfig(AbstractModel):
     r"""Manually set configurations for the inference service.
 
@@ -44196,6 +44302,306 @@ class InferenceManualInstanceConfig(AbstractModel):
 
     def _deserialize(self, params):
         self._FixedInstanceCount = params.get("FixedInstanceCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InferenceProbe(AbstractModel):
+    r"""Inference probe.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProbeType: <p>Probe check type.</p><p>Valid values:</p><ul><li>HTTPGet: HTTP GET check</li><li>TCPSocket: TCP socket check</li><li>GRPC: GRPC check</li></ul><p>Default value: HTTPGet</p>
+        :type ProbeType: str
+        :param _HTTPGet: <p>HTTP GET request check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>HTTPGet</code>.</p><p> The probe is considered healthy when the HTTP response status code is greater than or equal to 200 and less than 400.</p>
+        :type HTTPGet: :class:`tencentcloud.teo.v20220901.models.InferenceProbeHTTPGetConfig`
+        :param _TCPSocket: <p>TCP socket check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>TCPSocket</code>.</p><p>The probe is considered healthy when a TCP connection is successfully established.</p>
+        :type TCPSocket: :class:`tencentcloud.teo.v20220901.models.InferenceProbeTCPSocketConfig`
+        :param _GRPC: <p>GRPC check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>GRPC</code>.</p><p>Calls the gRPC health check API. The probe is considered healthy when the response <code>status</code> is <code>SERVING</code>.</p>
+        :type GRPC: :class:`tencentcloud.teo.v20220901.models.InferenceProbeGRPCConfig`
+        :param _InitialDelaySeconds: <p>Initial delay time.</p><p>Valid range: [0, 600]</p><p>Unit: Seconds</p><p>Default value: 0</p>
+        :type InitialDelaySeconds: int
+        :param _PeriodSeconds: <p>Probe interval.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 10</p>
+        :type PeriodSeconds: int
+        :param _TimeoutSeconds: <p>Probe timeout.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 1</p>
+        :type TimeoutSeconds: int
+        :param _SuccessThreshold: <p>Probe success threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 1</p><p>The value is fixed at 1 for startup probes and liveness probes.</p>
+        :type SuccessThreshold: int
+        :param _FailureThreshold: <p>Probe failure threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 3</p>
+        :type FailureThreshold: int
+        """
+        self._ProbeType = None
+        self._HTTPGet = None
+        self._TCPSocket = None
+        self._GRPC = None
+        self._InitialDelaySeconds = None
+        self._PeriodSeconds = None
+        self._TimeoutSeconds = None
+        self._SuccessThreshold = None
+        self._FailureThreshold = None
+
+    @property
+    def ProbeType(self):
+        r"""<p>Probe check type.</p><p>Valid values:</p><ul><li>HTTPGet: HTTP GET check</li><li>TCPSocket: TCP socket check</li><li>GRPC: GRPC check</li></ul><p>Default value: HTTPGet</p>
+        :rtype: str
+        """
+        return self._ProbeType
+
+    @ProbeType.setter
+    def ProbeType(self, ProbeType):
+        self._ProbeType = ProbeType
+
+    @property
+    def HTTPGet(self):
+        r"""<p>HTTP GET request check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>HTTPGet</code>.</p><p> The probe is considered healthy when the HTTP response status code is greater than or equal to 200 and less than 400.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceProbeHTTPGetConfig`
+        """
+        return self._HTTPGet
+
+    @HTTPGet.setter
+    def HTTPGet(self, HTTPGet):
+        self._HTTPGet = HTTPGet
+
+    @property
+    def TCPSocket(self):
+        r"""<p>TCP socket check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>TCPSocket</code>.</p><p>The probe is considered healthy when a TCP connection is successfully established.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceProbeTCPSocketConfig`
+        """
+        return self._TCPSocket
+
+    @TCPSocket.setter
+    def TCPSocket(self, TCPSocket):
+        self._TCPSocket = TCPSocket
+
+    @property
+    def GRPC(self):
+        r"""<p>GRPC check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>GRPC</code>.</p><p>Calls the gRPC health check API. The probe is considered healthy when the response <code>status</code> is <code>SERVING</code>.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceProbeGRPCConfig`
+        """
+        return self._GRPC
+
+    @GRPC.setter
+    def GRPC(self, GRPC):
+        self._GRPC = GRPC
+
+    @property
+    def InitialDelaySeconds(self):
+        r"""<p>Initial delay time.</p><p>Valid range: [0, 600]</p><p>Unit: Seconds</p><p>Default value: 0</p>
+        :rtype: int
+        """
+        return self._InitialDelaySeconds
+
+    @InitialDelaySeconds.setter
+    def InitialDelaySeconds(self, InitialDelaySeconds):
+        self._InitialDelaySeconds = InitialDelaySeconds
+
+    @property
+    def PeriodSeconds(self):
+        r"""<p>Probe interval.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 10</p>
+        :rtype: int
+        """
+        return self._PeriodSeconds
+
+    @PeriodSeconds.setter
+    def PeriodSeconds(self, PeriodSeconds):
+        self._PeriodSeconds = PeriodSeconds
+
+    @property
+    def TimeoutSeconds(self):
+        r"""<p>Probe timeout.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 1</p>
+        :rtype: int
+        """
+        return self._TimeoutSeconds
+
+    @TimeoutSeconds.setter
+    def TimeoutSeconds(self, TimeoutSeconds):
+        self._TimeoutSeconds = TimeoutSeconds
+
+    @property
+    def SuccessThreshold(self):
+        r"""<p>Probe success threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 1</p><p>The value is fixed at 1 for startup probes and liveness probes.</p>
+        :rtype: int
+        """
+        return self._SuccessThreshold
+
+    @SuccessThreshold.setter
+    def SuccessThreshold(self, SuccessThreshold):
+        self._SuccessThreshold = SuccessThreshold
+
+    @property
+    def FailureThreshold(self):
+        r"""<p>Probe failure threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 3</p>
+        :rtype: int
+        """
+        return self._FailureThreshold
+
+    @FailureThreshold.setter
+    def FailureThreshold(self, FailureThreshold):
+        self._FailureThreshold = FailureThreshold
+
+
+    def _deserialize(self, params):
+        self._ProbeType = params.get("ProbeType")
+        if params.get("HTTPGet") is not None:
+            self._HTTPGet = InferenceProbeHTTPGetConfig()
+            self._HTTPGet._deserialize(params.get("HTTPGet"))
+        if params.get("TCPSocket") is not None:
+            self._TCPSocket = InferenceProbeTCPSocketConfig()
+            self._TCPSocket._deserialize(params.get("TCPSocket"))
+        if params.get("GRPC") is not None:
+            self._GRPC = InferenceProbeGRPCConfig()
+            self._GRPC._deserialize(params.get("GRPC"))
+        self._InitialDelaySeconds = params.get("InitialDelaySeconds")
+        self._PeriodSeconds = params.get("PeriodSeconds")
+        self._TimeoutSeconds = params.get("TimeoutSeconds")
+        self._SuccessThreshold = params.get("SuccessThreshold")
+        self._FailureThreshold = params.get("FailureThreshold")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InferenceProbeGRPCConfig(AbstractModel):
+    r"""Configuration of the gRPC check for the inference probe.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Port: <p>Probe port</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+        :type Port: int
+        :param _Service: <p>Probe service name.</p><p>Input limit: Up to 256 characters.</p><p>If not specified, the default behavior defined by gRPC is used.</p>
+        :type Service: str
+        """
+        self._Port = None
+        self._Service = None
+
+    @property
+    def Port(self):
+        r"""<p>Probe port</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+        :rtype: int
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def Service(self):
+        r"""<p>Probe service name.</p><p>Input limit: Up to 256 characters.</p><p>If not specified, the default behavior defined by gRPC is used.</p>
+        :rtype: str
+        """
+        return self._Service
+
+    @Service.setter
+    def Service(self, Service):
+        self._Service = Service
+
+
+    def _deserialize(self, params):
+        self._Port = params.get("Port")
+        self._Service = params.get("Service")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InferenceProbeHTTPGetConfig(AbstractModel):
+    r"""Configuration of the HTTP GET request for the inference probe.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Path: <p>HTTP probe path.</p><p>Format: must start with <code>/</code> and can contain up to 256 characters.</p><p>Default value: <code>/health</code></p>
+        :type Path: str
+        :param _Port: <p>HTTP probe port.</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+        :type Port: int
+        """
+        self._Path = None
+        self._Port = None
+
+    @property
+    def Path(self):
+        r"""<p>HTTP probe path.</p><p>Format: must start with <code>/</code> and can contain up to 256 characters.</p><p>Default value: <code>/health</code></p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Port(self):
+        r"""<p>HTTP probe port.</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+        :rtype: int
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+
+    def _deserialize(self, params):
+        self._Path = params.get("Path")
+        self._Port = params.get("Port")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InferenceProbeTCPSocketConfig(AbstractModel):
+    r"""Configuration of the TCP socket check for the inference probe.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Port: <p>TCP socket probe port.</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+        :type Port: int
+        """
+        self._Port = None
+
+    @property
+    def Port(self):
+        r"""<p>TCP socket probe port.</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+        :rtype: int
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+
+    def _deserialize(self, params):
+        self._Port = params.get("Port")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -44343,21 +44749,21 @@ class InferenceResourceConfig(AbstractModel):
 
 
 class InferenceResourceConfigForModify(AbstractModel):
-    r"""Parameter modification for inference service resource configuration.
+    r"""Modification parameters for the inference service resource configuration.
 
     """
 
     def __init__(self):
         r"""
-        :param _ScalingMode: <p>Scaling method. Valid values: <li>Auto: automatically adjust the number of instances based on request volume;</li><li>Manual: manually set a fixed number of instances.</li></p>
+        :param _ScalingMode: <p>Scaling method. Valid values: <li>Auto: Automatically adjusts the number of instances based on the request volume;</li><li>Manual: Manually sets a fixed number of instances.</li></p>
         :type ScalingMode: str
-        :param _AutoScalingConfig: <p>Automatic scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
+        :param _AutoScalingConfig: <p>Auto scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
         :type AutoScalingConfig: :class:`tencentcloud.teo.v20220901.models.InferenceAutoScalingConfig`
-        :param _ManualInstanceConfig: <p>Inference service manual setting instance configuration. Required when ScalingMode is Manual.</p>
+        :param _ManualInstanceConfig: <p>Manual instance configuration for the inference service. Required when ScalingMode is Manual.</p>
         :type ManualInstanceConfig: :class:`tencentcloud.teo.v20220901.models.InferenceManualInstanceConfig`
-        :param _Concurrency: <p>Concurrency of a single instance. Default value: 1.</p>
+        :param _Concurrency: <p>Number of concurrent requests per instance. Default value: 1.</p>
         :type Concurrency: int
-        :param _HardwareConfig: <p>Hardware resource configuration of the inference service.</p>
+        :param _HardwareConfig: <p>Hardware resource configuration for the inference service.</p>
         :type HardwareConfig: :class:`tencentcloud.teo.v20220901.models.InferenceHardwareConfigForModify`
         """
         self._ScalingMode = None
@@ -44368,7 +44774,7 @@ class InferenceResourceConfigForModify(AbstractModel):
 
     @property
     def ScalingMode(self):
-        r"""<p>Scaling method. Valid values: <li>Auto: automatically adjust the number of instances based on request volume;</li><li>Manual: manually set a fixed number of instances.</li></p>
+        r"""<p>Scaling method. Valid values: <li>Auto: Automatically adjusts the number of instances based on the request volume;</li><li>Manual: Manually sets a fixed number of instances.</li></p>
         :rtype: str
         """
         return self._ScalingMode
@@ -44379,7 +44785,7 @@ class InferenceResourceConfigForModify(AbstractModel):
 
     @property
     def AutoScalingConfig(self):
-        r"""<p>Automatic scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
+        r"""<p>Auto scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceAutoScalingConfig`
         """
         return self._AutoScalingConfig
@@ -44390,7 +44796,7 @@ class InferenceResourceConfigForModify(AbstractModel):
 
     @property
     def ManualInstanceConfig(self):
-        r"""<p>Inference service manual setting instance configuration. Required when ScalingMode is Manual.</p>
+        r"""<p>Manual instance configuration for the inference service. Required when ScalingMode is Manual.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceManualInstanceConfig`
         """
         return self._ManualInstanceConfig
@@ -44401,7 +44807,7 @@ class InferenceResourceConfigForModify(AbstractModel):
 
     @property
     def Concurrency(self):
-        r"""<p>Concurrency of a single instance. Default value: 1.</p>
+        r"""<p>Number of concurrent requests per instance. Default value: 1.</p>
         :rtype: int
         """
         return self._Concurrency
@@ -44412,7 +44818,7 @@ class InferenceResourceConfigForModify(AbstractModel):
 
     @property
     def HardwareConfig(self):
-        r"""<p>Hardware resource configuration of the inference service.</p>
+        r"""<p>Hardware resource configuration for the inference service.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceHardwareConfigForModify`
         """
         return self._HardwareConfig
@@ -44713,37 +45119,39 @@ class InferenceScheduledScalingPolicy(AbstractModel):
 
 
 class InferenceService(AbstractModel):
-    r"""Inference service information.
+    r"""Information about the inference service.
 
     """
 
     def __init__(self):
         r"""
-        :param _ServiceId: Inference service ID.
+        :param _ServiceId: <p>Inference service ID.</p>
         :type ServiceId: str
-        :param _Name: Name of the inference service.
+        :param _Name: <p>Inference service name.</p>
         :type Name: str
-        :param _Description: Description information.
+        :param _Description: <p>Description.</p>
         :type Description: str
-        :param _ListenPort: Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.
+        :param _ListenPort: <p>Model service listening port.</p><p>Value range: [1024, 9999]</p>
         :type ListenPort: int
-        :param _RequestPaths: Request path list for the inference service. Supports up to 20 paths.
+        :param _RequestPaths: <p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
         :type RequestPaths: list of str
-        :param _Containers: Container configuration of the inference service.
+        :param _Containers: <p>Container configuration of the inference service.</p>
         :type Containers: list of InferenceContainerConfig
-        :param _ResourceConfig: Resource configuration of the inference service.
+        :param _ResourceConfig: <p>Resource configuration of the inference service.</p>
         :type ResourceConfig: :class:`tencentcloud.teo.v20220901.models.InferenceResourceConfig`
-        :param _Status: Status of the inference service, including the following: <li>Deploying: deployment in progress;</li><li>Running: running;</li><li>Stopping: stopping;</li><li>Stopped: stopped;</li><li>Exception: exception;</li><li>Banned: banned.</li>
+        :param _AffinityConfig: <p>Affinity configuration of the inference service.</p>
+        :type AffinityConfig: :class:`tencentcloud.teo.v20220901.models.InferenceAffinityConfig`
+        :param _Status: <p>Inference service status, including the following: <li>Deploying: Deploying;</li><li>Running: Running;</li><li>Stopping: Stopping;</li><li>Stopped: Stopped;</li><li>Exception: Exception;</li><li>Banned: Banned.</li></p>
         :type Status: str
-        :param _ScalingStatus: Scaling status. Valid values: <li>Normal: running steadily with no scaling operation in progress;</li><li>ScalingOut: scaling out;</li><li>ScalingIn: scaling in.</li>
+        :param _ScalingStatus: <p>Scaling status. Valid values: <li>Normal: Running stably, with no ongoing scaling operations;</li><li>ScalingOut: Scaling out;</li><li>ScalingIn: Scaling in.</li></p>
         :type ScalingStatus: str
-        :param _CurrentInstanceCount: Number of currently running instances.
+        :param _CurrentInstanceCount: <p>Number of currently running instances.</p>
         :type CurrentInstanceCount: int
-        :param _InferenceURL: Inference access address. You can access the underlying model for reasoning via links.
+        :param _InferenceURL: <p>Inference access address. You can access the underlying model for inference through this link.</p>
         :type InferenceURL: str
-        :param _CreateTime: Creation time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _CreateTime: <p>Creation time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
         :type CreateTime: str
-        :param _UpdateTime: Last modification time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _UpdateTime: <p>Last modified time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
         :type UpdateTime: str
         """
         self._ServiceId = None
@@ -44753,6 +45161,7 @@ class InferenceService(AbstractModel):
         self._RequestPaths = None
         self._Containers = None
         self._ResourceConfig = None
+        self._AffinityConfig = None
         self._Status = None
         self._ScalingStatus = None
         self._CurrentInstanceCount = None
@@ -44762,7 +45171,7 @@ class InferenceService(AbstractModel):
 
     @property
     def ServiceId(self):
-        r"""Inference service ID.
+        r"""<p>Inference service ID.</p>
         :rtype: str
         """
         return self._ServiceId
@@ -44773,7 +45182,7 @@ class InferenceService(AbstractModel):
 
     @property
     def Name(self):
-        r"""Name of the inference service.
+        r"""<p>Inference service name.</p>
         :rtype: str
         """
         return self._Name
@@ -44784,7 +45193,7 @@ class InferenceService(AbstractModel):
 
     @property
     def Description(self):
-        r"""Description information.
+        r"""<p>Description.</p>
         :rtype: str
         """
         return self._Description
@@ -44795,7 +45204,7 @@ class InferenceService(AbstractModel):
 
     @property
     def ListenPort(self):
-        r"""Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.
+        r"""<p>Model service listening port.</p><p>Value range: [1024, 9999]</p>
         :rtype: int
         """
         return self._ListenPort
@@ -44806,7 +45215,7 @@ class InferenceService(AbstractModel):
 
     @property
     def RequestPaths(self):
-        r"""Request path list for the inference service. Supports up to 20 paths.
+        r"""<p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
         :rtype: list of str
         """
         return self._RequestPaths
@@ -44817,7 +45226,7 @@ class InferenceService(AbstractModel):
 
     @property
     def Containers(self):
-        r"""Container configuration of the inference service.
+        r"""<p>Container configuration of the inference service.</p>
         :rtype: list of InferenceContainerConfig
         """
         return self._Containers
@@ -44828,7 +45237,7 @@ class InferenceService(AbstractModel):
 
     @property
     def ResourceConfig(self):
-        r"""Resource configuration of the inference service.
+        r"""<p>Resource configuration of the inference service.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceResourceConfig`
         """
         return self._ResourceConfig
@@ -44838,8 +45247,19 @@ class InferenceService(AbstractModel):
         self._ResourceConfig = ResourceConfig
 
     @property
+    def AffinityConfig(self):
+        r"""<p>Affinity configuration of the inference service.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceAffinityConfig`
+        """
+        return self._AffinityConfig
+
+    @AffinityConfig.setter
+    def AffinityConfig(self, AffinityConfig):
+        self._AffinityConfig = AffinityConfig
+
+    @property
     def Status(self):
-        r"""Status of the inference service, including the following: <li>Deploying: deployment in progress;</li><li>Running: running;</li><li>Stopping: stopping;</li><li>Stopped: stopped;</li><li>Exception: exception;</li><li>Banned: banned.</li>
+        r"""<p>Inference service status, including the following: <li>Deploying: Deploying;</li><li>Running: Running;</li><li>Stopping: Stopping;</li><li>Stopped: Stopped;</li><li>Exception: Exception;</li><li>Banned: Banned.</li></p>
         :rtype: str
         """
         return self._Status
@@ -44850,7 +45270,7 @@ class InferenceService(AbstractModel):
 
     @property
     def ScalingStatus(self):
-        r"""Scaling status. Valid values: <li>Normal: running steadily with no scaling operation in progress;</li><li>ScalingOut: scaling out;</li><li>ScalingIn: scaling in.</li>
+        r"""<p>Scaling status. Valid values: <li>Normal: Running stably, with no ongoing scaling operations;</li><li>ScalingOut: Scaling out;</li><li>ScalingIn: Scaling in.</li></p>
         :rtype: str
         """
         return self._ScalingStatus
@@ -44861,7 +45281,7 @@ class InferenceService(AbstractModel):
 
     @property
     def CurrentInstanceCount(self):
-        r"""Number of currently running instances.
+        r"""<p>Number of currently running instances.</p>
         :rtype: int
         """
         return self._CurrentInstanceCount
@@ -44872,7 +45292,7 @@ class InferenceService(AbstractModel):
 
     @property
     def InferenceURL(self):
-        r"""Inference access address. You can access the underlying model for reasoning via links.
+        r"""<p>Inference access address. You can access the underlying model for inference through this link.</p>
         :rtype: str
         """
         return self._InferenceURL
@@ -44883,7 +45303,7 @@ class InferenceService(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""Creation time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""<p>Creation time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
         :rtype: str
         """
         return self._CreateTime
@@ -44894,7 +45314,7 @@ class InferenceService(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""Last modification time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""<p>Last modified time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -44919,6 +45339,9 @@ class InferenceService(AbstractModel):
         if params.get("ResourceConfig") is not None:
             self._ResourceConfig = InferenceResourceConfig()
             self._ResourceConfig._deserialize(params.get("ResourceConfig"))
+        if params.get("AffinityConfig") is not None:
+            self._AffinityConfig = InferenceAffinityConfig()
+            self._AffinityConfig._deserialize(params.get("AffinityConfig"))
         self._Status = params.get("Status")
         self._ScalingStatus = params.get("ScalingStatus")
         self._CurrentInstanceCount = params.get("CurrentInstanceCount")
@@ -51416,21 +51839,21 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Zone ID.</p>
+        :param _ZoneId: <p>Site ID.</p>
         :type ZoneId: str
         :param _ServiceId: <p>Inference service ID.</p>
         :type ServiceId: str
-        :param _ListenPort: <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+        :param _ListenPort: <p>Port on which the model service listens.</p><p>Value range: [1024, 9999]</p>
         :type ListenPort: int
-        :param _RequestPaths: <p>Request path list for the inference service. Supports up to 20 paths.</p>
+        :param _RequestPaths: <p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
         :type RequestPaths: list of str
-        :param _Containers: <p>Container configuration for the inference service. Currently only support setting 1 container.</p>
+        :param _Containers: <p>Container configuration for the inference service. Currently, only one container can be configured.</p>
         :type Containers: list of InferenceContainerConfigForModify
-        :param _ResourceConfig: <p>Resource configuration of the inference service.</p>
+        :param _ResourceConfig: <p>Resource configuration for the inference service.</p>
         :type ResourceConfig: :class:`tencentcloud.teo.v20220901.models.InferenceResourceConfigForModify`
-        :param _AffinityConfig: <p>Inference service affinity configuration</p>
+        :param _AffinityConfig: <p>Affinity configuration for the inference service</p>
         :type AffinityConfig: :class:`tencentcloud.teo.v20220901.models.InferenceAffinityConfig`
-        :param _Description: <p>Description. Length limit: no more than 60 characters.</p>
+        :param _Description: <p>Description. The maximum length is 60 characters.</p>
         :type Description: str
         """
         self._ZoneId = None
@@ -51444,7 +51867,7 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Zone ID.</p>
+        r"""<p>Site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -51466,7 +51889,7 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     @property
     def ListenPort(self):
-        r"""<p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+        r"""<p>Port on which the model service listens.</p><p>Value range: [1024, 9999]</p>
         :rtype: int
         """
         return self._ListenPort
@@ -51477,7 +51900,7 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     @property
     def RequestPaths(self):
-        r"""<p>Request path list for the inference service. Supports up to 20 paths.</p>
+        r"""<p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
         :rtype: list of str
         """
         return self._RequestPaths
@@ -51488,7 +51911,7 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     @property
     def Containers(self):
-        r"""<p>Container configuration for the inference service. Currently only support setting 1 container.</p>
+        r"""<p>Container configuration for the inference service. Currently, only one container can be configured.</p>
         :rtype: list of InferenceContainerConfigForModify
         """
         return self._Containers
@@ -51499,7 +51922,7 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     @property
     def ResourceConfig(self):
-        r"""<p>Resource configuration of the inference service.</p>
+        r"""<p>Resource configuration for the inference service.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceResourceConfigForModify`
         """
         return self._ResourceConfig
@@ -51510,7 +51933,7 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     @property
     def AffinityConfig(self):
-        r"""<p>Inference service affinity configuration</p>
+        r"""<p>Affinity configuration for the inference service</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.InferenceAffinityConfig`
         """
         return self._AffinityConfig
@@ -51521,7 +51944,7 @@ class ModifyInferenceServiceRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""<p>Description. Length limit: no more than 60 characters.</p>
+        r"""<p>Description. The maximum length is 60 characters.</p>
         :rtype: str
         """
         return self._Description
@@ -69442,6 +69865,87 @@ class TopEntryValue(AbstractModel):
         
 
 
+class URLNormalizationParameters(AbstractModel):
+    r"""URL normalization configuration parameters.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Switch: <p>Indicates whether to enable URL normalization.</p><p>Valid values:</p><ul><li>on: Enables URL normalization.</li><li>off: Disables URL normalization.</li></ul><p>After it is enabled, client requests are normalized according to RFC-3986 when they arrive at the edge node. The rule engine, cache purge and prefetch, and security protection are all based on the normalized URL. It takes effect for both client access and origin-pull requests. Token authentication calculation still uses the URL before normalization. When the value of Switch is on, you need to set the URL normalization behavior (whether to enable converting backslashes to forward slashes ConvertBackslashesToForwardSlashes, whether to enable merging consecutive forward slashes CollapseConsecutiveSlashes, and whether to enable percent-encoding request parameters PercentEncodeRequestParams).</p>
+        :type Switch: str
+        :param _ConvertBackslashesToForwardSlashes: <p>Indicates whether to convert backslashes to forward slashes.</p><p>Valid values:</p><ul><li>on: Converts backslashes to forward slashes.</li><li>off: Does not convert backslashes to forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable converting backslashes to forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+        :type ConvertBackslashesToForwardSlashes: str
+        :param _CollapseConsecutiveSlashes: <p>Indicates whether to merge consecutive forward slashes.</p><p>Valid values:</p><ul><li>on: Merges consecutive forward slashes.</li><li>off: Does not merge consecutive forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable merging consecutive forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+        :type CollapseConsecutiveSlashes: str
+        :param _PercentEncodeRequestParams: <p>Indicates whether to enable percent-encoding for request parameters.</p><p>Valid values:</p><ul><li>on: Enables percent-encoding for request parameters.</li><li>off: Does not enable percent-encoding for request parameters.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable percent-encoding for request parameters, you need to enable URL normalization, that is, set Switch to on.</p>
+        :type PercentEncodeRequestParams: str
+        """
+        self._Switch = None
+        self._ConvertBackslashesToForwardSlashes = None
+        self._CollapseConsecutiveSlashes = None
+        self._PercentEncodeRequestParams = None
+
+    @property
+    def Switch(self):
+        r"""<p>Indicates whether to enable URL normalization.</p><p>Valid values:</p><ul><li>on: Enables URL normalization.</li><li>off: Disables URL normalization.</li></ul><p>After it is enabled, client requests are normalized according to RFC-3986 when they arrive at the edge node. The rule engine, cache purge and prefetch, and security protection are all based on the normalized URL. It takes effect for both client access and origin-pull requests. Token authentication calculation still uses the URL before normalization. When the value of Switch is on, you need to set the URL normalization behavior (whether to enable converting backslashes to forward slashes ConvertBackslashesToForwardSlashes, whether to enable merging consecutive forward slashes CollapseConsecutiveSlashes, and whether to enable percent-encoding request parameters PercentEncodeRequestParams).</p>
+        :rtype: str
+        """
+        return self._Switch
+
+    @Switch.setter
+    def Switch(self, Switch):
+        self._Switch = Switch
+
+    @property
+    def ConvertBackslashesToForwardSlashes(self):
+        r"""<p>Indicates whether to convert backslashes to forward slashes.</p><p>Valid values:</p><ul><li>on: Converts backslashes to forward slashes.</li><li>off: Does not convert backslashes to forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable converting backslashes to forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+        :rtype: str
+        """
+        return self._ConvertBackslashesToForwardSlashes
+
+    @ConvertBackslashesToForwardSlashes.setter
+    def ConvertBackslashesToForwardSlashes(self, ConvertBackslashesToForwardSlashes):
+        self._ConvertBackslashesToForwardSlashes = ConvertBackslashesToForwardSlashes
+
+    @property
+    def CollapseConsecutiveSlashes(self):
+        r"""<p>Indicates whether to merge consecutive forward slashes.</p><p>Valid values:</p><ul><li>on: Merges consecutive forward slashes.</li><li>off: Does not merge consecutive forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable merging consecutive forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+        :rtype: str
+        """
+        return self._CollapseConsecutiveSlashes
+
+    @CollapseConsecutiveSlashes.setter
+    def CollapseConsecutiveSlashes(self, CollapseConsecutiveSlashes):
+        self._CollapseConsecutiveSlashes = CollapseConsecutiveSlashes
+
+    @property
+    def PercentEncodeRequestParams(self):
+        r"""<p>Indicates whether to enable percent-encoding for request parameters.</p><p>Valid values:</p><ul><li>on: Enables percent-encoding for request parameters.</li><li>off: Does not enable percent-encoding for request parameters.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable percent-encoding for request parameters, you need to enable URL normalization, that is, set Switch to on.</p>
+        :rtype: str
+        """
+        return self._PercentEncodeRequestParams
+
+    @PercentEncodeRequestParams.setter
+    def PercentEncodeRequestParams(self, PercentEncodeRequestParams):
+        self._PercentEncodeRequestParams = PercentEncodeRequestParams
+
+
+    def _deserialize(self, params):
+        self._Switch = params.get("Switch")
+        self._ConvertBackslashesToForwardSlashes = params.get("ConvertBackslashesToForwardSlashes")
+        self._CollapseConsecutiveSlashes = params.get("CollapseConsecutiveSlashes")
+        self._PercentEncodeRequestParams = params.get("PercentEncodeRequestParams")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class URLPath(AbstractModel):
     r"""Path configuration parameter for access URL redirection.
 
@@ -71566,52 +72070,54 @@ class ZoneConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SmartRouting: Intelligent acceleration configuration.
+        :param _SmartRouting: <p>Intelligent acceleration configuration.</p>
         :type SmartRouting: :class:`tencentcloud.teo.v20220901.models.SmartRoutingParameters`
-        :param _Cache: Cache expiration time configuration.
+        :param _Cache: <p>Cache expiration time configuration.</p>
         :type Cache: :class:`tencentcloud.teo.v20220901.models.CacheConfigParameters`
-        :param _MaxAge: Browser cache configuration.
+        :param _MaxAge: <p>Browser cache configuration.</p>
         :type MaxAge: :class:`tencentcloud.teo.v20220901.models.MaxAgeParameters`
-        :param _CacheKey: Node cache key configuration.
+        :param _CacheKey: <p>Node cache key configuration.</p>
         :type CacheKey: :class:`tencentcloud.teo.v20220901.models.CacheKeyConfigParameters`
-        :param _CachePrefresh: Cache pre-refresh configuration.
+        :param _CachePrefresh: <p>Cache prefresh configuration.</p>
         :type CachePrefresh: :class:`tencentcloud.teo.v20220901.models.CachePrefreshParameters`
-        :param _OfflineCache: Offline cache configuration.
+        :param _OfflineCache: <p>Offline cache configuration.</p>
         :type OfflineCache: :class:`tencentcloud.teo.v20220901.models.OfflineCacheParameters`
-        :param _Compression: Intelligent compression configuration.
+        :param _Compression: <p>Intelligent compression configuration.</p>
         :type Compression: :class:`tencentcloud.teo.v20220901.models.CompressionParameters`
-        :param _ForceRedirectHTTPS: Forced HTTPS redirect configuration for access protocols.
+        :param _ForceRedirectHTTPS: <p>Forced HTTPS redirect configuration for access protocols.</p>
         :type ForceRedirectHTTPS: :class:`tencentcloud.teo.v20220901.models.ForceRedirectHTTPSParameters`
-        :param _HSTS: HSTS configuration.
+        :param _HSTS: <p>HSTS-related configuration.</p>
         :type HSTS: :class:`tencentcloud.teo.v20220901.models.HSTSParameters`
-        :param _TLSConfig: TLS configuration.
+        :param _TLSConfig: <p>TLS-related configuration.</p>
         :type TLSConfig: :class:`tencentcloud.teo.v20220901.models.TLSConfigParameters`
-        :param _OCSPStapling: OCSP stapling configuration.
+        :param _OCSPStapling: <p>OCSP stapling configuration.</p>
         :type OCSPStapling: :class:`tencentcloud.teo.v20220901.models.OCSPStaplingParameters`
-        :param _HTTP2: HTTP/2 configuration.
+        :param _HTTP2: <p>HTTP/2-related configuration.</p>
         :type HTTP2: :class:`tencentcloud.teo.v20220901.models.HTTP2Parameters`
-        :param _QUIC: QUIC access configuration.
+        :param _QUIC: <p>QUIC access configuration.</p>
         :type QUIC: :class:`tencentcloud.teo.v20220901.models.QUICParameters`
-        :param _UpstreamHTTP2: HTTP/2 origin-pull configuration.
+        :param _UpstreamHTTP2: <p>HTTP/2 origin-pull configuration.</p>
         :type UpstreamHTTP2: :class:`tencentcloud.teo.v20220901.models.UpstreamHTTP2Parameters`
-        :param _IPv6: IPv6 access configuration.
+        :param _IPv6: <p>IPv6 access configuration.</p>
         :type IPv6: :class:`tencentcloud.teo.v20220901.models.IPv6Parameters`
-        :param _WebSocket: WebSocket configuration.
+        :param _WebSocket: <p>WebSocket configuration.</p>
         :type WebSocket: :class:`tencentcloud.teo.v20220901.models.WebSocketParameters`
-        :param _PostMaxSize: Configuration for POST request transmission.
+        :param _PostMaxSize: <p>POST request transmission configuration.</p>
         :type PostMaxSize: :class:`tencentcloud.teo.v20220901.models.PostMaxSizeParameters`
-        :param _ClientIPHeader: Client IP origin-pull request header configuration.
+        :param _ClientIPHeader: <p>Client IP origin-pull request header configuration.</p>
         :type ClientIPHeader: :class:`tencentcloud.teo.v20220901.models.ClientIPHeaderParameters`
-        :param _ClientIPCountry: Configuration of whether to carry the regional information of the client IP during origin-pull.
+        :param _ClientIPCountry: <p>Configuration of whether to include the region information of the client IP during origin-pull.</p>
         :type ClientIPCountry: :class:`tencentcloud.teo.v20220901.models.ClientIPCountryParameters`
-        :param _Grpc: The gRPC protocol supports configuration.
+        :param _Grpc: <p>gRPC protocol support configuration.</p>
         :type Grpc: :class:`tencentcloud.teo.v20220901.models.GrpcParameters`
-        :param _NetworkErrorLogging: Network error log configuration.
+        :param _NetworkErrorLogging: <p>Network error logging configuration.</p>
         :type NetworkErrorLogging: :class:`tencentcloud.teo.v20220901.models.NetworkErrorLoggingParameters`
-        :param _AccelerateMainland: Acceleration optimization configuration in the Chinese mainland.
+        :param _AccelerateMainland: <p>Acceleration optimization configuration for the Chinese mainland.</p>
         :type AccelerateMainland: :class:`tencentcloud.teo.v20220901.models.AccelerateMainlandParameters`
-        :param _StandardDebug: Standard Debug configuration.
+        :param _StandardDebug: <p>Standard Debug configuration.</p>
         :type StandardDebug: :class:`tencentcloud.teo.v20220901.models.StandardDebugParameters`
+        :param _URLNormalization: <p>URL normalization configuration.</p>
+        :type URLNormalization: :class:`tencentcloud.teo.v20220901.models.URLNormalizationParameters`
         """
         self._SmartRouting = None
         self._Cache = None
@@ -71636,10 +72142,11 @@ class ZoneConfig(AbstractModel):
         self._NetworkErrorLogging = None
         self._AccelerateMainland = None
         self._StandardDebug = None
+        self._URLNormalization = None
 
     @property
     def SmartRouting(self):
-        r"""Intelligent acceleration configuration.
+        r"""<p>Intelligent acceleration configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.SmartRoutingParameters`
         """
         return self._SmartRouting
@@ -71650,7 +72157,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def Cache(self):
-        r"""Cache expiration time configuration.
+        r"""<p>Cache expiration time configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CacheConfigParameters`
         """
         return self._Cache
@@ -71661,7 +72168,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def MaxAge(self):
-        r"""Browser cache configuration.
+        r"""<p>Browser cache configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.MaxAgeParameters`
         """
         return self._MaxAge
@@ -71672,7 +72179,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def CacheKey(self):
-        r"""Node cache key configuration.
+        r"""<p>Node cache key configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CacheKeyConfigParameters`
         """
         return self._CacheKey
@@ -71683,7 +72190,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def CachePrefresh(self):
-        r"""Cache pre-refresh configuration.
+        r"""<p>Cache prefresh configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CachePrefreshParameters`
         """
         return self._CachePrefresh
@@ -71694,7 +72201,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def OfflineCache(self):
-        r"""Offline cache configuration.
+        r"""<p>Offline cache configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.OfflineCacheParameters`
         """
         return self._OfflineCache
@@ -71705,7 +72212,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def Compression(self):
-        r"""Intelligent compression configuration.
+        r"""<p>Intelligent compression configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CompressionParameters`
         """
         return self._Compression
@@ -71716,7 +72223,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def ForceRedirectHTTPS(self):
-        r"""Forced HTTPS redirect configuration for access protocols.
+        r"""<p>Forced HTTPS redirect configuration for access protocols.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.ForceRedirectHTTPSParameters`
         """
         return self._ForceRedirectHTTPS
@@ -71727,7 +72234,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def HSTS(self):
-        r"""HSTS configuration.
+        r"""<p>HSTS-related configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.HSTSParameters`
         """
         return self._HSTS
@@ -71738,7 +72245,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def TLSConfig(self):
-        r"""TLS configuration.
+        r"""<p>TLS-related configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.TLSConfigParameters`
         """
         return self._TLSConfig
@@ -71749,7 +72256,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def OCSPStapling(self):
-        r"""OCSP stapling configuration.
+        r"""<p>OCSP stapling configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.OCSPStaplingParameters`
         """
         return self._OCSPStapling
@@ -71760,7 +72267,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def HTTP2(self):
-        r"""HTTP/2 configuration.
+        r"""<p>HTTP/2-related configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.HTTP2Parameters`
         """
         return self._HTTP2
@@ -71771,7 +72278,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def QUIC(self):
-        r"""QUIC access configuration.
+        r"""<p>QUIC access configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.QUICParameters`
         """
         return self._QUIC
@@ -71782,7 +72289,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def UpstreamHTTP2(self):
-        r"""HTTP/2 origin-pull configuration.
+        r"""<p>HTTP/2 origin-pull configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.UpstreamHTTP2Parameters`
         """
         return self._UpstreamHTTP2
@@ -71793,7 +72300,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def IPv6(self):
-        r"""IPv6 access configuration.
+        r"""<p>IPv6 access configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.IPv6Parameters`
         """
         return self._IPv6
@@ -71804,7 +72311,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def WebSocket(self):
-        r"""WebSocket configuration.
+        r"""<p>WebSocket configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.WebSocketParameters`
         """
         return self._WebSocket
@@ -71815,7 +72322,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def PostMaxSize(self):
-        r"""Configuration for POST request transmission.
+        r"""<p>POST request transmission configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.PostMaxSizeParameters`
         """
         return self._PostMaxSize
@@ -71826,7 +72333,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def ClientIPHeader(self):
-        r"""Client IP origin-pull request header configuration.
+        r"""<p>Client IP origin-pull request header configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.ClientIPHeaderParameters`
         """
         return self._ClientIPHeader
@@ -71837,7 +72344,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def ClientIPCountry(self):
-        r"""Configuration of whether to carry the regional information of the client IP during origin-pull.
+        r"""<p>Configuration of whether to include the region information of the client IP during origin-pull.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.ClientIPCountryParameters`
         """
         return self._ClientIPCountry
@@ -71848,7 +72355,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def Grpc(self):
-        r"""The gRPC protocol supports configuration.
+        r"""<p>gRPC protocol support configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.GrpcParameters`
         """
         return self._Grpc
@@ -71859,7 +72366,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def NetworkErrorLogging(self):
-        r"""Network error log configuration.
+        r"""<p>Network error logging configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.NetworkErrorLoggingParameters`
         """
         return self._NetworkErrorLogging
@@ -71870,7 +72377,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def AccelerateMainland(self):
-        r"""Acceleration optimization configuration in the Chinese mainland.
+        r"""<p>Acceleration optimization configuration for the Chinese mainland.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.AccelerateMainlandParameters`
         """
         return self._AccelerateMainland
@@ -71881,7 +72388,7 @@ class ZoneConfig(AbstractModel):
 
     @property
     def StandardDebug(self):
-        r"""Standard Debug configuration.
+        r"""<p>Standard Debug configuration.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.StandardDebugParameters`
         """
         return self._StandardDebug
@@ -71889,6 +72396,17 @@ class ZoneConfig(AbstractModel):
     @StandardDebug.setter
     def StandardDebug(self, StandardDebug):
         self._StandardDebug = StandardDebug
+
+    @property
+    def URLNormalization(self):
+        r"""<p>URL normalization configuration.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.URLNormalizationParameters`
+        """
+        return self._URLNormalization
+
+    @URLNormalization.setter
+    def URLNormalization(self, URLNormalization):
+        self._URLNormalization = URLNormalization
 
 
     def _deserialize(self, params):
@@ -71961,6 +72479,9 @@ class ZoneConfig(AbstractModel):
         if params.get("StandardDebug") is not None:
             self._StandardDebug = StandardDebugParameters()
             self._StandardDebug._deserialize(params.get("StandardDebug"))
+        if params.get("URLNormalization") is not None:
+            self._URLNormalization = URLNormalizationParameters()
+            self._URLNormalization._deserialize(params.get("URLNormalization"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

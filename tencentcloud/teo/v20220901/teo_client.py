@@ -4924,7 +4924,7 @@ class TeoClient(AbstractClient):
 
 
     def ModifyInferenceService(self, request):
-        r"""Modify an inference service to support updates to the listening port, request path, container image, resource configuration, and description. Only passed parameters will be modified, while unpassed parameters remain unchanged.
+        r"""This API is used to modify an inference service, including the listening port, request path, container image, resource configuration, and description. Only the parameters passed in are modified, and the parameters not passed in remain unchanged.
 
         :param request: Request instance for ModifyInferenceService.
         :type request: :class:`tencentcloud.teo.v20220901.models.ModifyInferenceServiceRequest`

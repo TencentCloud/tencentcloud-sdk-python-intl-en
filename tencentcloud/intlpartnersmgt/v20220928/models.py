@@ -2912,6 +2912,407 @@ Original cost = component list price * component usage * usage duration.
         
 
 
+class CustomerOrderData(AbstractModel):
+    r"""Data returned by querying the order list of sub-customers
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BigDealId: <p>Large order number.</p>
+        :type BigDealId: str
+        :param _OrderId: <p>Sub-order number.</p>
+        :type OrderId: str
+        :param _CreateTime: <p>Creation time.</p>
+        :type CreateTime: str
+        :param _PayTime: <p>Payment time.</p>
+        :type PayTime: str
+        :param _Status: <p>Order status.</p><p>Valid values:</p><ul><li>1: Unpaid</li><li>2: Processing</li><li>5: Completed</li><li>7: Canceled</li><li>8: Expired</li></ul>
+        :type Status: int
+        :param _Action: <p>Transaction type.</p><p>Valid values:</p><ul><li>prePurchase: Prepaid new purchase</li><li>preUpgrade: Prepaid upgrade</li><li>preDowngrade: Prepaid downgrade</li><li>preRenew: Prepaid renewal</li><li>preRefund: Prepaid refund</li><li>preModifyBand: Prepaid bandwidth adjustment</li><li>postPurchase: Postpaid new purchase</li><li>postModify: Postpaid configuration change</li></ul>
+        :type Action: str
+        :param _PayMode: <p>Billing mode.</p><p>Valid values:</p><ul><li>0: Postpaid</li><li>1: Prepaid</li><li>2: Reserved instance</li><li>5: Spot instance</li></ul>
+        :type PayMode: int
+        :param _PayerUin: <p>Payer uin.</p>
+        :type PayerUin: int
+        :param _OwnerUin: <p>Order owner uin.</p>
+        :type OwnerUin: int
+        :param _AdminUin: <p>Group management uin.</p>
+        :type AdminUin: int
+        :param _OperatorUin: <p>Operator.</p>
+        :type OperatorUin: int
+        :param _ProductCode: <p>Product code.</p>
+        :type ProductCode: str
+        :param _ProductName: <p>Product code name.</p>
+        :type ProductName: str
+        :param _SubProductCode: <p>Subproduct code.</p>
+        :type SubProductCode: str
+        :param _SubProductName: <p>Subproduct code name.</p>
+        :type SubProductName: str
+        :param _ResourceId: <p>Resource id.</p>
+        :type ResourceId: str
+        :param _ProductInfo: <p>Product details.</p>
+        :type ProductInfo: list of ProductInfo
+        :param _TimeSpan: <p>Duration.</p>
+        :type TimeSpan: str
+        :param _TimeUnit: <p>Time unit.</p>
+        :type TimeUnit: str
+        :param _Currency: <p>Currency.</p>
+        :type Currency: str
+        :param _OriginalCost: <p>Original price.</p>
+        :type OriginalCost: str
+        :param _DiscountCost: <p>Discounted price.</p>
+        :type DiscountCost: str
+        :param _VoucherDecline: <p>Voucher expense.</p>
+        :type VoucherDecline: str
+        :param _Tax: <p>Tax.</p>
+        :type Tax: str
+        :param _TotalCost: <p>Total amount.</p>
+        :type TotalCost: str
+        """
+        self._BigDealId = None
+        self._OrderId = None
+        self._CreateTime = None
+        self._PayTime = None
+        self._Status = None
+        self._Action = None
+        self._PayMode = None
+        self._PayerUin = None
+        self._OwnerUin = None
+        self._AdminUin = None
+        self._OperatorUin = None
+        self._ProductCode = None
+        self._ProductName = None
+        self._SubProductCode = None
+        self._SubProductName = None
+        self._ResourceId = None
+        self._ProductInfo = None
+        self._TimeSpan = None
+        self._TimeUnit = None
+        self._Currency = None
+        self._OriginalCost = None
+        self._DiscountCost = None
+        self._VoucherDecline = None
+        self._Tax = None
+        self._TotalCost = None
+
+    @property
+    def BigDealId(self):
+        r"""<p>Large order number.</p>
+        :rtype: str
+        """
+        return self._BigDealId
+
+    @BigDealId.setter
+    def BigDealId(self, BigDealId):
+        self._BigDealId = BigDealId
+
+    @property
+    def OrderId(self):
+        r"""<p>Sub-order number.</p>
+        :rtype: str
+        """
+        return self._OrderId
+
+    @OrderId.setter
+    def OrderId(self, OrderId):
+        self._OrderId = OrderId
+
+    @property
+    def CreateTime(self):
+        r"""<p>Creation time.</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def PayTime(self):
+        r"""<p>Payment time.</p>
+        :rtype: str
+        """
+        return self._PayTime
+
+    @PayTime.setter
+    def PayTime(self, PayTime):
+        self._PayTime = PayTime
+
+    @property
+    def Status(self):
+        r"""<p>Order status.</p><p>Valid values:</p><ul><li>1: Unpaid</li><li>2: Processing</li><li>5: Completed</li><li>7: Canceled</li><li>8: Expired</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Action(self):
+        r"""<p>Transaction type.</p><p>Valid values:</p><ul><li>prePurchase: Prepaid new purchase</li><li>preUpgrade: Prepaid upgrade</li><li>preDowngrade: Prepaid downgrade</li><li>preRenew: Prepaid renewal</li><li>preRefund: Prepaid refund</li><li>preModifyBand: Prepaid bandwidth adjustment</li><li>postPurchase: Postpaid new purchase</li><li>postModify: Postpaid configuration change</li></ul>
+        :rtype: str
+        """
+        return self._Action
+
+    @Action.setter
+    def Action(self, Action):
+        self._Action = Action
+
+    @property
+    def PayMode(self):
+        r"""<p>Billing mode.</p><p>Valid values:</p><ul><li>0: Postpaid</li><li>1: Prepaid</li><li>2: Reserved instance</li><li>5: Spot instance</li></ul>
+        :rtype: int
+        """
+        return self._PayMode
+
+    @PayMode.setter
+    def PayMode(self, PayMode):
+        self._PayMode = PayMode
+
+    @property
+    def PayerUin(self):
+        r"""<p>Payer uin.</p>
+        :rtype: int
+        """
+        return self._PayerUin
+
+    @PayerUin.setter
+    def PayerUin(self, PayerUin):
+        self._PayerUin = PayerUin
+
+    @property
+    def OwnerUin(self):
+        r"""<p>Order owner uin.</p>
+        :rtype: int
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def AdminUin(self):
+        r"""<p>Group management uin.</p>
+        :rtype: int
+        """
+        return self._AdminUin
+
+    @AdminUin.setter
+    def AdminUin(self, AdminUin):
+        self._AdminUin = AdminUin
+
+    @property
+    def OperatorUin(self):
+        r"""<p>Operator.</p>
+        :rtype: int
+        """
+        return self._OperatorUin
+
+    @OperatorUin.setter
+    def OperatorUin(self, OperatorUin):
+        self._OperatorUin = OperatorUin
+
+    @property
+    def ProductCode(self):
+        r"""<p>Product code.</p>
+        :rtype: str
+        """
+        return self._ProductCode
+
+    @ProductCode.setter
+    def ProductCode(self, ProductCode):
+        self._ProductCode = ProductCode
+
+    @property
+    def ProductName(self):
+        r"""<p>Product code name.</p>
+        :rtype: str
+        """
+        return self._ProductName
+
+    @ProductName.setter
+    def ProductName(self, ProductName):
+        self._ProductName = ProductName
+
+    @property
+    def SubProductCode(self):
+        r"""<p>Subproduct code.</p>
+        :rtype: str
+        """
+        return self._SubProductCode
+
+    @SubProductCode.setter
+    def SubProductCode(self, SubProductCode):
+        self._SubProductCode = SubProductCode
+
+    @property
+    def SubProductName(self):
+        r"""<p>Subproduct code name.</p>
+        :rtype: str
+        """
+        return self._SubProductName
+
+    @SubProductName.setter
+    def SubProductName(self, SubProductName):
+        self._SubProductName = SubProductName
+
+    @property
+    def ResourceId(self):
+        r"""<p>Resource id.</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ProductInfo(self):
+        r"""<p>Product details.</p>
+        :rtype: list of ProductInfo
+        """
+        return self._ProductInfo
+
+    @ProductInfo.setter
+    def ProductInfo(self, ProductInfo):
+        self._ProductInfo = ProductInfo
+
+    @property
+    def TimeSpan(self):
+        r"""<p>Duration.</p>
+        :rtype: str
+        """
+        return self._TimeSpan
+
+    @TimeSpan.setter
+    def TimeSpan(self, TimeSpan):
+        self._TimeSpan = TimeSpan
+
+    @property
+    def TimeUnit(self):
+        r"""<p>Time unit.</p>
+        :rtype: str
+        """
+        return self._TimeUnit
+
+    @TimeUnit.setter
+    def TimeUnit(self, TimeUnit):
+        self._TimeUnit = TimeUnit
+
+    @property
+    def Currency(self):
+        r"""<p>Currency.</p>
+        :rtype: str
+        """
+        return self._Currency
+
+    @Currency.setter
+    def Currency(self, Currency):
+        self._Currency = Currency
+
+    @property
+    def OriginalCost(self):
+        r"""<p>Original price.</p>
+        :rtype: str
+        """
+        return self._OriginalCost
+
+    @OriginalCost.setter
+    def OriginalCost(self, OriginalCost):
+        self._OriginalCost = OriginalCost
+
+    @property
+    def DiscountCost(self):
+        r"""<p>Discounted price.</p>
+        :rtype: str
+        """
+        return self._DiscountCost
+
+    @DiscountCost.setter
+    def DiscountCost(self, DiscountCost):
+        self._DiscountCost = DiscountCost
+
+    @property
+    def VoucherDecline(self):
+        r"""<p>Voucher expense.</p>
+        :rtype: str
+        """
+        return self._VoucherDecline
+
+    @VoucherDecline.setter
+    def VoucherDecline(self, VoucherDecline):
+        self._VoucherDecline = VoucherDecline
+
+    @property
+    def Tax(self):
+        r"""<p>Tax.</p>
+        :rtype: str
+        """
+        return self._Tax
+
+    @Tax.setter
+    def Tax(self, Tax):
+        self._Tax = Tax
+
+    @property
+    def TotalCost(self):
+        r"""<p>Total amount.</p>
+        :rtype: str
+        """
+        return self._TotalCost
+
+    @TotalCost.setter
+    def TotalCost(self, TotalCost):
+        self._TotalCost = TotalCost
+
+
+    def _deserialize(self, params):
+        self._BigDealId = params.get("BigDealId")
+        self._OrderId = params.get("OrderId")
+        self._CreateTime = params.get("CreateTime")
+        self._PayTime = params.get("PayTime")
+        self._Status = params.get("Status")
+        self._Action = params.get("Action")
+        self._PayMode = params.get("PayMode")
+        self._PayerUin = params.get("PayerUin")
+        self._OwnerUin = params.get("OwnerUin")
+        self._AdminUin = params.get("AdminUin")
+        self._OperatorUin = params.get("OperatorUin")
+        self._ProductCode = params.get("ProductCode")
+        self._ProductName = params.get("ProductName")
+        self._SubProductCode = params.get("SubProductCode")
+        self._SubProductName = params.get("SubProductName")
+        self._ResourceId = params.get("ResourceId")
+        if params.get("ProductInfo") is not None:
+            self._ProductInfo = []
+            for item in params.get("ProductInfo"):
+                obj = ProductInfo()
+                obj._deserialize(item)
+                self._ProductInfo.append(obj)
+        self._TimeSpan = params.get("TimeSpan")
+        self._TimeUnit = params.get("TimeUnit")
+        self._Currency = params.get("Currency")
+        self._OriginalCost = params.get("OriginalCost")
+        self._DiscountCost = params.get("DiscountCost")
+        self._VoucherDecline = params.get("VoucherDecline")
+        self._Tax = params.get("Tax")
+        self._TotalCost = params.get("TotalCost")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DescribeBillDetailRequest(AbstractModel):
     r"""DescribeBillDetail request structure.
 
@@ -4496,6 +4897,225 @@ class DescribeCustomerInfoResponse(AbstractModel):
                 obj = DescribeCustomerInfoData()
                 obj._deserialize(item)
                 self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomerOrderRequest(AbstractModel):
+    r"""DescribeCustomerOrder request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StartTime: <p>Start point of the query time window. Filter by order `create_time`. Must be in the same year as `end_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-07-23 15:04:05</p>
+        :type StartTime: str
+        :param _EndTime: <p>End point of the query time window. Filter by order `create_time`. Must be in the same year as `start_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-10-22 15:04:05</p>
+        :type EndTime: str
+        :param _CustomerUin: <p>UIN of the queried sub-customer.</p>
+        :type CustomerUin: int
+        :param _CustomerUinType: <p>Sub-customer type: `Customer` = direct sub-customer, `ResellerCustomer` = indirect sub-customer (sub-customer under a second-level distributor). Only a master distributor can pass `ResellerCustomer`; otherwise, no permission is returned. A sub-customer does not need to pass this parameter when querying itself.</p><p>Valid values:</p><ul><li>`Customer`: direct sub-customer</li><li>`ResellerCustomer`: indirect sub-customer</li></ul>
+        :type CustomerUinType: str
+        :param _PageSize: <p>Number of entries per page.</p><p>Value range: [1, 200]</p><p>Default value: 10</p>
+        :type PageSize: int
+        :param _Page: <p>Page number.</p>
+        :type Page: int
+        :param _Status: <p>Order display status. Multiple values are supported with OR: 1 = unpaid, 2 = processing, 5 = completed, 6 = refunded, 7 = canceled, 8 = expired, 9 = shipment failed and refunded. Passing other values returns a parameter error.</p>
+        :type Status: list of int
+        :param _OrderId: <p>Sub-order number.</p>
+        :type OrderId: str
+        :param _BigDealId: <p>Main order number.</p>
+        :type BigDealId: str
+        """
+        self._StartTime = None
+        self._EndTime = None
+        self._CustomerUin = None
+        self._CustomerUinType = None
+        self._PageSize = None
+        self._Page = None
+        self._Status = None
+        self._OrderId = None
+        self._BigDealId = None
+
+    @property
+    def StartTime(self):
+        r"""<p>Start point of the query time window. Filter by order `create_time`. Must be in the same year as `end_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-07-23 15:04:05</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End point of the query time window. Filter by order `create_time`. Must be in the same year as `start_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-10-22 15:04:05</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def CustomerUin(self):
+        r"""<p>UIN of the queried sub-customer.</p>
+        :rtype: int
+        """
+        return self._CustomerUin
+
+    @CustomerUin.setter
+    def CustomerUin(self, CustomerUin):
+        self._CustomerUin = CustomerUin
+
+    @property
+    def CustomerUinType(self):
+        r"""<p>Sub-customer type: `Customer` = direct sub-customer, `ResellerCustomer` = indirect sub-customer (sub-customer under a second-level distributor). Only a master distributor can pass `ResellerCustomer`; otherwise, no permission is returned. A sub-customer does not need to pass this parameter when querying itself.</p><p>Valid values:</p><ul><li>`Customer`: direct sub-customer</li><li>`ResellerCustomer`: indirect sub-customer</li></ul>
+        :rtype: str
+        """
+        return self._CustomerUinType
+
+    @CustomerUinType.setter
+    def CustomerUinType(self, CustomerUinType):
+        self._CustomerUinType = CustomerUinType
+
+    @property
+    def PageSize(self):
+        r"""<p>Number of entries per page.</p><p>Value range: [1, 200]</p><p>Default value: 10</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def Page(self):
+        r"""<p>Page number.</p>
+        :rtype: int
+        """
+        return self._Page
+
+    @Page.setter
+    def Page(self, Page):
+        self._Page = Page
+
+    @property
+    def Status(self):
+        r"""<p>Order display status. Multiple values are supported with OR: 1 = unpaid, 2 = processing, 5 = completed, 6 = refunded, 7 = canceled, 8 = expired, 9 = shipment failed and refunded. Passing other values returns a parameter error.</p>
+        :rtype: list of int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def OrderId(self):
+        r"""<p>Sub-order number.</p>
+        :rtype: str
+        """
+        return self._OrderId
+
+    @OrderId.setter
+    def OrderId(self, OrderId):
+        self._OrderId = OrderId
+
+    @property
+    def BigDealId(self):
+        r"""<p>Main order number.</p>
+        :rtype: str
+        """
+        return self._BigDealId
+
+    @BigDealId.setter
+    def BigDealId(self, BigDealId):
+        self._BigDealId = BigDealId
+
+
+    def _deserialize(self, params):
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._CustomerUin = params.get("CustomerUin")
+        self._CustomerUinType = params.get("CustomerUinType")
+        self._PageSize = params.get("PageSize")
+        self._Page = params.get("Page")
+        self._Status = params.get("Status")
+        self._OrderId = params.get("OrderId")
+        self._BigDealId = params.get("BigDealId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomerOrderResponse(AbstractModel):
+    r"""DescribeCustomerOrder response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Orders: <p>Order data.</p>
+        :type Orders: list of CustomerOrderData
+        :param _TotalCount: <p>Total number of orders.</p>
+        :type TotalCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Orders = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Orders(self):
+        r"""<p>Order data.</p>
+        :rtype: list of CustomerOrderData
+        """
+        return self._Orders
+
+    @Orders.setter
+    def Orders(self, Orders):
+        self._Orders = Orders
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of orders.</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Orders") is not None:
+            self._Orders = []
+            for item in params.get("Orders"):
+                obj = CustomerOrderData()
+                obj._deserialize(item)
+                self._Orders.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -7062,6 +7682,57 @@ class PolicyProductList(AbstractModel):
         self._ComponentName = params.get("ComponentName")
         self._StartDate = params.get("StartDate")
         self._EndDate = params.get("EndDate")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ProductInfo(AbstractModel):
+    r"""
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 
+        :type Name: str
+        :param _Value: 
+        :type Value: str
+        """
+        self._Name = None
+        self._Value = None
+
+    @property
+    def Name(self):
+        r"""
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Value(self):
+        r"""
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Value = params.get("Value")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

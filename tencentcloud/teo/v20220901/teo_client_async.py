@@ -3888,7 +3888,7 @@ class TeoClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyInferenceServiceResponse:
         """
-        Modify an inference service to support updates to the listening port, request path, container image, resource configuration, and description. Only passed parameters will be modified, while unpassed parameters remain unchanged.
+        This API is used to modify an inference service, including the listening port, request path, container image, resource configuration, and description. Only the parameters passed in are modified, and the parameters not passed in remain unchanged.
         """
         
         kwargs = {}

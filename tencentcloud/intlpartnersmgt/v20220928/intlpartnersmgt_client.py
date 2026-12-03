@@ -449,6 +449,30 @@ class IntlpartnersmgtClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCustomerOrder(self, request):
+        r"""This API is used to query the order list of sub-customers.
+        Data before November 20, 2026 does not support querying indirect sub-customer data. When querying direct sub-customer data, the data of both direct and indirect sub-customers is included. Second-level resellers are not supported to query sub-customer data.
+
+        :param request: Request instance for DescribeCustomerOrder.
+        :type request: :class:`tencentcloud.intlpartnersmgt.v20220928.models.DescribeCustomerOrderRequest`
+        :rtype: :class:`tencentcloud.intlpartnersmgt.v20220928.models.DescribeCustomerOrderResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomerOrder", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomerOrderResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCustomerOwnCostExplorerFilter(self, request):
         r"""Cost analysis API advanced filtering
 

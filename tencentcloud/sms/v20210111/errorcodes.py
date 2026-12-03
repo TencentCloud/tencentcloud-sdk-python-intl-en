@@ -236,6 +236,9 @@ LIMITEXCEEDED_DAILYLIMIT = 'LimitExceeded.DailyLimit'
 # The SMS delivery hits the delivery rate limit policy. You can adjust the policy in the console. If you have other requirements, you can contact [SMS Helper](https://intl.cloud.tencent.com/document/product/382/3773?from_cn_redirect=1#.E6.8A.80.E6.9C.AF.E4.BA.A4.E6.B5.81) for assistance.
 LIMITEXCEEDED_DELIVERYFREQUENCYLIMIT = 'LimitExceeded.DeliveryFrequencyLimit'
 
+# 
+LIMITEXCEEDED_GLOBALSMSSENDINGRATELIMIT = 'LimitExceeded.GlobalSmsSendingRateLimit'
+
 # The number of mobile numbers you query at a time exceeds 200. Please refer to the input parameter `PhoneNumberSet`.
 LIMITEXCEEDED_PHONENUMBERCOUNTLIMIT = 'LimitExceeded.PhoneNumberCountLimit'
 

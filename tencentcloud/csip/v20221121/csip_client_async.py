@@ -4667,6 +4667,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCWPMachinePorts(
+            self,
+            request: models.DescribeCWPMachinePortsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachinePortsResponse:
+        """
+        Host asset fingerprint - port
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachinePorts"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachinePortsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCWPMachines(
             self,
             request: models.DescribeCWPMachinesRequest,
