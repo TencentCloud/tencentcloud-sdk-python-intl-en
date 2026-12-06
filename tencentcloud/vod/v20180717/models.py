@@ -51650,19 +51650,15 @@ class DrmStreamingsInfoForUpdate(AbstractModel):
 
 
 class DynamicRangeInfo(AbstractModel):
-    r"""Visual dynamic range information.
+    r"""Dynamic range information of the image.
 
     """
 
     def __init__(self):
         r"""
-        :param _Type: Frame dynamic range information. Valid values:
-<li>SDR: Standard Dynamic Range;</li>
-<li>HDR: High Dynamic Range.</li>
+        :param _Type: <p>Dynamic range information of the image.</p><p>Valid values:</p><ul><li>SDR: Standard Dynamic Range</li><li>HDR: High Dynamic Range</li><li>Unknown: The dynamic range of the video cannot be determined, for example, no recognizable HDR/SDR attributes are detected or detection fails.</li></ul>
         :type Type: str
-        :param _HDRType: High dynamic range type. Valid when Type is HDR. Currently supports the following valid values:
-<li>hdr10: refers to the hdr10 standard;</li>
-<li>hlg: refers to the hlg standard.</li>
+        :param _HDRType: <p>High dynamic range type. This parameter is valid only when Type is HDR. Currently supported values:</p><li>hdr10: hdr10 standard</li><li>hlg: hlg standard</li>
         :type HDRType: str
         """
         self._Type = None
@@ -51670,9 +51666,7 @@ class DynamicRangeInfo(AbstractModel):
 
     @property
     def Type(self):
-        r"""Frame dynamic range information. Valid values:
-<li>SDR: Standard Dynamic Range;</li>
-<li>HDR: High Dynamic Range.</li>
+        r"""<p>Dynamic range information of the image.</p><p>Valid values:</p><ul><li>SDR: Standard Dynamic Range</li><li>HDR: High Dynamic Range</li><li>Unknown: The dynamic range of the video cannot be determined, for example, no recognizable HDR/SDR attributes are detected or detection fails.</li></ul>
         :rtype: str
         """
         return self._Type
@@ -51683,9 +51677,7 @@ class DynamicRangeInfo(AbstractModel):
 
     @property
     def HDRType(self):
-        r"""High dynamic range type. Valid when Type is HDR. Currently supports the following valid values:
-<li>hdr10: refers to the hdr10 standard;</li>
-<li>hlg: refers to the hlg standard.</li>
+        r"""<p>High dynamic range type. This parameter is valid only when Type is HDR. Currently supported values:</p><li>hdr10: hdr10 standard</li><li>hlg: hlg standard</li>
         :rtype: str
         """
         return self._HDRType

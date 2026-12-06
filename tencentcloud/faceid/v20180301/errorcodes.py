@@ -29,9 +29,6 @@ FAILEDOPERATION_AMLONGOINGSCREENINGALREADYENABLED = 'FailedOperation.AMLOngoingS
 # Ongoing screening setup is incomplete. Please retry the screening request or contact support if the issue persists.
 FAILEDOPERATION_AMLONGOINGSCREENINGSETUPINCOMPLETE = 'FailedOperation.AMLOngoingScreeningSetupIncomplete'
 
-# A webhook for this scene already exists.
-FAILEDOPERATION_AMLWEBHOOKDUPLICATE = 'FailedOperation.AMLWebhookDuplicate'
-
 # No motions of eye closing are detected.
 FAILEDOPERATION_ACTIONCLOSEEYE = 'FailedOperation.ActionCloseEye'
 

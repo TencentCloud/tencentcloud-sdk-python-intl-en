@@ -4020,13 +4020,13 @@ class CreateEKYCWebhookRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _WebhookName: <p>Webhook name, used for console display</p>
+        :param _WebhookName: <p>Webhook name displayed in the console. It can contain up to 50 characters.</p>
         :type WebhookName: str
-        :param _WebhookURL: <p>Callback URL, which must use the HTTPS protocol</p>
+        :param _WebhookURL: <p>Callback URL. It must use the HTTPS protocol and can contain up to 256 characters.</p>
         :type WebhookURL: str
-        :param _Scene: <p>Business scenario. Default if not passed: AML_SCREENING_RESULT_CHANGE. For parameter values, see the enumeration below.</p><p>Enumeration values:</p><ul><li>AML_SCREENING_RESULT_CHANGE: AML anti-money laundering screening result change notification (default value)    </li><li>NONDOC_VERIFICATION_RESULT: Non-document (NonDoc) verification result notification</li></ul>
+        :param _Scene: <p>Business scenario. If not specified, the default value is AML_SCREENING_RESULT_CHANGE. For valid values, see the following enums.</p><p>Valid values:</p><ul><li>AML_SCREENING_RESULT_CHANGE: AML anti-money laundering screening result change notification (default value)    </li><li>NONDOC_VERIFICATION_RESULT: NonDoc verification result notification</li></ul>
         :type Scene: str
-        :param _SignatureKey: <p>Callback signature key, up to 128 characters. Used for HMAC-SHA256 signature verification of subsequent callback messages. If not passed, signature is not enabled. We recommend using OpenSSL random bytes to generate the key. Recommended command: openssl rand -base64 32</p><blockquote><p>Our side uses your configured <code>SignatureKey</code> to calculate an HMAC-SHA256 signature over "timestamp (<code>X-Webhook-Timestamp</code>) + <code>.</code> + request body", and puts the hexadecimal result in the request header <code>X-Webhook-Signature</code>. The message itself is unencrypted and transmitted over HTTPS. Use the same key to recalculate and compare the signature by the same rule to confirm that the notification source is trustworthy and the content has not been tampered with.</p></blockquote>
+        :param _SignatureKey: <p>Callback signature key. It can contain up to 128 characters. It is used for HMAC-SHA256 signature verification of subsequent callback messages. If not specified, signature verification is not enabled. We recommend using OpenSSL random bytes to generate the key. Recommended command: openssl rand -base64 32</p><blockquote><p>We use the <code>SignatureKey</code> you configured to calculate an HMAC-SHA256 signature over "timestamp (<code>X-Webhook-Timestamp</code>) + <code>.</code> + request body". The result is placed in the request header <code>X-Webhook-Signature</code> in hexadecimal format. The message itself is not encrypted and is transmitted over HTTPS. Use the same key to recalculate and compare the signature using the same rules to confirm that the notification source is trustworthy and the content has not been tampered with.</p></blockquote>
         :type SignatureKey: str
         """
         self._WebhookName = None
@@ -4036,7 +4036,7 @@ class CreateEKYCWebhookRequest(AbstractModel):
 
     @property
     def WebhookName(self):
-        r"""<p>Webhook name, used for console display</p>
+        r"""<p>Webhook name displayed in the console. It can contain up to 50 characters.</p>
         :rtype: str
         """
         return self._WebhookName
@@ -4047,7 +4047,7 @@ class CreateEKYCWebhookRequest(AbstractModel):
 
     @property
     def WebhookURL(self):
-        r"""<p>Callback URL, which must use the HTTPS protocol</p>
+        r"""<p>Callback URL. It must use the HTTPS protocol and can contain up to 256 characters.</p>
         :rtype: str
         """
         return self._WebhookURL
@@ -4058,7 +4058,7 @@ class CreateEKYCWebhookRequest(AbstractModel):
 
     @property
     def Scene(self):
-        r"""<p>Business scenario. Default if not passed: AML_SCREENING_RESULT_CHANGE. For parameter values, see the enumeration below.</p><p>Enumeration values:</p><ul><li>AML_SCREENING_RESULT_CHANGE: AML anti-money laundering screening result change notification (default value)    </li><li>NONDOC_VERIFICATION_RESULT: Non-document (NonDoc) verification result notification</li></ul>
+        r"""<p>Business scenario. If not specified, the default value is AML_SCREENING_RESULT_CHANGE. For valid values, see the following enums.</p><p>Valid values:</p><ul><li>AML_SCREENING_RESULT_CHANGE: AML anti-money laundering screening result change notification (default value)    </li><li>NONDOC_VERIFICATION_RESULT: NonDoc verification result notification</li></ul>
         :rtype: str
         """
         return self._Scene
@@ -4069,7 +4069,7 @@ class CreateEKYCWebhookRequest(AbstractModel):
 
     @property
     def SignatureKey(self):
-        r"""<p>Callback signature key, up to 128 characters. Used for HMAC-SHA256 signature verification of subsequent callback messages. If not passed, signature is not enabled. We recommend using OpenSSL random bytes to generate the key. Recommended command: openssl rand -base64 32</p><blockquote><p>Our side uses your configured <code>SignatureKey</code> to calculate an HMAC-SHA256 signature over "timestamp (<code>X-Webhook-Timestamp</code>) + <code>.</code> + request body", and puts the hexadecimal result in the request header <code>X-Webhook-Signature</code>. The message itself is unencrypted and transmitted over HTTPS. Use the same key to recalculate and compare the signature by the same rule to confirm that the notification source is trustworthy and the content has not been tampered with.</p></blockquote>
+        r"""<p>Callback signature key. It can contain up to 128 characters. It is used for HMAC-SHA256 signature verification of subsequent callback messages. If not specified, signature verification is not enabled. We recommend using OpenSSL random bytes to generate the key. Recommended command: openssl rand -base64 32</p><blockquote><p>We use the <code>SignatureKey</code> you configured to calculate an HMAC-SHA256 signature over "timestamp (<code>X-Webhook-Timestamp</code>) + <code>.</code> + request body". The result is placed in the request header <code>X-Webhook-Signature</code> in hexadecimal format. The message itself is not encrypted and is transmitted over HTTPS. Use the same key to recalculate and compare the signature using the same rules to confirm that the notification source is trustworthy and the content has not been tampered with.</p></blockquote>
         :rtype: str
         """
         return self._SignatureKey
@@ -4101,7 +4101,7 @@ class CreateEKYCWebhookResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Result: <p>Returned results</p>
+        :param _Result: <p>Response result</p>
         :type Result: str
         :param _WebhookId: <p>ID of the created Webhook configuration</p>
         :type WebhookId: int
@@ -4120,7 +4120,7 @@ class CreateEKYCWebhookResponse(AbstractModel):
 
     @property
     def Result(self):
-        r"""<p>Returned results</p>
+        r"""<p>Response result</p>
         :rtype: str
         """
         return self._Result

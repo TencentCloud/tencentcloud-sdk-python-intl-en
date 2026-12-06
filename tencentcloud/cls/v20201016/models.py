@@ -3072,13 +3072,13 @@ class ChatCompletionsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Model: <p>Feature name</p><p>Enumeration value:</p><ul><li>text2sql: Intelligent generation of retrieval analysis statement</li><li>text2sql-reasoning: Intelligent generation of retrieval analysis statement - deep thinking</li></ul>
+        :param _Model: <p>Feature name</p><p>Valid values:</p><ul><li>text2sql: Intelligently generates search and analysis statements</li><li>text2insight: Intelligently analyzes log insights to identify root causes</li></ul>
         :type Model: str
-        :param _Messages: <p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 historical sessions + new user question), arranged in the array in chronological order from old to new. Session data beyond this length will be discarded.</li><li>Message.Role available values: user, assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of Role order: [user assistant user assistant user ...].</li></ol>
+        :param _Messages: <p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 rounds of historical conversation + the new user question), arranged in the array from oldest to newest by conversation time. If the length exceeds this limit, old conversation data will be discarded.</li><li>Valid values of Message.Role: user and assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of the Role order: [user assistant user assistant user ...].</li></ol>
         :type Messages: list of Message
-        :param _Stream: <p>Streaming call switch.<br>Description:</p><ol><li>Defaults to non-streaming call (false) when no value is passed.</li><li>In streaming calls, results are incrementally returned via SSE protocol (return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming calls:<br>The calling method is the same as a regular HTTP request.<br>API response is time-consuming. If reduced latency is needed, set it to true.<br>Only the final result is returned once (return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different ways to obtain return values. Refer to comments or examples in the SDK (in the examples/cls/v20201016/ directory of each language SDK code repository).</li><li>Partial content may have been output, but if the FinishReason value in an intermediate response is "sensitive", it indicates the security review was not passed. If the business scenario requires real-time text display on the screen, manually withdraw the displayed content and customize a replacement reminder, such as "I can't answer this question. Let's try another topic", to ensure terminal experience.</li></ol>
+        :param _Stream: <p>Streaming call switch.<br>Description:</p><ol><li>If no value is passed, non-streaming call (false) is used by default.</li><li>In streaming call, results are returned incrementally via the SSE protocol (the return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming call:<br>The call method is the same as a normal HTTP request.<br>The API response takes a long time. If lower latency is required, it is recommended to set it to true.<br>The final result is returned only once (the return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different methods to obtain the return value. For details, refer to the comments or examples in the SDK (in the examples/cls/v20201016/ directory of the SDK code repository for each language).</li><li>Some content may have been output, but the FinishReason value in a middle response segment is sensitive, which indicates that the security review has not been passed. If the business scenario requires real-time text display, you need to withdraw the displayed content and customize a prompt instead, such as "I'm not able to answer this question. Let's change the topic", to ensure the terminal experience.</li></ol>
         :type Stream: bool
-        :param _Metadata: <p>Additional metadata information. For example: [{"Key":"topic_id","Value":"xxxxxxxx-xxxx"},{"Key":"topic_region","Value":"ap-guangzhou"}]</p><p>It is recommended to transmit metadata information as per the example, otherwise it may cause inaccurate results. For example, in text2sql, not passing topic_id or topic_region will lead to unable to generate accurate query statements based on the log topic index.</p>
+        :param _Metadata: <p>Additional metadata information. For example: [{&quot;Key&quot;:&quot;topic_id&quot;,&quot;Value&quot;:&quot;xxxxxxxx-xxxx&quot;},{&quot;Key&quot;:&quot;topic_region&quot;,&quot;Value&quot;:&quot;ap-guangzhou&quot;}]</p><p>It is recommended to pass metadata information as shown in the example, otherwise the results may be inaccurate. For example, for text2sql and text2insight, if topic_id and topic_region are not passed, accurate search statements cannot be generated based on the log topic index.</p>
         :type Metadata: list of MetadataItem
         """
         self._Model = None
@@ -3088,7 +3088,7 @@ class ChatCompletionsRequest(AbstractModel):
 
     @property
     def Model(self):
-        r"""<p>Feature name</p><p>Enumeration value:</p><ul><li>text2sql: Intelligent generation of retrieval analysis statement</li><li>text2sql-reasoning: Intelligent generation of retrieval analysis statement - deep thinking</li></ul>
+        r"""<p>Feature name</p><p>Valid values:</p><ul><li>text2sql: Intelligently generates search and analysis statements</li><li>text2insight: Intelligently analyzes log insights to identify root causes</li></ul>
         :rtype: str
         """
         return self._Model
@@ -3099,7 +3099,7 @@ class ChatCompletionsRequest(AbstractModel):
 
     @property
     def Messages(self):
-        r"""<p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 historical sessions + new user question), arranged in the array in chronological order from old to new. Session data beyond this length will be discarded.</li><li>Message.Role available values: user, assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of Role order: [user assistant user assistant user ...].</li></ol>
+        r"""<p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 rounds of historical conversation + the new user question), arranged in the array from oldest to newest by conversation time. If the length exceeds this limit, old conversation data will be discarded.</li><li>Valid values of Message.Role: user and assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of the Role order: [user assistant user assistant user ...].</li></ol>
         :rtype: list of Message
         """
         return self._Messages
@@ -3110,7 +3110,7 @@ class ChatCompletionsRequest(AbstractModel):
 
     @property
     def Stream(self):
-        r"""<p>Streaming call switch.<br>Description:</p><ol><li>Defaults to non-streaming call (false) when no value is passed.</li><li>In streaming calls, results are incrementally returned via SSE protocol (return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming calls:<br>The calling method is the same as a regular HTTP request.<br>API response is time-consuming. If reduced latency is needed, set it to true.<br>Only the final result is returned once (return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different ways to obtain return values. Refer to comments or examples in the SDK (in the examples/cls/v20201016/ directory of each language SDK code repository).</li><li>Partial content may have been output, but if the FinishReason value in an intermediate response is "sensitive", it indicates the security review was not passed. If the business scenario requires real-time text display on the screen, manually withdraw the displayed content and customize a replacement reminder, such as "I can't answer this question. Let's try another topic", to ensure terminal experience.</li></ol>
+        r"""<p>Streaming call switch.<br>Description:</p><ol><li>If no value is passed, non-streaming call (false) is used by default.</li><li>In streaming call, results are returned incrementally via the SSE protocol (the return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming call:<br>The call method is the same as a normal HTTP request.<br>The API response takes a long time. If lower latency is required, it is recommended to set it to true.<br>The final result is returned only once (the return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different methods to obtain the return value. For details, refer to the comments or examples in the SDK (in the examples/cls/v20201016/ directory of the SDK code repository for each language).</li><li>Some content may have been output, but the FinishReason value in a middle response segment is sensitive, which indicates that the security review has not been passed. If the business scenario requires real-time text display, you need to withdraw the displayed content and customize a prompt instead, such as "I'm not able to answer this question. Let's change the topic", to ensure the terminal experience.</li></ol>
         :rtype: bool
         """
         return self._Stream
@@ -3121,7 +3121,7 @@ class ChatCompletionsRequest(AbstractModel):
 
     @property
     def Metadata(self):
-        r"""<p>Additional metadata information. For example: [{"Key":"topic_id","Value":"xxxxxxxx-xxxx"},{"Key":"topic_region","Value":"ap-guangzhou"}]</p><p>It is recommended to transmit metadata information as per the example, otherwise it may cause inaccurate results. For example, in text2sql, not passing topic_id or topic_region will lead to unable to generate accurate query statements based on the log topic index.</p>
+        r"""<p>Additional metadata information. For example: [{&quot;Key&quot;:&quot;topic_id&quot;,&quot;Value&quot;:&quot;xxxxxxxx-xxxx&quot;},{&quot;Key&quot;:&quot;topic_region&quot;,&quot;Value&quot;:&quot;ap-guangzhou&quot;}]</p><p>It is recommended to pass metadata information as shown in the example, otherwise the results may be inaccurate. For example, for text2sql and text2insight, if topic_id and topic_region are not passed, accurate search statements cannot be generated based on the log topic index.</p>
         :rtype: list of MetadataItem
         """
         return self._Metadata
@@ -3165,13 +3165,13 @@ class ChatCompletionsResponse(AbstractModel):
         r"""
         :param _Created: <p>Unix timestamp, in seconds.</p>
         :type Created: int
-        :param _Usage: <p>Token statistical information.</p>
+        :param _Usage: <p>Token usage statistics.</p>
         :type Usage: :class:`tencentcloud.cls.v20201016.models.ChatUsage`
-        :param _Id: <p>Id of the current request.</p>
+        :param _Id: <p>Id of this request.</p>
         :type Id: str
-        :param _Choices: <p>Reply content.</p>
+        :param _Choices: <p>Response content.</p>
         :type Choices: list of Choice
-        :param _Model: <p>Feature name</p><p>Enumeration value:</p><ul><li>text2sql: Intelligent generation of retrieval analysis statement</li><li>text2sql-reasoning: Intelligent generation of retrieval analysis statement - deep thinking</li></ul>
+        :param _Model: <p>Feature name</p><p>Valid values:</p><ul><li>text2sql: Intelligently generates search and analysis statements</li><li>text2insight: Intelligently analyzes logs to gain insights into root causes</li></ul>
         :type Model: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem. As a streaming response API, when the request is successfully completed, the RequestId will be placed in the Header "X-TC-RequestId" of the HTTP response.
         :type RequestId: str
@@ -3196,7 +3196,7 @@ class ChatCompletionsResponse(AbstractModel):
 
     @property
     def Usage(self):
-        r"""<p>Token statistical information.</p>
+        r"""<p>Token usage statistics.</p>
         :rtype: :class:`tencentcloud.cls.v20201016.models.ChatUsage`
         """
         return self._Usage
@@ -3207,7 +3207,7 @@ class ChatCompletionsResponse(AbstractModel):
 
     @property
     def Id(self):
-        r"""<p>Id of the current request.</p>
+        r"""<p>Id of this request.</p>
         :rtype: str
         """
         return self._Id
@@ -3218,7 +3218,7 @@ class ChatCompletionsResponse(AbstractModel):
 
     @property
     def Choices(self):
-        r"""<p>Reply content.</p>
+        r"""<p>Response content.</p>
         :rtype: list of Choice
         """
         return self._Choices
@@ -3229,7 +3229,7 @@ class ChatCompletionsResponse(AbstractModel):
 
     @property
     def Model(self):
-        r"""<p>Feature name</p><p>Enumeration value:</p><ul><li>text2sql: Intelligent generation of retrieval analysis statement</li><li>text2sql-reasoning: Intelligent generation of retrieval analysis statement - deep thinking</li></ul>
+        r"""<p>Feature name</p><p>Valid values:</p><ul><li>text2sql: Intelligently generates search and analysis statements</li><li>text2insight: Intelligently analyzes logs to gain insights into root causes</li></ul>
         :rtype: str
         """
         return self._Model
@@ -3267,7 +3267,7 @@ class ChatCompletionsResponse(AbstractModel):
 
 
 class ChatUsage(AbstractModel):
-    r"""consumption
+    r"""Usage
 
     """
 
@@ -3670,13 +3670,13 @@ class Choice(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FinishReason: <p>End flag, which may be stop, sensitive, or tool_calls.<br>stop means the output ends normally.<br>sensitive means the security review is not passed.<br>tool_calls identifies a function call.</p><p>Note:<br>Partial content may have been output, but if the FinishReason value in the middle of the response is sensitive, it means the security review is not passed. If the business scenario requires real-time text display on the screen, manually withdraw the displayed content and recommend replacing it with a custom reminder, such as "I can't answer this issue. Let's try another topic," to ensure terminal experience.</p>
+        :param _FinishReason: <p>End flag, which can be stop, sensitive, or tool_calls.<br>stop indicates that the output ended normally.<br>sensitive indicates that the content failed security review.<br>tool_calls indicates a function call.</p><p>Note:<br>Some content may have been output, but the FinishReason value in a middle response segment is sensitive, indicating that the content failed security review. If your business scenario requires real-time text display, you need to withdraw the displayed content and replace it with a custom prompt, such as "I'm not able to answer this question. Let's talk about something else", to ensure the end-user experience.</p>
         :type FinishReason: str
-        :param _Delta: <p>Incremental return value. This field is used when streaming.</p>
+        :param _Delta: <p>Incremental return value, used for streaming calls.</p>
         :type Delta: :class:`tencentcloud.cls.v20201016.models.Delta`
-        :param _Message: <p>Return value, used when Non-streaming calls.</p>
+        :param _Message: <p>Return value, used for non-streaming calls.</p>
         :type Message: :class:`tencentcloud.cls.v20201016.models.Message`
-        :param _Index: <p>Index value. This field is used when streaming.</p>
+        :param _Index: <p>Index value, used for streaming calls.</p>
         :type Index: int
         """
         self._FinishReason = None
@@ -3686,7 +3686,7 @@ class Choice(AbstractModel):
 
     @property
     def FinishReason(self):
-        r"""<p>End flag, which may be stop, sensitive, or tool_calls.<br>stop means the output ends normally.<br>sensitive means the security review is not passed.<br>tool_calls identifies a function call.</p><p>Note:<br>Partial content may have been output, but if the FinishReason value in the middle of the response is sensitive, it means the security review is not passed. If the business scenario requires real-time text display on the screen, manually withdraw the displayed content and recommend replacing it with a custom reminder, such as "I can't answer this issue. Let's try another topic," to ensure terminal experience.</p>
+        r"""<p>End flag, which can be stop, sensitive, or tool_calls.<br>stop indicates that the output ended normally.<br>sensitive indicates that the content failed security review.<br>tool_calls indicates a function call.</p><p>Note:<br>Some content may have been output, but the FinishReason value in a middle response segment is sensitive, indicating that the content failed security review. If your business scenario requires real-time text display, you need to withdraw the displayed content and replace it with a custom prompt, such as "I'm not able to answer this question. Let's talk about something else", to ensure the end-user experience.</p>
         :rtype: str
         """
         return self._FinishReason
@@ -3697,7 +3697,7 @@ class Choice(AbstractModel):
 
     @property
     def Delta(self):
-        r"""<p>Incremental return value. This field is used when streaming.</p>
+        r"""<p>Incremental return value, used for streaming calls.</p>
         :rtype: :class:`tencentcloud.cls.v20201016.models.Delta`
         """
         return self._Delta
@@ -3708,7 +3708,7 @@ class Choice(AbstractModel):
 
     @property
     def Message(self):
-        r"""<p>Return value, used when Non-streaming calls.</p>
+        r"""<p>Return value, used for non-streaming calls.</p>
         :rtype: :class:`tencentcloud.cls.v20201016.models.Message`
         """
         return self._Message
@@ -3719,7 +3719,7 @@ class Choice(AbstractModel):
 
     @property
     def Index(self):
-        r"""<p>Index value. This field is used when streaming.</p>
+        r"""<p>Index value, used for streaming calls.</p>
         :rtype: int
         """
         return self._Index
@@ -18210,19 +18210,19 @@ class DeliverRule(AbstractModel):
 
 
 class Delta(AbstractModel):
-    r"""Returned content.
+    r"""Returned content
 
     """
 
     def __init__(self):
         r"""
-        :param _Role: <p>Role</p><p>Enumeration value:</p><ul><li>user: User</li><li>assistant: AI assistant</li></ul>
+        :param _Role: <p>Role</p><p>Valid values:</p><ul><li>user: user</li><li>assistant: AI assistant</li></ul>
         :type Role: str
         :param _Content: <p>Content details</p>
         :type Content: str
-        :param _ReasoningContent: <p>Thought chain content.<br>Used to show the model thinking process, only available in deep thinking mode. Returned as an output parameter only, no need to input it in multi-round dialogue.</p>
+        :param _ReasoningContent: <p>Chain of thought (CoT) content.<br>Used to display the model's thinking process. Available only in deep thinking mode. Returned only as an output parameter, and does not need to be passed as an input parameter in multi-turn conversations.</p>
         :type ReasoningContent: str
-        :param _ToolCalls: <p>Tool call generated by the model. Only support output parameter return.<br>For each output value, merge the Type, Name, and Arguments fields with Id as the flag.</p>
+        :param _ToolCalls: <p>Tool calls generated by the model. Only supported as an output parameter.<br>For each output value, the Type, Name, and Arguments fields should be merged using Id as the identifier.</p>
         :type ToolCalls: list of ToolCall
         """
         self._Role = None
@@ -18232,7 +18232,7 @@ class Delta(AbstractModel):
 
     @property
     def Role(self):
-        r"""<p>Role</p><p>Enumeration value:</p><ul><li>user: User</li><li>assistant: AI assistant</li></ul>
+        r"""<p>Role</p><p>Valid values:</p><ul><li>user: user</li><li>assistant: AI assistant</li></ul>
         :rtype: str
         """
         return self._Role
@@ -18254,7 +18254,7 @@ class Delta(AbstractModel):
 
     @property
     def ReasoningContent(self):
-        r"""<p>Thought chain content.<br>Used to show the model thinking process, only available in deep thinking mode. Returned as an output parameter only, no need to input it in multi-round dialogue.</p>
+        r"""<p>Chain of thought (CoT) content.<br>Used to display the model's thinking process. Available only in deep thinking mode. Returned only as an output parameter, and does not need to be passed as an input parameter in multi-turn conversations.</p>
         :rtype: str
         """
         return self._ReasoningContent
@@ -18265,7 +18265,7 @@ class Delta(AbstractModel):
 
     @property
     def ToolCalls(self):
-        r"""<p>Tool call generated by the model. Only support output parameter return.<br>For each output value, merge the Type, Name, and Arguments fields with Id as the flag.</p>
+        r"""<p>Tool calls generated by the model. Only supported as an output parameter.<br>For each output value, the Type, Name, and Arguments fields should be merged using Id as the identifier.</p>
         :rtype: list of ToolCall
         """
         return self._ToolCalls
@@ -33666,19 +33666,19 @@ class MergePartitionResponse(AbstractModel):
 
 
 class Message(AbstractModel):
-    r"""session content
+    r"""Conversation content
 
     """
 
     def __init__(self):
         r"""
-        :param _Role: <p>Role</p><p>Enumeration value:</p><ul><li>user: User</li><li>assistant: AI assistant</li></ul>
+        :param _Role: <p>Role</p><p>Valid values:</p><ul><li>user: user</li><li>assistant: AI assistant</li></ul>
         :type Role: str
         :param _Content: <p>Text content</p>
         :type Content: str
-        :param _ReasoningContent: <p>Thought chain content.<br>Used to show the model thinking process, only available in deep thinking mode. Returned as an output parameter only. No need to import it into the input parameter during multi-round dialogue.</p>
+        :param _ReasoningContent: <p>Chain of thought (CoT) content.<br>Used to display the model's thinking process. Available only in deep thinking mode. Returned only as an output parameter, and does not need to be passed as an input parameter in multi-turn conversations.</p>
         :type ReasoningContent: str
-        :param _ToolCalls: <p>Tool call generated by the model. Only support output parameter return.</p>
+        :param _ToolCalls: <p>Tool calls generated by the model. Only supported as an output parameter.</p>
         :type ToolCalls: list of ToolCall
         """
         self._Role = None
@@ -33688,7 +33688,7 @@ class Message(AbstractModel):
 
     @property
     def Role(self):
-        r"""<p>Role</p><p>Enumeration value:</p><ul><li>user: User</li><li>assistant: AI assistant</li></ul>
+        r"""<p>Role</p><p>Valid values:</p><ul><li>user: user</li><li>assistant: AI assistant</li></ul>
         :rtype: str
         """
         return self._Role
@@ -33710,7 +33710,7 @@ class Message(AbstractModel):
 
     @property
     def ReasoningContent(self):
-        r"""<p>Thought chain content.<br>Used to show the model thinking process, only available in deep thinking mode. Returned as an output parameter only. No need to import it into the input parameter during multi-round dialogue.</p>
+        r"""<p>Chain of thought (CoT) content.<br>Used to display the model's thinking process. Available only in deep thinking mode. Returned only as an output parameter, and does not need to be passed as an input parameter in multi-turn conversations.</p>
         :rtype: str
         """
         return self._ReasoningContent
@@ -33721,7 +33721,7 @@ class Message(AbstractModel):
 
     @property
     def ToolCalls(self):
-        r"""<p>Tool call generated by the model. Only support output parameter return.</p>
+        r"""<p>Tool calls generated by the model. Only supported as an output parameter.</p>
         :rtype: list of ToolCall
         """
         return self._ToolCalls
@@ -49482,17 +49482,20 @@ class ToolCall(AbstractModel):
         r"""
         :param _Id: <p>Tool call id</p>
         :type Id: str
-        :param _Type: <p>Invocation type of the tool, currently only support function</p>
+        :param _Type: <p>Tool call type. Currently, only function is supported.</p>
         :type Type: str
         :param _Function: <p>Specific function call</p>
         :type Function: :class:`tencentcloud.cls.v20201016.models.ToolCallFunction`
         :param _Index: <p>Index value</p>
         :type Index: int
+        :param _ThoughtSignature: <p>Thinking signature returned by the model. After executing the tool, it needs to be passed back unchanged in subsequent requests.</p>
+        :type ThoughtSignature: str
         """
         self._Id = None
         self._Type = None
         self._Function = None
         self._Index = None
+        self._ThoughtSignature = None
 
     @property
     def Id(self):
@@ -49507,7 +49510,7 @@ class ToolCall(AbstractModel):
 
     @property
     def Type(self):
-        r"""<p>Invocation type of the tool, currently only support function</p>
+        r"""<p>Tool call type. Currently, only function is supported.</p>
         :rtype: str
         """
         return self._Type
@@ -49538,6 +49541,17 @@ class ToolCall(AbstractModel):
     def Index(self, Index):
         self._Index = Index
 
+    @property
+    def ThoughtSignature(self):
+        r"""<p>Thinking signature returned by the model. After executing the tool, it needs to be passed back unchanged in subsequent requests.</p>
+        :rtype: str
+        """
+        return self._ThoughtSignature
+
+    @ThoughtSignature.setter
+    def ThoughtSignature(self, ThoughtSignature):
+        self._ThoughtSignature = ThoughtSignature
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -49546,6 +49560,7 @@ class ToolCall(AbstractModel):
             self._Function = ToolCallFunction()
             self._Function._deserialize(params.get("Function"))
         self._Index = params.get("Index")
+        self._ThoughtSignature = params.get("ThoughtSignature")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -49565,7 +49580,7 @@ class ToolCallFunction(AbstractModel):
         r"""
         :param _Name: <p>Function name</p>
         :type Name: str
-        :param _Arguments: <p>Function parameter, usually a json string</p>
+        :param _Arguments: <p>Function parameter, generally a json string</p>
         :type Arguments: str
         """
         self._Name = None
@@ -49584,7 +49599,7 @@ class ToolCallFunction(AbstractModel):
 
     @property
     def Arguments(self):
-        r"""<p>Function parameter, usually a json string</p>
+        r"""<p>Function parameter, generally a json string</p>
         :rtype: str
         """
         return self._Arguments

@@ -1439,6 +1439,297 @@ Note: Beijing time (UTC+8) is used.
         
 
 
+class ChildTemplateInfo(AbstractModel):
+    r"""Adaptive bitrate transcoding template, sub-template, and input/output parameters.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Adaptive bitrate transcoding template, sub-template Id.<br>When used as an input parameter, fill in this field to update a sub-template; Otherwise, a new sub-template will be created.</p>
+        :type TemplateId: int
+        :param _TemplateName: <p>Sub-template name.</p>
+        :type TemplateName: str
+        :param _Vcodec: <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
+        :type Vcodec: str
+        :param _VideoBitrate: <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
+        :type VideoBitrate: int
+        :param _Width: <p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
+        :type Width: int
+        :param _Height: <p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>
+        :type Height: int
+        :param _Fps: <p>Frame rate. Default value: 0.<br>Range: 0-60fps.</p>
+        :type Fps: int
+        :param _Gop: <p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Value range: 2-6.<br>All sub-templates under the same parent template must have the same gop, and gop is required.</p>
+        :type Gop: int
+        :param _NeedVideo: <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
+        :type NeedVideo: int
+        :param _NeedAudio: <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
+        :type NeedAudio: int
+        :param _BitrateToOrig: <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+        :type BitrateToOrig: int
+        :param _HeightToOrig: <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+        :type HeightToOrig: int
+        :param _FpsToOrig: <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+        :type FpsToOrig: int
+        :param _ShortEdgeAsHeight: <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
+        :type ShortEdgeAsHeight: int
+        :param _HlsContainerFormat: <p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>
+        :type HlsContainerFormat: str
+        :param _HlsMp4VideoCodecTag: <p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>
+        :type HlsMp4VideoCodecTag: str
+        :param _Acodec: <p>Substream audio coding type. Default value: Auto.</p>
+        :type Acodec: str
+        :param _AudioBitrate: <p>Substream audio bitrate</p><p>Unit: Kbps</p>
+        :type AudioBitrate: int
+        """
+        self._TemplateId = None
+        self._TemplateName = None
+        self._Vcodec = None
+        self._VideoBitrate = None
+        self._Width = None
+        self._Height = None
+        self._Fps = None
+        self._Gop = None
+        self._NeedVideo = None
+        self._NeedAudio = None
+        self._BitrateToOrig = None
+        self._HeightToOrig = None
+        self._FpsToOrig = None
+        self._ShortEdgeAsHeight = None
+        self._HlsContainerFormat = None
+        self._HlsMp4VideoCodecTag = None
+        self._Acodec = None
+        self._AudioBitrate = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Adaptive bitrate transcoding template, sub-template Id.<br>When used as an input parameter, fill in this field to update a sub-template; Otherwise, a new sub-template will be created.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def TemplateName(self):
+        r"""<p>Sub-template name.</p>
+        :rtype: str
+        """
+        return self._TemplateName
+
+    @TemplateName.setter
+    def TemplateName(self, TemplateName):
+        self._TemplateName = TemplateName
+
+    @property
+    def Vcodec(self):
+        r"""<p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
+        :rtype: str
+        """
+        return self._Vcodec
+
+    @Vcodec.setter
+    def Vcodec(self, Vcodec):
+        self._Vcodec = Vcodec
+
+    @property
+    def VideoBitrate(self):
+        r"""<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
+        :rtype: int
+        """
+        return self._VideoBitrate
+
+    @VideoBitrate.setter
+    def VideoBitrate(self, VideoBitrate):
+        self._VideoBitrate = VideoBitrate
+
+    @property
+    def Width(self):
+        r"""<p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
+        :rtype: int
+        """
+        return self._Width
+
+    @Width.setter
+    def Width(self, Width):
+        self._Width = Width
+
+    @property
+    def Height(self):
+        r"""<p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>
+        :rtype: int
+        """
+        return self._Height
+
+    @Height.setter
+    def Height(self, Height):
+        self._Height = Height
+
+    @property
+    def Fps(self):
+        r"""<p>Frame rate. Default value: 0.<br>Range: 0-60fps.</p>
+        :rtype: int
+        """
+        return self._Fps
+
+    @Fps.setter
+    def Fps(self, Fps):
+        self._Fps = Fps
+
+    @property
+    def Gop(self):
+        r"""<p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Value range: 2-6.<br>All sub-templates under the same parent template must have the same gop, and gop is required.</p>
+        :rtype: int
+        """
+        return self._Gop
+
+    @Gop.setter
+    def Gop(self, Gop):
+        self._Gop = Gop
+
+    @property
+    def NeedVideo(self):
+        r"""<p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
+        :rtype: int
+        """
+        return self._NeedVideo
+
+    @NeedVideo.setter
+    def NeedVideo(self, NeedVideo):
+        self._NeedVideo = NeedVideo
+
+    @property
+    def NeedAudio(self):
+        r"""<p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
+        :rtype: int
+        """
+        return self._NeedAudio
+
+    @NeedAudio.setter
+    def NeedAudio(self, NeedAudio):
+        self._NeedAudio = NeedAudio
+
+    @property
+    def BitrateToOrig(self):
+        r"""<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+        :rtype: int
+        """
+        return self._BitrateToOrig
+
+    @BitrateToOrig.setter
+    def BitrateToOrig(self, BitrateToOrig):
+        self._BitrateToOrig = BitrateToOrig
+
+    @property
+    def HeightToOrig(self):
+        r"""<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+        :rtype: int
+        """
+        return self._HeightToOrig
+
+    @HeightToOrig.setter
+    def HeightToOrig(self, HeightToOrig):
+        self._HeightToOrig = HeightToOrig
+
+    @property
+    def FpsToOrig(self):
+        r"""<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+        :rtype: int
+        """
+        return self._FpsToOrig
+
+    @FpsToOrig.setter
+    def FpsToOrig(self, FpsToOrig):
+        self._FpsToOrig = FpsToOrig
+
+    @property
+    def ShortEdgeAsHeight(self):
+        r"""<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
+        :rtype: int
+        """
+        return self._ShortEdgeAsHeight
+
+    @ShortEdgeAsHeight.setter
+    def ShortEdgeAsHeight(self, ShortEdgeAsHeight):
+        self._ShortEdgeAsHeight = ShortEdgeAsHeight
+
+    @property
+    def HlsContainerFormat(self):
+        r"""<p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>
+        :rtype: str
+        """
+        return self._HlsContainerFormat
+
+    @HlsContainerFormat.setter
+    def HlsContainerFormat(self, HlsContainerFormat):
+        self._HlsContainerFormat = HlsContainerFormat
+
+    @property
+    def HlsMp4VideoCodecTag(self):
+        r"""<p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>
+        :rtype: str
+        """
+        return self._HlsMp4VideoCodecTag
+
+    @HlsMp4VideoCodecTag.setter
+    def HlsMp4VideoCodecTag(self, HlsMp4VideoCodecTag):
+        self._HlsMp4VideoCodecTag = HlsMp4VideoCodecTag
+
+    @property
+    def Acodec(self):
+        r"""<p>Substream audio coding type. Default value: Auto.</p>
+        :rtype: str
+        """
+        return self._Acodec
+
+    @Acodec.setter
+    def Acodec(self, Acodec):
+        self._Acodec = Acodec
+
+    @property
+    def AudioBitrate(self):
+        r"""<p>Substream audio bitrate</p><p>Unit: Kbps</p>
+        :rtype: int
+        """
+        return self._AudioBitrate
+
+    @AudioBitrate.setter
+    def AudioBitrate(self, AudioBitrate):
+        self._AudioBitrate = AudioBitrate
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._TemplateName = params.get("TemplateName")
+        self._Vcodec = params.get("Vcodec")
+        self._VideoBitrate = params.get("VideoBitrate")
+        self._Width = params.get("Width")
+        self._Height = params.get("Height")
+        self._Fps = params.get("Fps")
+        self._Gop = params.get("Gop")
+        self._NeedVideo = params.get("NeedVideo")
+        self._NeedAudio = params.get("NeedAudio")
+        self._BitrateToOrig = params.get("BitrateToOrig")
+        self._HeightToOrig = params.get("HeightToOrig")
+        self._FpsToOrig = params.get("FpsToOrig")
+        self._ShortEdgeAsHeight = params.get("ShortEdgeAsHeight")
+        self._HlsContainerFormat = params.get("HlsContainerFormat")
+        self._HlsMp4VideoCodecTag = params.get("HlsMp4VideoCodecTag")
+        self._Acodec = params.get("Acodec")
+        self._AudioBitrate = params.get("AudioBitrate")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ClientIpPlaySumInfo(AbstractModel):
     r"""Aggregated playback information of client IP.
 
@@ -4854,78 +5145,78 @@ class CreateLiveTranscodeTemplateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TemplateName: Template name, such as “900p”. This can be only a combination of letters and digits.
-Length limit:
-  Standard transcoding: 1-10 characters
-  Top speed codec transcoding: 3-10 characters
+        :param _TemplateName: <p>Template name, for example, 900p. Only letters and digits are supported.<br>Length limit:<br>  Standard transcoding: 1-10 characters<br>  TSC transcoding: 3-10 characters</p>
         :type TemplateName: str
-        :param _VideoBitrate: Video bitrate in Kbps. Value range: 100-8000.
-Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+        :param _VideoBitrate: <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
         :type VideoBitrate: int
-        :param _Acodec: Audio codec. Default value: aac.
-Note: this parameter is unsupported now.
+        :param _Acodec: <p>Audio coding. Default value: Auto.</p>
         :type Acodec: str
-        :param _AudioBitrate: Audio bitrate. Default value: 0.
-Value range: 0-500.
+        :param _AudioBitrate: <p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
         :type AudioBitrate: int
-        :param _Vcodec: Video codec. Valid values: h264, h265, origin (default)
-
-origin: original codec as the output codec
+        :param _Vcodec: <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
         :type Vcodec: str
-        :param _Description: Template description.
+        :param _Description: <p>Template description.</p>
         :type Description: str
-        :param _NeedVideo: Whether to keep the video. 0: no; 1: yes. Default value: 1.
+        :param _NeedVideo: <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
         :type NeedVideo: int
-        :param _Width: Width. Default value: 0.
-Value range: 0-3000
-It must be a multiple of 2. The original width is 0.
+        :param _Width: <p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
         :type Width: int
-        :param _NeedAudio: Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+        :param _NeedAudio: <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
         :type NeedAudio: int
-        :param _Height: Height. Default value: 0
-Value range: 0-3000
-The value must be a multiple of 2. The original height is `0`.
-This parameter is required for a top speed codec template (when `AiTransCode` is `1`).
+        :param _Height: <p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.<br>Required for TSC templates (when AiTransCode = 1).</p>
         :type Height: int
-        :param _Fps: Frame rate. Default value: 0.
-Value range: 0-60
+        :param _Fps: <p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>
         :type Fps: int
-        :param _Gop: Keyframe interval in seconds. Default value: original interval
-Value range: 2-6
+        :param _Gop: <p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 1-6.</p>
         :type Gop: int
-        :param _Rotate: Rotation angle. Default value: 0.
-Valid values: 0, 90, 180, 270
+        :param _Rotate: <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
         :type Rotate: int
-        :param _Profile: Encoding quality:
-baseline/main/high. Default value: baseline.
+        :param _Profile: <p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>
         :type Profile: str
-        :param _BitrateToOrig: Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-0: no, 1: yes
-Default value: 0.
+        :param _BitrateToOrig: <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type BitrateToOrig: int
-        :param _HeightToOrig: Whether to use the original height when the set height is higher than the original height.
-0: no, 1: yes
-Default value: 0.
+        :param _HeightToOrig: <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type HeightToOrig: int
-        :param _FpsToOrig: Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-0: no, 1: yes
-Default value: 0.
+        :param _FpsToOrig: <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type FpsToOrig: int
-        :param _AiTransCode: Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.
+        :param _AiTransCode: <p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>
         :type AiTransCode: int
-        :param _AdaptBitratePercent: Bitrate compression ratio of top speed codec video.
-Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-
-Value range: 0.0-0.5.
+        :param _AdaptBitratePercent: <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9.</p>
         :type AdaptBitratePercent: float
-        :param _ShortEdgeAsHeight: Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+        :param _ShortEdgeAsHeight: <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
         :type ShortEdgeAsHeight: int
-        :param _DRMType: The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        :param _DRMType: <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :type DRMType: str
-        :param _DRMTracks: The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        :param _DRMTracks: <p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :type DRMTracks: str
+        :param _IsAdaptiveBitRate: <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+        :type IsAdaptiveBitRate: int
+        :param _AdaptiveChildren: <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+        :type AdaptiveChildren: list of ChildTemplateInfo
+        :param _HlsContainerFormat: <p>HLS segment type.<br>Valid values: ts, fmp4, and empty string.<br>Note: This parameter takes effect only when the encoding method is H.265. For non-H.265 encoding, you can set this field to an empty string.</p>
+        :type HlsContainerFormat: str
+        :param _HlsMp4VideoCodecTag: <p>Encoding tag.<br>Valid values: hvc1, hev1, and empty string.<br>Note: This parameter takes effect only when the HLS segment type is fmp4. For non-fmp4 segment types, you can set this field to an empty string.</p>
+        :type HlsMp4VideoCodecTag: str
+        :param _OpenFaceBlur: <p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+        :type OpenFaceBlur: int
+        :param _Loudness: <p>Loudness.</p>
+        :type Loudness: float
+        :param _SubtitleTemplateId: <p>Live subtitling template Id.</p>
+        :type SubtitleTemplateId: int
+        :param _AudienceDrivenTranscode: <p>Whether to enable smart bitrate reduction. 1 indicates smart bitrate reduction. If smart bitrate reduction is enabled, AiTransCode = 1, Height = 0, VideoBitrate = 0, AdaptBitratePercent, and AudienceThreshold must be passed.</p>
+        :type AudienceDrivenTranscode: int
+        :param _AudienceThreshold: <p>Threshold of the number of viewers for smart bitrate reduction. This parameter is required when AudienceDrivenTranscode = 1.</p><p>Value range: [100, 1000000]</p>
+        :type AudienceThreshold: int
+        :param _AudioSampleRate: <p>Audio sample rate, which controls the audio sampling frequency.</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+        :type AudioSampleRate: int
+        :param _AudioChannels: <p>Number of audio channels.</p><p>Unit: channel</p><p>1=mono, 2=stereo</p>
+        :type AudioChannels: int
+        :param _PassthroughSEI: <p>Whether to passthrough SEI information    </p><p>0=No, 1=Yes</p>
+        :type PassthroughSEI: int
+        :param _IdleStopTime: <p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+        :type IdleStopTime: int
+        :param _MaxVideoBitrate: <p>Maximum video bitrate</p><p>Value range: [101, 2000]</p><p>Unit: kbps</p>
+        :type MaxVideoBitrate: int
         """
         self._TemplateName = None
         self._VideoBitrate = None
@@ -4949,13 +5240,24 @@ If you do not pass this parameter or pass in an empty string, the existing confi
         self._ShortEdgeAsHeight = None
         self._DRMType = None
         self._DRMTracks = None
+        self._IsAdaptiveBitRate = None
+        self._AdaptiveChildren = None
+        self._HlsContainerFormat = None
+        self._HlsMp4VideoCodecTag = None
+        self._OpenFaceBlur = None
+        self._Loudness = None
+        self._SubtitleTemplateId = None
+        self._AudienceDrivenTranscode = None
+        self._AudienceThreshold = None
+        self._AudioSampleRate = None
+        self._AudioChannels = None
+        self._PassthroughSEI = None
+        self._IdleStopTime = None
+        self._MaxVideoBitrate = None
 
     @property
     def TemplateName(self):
-        r"""Template name, such as “900p”. This can be only a combination of letters and digits.
-Length limit:
-  Standard transcoding: 1-10 characters
-  Top speed codec transcoding: 3-10 characters
+        r"""<p>Template name, for example, 900p. Only letters and digits are supported.<br>Length limit:<br>  Standard transcoding: 1-10 characters<br>  TSC transcoding: 3-10 characters</p>
         :rtype: str
         """
         return self._TemplateName
@@ -4966,8 +5268,7 @@ Length limit:
 
     @property
     def VideoBitrate(self):
-        r"""Video bitrate in Kbps. Value range: 100-8000.
-Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+        r"""<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
         :rtype: int
         """
         return self._VideoBitrate
@@ -4978,8 +5279,7 @@ Note: the transcoding template requires that the bitrate be unique. Therefore, t
 
     @property
     def Acodec(self):
-        r"""Audio codec. Default value: aac.
-Note: this parameter is unsupported now.
+        r"""<p>Audio coding. Default value: Auto.</p>
         :rtype: str
         """
         return self._Acodec
@@ -4990,8 +5290,7 @@ Note: this parameter is unsupported now.
 
     @property
     def AudioBitrate(self):
-        r"""Audio bitrate. Default value: 0.
-Value range: 0-500.
+        r"""<p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
         :rtype: int
         """
         return self._AudioBitrate
@@ -5002,9 +5301,7 @@ Value range: 0-500.
 
     @property
     def Vcodec(self):
-        r"""Video codec. Valid values: h264, h265, origin (default)
-
-origin: original codec as the output codec
+        r"""<p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
         :rtype: str
         """
         return self._Vcodec
@@ -5015,7 +5312,7 @@ origin: original codec as the output codec
 
     @property
     def Description(self):
-        r"""Template description.
+        r"""<p>Template description.</p>
         :rtype: str
         """
         return self._Description
@@ -5026,7 +5323,7 @@ origin: original codec as the output codec
 
     @property
     def NeedVideo(self):
-        r"""Whether to keep the video. 0: no; 1: yes. Default value: 1.
+        r"""<p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
         :rtype: int
         """
         return self._NeedVideo
@@ -5037,9 +5334,7 @@ origin: original codec as the output codec
 
     @property
     def Width(self):
-        r"""Width. Default value: 0.
-Value range: 0-3000
-It must be a multiple of 2. The original width is 0.
+        r"""<p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
         :rtype: int
         """
         return self._Width
@@ -5050,7 +5345,7 @@ It must be a multiple of 2. The original width is 0.
 
     @property
     def NeedAudio(self):
-        r"""Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+        r"""<p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
         :rtype: int
         """
         return self._NeedAudio
@@ -5061,10 +5356,7 @@ It must be a multiple of 2. The original width is 0.
 
     @property
     def Height(self):
-        r"""Height. Default value: 0
-Value range: 0-3000
-The value must be a multiple of 2. The original height is `0`.
-This parameter is required for a top speed codec template (when `AiTransCode` is `1`).
+        r"""<p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.<br>Required for TSC templates (when AiTransCode = 1).</p>
         :rtype: int
         """
         return self._Height
@@ -5075,8 +5367,7 @@ This parameter is required for a top speed codec template (when `AiTransCode` is
 
     @property
     def Fps(self):
-        r"""Frame rate. Default value: 0.
-Value range: 0-60
+        r"""<p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>
         :rtype: int
         """
         return self._Fps
@@ -5087,8 +5378,7 @@ Value range: 0-60
 
     @property
     def Gop(self):
-        r"""Keyframe interval in seconds. Default value: original interval
-Value range: 2-6
+        r"""<p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 1-6.</p>
         :rtype: int
         """
         return self._Gop
@@ -5099,8 +5389,7 @@ Value range: 2-6
 
     @property
     def Rotate(self):
-        r"""Rotation angle. Default value: 0.
-Valid values: 0, 90, 180, 270
+        r"""<p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
         :rtype: int
         """
         return self._Rotate
@@ -5111,8 +5400,7 @@ Valid values: 0, 90, 180, 270
 
     @property
     def Profile(self):
-        r"""Encoding quality:
-baseline/main/high. Default value: baseline.
+        r"""<p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>
         :rtype: str
         """
         return self._Profile
@@ -5123,9 +5411,7 @@ baseline/main/high. Default value: baseline.
 
     @property
     def BitrateToOrig(self):
-        r"""Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._BitrateToOrig
@@ -5136,9 +5422,7 @@ Default value: 0.
 
     @property
     def HeightToOrig(self):
-        r"""Whether to use the original height when the set height is higher than the original height.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._HeightToOrig
@@ -5149,9 +5433,7 @@ Default value: 0.
 
     @property
     def FpsToOrig(self):
-        r"""Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._FpsToOrig
@@ -5162,7 +5444,7 @@ Default value: 0.
 
     @property
     def AiTransCode(self):
-        r"""Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.
+        r"""<p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>
         :rtype: int
         """
         return self._AiTransCode
@@ -5173,10 +5455,7 @@ Default value: 0.
 
     @property
     def AdaptBitratePercent(self):
-        r"""Bitrate compression ratio of top speed codec video.
-Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-
-Value range: 0.0-0.5.
+        r"""<p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9.</p>
         :rtype: float
         """
         return self._AdaptBitratePercent
@@ -5187,7 +5466,7 @@ Value range: 0.0-0.5.
 
     @property
     def ShortEdgeAsHeight(self):
-        r"""Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+        r"""<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
         :rtype: int
         """
         return self._ShortEdgeAsHeight
@@ -5198,8 +5477,7 @@ Value range: 0.0-0.5.
 
     @property
     def DRMType(self):
-        r"""The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        r"""<p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :rtype: str
         """
         return self._DRMType
@@ -5210,8 +5488,7 @@ If you do not pass this parameter or pass in an empty string, the existing confi
 
     @property
     def DRMTracks(self):
-        r"""The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        r"""<p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :rtype: str
         """
         return self._DRMTracks
@@ -5219,6 +5496,160 @@ If you do not pass this parameter or pass in an empty string, the existing confi
     @DRMTracks.setter
     def DRMTracks(self, DRMTracks):
         self._DRMTracks = DRMTracks
+
+    @property
+    def IsAdaptiveBitRate(self):
+        r"""<p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+        :rtype: int
+        """
+        return self._IsAdaptiveBitRate
+
+    @IsAdaptiveBitRate.setter
+    def IsAdaptiveBitRate(self, IsAdaptiveBitRate):
+        self._IsAdaptiveBitRate = IsAdaptiveBitRate
+
+    @property
+    def AdaptiveChildren(self):
+        r"""<p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+        :rtype: list of ChildTemplateInfo
+        """
+        return self._AdaptiveChildren
+
+    @AdaptiveChildren.setter
+    def AdaptiveChildren(self, AdaptiveChildren):
+        self._AdaptiveChildren = AdaptiveChildren
+
+    @property
+    def HlsContainerFormat(self):
+        r"""<p>HLS segment type.<br>Valid values: ts, fmp4, and empty string.<br>Note: This parameter takes effect only when the encoding method is H.265. For non-H.265 encoding, you can set this field to an empty string.</p>
+        :rtype: str
+        """
+        return self._HlsContainerFormat
+
+    @HlsContainerFormat.setter
+    def HlsContainerFormat(self, HlsContainerFormat):
+        self._HlsContainerFormat = HlsContainerFormat
+
+    @property
+    def HlsMp4VideoCodecTag(self):
+        r"""<p>Encoding tag.<br>Valid values: hvc1, hev1, and empty string.<br>Note: This parameter takes effect only when the HLS segment type is fmp4. For non-fmp4 segment types, you can set this field to an empty string.</p>
+        :rtype: str
+        """
+        return self._HlsMp4VideoCodecTag
+
+    @HlsMp4VideoCodecTag.setter
+    def HlsMp4VideoCodecTag(self, HlsMp4VideoCodecTag):
+        self._HlsMp4VideoCodecTag = HlsMp4VideoCodecTag
+
+    @property
+    def OpenFaceBlur(self):
+        r"""<p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+        :rtype: int
+        """
+        return self._OpenFaceBlur
+
+    @OpenFaceBlur.setter
+    def OpenFaceBlur(self, OpenFaceBlur):
+        self._OpenFaceBlur = OpenFaceBlur
+
+    @property
+    def Loudness(self):
+        r"""<p>Loudness.</p>
+        :rtype: float
+        """
+        return self._Loudness
+
+    @Loudness.setter
+    def Loudness(self, Loudness):
+        self._Loudness = Loudness
+
+    @property
+    def SubtitleTemplateId(self):
+        r"""<p>Live subtitling template Id.</p>
+        :rtype: int
+        """
+        return self._SubtitleTemplateId
+
+    @SubtitleTemplateId.setter
+    def SubtitleTemplateId(self, SubtitleTemplateId):
+        self._SubtitleTemplateId = SubtitleTemplateId
+
+    @property
+    def AudienceDrivenTranscode(self):
+        r"""<p>Whether to enable smart bitrate reduction. 1 indicates smart bitrate reduction. If smart bitrate reduction is enabled, AiTransCode = 1, Height = 0, VideoBitrate = 0, AdaptBitratePercent, and AudienceThreshold must be passed.</p>
+        :rtype: int
+        """
+        return self._AudienceDrivenTranscode
+
+    @AudienceDrivenTranscode.setter
+    def AudienceDrivenTranscode(self, AudienceDrivenTranscode):
+        self._AudienceDrivenTranscode = AudienceDrivenTranscode
+
+    @property
+    def AudienceThreshold(self):
+        r"""<p>Threshold of the number of viewers for smart bitrate reduction. This parameter is required when AudienceDrivenTranscode = 1.</p><p>Value range: [100, 1000000]</p>
+        :rtype: int
+        """
+        return self._AudienceThreshold
+
+    @AudienceThreshold.setter
+    def AudienceThreshold(self, AudienceThreshold):
+        self._AudienceThreshold = AudienceThreshold
+
+    @property
+    def AudioSampleRate(self):
+        r"""<p>Audio sample rate, which controls the audio sampling frequency.</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+        :rtype: int
+        """
+        return self._AudioSampleRate
+
+    @AudioSampleRate.setter
+    def AudioSampleRate(self, AudioSampleRate):
+        self._AudioSampleRate = AudioSampleRate
+
+    @property
+    def AudioChannels(self):
+        r"""<p>Number of audio channels.</p><p>Unit: channel</p><p>1=mono, 2=stereo</p>
+        :rtype: int
+        """
+        return self._AudioChannels
+
+    @AudioChannels.setter
+    def AudioChannels(self, AudioChannels):
+        self._AudioChannels = AudioChannels
+
+    @property
+    def PassthroughSEI(self):
+        r"""<p>Whether to passthrough SEI information    </p><p>0=No, 1=Yes</p>
+        :rtype: int
+        """
+        return self._PassthroughSEI
+
+    @PassthroughSEI.setter
+    def PassthroughSEI(self, PassthroughSEI):
+        self._PassthroughSEI = PassthroughSEI
+
+    @property
+    def IdleStopTime(self):
+        r"""<p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+        :rtype: int
+        """
+        return self._IdleStopTime
+
+    @IdleStopTime.setter
+    def IdleStopTime(self, IdleStopTime):
+        self._IdleStopTime = IdleStopTime
+
+    @property
+    def MaxVideoBitrate(self):
+        r"""<p>Maximum video bitrate</p><p>Value range: [101, 2000]</p><p>Unit: kbps</p>
+        :rtype: int
+        """
+        return self._MaxVideoBitrate
+
+    @MaxVideoBitrate.setter
+    def MaxVideoBitrate(self, MaxVideoBitrate):
+        self._MaxVideoBitrate = MaxVideoBitrate
 
 
     def _deserialize(self, params):
@@ -5244,6 +5675,25 @@ If you do not pass this parameter or pass in an empty string, the existing confi
         self._ShortEdgeAsHeight = params.get("ShortEdgeAsHeight")
         self._DRMType = params.get("DRMType")
         self._DRMTracks = params.get("DRMTracks")
+        self._IsAdaptiveBitRate = params.get("IsAdaptiveBitRate")
+        if params.get("AdaptiveChildren") is not None:
+            self._AdaptiveChildren = []
+            for item in params.get("AdaptiveChildren"):
+                obj = ChildTemplateInfo()
+                obj._deserialize(item)
+                self._AdaptiveChildren.append(obj)
+        self._HlsContainerFormat = params.get("HlsContainerFormat")
+        self._HlsMp4VideoCodecTag = params.get("HlsMp4VideoCodecTag")
+        self._OpenFaceBlur = params.get("OpenFaceBlur")
+        self._Loudness = params.get("Loudness")
+        self._SubtitleTemplateId = params.get("SubtitleTemplateId")
+        self._AudienceDrivenTranscode = params.get("AudienceDrivenTranscode")
+        self._AudienceThreshold = params.get("AudienceThreshold")
+        self._AudioSampleRate = params.get("AudioSampleRate")
+        self._AudioChannels = params.get("AudioChannels")
+        self._PassthroughSEI = params.get("PassthroughSEI")
+        self._IdleStopTime = params.get("IdleStopTime")
+        self._MaxVideoBitrate = params.get("MaxVideoBitrate")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5261,9 +5711,9 @@ class CreateLiveTranscodeTemplateResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TemplateId: Template ID.
+        :param _TemplateId: <p>Template Id.</p>
         :type TemplateId: int
-        :param _RequestId: The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._TemplateId = None
@@ -5271,7 +5721,7 @@ class CreateLiveTranscodeTemplateResponse(AbstractModel):
 
     @property
     def TemplateId(self):
-        r"""Template ID.
+        r"""<p>Template Id.</p>
         :rtype: int
         """
         return self._TemplateId
@@ -5282,7 +5732,7 @@ class CreateLiveTranscodeTemplateResponse(AbstractModel):
 
     @property
     def RequestId(self):
-        r"""The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :rtype: str
         """
         return self._RequestId
@@ -5782,6 +6232,87 @@ class CreateScreenshotTaskResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateSubtitleTemplateRequest(AbstractModel):
+    r"""CreateSubtitleTemplate request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplate: <p>Subtitle template.</p>
+        :type SubtitleTemplate: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        self._SubtitleTemplate = None
+
+    @property
+    def SubtitleTemplate(self):
+        r"""<p>Subtitle template.</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        return self._SubtitleTemplate
+
+    @SubtitleTemplate.setter
+    def SubtitleTemplate(self, SubtitleTemplate):
+        self._SubtitleTemplate = SubtitleTemplate
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplate") is not None:
+            self._SubtitleTemplate = SubtitleTemplate()
+            self._SubtitleTemplate._deserialize(params.get("SubtitleTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateSubtitleTemplateResponse(AbstractModel):
+    r"""CreateSubtitleTemplate response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Template ID.</p>
+        :type TemplateId: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Template ID.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._RequestId = params.get("RequestId")
+
+
 class DayStreamPlayInfo(AbstractModel):
     r"""Stream playback information
 
@@ -6016,6 +6547,70 @@ Example: 2019-06-18T12:00:00Z (i.e., June 18, 2019 20:00:00 Beijing time).
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class DeleteCustomDictTemplateRequest(AbstractModel):
+    r"""DeleteCustomDictTemplate request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: Subtitle template ID.
+        :type TemplateId: int
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""Subtitle template ID.
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCustomDictTemplateResponse(AbstractModel):
+    r"""DeleteCustomDictTemplate response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
 
 
 class DeleteLiveCallbackRuleRequest(AbstractModel):
@@ -7295,6 +7890,70 @@ class DeleteRecordTaskResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteSubtitleTemplateRequest(AbstractModel):
+    r"""DeleteSubtitleTemplate request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Subtitle template ID.</p>
+        :type TemplateId: int
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Subtitle template ID.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteSubtitleTemplateResponse(AbstractModel):
+    r"""DeleteSubtitleTemplate response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeAllStreamPlayInfoListRequest(AbstractModel):
     r"""DescribeAllStreamPlayInfoList request structure.
 
@@ -7855,6 +8514,105 @@ class DescribeConcurrentRecordStreamNumResponse(AbstractModel):
                 obj = ConcurrentRecordStreamNum()
                 obj._deserialize(item)
                 self._DataInfoList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomDictTemplatesRequest(AbstractModel):
+    r"""DescribeCustomDictTemplates request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PageNum: <p>Page number.</p>
+        :type PageNum: int
+        :param _PageSize: <p>Page size.</p>
+        :type PageSize: int
+        """
+        self._PageNum = None
+        self._PageSize = None
+
+    @property
+    def PageNum(self):
+        r"""<p>Page number.</p>
+        :rtype: int
+        """
+        return self._PageNum
+
+    @PageNum.setter
+    def PageNum(self, PageNum):
+        self._PageNum = PageNum
+
+    @property
+    def PageSize(self):
+        r"""<p>Page size.</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+
+    def _deserialize(self, params):
+        self._PageNum = params.get("PageNum")
+        self._PageSize = params.get("PageSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomDictTemplatesResponse(AbstractModel):
+    r"""DescribeCustomDictTemplates response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomDictTemplates: <p>List of subtitle templates.</p>
+        :type CustomDictTemplates: list of HotWordsTemplate
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._CustomDictTemplates = None
+        self._RequestId = None
+
+    @property
+    def CustomDictTemplates(self):
+        r"""<p>List of subtitle templates.</p>
+        :rtype: list of HotWordsTemplate
+        """
+        return self._CustomDictTemplates
+
+    @CustomDictTemplates.setter
+    def CustomDictTemplates(self, CustomDictTemplates):
+        self._CustomDictTemplates = CustomDictTemplates
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("CustomDictTemplates") is not None:
+            self._CustomDictTemplates = []
+            for item in params.get("CustomDictTemplates"):
+                obj = HotWordsTemplate()
+                obj._deserialize(item)
+                self._CustomDictTemplates.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -11728,7 +12486,7 @@ class DescribeLiveTranscodeTemplateRequest(AbstractModel):
     def __init__(self):
         r"""
         :param _TemplateId: Template ID.
-Note: get the template ID in the returned value of the [CreateLiveTranscodeTemplate](https://intl.cloud.tencent.com/document/product/267/32646?from_cn_redirect=1) API call.
+Note: Obtain the template ID from the response of the [CreateLiveTranscodeTemplate](https://www.tencentcloud.com/document/product/267/32646?from_cn_redirect=1) API call.
         :type TemplateId: int
         """
         self._TemplateId = None
@@ -11736,7 +12494,7 @@ Note: get the template ID in the returned value of the [CreateLiveTranscodeTempl
     @property
     def TemplateId(self):
         r"""Template ID.
-Note: get the template ID in the returned value of the [CreateLiveTranscodeTemplate](https://intl.cloud.tencent.com/document/product/267/32646?from_cn_redirect=1) API call.
+Note: Obtain the template ID from the response of the [CreateLiveTranscodeTemplate](https://www.tencentcloud.com/document/product/267/32646?from_cn_redirect=1) API call.
         :rtype: int
         """
         return self._TemplateId
@@ -11767,7 +12525,7 @@ class DescribeLiveTranscodeTemplateResponse(AbstractModel):
         r"""
         :param _Template: Template information.
         :type Template: :class:`tencentcloud.live.v20180801.models.TemplateInfo`
-        :param _RequestId: The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._Template = None
@@ -11786,7 +12544,7 @@ class DescribeLiveTranscodeTemplateResponse(AbstractModel):
 
     @property
     def RequestId(self):
-        r"""The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :rtype: str
         """
         return self._RequestId
@@ -11808,6 +12566,40 @@ class DescribeLiveTranscodeTemplatesRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _TemplateType: Transcoding template type. Default value: 0.
+0: Standard transcoding template.
+1: Adaptive bitrate transcoding template.
+        :type TemplateType: int
+        """
+        self._TemplateType = None
+
+    @property
+    def TemplateType(self):
+        r"""Transcoding template type. Default value: 0.
+0: Standard transcoding template.
+1: Adaptive bitrate transcoding template.
+        :rtype: int
+        """
+        return self._TemplateType
+
+    @TemplateType.setter
+    def TemplateType(self, TemplateType):
+        self._TemplateType = TemplateType
+
+
+    def _deserialize(self, params):
+        self._TemplateType = params.get("TemplateType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribeLiveTranscodeTemplatesResponse(AbstractModel):
     r"""DescribeLiveTranscodeTemplates response structure.
@@ -11818,7 +12610,7 @@ class DescribeLiveTranscodeTemplatesResponse(AbstractModel):
         r"""
         :param _Templates: List of transcoding templates.
         :type Templates: list of TemplateInfo
-        :param _RequestId: The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._Templates = None
@@ -11837,7 +12629,7 @@ class DescribeLiveTranscodeTemplatesResponse(AbstractModel):
 
     @property
     def RequestId(self):
-        r"""The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :rtype: str
         """
         return self._RequestId
@@ -14196,6 +14988,141 @@ class DescribeStreamPushInfoListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeSubtitleTemplateRequest(AbstractModel):
+    r"""DescribeSubtitleTemplate request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Template ID.</p>
+        :type TemplateId: int
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Template ID.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSubtitleTemplateResponse(AbstractModel):
+    r"""DescribeSubtitleTemplate response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplate: <p>Subtitle template.</p>
+        :type SubtitleTemplate: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._SubtitleTemplate = None
+        self._RequestId = None
+
+    @property
+    def SubtitleTemplate(self):
+        r"""<p>Subtitle template.</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        return self._SubtitleTemplate
+
+    @SubtitleTemplate.setter
+    def SubtitleTemplate(self, SubtitleTemplate):
+        self._SubtitleTemplate = SubtitleTemplate
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplate") is not None:
+            self._SubtitleTemplate = SubtitleTemplate()
+            self._SubtitleTemplate._deserialize(params.get("SubtitleTemplate"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeSubtitleTemplatesRequest(AbstractModel):
+    r"""DescribeSubtitleTemplates request structure.
+
+    """
+
+
+class DescribeSubtitleTemplatesResponse(AbstractModel):
+    r"""DescribeSubtitleTemplates response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplates: <p>List of subtitle templates.</p>
+        :type SubtitleTemplates: list of SubtitleTemplate
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._SubtitleTemplates = None
+        self._RequestId = None
+
+    @property
+    def SubtitleTemplates(self):
+        r"""<p>List of subtitle templates.</p>
+        :rtype: list of SubtitleTemplate
+        """
+        return self._SubtitleTemplates
+
+    @SubtitleTemplates.setter
+    def SubtitleTemplates(self, SubtitleTemplates):
+        self._SubtitleTemplates = SubtitleTemplates
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplates") is not None:
+            self._SubtitleTemplates = []
+            for item in params.get("SubtitleTemplates"):
+                obj = SubtitleTemplate()
+                obj._deserialize(item)
+                self._SubtitleTemplates.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeTimeShiftRecordDetailRequest(AbstractModel):
     r"""DescribeTimeShiftRecordDetail request structure.
 
@@ -16318,6 +17245,212 @@ Value range: [0, 1,800].
         
 
 
+class HotWordsTemplate(AbstractModel):
+    r"""Subtitle hotword template.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Template ID. This parameter is not required when calling CreateHotWordsTemplate.<br>This parameter is required when calling ModifyHotWordsTemplate.</p>
+        :type TemplateId: int
+        :param _Name: <p>Template name. This parameter is required when calling CreateHotWordsTemplate.</p>
+        :type Name: str
+        :param _Description: <p>Description.</p>
+        :type Description: str
+        :param _WordList: <p>Hot words and weights, separated by commas.</p>
+        :type WordList: str
+        :param _CreateTime: <p>Creation time.</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>Update time.</p>
+        :type UpdateTime: str
+        :param _Type: <p>Lexicon type. hotword: hot words; term: terminology lexicon.</p>
+        :type Type: str
+        :param _TermBase: <p>Terminology library id. This parameter is valid only when type is term.</p>
+        :type TermBase: str
+        :param _Source: <p>Valid for terminology. Source language.</p>
+        :type Source: str
+        :param _Target: <p>Valid for terminology. Target language.</p>
+        :type Target: str
+        :param _Reversible: <p>Valid for terminology. Indicates whether it is bidirectional.</p>
+        :type Reversible: bool
+        :param _TermPhrase: <p>Valid for terminology. Term pair.</p>
+        :type TermPhrase: list of TermPhrase
+        """
+        self._TemplateId = None
+        self._Name = None
+        self._Description = None
+        self._WordList = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._Type = None
+        self._TermBase = None
+        self._Source = None
+        self._Target = None
+        self._Reversible = None
+        self._TermPhrase = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Template ID. This parameter is not required when calling CreateHotWordsTemplate.<br>This parameter is required when calling ModifyHotWordsTemplate.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def Name(self):
+        r"""<p>Template name. This parameter is required when calling CreateHotWordsTemplate.</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>Description.</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def WordList(self):
+        r"""<p>Hot words and weights, separated by commas.</p>
+        :rtype: str
+        """
+        return self._WordList
+
+    @WordList.setter
+    def WordList(self, WordList):
+        self._WordList = WordList
+
+    @property
+    def CreateTime(self):
+        r"""<p>Creation time.</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>Update time.</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Type(self):
+        r"""<p>Lexicon type. hotword: hot words; term: terminology lexicon.</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def TermBase(self):
+        r"""<p>Terminology library id. This parameter is valid only when type is term.</p>
+        :rtype: str
+        """
+        return self._TermBase
+
+    @TermBase.setter
+    def TermBase(self, TermBase):
+        self._TermBase = TermBase
+
+    @property
+    def Source(self):
+        r"""<p>Valid for terminology. Source language.</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Target(self):
+        r"""<p>Valid for terminology. Target language.</p>
+        :rtype: str
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Reversible(self):
+        r"""<p>Valid for terminology. Indicates whether it is bidirectional.</p>
+        :rtype: bool
+        """
+        return self._Reversible
+
+    @Reversible.setter
+    def Reversible(self, Reversible):
+        self._Reversible = Reversible
+
+    @property
+    def TermPhrase(self):
+        r"""<p>Valid for terminology. Term pair.</p>
+        :rtype: list of TermPhrase
+        """
+        return self._TermPhrase
+
+    @TermPhrase.setter
+    def TermPhrase(self, TermPhrase):
+        self._TermPhrase = TermPhrase
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._WordList = params.get("WordList")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Type = params.get("Type")
+        self._TermBase = params.get("TermBase")
+        self._Source = params.get("Source")
+        self._Target = params.get("Target")
+        self._Reversible = params.get("Reversible")
+        if params.get("TermPhrase") is not None:
+            self._TermPhrase = []
+            for item in params.get("TermPhrase"):
+                obj = TermPhrase()
+                obj._deserialize(item)
+                self._TermPhrase.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class HttpCodeInfo(AbstractModel):
     r"""HTTP return code and statistics
 
@@ -16761,6 +17894,87 @@ Note: This field may return null, indicating that no valid values can be obtaine
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class ModifyCustomDictTemplateRequest(AbstractModel):
+    r"""ModifyCustomDictTemplate request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomDictTemplate: <p>Live subtitling template.</p>
+        :type CustomDictTemplate: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        """
+        self._CustomDictTemplate = None
+
+    @property
+    def CustomDictTemplate(self):
+        r"""<p>Live subtitling template.</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        """
+        return self._CustomDictTemplate
+
+    @CustomDictTemplate.setter
+    def CustomDictTemplate(self, CustomDictTemplate):
+        self._CustomDictTemplate = CustomDictTemplate
+
+
+    def _deserialize(self, params):
+        if params.get("CustomDictTemplate") is not None:
+            self._CustomDictTemplate = HotWordsTemplate()
+            self._CustomDictTemplate._deserialize(params.get("CustomDictTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCustomDictTemplateResponse(AbstractModel):
+    r"""ModifyCustomDictTemplate response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Template ID.</p>
+        :type TemplateId: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Template ID.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._RequestId = params.get("RequestId")
 
 
 class ModifyLiveCallbackTemplateRequest(AbstractModel):
@@ -18685,70 +19899,76 @@ class ModifyLiveTranscodeTemplateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TemplateId: Template ID.
+        :param _TemplateId: <p>Template Id.</p>
         :type TemplateId: int
-        :param _Vcodec: Video codec. Valid values: h264, h265, origin (default)
-
-origin: original codec as the output codec
+        :param _Vcodec: <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
         :type Vcodec: str
-        :param _Acodec: Audio codec. Defaut value: aac.
-Note: this parameter is unsupported now.
+        :param _Acodec: <p>Audio coding. Default value: Auto.</p>
         :type Acodec: str
-        :param _AudioBitrate: Audio bitrate. Default value: 0.
-Value range: 0-500.
+        :param _AudioBitrate: <p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
         :type AudioBitrate: int
-        :param _Description: Template description.
+        :param _Description: <p>Template description.</p>
         :type Description: str
-        :param _VideoBitrate: Video bitrate in Kbps. Value range: 100-8000.
-Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+        :param _VideoBitrate: <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
         :type VideoBitrate: int
-        :param _Width: Width in pixels. Value range: 0-3000.
-It must be a multiple of 2. The original width is 0.
+        :param _Width: <p>Width. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original width.</p>
         :type Width: int
-        :param _NeedVideo: Whether to keep the video. 0: no; 1: yes. Default value: 1.
+        :param _NeedVideo: <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
         :type NeedVideo: int
-        :param _NeedAudio: Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+        :param _NeedAudio: <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
         :type NeedAudio: int
-        :param _Height: Height in pixels. Value range: 0-3000.
-It must be a multiple of 2. The original height is 0.
+        :param _Height: <p>Height. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original height.</p>
         :type Height: int
-        :param _Fps: Frame rate in fps. Default value: 0.
-Value range: 0-60
+        :param _Fps: <p>Frame rate. Default value: 0.<br>Range: 0-60.</p>
         :type Fps: int
-        :param _Gop: Keyframe interval in seconds.
-Value range: 2-6
+        :param _Gop: <p>Keyframe interval, in seconds.<br>Range: 2-6.</p>
         :type Gop: int
-        :param _Rotate: Rotation angle. Default value: 0.
-Valid values: 0, 90, 180, 270
+        :param _Rotate: <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
         :type Rotate: int
-        :param _Profile: Encoding quality:
-baseline/main/high.
+        :param _Profile: <p>Encoding quality:<br>baseline/main/high.</p>
         :type Profile: str
-        :param _BitrateToOrig: Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-0: no, 1: yes
-Default value: 0.
+        :param _BitrateToOrig: <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type BitrateToOrig: int
-        :param _HeightToOrig: Whether to use the original height when the set height is higher than the original height.
-0: no, 1: yes
-Default value: 0.
+        :param _HeightToOrig: <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type HeightToOrig: int
-        :param _FpsToOrig: Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-0: no, 1: yes
-Default value: 0.
+        :param _FpsToOrig: <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type FpsToOrig: int
-        :param _AdaptBitratePercent: Bitrate compression ratio of top speed codec video.
-Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-
-Value range: 0.0-0.5.
+        :param _AdaptBitratePercent: <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9</p>
         :type AdaptBitratePercent: float
-        :param _ShortEdgeAsHeight: Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+        :param _ShortEdgeAsHeight: <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
         :type ShortEdgeAsHeight: int
-        :param _DRMType: The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        :param _DRMType: <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :type DRMType: str
-        :param _DRMTracks: The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        :param _DRMTracks: <p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :type DRMTracks: str
+        :param _IsAdaptiveBitRate: <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+        :type IsAdaptiveBitRate: int
+        :param _AdaptiveChildren: <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+        :type AdaptiveChildren: list of ChildTemplateInfo
+        :param _HlsContainerFormat: <p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>
+        :type HlsContainerFormat: str
+        :param _HlsMp4VideoCodecTag: <p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>
+        :type HlsMp4VideoCodecTag: str
+        :param _OpenFaceBlur: <p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+        :type OpenFaceBlur: int
+        :param _Loudness: <p>Loudness.</p>
+        :type Loudness: float
+        :param _SubtitleTemplateId: <p>Live subtitling template Id.</p>
+        :type SubtitleTemplateId: int
+        :param _AudienceDrivenTranscode: <p>Whether to enable smart bitrate reduction. 1 indicates that smart bitrate reduction is enabled.</p>
+        :type AudienceDrivenTranscode: int
+        :param _AudienceThreshold: <p>Threshold of the number of viewers for smart bitrate reduction. This parameter takes effect only when AudienceDrivenTranscode = 1. Value range: [100, 1000000].</p>
+        :type AudienceThreshold: int
+        :param _AudioSampleRate: <p>Audio sample rate</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+        :type AudioSampleRate: int
+        :param _AudioChannels: <p>Audio channels: 1/2</p><p>Unit: channel</p>
+        :type AudioChannels: int
+        :param _PassthroughSEI: <p>Whether to passthrough SEI information</p><p>0=No, 1=Yes</p>
+        :type PassthroughSEI: int
+        :param _IdleStopTime: <p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+        :type IdleStopTime: int
+        :param _MaxVideoBitrate: <p>Maximum video bitrate: 101–2000kbps. 0 indicates that this item is not configured.</p><p>Unit: kbps</p>
+        :type MaxVideoBitrate: int
         """
         self._TemplateId = None
         self._Vcodec = None
@@ -18771,10 +19991,24 @@ If you do not pass this parameter or pass in an empty string, the existing confi
         self._ShortEdgeAsHeight = None
         self._DRMType = None
         self._DRMTracks = None
+        self._IsAdaptiveBitRate = None
+        self._AdaptiveChildren = None
+        self._HlsContainerFormat = None
+        self._HlsMp4VideoCodecTag = None
+        self._OpenFaceBlur = None
+        self._Loudness = None
+        self._SubtitleTemplateId = None
+        self._AudienceDrivenTranscode = None
+        self._AudienceThreshold = None
+        self._AudioSampleRate = None
+        self._AudioChannels = None
+        self._PassthroughSEI = None
+        self._IdleStopTime = None
+        self._MaxVideoBitrate = None
 
     @property
     def TemplateId(self):
-        r"""Template ID.
+        r"""<p>Template Id.</p>
         :rtype: int
         """
         return self._TemplateId
@@ -18785,9 +20019,7 @@ If you do not pass this parameter or pass in an empty string, the existing confi
 
     @property
     def Vcodec(self):
-        r"""Video codec. Valid values: h264, h265, origin (default)
-
-origin: original codec as the output codec
+        r"""<p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
         :rtype: str
         """
         return self._Vcodec
@@ -18798,8 +20030,7 @@ origin: original codec as the output codec
 
     @property
     def Acodec(self):
-        r"""Audio codec. Defaut value: aac.
-Note: this parameter is unsupported now.
+        r"""<p>Audio coding. Default value: Auto.</p>
         :rtype: str
         """
         return self._Acodec
@@ -18810,8 +20041,7 @@ Note: this parameter is unsupported now.
 
     @property
     def AudioBitrate(self):
-        r"""Audio bitrate. Default value: 0.
-Value range: 0-500.
+        r"""<p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
         :rtype: int
         """
         return self._AudioBitrate
@@ -18822,7 +20052,7 @@ Value range: 0-500.
 
     @property
     def Description(self):
-        r"""Template description.
+        r"""<p>Template description.</p>
         :rtype: str
         """
         return self._Description
@@ -18833,8 +20063,7 @@ Value range: 0-500.
 
     @property
     def VideoBitrate(self):
-        r"""Video bitrate in Kbps. Value range: 100-8000.
-Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+        r"""<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
         :rtype: int
         """
         return self._VideoBitrate
@@ -18845,8 +20074,7 @@ Note: the transcoding template requires that the bitrate be unique. Therefore, t
 
     @property
     def Width(self):
-        r"""Width in pixels. Value range: 0-3000.
-It must be a multiple of 2. The original width is 0.
+        r"""<p>Width. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original width.</p>
         :rtype: int
         """
         return self._Width
@@ -18857,7 +20085,7 @@ It must be a multiple of 2. The original width is 0.
 
     @property
     def NeedVideo(self):
-        r"""Whether to keep the video. 0: no; 1: yes. Default value: 1.
+        r"""<p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
         :rtype: int
         """
         return self._NeedVideo
@@ -18868,7 +20096,7 @@ It must be a multiple of 2. The original width is 0.
 
     @property
     def NeedAudio(self):
-        r"""Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+        r"""<p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
         :rtype: int
         """
         return self._NeedAudio
@@ -18879,8 +20107,7 @@ It must be a multiple of 2. The original width is 0.
 
     @property
     def Height(self):
-        r"""Height in pixels. Value range: 0-3000.
-It must be a multiple of 2. The original height is 0.
+        r"""<p>Height. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original height.</p>
         :rtype: int
         """
         return self._Height
@@ -18891,8 +20118,7 @@ It must be a multiple of 2. The original height is 0.
 
     @property
     def Fps(self):
-        r"""Frame rate in fps. Default value: 0.
-Value range: 0-60
+        r"""<p>Frame rate. Default value: 0.<br>Range: 0-60.</p>
         :rtype: int
         """
         return self._Fps
@@ -18903,8 +20129,7 @@ Value range: 0-60
 
     @property
     def Gop(self):
-        r"""Keyframe interval in seconds.
-Value range: 2-6
+        r"""<p>Keyframe interval, in seconds.<br>Range: 2-6.</p>
         :rtype: int
         """
         return self._Gop
@@ -18915,8 +20140,7 @@ Value range: 2-6
 
     @property
     def Rotate(self):
-        r"""Rotation angle. Default value: 0.
-Valid values: 0, 90, 180, 270
+        r"""<p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
         :rtype: int
         """
         return self._Rotate
@@ -18927,8 +20151,7 @@ Valid values: 0, 90, 180, 270
 
     @property
     def Profile(self):
-        r"""Encoding quality:
-baseline/main/high.
+        r"""<p>Encoding quality:<br>baseline/main/high.</p>
         :rtype: str
         """
         return self._Profile
@@ -18939,9 +20162,7 @@ baseline/main/high.
 
     @property
     def BitrateToOrig(self):
-        r"""Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._BitrateToOrig
@@ -18952,9 +20173,7 @@ Default value: 0.
 
     @property
     def HeightToOrig(self):
-        r"""Whether to use the original height when the set height is higher than the original height.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._HeightToOrig
@@ -18965,9 +20184,7 @@ Default value: 0.
 
     @property
     def FpsToOrig(self):
-        r"""Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._FpsToOrig
@@ -18978,10 +20195,7 @@ Default value: 0.
 
     @property
     def AdaptBitratePercent(self):
-        r"""Bitrate compression ratio of top speed codec video.
-Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-
-Value range: 0.0-0.5.
+        r"""<p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9</p>
         :rtype: float
         """
         return self._AdaptBitratePercent
@@ -18992,7 +20206,7 @@ Value range: 0.0-0.5.
 
     @property
     def ShortEdgeAsHeight(self):
-        r"""Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+        r"""<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
         :rtype: int
         """
         return self._ShortEdgeAsHeight
@@ -19003,8 +20217,7 @@ Value range: 0.0-0.5.
 
     @property
     def DRMType(self):
-        r"""The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        r"""<p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :rtype: str
         """
         return self._DRMType
@@ -19015,8 +20228,7 @@ If you do not pass this parameter or pass in an empty string, the existing confi
 
     @property
     def DRMTracks(self):
-        r"""The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+        r"""<p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
         :rtype: str
         """
         return self._DRMTracks
@@ -19024,6 +20236,160 @@ If you do not pass this parameter or pass in an empty string, the existing confi
     @DRMTracks.setter
     def DRMTracks(self, DRMTracks):
         self._DRMTracks = DRMTracks
+
+    @property
+    def IsAdaptiveBitRate(self):
+        r"""<p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+        :rtype: int
+        """
+        return self._IsAdaptiveBitRate
+
+    @IsAdaptiveBitRate.setter
+    def IsAdaptiveBitRate(self, IsAdaptiveBitRate):
+        self._IsAdaptiveBitRate = IsAdaptiveBitRate
+
+    @property
+    def AdaptiveChildren(self):
+        r"""<p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+        :rtype: list of ChildTemplateInfo
+        """
+        return self._AdaptiveChildren
+
+    @AdaptiveChildren.setter
+    def AdaptiveChildren(self, AdaptiveChildren):
+        self._AdaptiveChildren = AdaptiveChildren
+
+    @property
+    def HlsContainerFormat(self):
+        r"""<p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>
+        :rtype: str
+        """
+        return self._HlsContainerFormat
+
+    @HlsContainerFormat.setter
+    def HlsContainerFormat(self, HlsContainerFormat):
+        self._HlsContainerFormat = HlsContainerFormat
+
+    @property
+    def HlsMp4VideoCodecTag(self):
+        r"""<p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>
+        :rtype: str
+        """
+        return self._HlsMp4VideoCodecTag
+
+    @HlsMp4VideoCodecTag.setter
+    def HlsMp4VideoCodecTag(self, HlsMp4VideoCodecTag):
+        self._HlsMp4VideoCodecTag = HlsMp4VideoCodecTag
+
+    @property
+    def OpenFaceBlur(self):
+        r"""<p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+        :rtype: int
+        """
+        return self._OpenFaceBlur
+
+    @OpenFaceBlur.setter
+    def OpenFaceBlur(self, OpenFaceBlur):
+        self._OpenFaceBlur = OpenFaceBlur
+
+    @property
+    def Loudness(self):
+        r"""<p>Loudness.</p>
+        :rtype: float
+        """
+        return self._Loudness
+
+    @Loudness.setter
+    def Loudness(self, Loudness):
+        self._Loudness = Loudness
+
+    @property
+    def SubtitleTemplateId(self):
+        r"""<p>Live subtitling template Id.</p>
+        :rtype: int
+        """
+        return self._SubtitleTemplateId
+
+    @SubtitleTemplateId.setter
+    def SubtitleTemplateId(self, SubtitleTemplateId):
+        self._SubtitleTemplateId = SubtitleTemplateId
+
+    @property
+    def AudienceDrivenTranscode(self):
+        r"""<p>Whether to enable smart bitrate reduction. 1 indicates that smart bitrate reduction is enabled.</p>
+        :rtype: int
+        """
+        return self._AudienceDrivenTranscode
+
+    @AudienceDrivenTranscode.setter
+    def AudienceDrivenTranscode(self, AudienceDrivenTranscode):
+        self._AudienceDrivenTranscode = AudienceDrivenTranscode
+
+    @property
+    def AudienceThreshold(self):
+        r"""<p>Threshold of the number of viewers for smart bitrate reduction. This parameter takes effect only when AudienceDrivenTranscode = 1. Value range: [100, 1000000].</p>
+        :rtype: int
+        """
+        return self._AudienceThreshold
+
+    @AudienceThreshold.setter
+    def AudienceThreshold(self, AudienceThreshold):
+        self._AudienceThreshold = AudienceThreshold
+
+    @property
+    def AudioSampleRate(self):
+        r"""<p>Audio sample rate</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+        :rtype: int
+        """
+        return self._AudioSampleRate
+
+    @AudioSampleRate.setter
+    def AudioSampleRate(self, AudioSampleRate):
+        self._AudioSampleRate = AudioSampleRate
+
+    @property
+    def AudioChannels(self):
+        r"""<p>Audio channels: 1/2</p><p>Unit: channel</p>
+        :rtype: int
+        """
+        return self._AudioChannels
+
+    @AudioChannels.setter
+    def AudioChannels(self, AudioChannels):
+        self._AudioChannels = AudioChannels
+
+    @property
+    def PassthroughSEI(self):
+        r"""<p>Whether to passthrough SEI information</p><p>0=No, 1=Yes</p>
+        :rtype: int
+        """
+        return self._PassthroughSEI
+
+    @PassthroughSEI.setter
+    def PassthroughSEI(self, PassthroughSEI):
+        self._PassthroughSEI = PassthroughSEI
+
+    @property
+    def IdleStopTime(self):
+        r"""<p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+        :rtype: int
+        """
+        return self._IdleStopTime
+
+    @IdleStopTime.setter
+    def IdleStopTime(self, IdleStopTime):
+        self._IdleStopTime = IdleStopTime
+
+    @property
+    def MaxVideoBitrate(self):
+        r"""<p>Maximum video bitrate: 101–2000kbps. 0 indicates that this item is not configured.</p><p>Unit: kbps</p>
+        :rtype: int
+        """
+        return self._MaxVideoBitrate
+
+    @MaxVideoBitrate.setter
+    def MaxVideoBitrate(self, MaxVideoBitrate):
+        self._MaxVideoBitrate = MaxVideoBitrate
 
 
     def _deserialize(self, params):
@@ -19048,6 +20414,25 @@ If you do not pass this parameter or pass in an empty string, the existing confi
         self._ShortEdgeAsHeight = params.get("ShortEdgeAsHeight")
         self._DRMType = params.get("DRMType")
         self._DRMTracks = params.get("DRMTracks")
+        self._IsAdaptiveBitRate = params.get("IsAdaptiveBitRate")
+        if params.get("AdaptiveChildren") is not None:
+            self._AdaptiveChildren = []
+            for item in params.get("AdaptiveChildren"):
+                obj = ChildTemplateInfo()
+                obj._deserialize(item)
+                self._AdaptiveChildren.append(obj)
+        self._HlsContainerFormat = params.get("HlsContainerFormat")
+        self._HlsMp4VideoCodecTag = params.get("HlsMp4VideoCodecTag")
+        self._OpenFaceBlur = params.get("OpenFaceBlur")
+        self._Loudness = params.get("Loudness")
+        self._SubtitleTemplateId = params.get("SubtitleTemplateId")
+        self._AudienceDrivenTranscode = params.get("AudienceDrivenTranscode")
+        self._AudienceThreshold = params.get("AudienceThreshold")
+        self._AudioSampleRate = params.get("AudioSampleRate")
+        self._AudioChannels = params.get("AudioChannels")
+        self._PassthroughSEI = params.get("PassthroughSEI")
+        self._IdleStopTime = params.get("IdleStopTime")
+        self._MaxVideoBitrate = params.get("MaxVideoBitrate")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19065,14 +20450,14 @@ class ModifyLiveTranscodeTemplateResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RequestId: The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._RequestId = None
 
     @property
     def RequestId(self):
-        r"""The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :rtype: str
         """
         return self._RequestId
@@ -19083,6 +20468,87 @@ class ModifyLiveTranscodeTemplateResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySubtitleTemplateRequest(AbstractModel):
+    r"""ModifySubtitleTemplate request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplate: <p>Live subtitling template.</p>
+        :type SubtitleTemplate: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        self._SubtitleTemplate = None
+
+    @property
+    def SubtitleTemplate(self):
+        r"""<p>Live subtitling template.</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        return self._SubtitleTemplate
+
+    @SubtitleTemplate.setter
+    def SubtitleTemplate(self, SubtitleTemplate):
+        self._SubtitleTemplate = SubtitleTemplate
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplate") is not None:
+            self._SubtitleTemplate = SubtitleTemplate()
+            self._SubtitleTemplate._deserialize(params.get("SubtitleTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySubtitleTemplateResponse(AbstractModel):
+    r"""ModifySubtitleTemplate response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Template ID.</p>
+        :type TemplateId: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Template ID.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
         self._RequestId = params.get("RequestId")
 
 
@@ -23338,6 +24804,597 @@ class StreamOnlineInfo(AbstractModel):
         
 
 
+class SubtitleTemplate(AbstractModel):
+    r"""Subtitle template.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>Template ID. This parameter is not required when calling CreateSubtitleTemplate.<br>This parameter is required when calling ModifySubtitleTemplate.</p>
+        :type TemplateId: int
+        :param _TemplateName: <p>Template name. This parameter is required when calling CreateSubtitleTemplate. The prefix must be "subtitle", and the total name length must be 9–38 bytes.</p>
+        :type TemplateName: str
+        :param _Description: <p>Subtitle description.</p>
+        :type Description: str
+        :param _Font: <p>Font.</p>
+        :type Font: str
+        :param _FontColor: <p>Font color.</p>
+        :type FontColor: str
+        :param _DisplayBackgroundBox: <p>Whether to display the background box. 0: No; 3: Yes.</p>
+        :type DisplayBackgroundBox: int
+        :param _XPositionPercent: <p>Horizontal distance.</p>
+        :type XPositionPercent: int
+        :param _YPositionPercent: <p>Vertical distance.</p>
+        :type YPositionPercent: int
+        :param _MaxLines: <p>Maximum number of display lines.</p>
+        :type MaxLines: int
+        :param _MaxWordsPerLine: <p>Maximum number of characters per line.</p>
+        :type MaxWordsPerLine: int
+        :param _PreviewContent: <p>Preview content.</p>
+        :type PreviewContent: str
+        :param _PreviewWindowWidth: <p>Preview window width.</p>
+        :type PreviewWindowWidth: int
+        :param _PreviewWindowHeight: <p>Preview window height.</p>
+        :type PreviewWindowHeight: int
+        :param _BackgroundBoxColor: <p>Background box color.</p>
+        :type BackgroundBoxColor: int
+        :param _BackgroundBoxAlpha: <p>Background box opacity. 0: Fully transparent; 100: Fully opaque.</p>
+        :type BackgroundBoxAlpha: int
+        :param _SourceLanguage: <p>Language type of the audio/video source.<br>zh (Chinese), en (English), ja (Japanese), ko (Korean).</p>
+        :type SourceLanguage: str
+        :param _TargetLanguage: <p>Target language.</p>
+        :type TargetLanguage: list of str
+        :param _Type: <p>int</p><p>Default value: 0</p><p>Mode. 0: Subtitles; 1: Subtitles + simultaneous interpretation.</p>
+        :type Type: int
+        :param _TranslateSubtitleFont: <p>Font of translated subtitles.</p>
+        :type TranslateSubtitleFont: str
+        :param _TranslateSubtitleFontColor: <p>Color of the translated font.</p>
+        :type TranslateSubtitleFontColor: int
+        :param _DisplayMode: <p>Subtitle display effect. 1: Delayed steady display; 2: Real-time dynamic display.</p>
+        :type DisplayMode: int
+        :param _DelayTimeMS: <p>Subtitle delayed display time, in milliseconds. This parameter takes effect only when display_mode is 1.</p>
+        :type DelayTimeMS: int
+        :param _HotWordsConfID: <p>Hot word ID.</p>
+        :type HotWordsConfID: int
+        :param _TermBaseConfID: <p>Terminology library id.</p>
+        :type TermBaseConfID: int
+        :param _BackgroundType: <p>Subtitle background type. 1: Preset style; 2: Custom upload.</p>
+        :type BackgroundType: int
+        :param _TextBoxWidthPercent: <p>Width of the text box as a percentage of the total video width. Value range: 0-100.</p>
+        :type TextBoxWidthPercent: int
+        :param _BackgroudPicURL: <p>url of the background image, which is the address after the image is uploaded to cos.</p>
+        :type BackgroudPicURL: str
+        :param _BackgroundPicXPositionPercent: <p>Distance from the background image to the leftmost side of the subtitle content as a percentage of the total video width. Value range: -10000 to 10000.</p>
+        :type BackgroundPicXPositionPercent: int
+        :param _BackgroundPicYPositionPercent: <p>Distance from the background image to the top-left corner of the subtitle content as a percentage of the total video height. Value range: -10000 to 10000.</p>
+        :type BackgroundPicYPositionPercent: int
+        :param _BackgroundPicWidthPercent: <p>Width of the background image as a percentage of the total subtitle width. Value range: 0-10000.</p>
+        :type BackgroundPicWidthPercent: int
+        :param _BackgroundPicHeightPercent: <p>Height of the background image as a percentage of the total subtitle height. Value range: 0-10000.</p>
+        :type BackgroundPicHeightPercent: int
+        :param _TextBoxXPositionPercent: <p>Distance from the text box to the left side as a percentage of the total video width. Value range: 0-10000.</p>
+        :type TextBoxXPositionPercent: int
+        :param _TextBoxYPositionPercent: <p>Distance from the text box to the bottom as a percentage of the total video height. Value range: 0-10000.</p>
+        :type TextBoxYPositionPercent: int
+        :param _AudioTranslationVoiceType: <p>Real-time voice translation voice id. For specific values, refer to the list of voice ids supported by Tencent Cloud TTS. 1 represents the same voice.</p>
+        :type AudioTranslationVoiceType: int
+        :param _AuditConfId: <p>id of the bound moderation template</p><p>Default value: 0</p><p>The default value is 0, indicating that no moderation template is bound.</p>
+        :type AuditConfId: int
+        :param _AudioTextBizType: <p>biztype of the bound moderation template</p>
+        :type AudioTextBizType: str
+        :param _Mode: <p>Subtitle mode</p><p>Valid values:</p><ul><li>hardsub: embedded subtitles (hard subtitles, default)</li><li>softsub: sidecar subtitles (HLS + WebVTT)</li></ul><p>Default value: hardsub</p>
+        :type Mode: str
+        :param _SubtitleLangType: <p>Monolingual or bilingual option</p><p>Valid values:</p><ul><li>mono: monolingual subtitles</li><li>dual: bilingual subtitles</li></ul><p>Default value: mono</p>
+        :type SubtitleLangType: str
+        """
+        self._TemplateId = None
+        self._TemplateName = None
+        self._Description = None
+        self._Font = None
+        self._FontColor = None
+        self._DisplayBackgroundBox = None
+        self._XPositionPercent = None
+        self._YPositionPercent = None
+        self._MaxLines = None
+        self._MaxWordsPerLine = None
+        self._PreviewContent = None
+        self._PreviewWindowWidth = None
+        self._PreviewWindowHeight = None
+        self._BackgroundBoxColor = None
+        self._BackgroundBoxAlpha = None
+        self._SourceLanguage = None
+        self._TargetLanguage = None
+        self._Type = None
+        self._TranslateSubtitleFont = None
+        self._TranslateSubtitleFontColor = None
+        self._DisplayMode = None
+        self._DelayTimeMS = None
+        self._HotWordsConfID = None
+        self._TermBaseConfID = None
+        self._BackgroundType = None
+        self._TextBoxWidthPercent = None
+        self._BackgroudPicURL = None
+        self._BackgroundPicXPositionPercent = None
+        self._BackgroundPicYPositionPercent = None
+        self._BackgroundPicWidthPercent = None
+        self._BackgroundPicHeightPercent = None
+        self._TextBoxXPositionPercent = None
+        self._TextBoxYPositionPercent = None
+        self._AudioTranslationVoiceType = None
+        self._AuditConfId = None
+        self._AudioTextBizType = None
+        self._Mode = None
+        self._SubtitleLangType = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>Template ID. This parameter is not required when calling CreateSubtitleTemplate.<br>This parameter is required when calling ModifySubtitleTemplate.</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def TemplateName(self):
+        r"""<p>Template name. This parameter is required when calling CreateSubtitleTemplate. The prefix must be "subtitle", and the total name length must be 9–38 bytes.</p>
+        :rtype: str
+        """
+        return self._TemplateName
+
+    @TemplateName.setter
+    def TemplateName(self, TemplateName):
+        self._TemplateName = TemplateName
+
+    @property
+    def Description(self):
+        r"""<p>Subtitle description.</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Font(self):
+        r"""<p>Font.</p>
+        :rtype: str
+        """
+        return self._Font
+
+    @Font.setter
+    def Font(self, Font):
+        self._Font = Font
+
+    @property
+    def FontColor(self):
+        r"""<p>Font color.</p>
+        :rtype: str
+        """
+        return self._FontColor
+
+    @FontColor.setter
+    def FontColor(self, FontColor):
+        self._FontColor = FontColor
+
+    @property
+    def DisplayBackgroundBox(self):
+        r"""<p>Whether to display the background box. 0: No; 3: Yes.</p>
+        :rtype: int
+        """
+        return self._DisplayBackgroundBox
+
+    @DisplayBackgroundBox.setter
+    def DisplayBackgroundBox(self, DisplayBackgroundBox):
+        self._DisplayBackgroundBox = DisplayBackgroundBox
+
+    @property
+    def XPositionPercent(self):
+        r"""<p>Horizontal distance.</p>
+        :rtype: int
+        """
+        return self._XPositionPercent
+
+    @XPositionPercent.setter
+    def XPositionPercent(self, XPositionPercent):
+        self._XPositionPercent = XPositionPercent
+
+    @property
+    def YPositionPercent(self):
+        r"""<p>Vertical distance.</p>
+        :rtype: int
+        """
+        return self._YPositionPercent
+
+    @YPositionPercent.setter
+    def YPositionPercent(self, YPositionPercent):
+        self._YPositionPercent = YPositionPercent
+
+    @property
+    def MaxLines(self):
+        r"""<p>Maximum number of display lines.</p>
+        :rtype: int
+        """
+        return self._MaxLines
+
+    @MaxLines.setter
+    def MaxLines(self, MaxLines):
+        self._MaxLines = MaxLines
+
+    @property
+    def MaxWordsPerLine(self):
+        r"""<p>Maximum number of characters per line.</p>
+        :rtype: int
+        """
+        return self._MaxWordsPerLine
+
+    @MaxWordsPerLine.setter
+    def MaxWordsPerLine(self, MaxWordsPerLine):
+        self._MaxWordsPerLine = MaxWordsPerLine
+
+    @property
+    def PreviewContent(self):
+        r"""<p>Preview content.</p>
+        :rtype: str
+        """
+        return self._PreviewContent
+
+    @PreviewContent.setter
+    def PreviewContent(self, PreviewContent):
+        self._PreviewContent = PreviewContent
+
+    @property
+    def PreviewWindowWidth(self):
+        r"""<p>Preview window width.</p>
+        :rtype: int
+        """
+        return self._PreviewWindowWidth
+
+    @PreviewWindowWidth.setter
+    def PreviewWindowWidth(self, PreviewWindowWidth):
+        self._PreviewWindowWidth = PreviewWindowWidth
+
+    @property
+    def PreviewWindowHeight(self):
+        r"""<p>Preview window height.</p>
+        :rtype: int
+        """
+        return self._PreviewWindowHeight
+
+    @PreviewWindowHeight.setter
+    def PreviewWindowHeight(self, PreviewWindowHeight):
+        self._PreviewWindowHeight = PreviewWindowHeight
+
+    @property
+    def BackgroundBoxColor(self):
+        r"""<p>Background box color.</p>
+        :rtype: int
+        """
+        return self._BackgroundBoxColor
+
+    @BackgroundBoxColor.setter
+    def BackgroundBoxColor(self, BackgroundBoxColor):
+        self._BackgroundBoxColor = BackgroundBoxColor
+
+    @property
+    def BackgroundBoxAlpha(self):
+        r"""<p>Background box opacity. 0: Fully transparent; 100: Fully opaque.</p>
+        :rtype: int
+        """
+        return self._BackgroundBoxAlpha
+
+    @BackgroundBoxAlpha.setter
+    def BackgroundBoxAlpha(self, BackgroundBoxAlpha):
+        self._BackgroundBoxAlpha = BackgroundBoxAlpha
+
+    @property
+    def SourceLanguage(self):
+        r"""<p>Language type of the audio/video source.<br>zh (Chinese), en (English), ja (Japanese), ko (Korean).</p>
+        :rtype: str
+        """
+        return self._SourceLanguage
+
+    @SourceLanguage.setter
+    def SourceLanguage(self, SourceLanguage):
+        self._SourceLanguage = SourceLanguage
+
+    @property
+    def TargetLanguage(self):
+        r"""<p>Target language.</p>
+        :rtype: list of str
+        """
+        return self._TargetLanguage
+
+    @TargetLanguage.setter
+    def TargetLanguage(self, TargetLanguage):
+        self._TargetLanguage = TargetLanguage
+
+    @property
+    def Type(self):
+        r"""<p>int</p><p>Default value: 0</p><p>Mode. 0: Subtitles; 1: Subtitles + simultaneous interpretation.</p>
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def TranslateSubtitleFont(self):
+        r"""<p>Font of translated subtitles.</p>
+        :rtype: str
+        """
+        return self._TranslateSubtitleFont
+
+    @TranslateSubtitleFont.setter
+    def TranslateSubtitleFont(self, TranslateSubtitleFont):
+        self._TranslateSubtitleFont = TranslateSubtitleFont
+
+    @property
+    def TranslateSubtitleFontColor(self):
+        r"""<p>Color of the translated font.</p>
+        :rtype: int
+        """
+        return self._TranslateSubtitleFontColor
+
+    @TranslateSubtitleFontColor.setter
+    def TranslateSubtitleFontColor(self, TranslateSubtitleFontColor):
+        self._TranslateSubtitleFontColor = TranslateSubtitleFontColor
+
+    @property
+    def DisplayMode(self):
+        r"""<p>Subtitle display effect. 1: Delayed steady display; 2: Real-time dynamic display.</p>
+        :rtype: int
+        """
+        return self._DisplayMode
+
+    @DisplayMode.setter
+    def DisplayMode(self, DisplayMode):
+        self._DisplayMode = DisplayMode
+
+    @property
+    def DelayTimeMS(self):
+        r"""<p>Subtitle delayed display time, in milliseconds. This parameter takes effect only when display_mode is 1.</p>
+        :rtype: int
+        """
+        return self._DelayTimeMS
+
+    @DelayTimeMS.setter
+    def DelayTimeMS(self, DelayTimeMS):
+        self._DelayTimeMS = DelayTimeMS
+
+    @property
+    def HotWordsConfID(self):
+        r"""<p>Hot word ID.</p>
+        :rtype: int
+        """
+        return self._HotWordsConfID
+
+    @HotWordsConfID.setter
+    def HotWordsConfID(self, HotWordsConfID):
+        self._HotWordsConfID = HotWordsConfID
+
+    @property
+    def TermBaseConfID(self):
+        r"""<p>Terminology library id.</p>
+        :rtype: int
+        """
+        return self._TermBaseConfID
+
+    @TermBaseConfID.setter
+    def TermBaseConfID(self, TermBaseConfID):
+        self._TermBaseConfID = TermBaseConfID
+
+    @property
+    def BackgroundType(self):
+        r"""<p>Subtitle background type. 1: Preset style; 2: Custom upload.</p>
+        :rtype: int
+        """
+        return self._BackgroundType
+
+    @BackgroundType.setter
+    def BackgroundType(self, BackgroundType):
+        self._BackgroundType = BackgroundType
+
+    @property
+    def TextBoxWidthPercent(self):
+        r"""<p>Width of the text box as a percentage of the total video width. Value range: 0-100.</p>
+        :rtype: int
+        """
+        return self._TextBoxWidthPercent
+
+    @TextBoxWidthPercent.setter
+    def TextBoxWidthPercent(self, TextBoxWidthPercent):
+        self._TextBoxWidthPercent = TextBoxWidthPercent
+
+    @property
+    def BackgroudPicURL(self):
+        r"""<p>url of the background image, which is the address after the image is uploaded to cos.</p>
+        :rtype: str
+        """
+        return self._BackgroudPicURL
+
+    @BackgroudPicURL.setter
+    def BackgroudPicURL(self, BackgroudPicURL):
+        self._BackgroudPicURL = BackgroudPicURL
+
+    @property
+    def BackgroundPicXPositionPercent(self):
+        r"""<p>Distance from the background image to the leftmost side of the subtitle content as a percentage of the total video width. Value range: -10000 to 10000.</p>
+        :rtype: int
+        """
+        return self._BackgroundPicXPositionPercent
+
+    @BackgroundPicXPositionPercent.setter
+    def BackgroundPicXPositionPercent(self, BackgroundPicXPositionPercent):
+        self._BackgroundPicXPositionPercent = BackgroundPicXPositionPercent
+
+    @property
+    def BackgroundPicYPositionPercent(self):
+        r"""<p>Distance from the background image to the top-left corner of the subtitle content as a percentage of the total video height. Value range: -10000 to 10000.</p>
+        :rtype: int
+        """
+        return self._BackgroundPicYPositionPercent
+
+    @BackgroundPicYPositionPercent.setter
+    def BackgroundPicYPositionPercent(self, BackgroundPicYPositionPercent):
+        self._BackgroundPicYPositionPercent = BackgroundPicYPositionPercent
+
+    @property
+    def BackgroundPicWidthPercent(self):
+        r"""<p>Width of the background image as a percentage of the total subtitle width. Value range: 0-10000.</p>
+        :rtype: int
+        """
+        return self._BackgroundPicWidthPercent
+
+    @BackgroundPicWidthPercent.setter
+    def BackgroundPicWidthPercent(self, BackgroundPicWidthPercent):
+        self._BackgroundPicWidthPercent = BackgroundPicWidthPercent
+
+    @property
+    def BackgroundPicHeightPercent(self):
+        r"""<p>Height of the background image as a percentage of the total subtitle height. Value range: 0-10000.</p>
+        :rtype: int
+        """
+        return self._BackgroundPicHeightPercent
+
+    @BackgroundPicHeightPercent.setter
+    def BackgroundPicHeightPercent(self, BackgroundPicHeightPercent):
+        self._BackgroundPicHeightPercent = BackgroundPicHeightPercent
+
+    @property
+    def TextBoxXPositionPercent(self):
+        r"""<p>Distance from the text box to the left side as a percentage of the total video width. Value range: 0-10000.</p>
+        :rtype: int
+        """
+        return self._TextBoxXPositionPercent
+
+    @TextBoxXPositionPercent.setter
+    def TextBoxXPositionPercent(self, TextBoxXPositionPercent):
+        self._TextBoxXPositionPercent = TextBoxXPositionPercent
+
+    @property
+    def TextBoxYPositionPercent(self):
+        r"""<p>Distance from the text box to the bottom as a percentage of the total video height. Value range: 0-10000.</p>
+        :rtype: int
+        """
+        return self._TextBoxYPositionPercent
+
+    @TextBoxYPositionPercent.setter
+    def TextBoxYPositionPercent(self, TextBoxYPositionPercent):
+        self._TextBoxYPositionPercent = TextBoxYPositionPercent
+
+    @property
+    def AudioTranslationVoiceType(self):
+        r"""<p>Real-time voice translation voice id. For specific values, refer to the list of voice ids supported by Tencent Cloud TTS. 1 represents the same voice.</p>
+        :rtype: int
+        """
+        return self._AudioTranslationVoiceType
+
+    @AudioTranslationVoiceType.setter
+    def AudioTranslationVoiceType(self, AudioTranslationVoiceType):
+        self._AudioTranslationVoiceType = AudioTranslationVoiceType
+
+    @property
+    def AuditConfId(self):
+        r"""<p>id of the bound moderation template</p><p>Default value: 0</p><p>The default value is 0, indicating that no moderation template is bound.</p>
+        :rtype: int
+        """
+        return self._AuditConfId
+
+    @AuditConfId.setter
+    def AuditConfId(self, AuditConfId):
+        self._AuditConfId = AuditConfId
+
+    @property
+    def AudioTextBizType(self):
+        r"""<p>biztype of the bound moderation template</p>
+        :rtype: str
+        """
+        return self._AudioTextBizType
+
+    @AudioTextBizType.setter
+    def AudioTextBizType(self, AudioTextBizType):
+        self._AudioTextBizType = AudioTextBizType
+
+    @property
+    def Mode(self):
+        r"""<p>Subtitle mode</p><p>Valid values:</p><ul><li>hardsub: embedded subtitles (hard subtitles, default)</li><li>softsub: sidecar subtitles (HLS + WebVTT)</li></ul><p>Default value: hardsub</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def SubtitleLangType(self):
+        r"""<p>Monolingual or bilingual option</p><p>Valid values:</p><ul><li>mono: monolingual subtitles</li><li>dual: bilingual subtitles</li></ul><p>Default value: mono</p>
+        :rtype: str
+        """
+        return self._SubtitleLangType
+
+    @SubtitleLangType.setter
+    def SubtitleLangType(self, SubtitleLangType):
+        self._SubtitleLangType = SubtitleLangType
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._TemplateName = params.get("TemplateName")
+        self._Description = params.get("Description")
+        self._Font = params.get("Font")
+        self._FontColor = params.get("FontColor")
+        self._DisplayBackgroundBox = params.get("DisplayBackgroundBox")
+        self._XPositionPercent = params.get("XPositionPercent")
+        self._YPositionPercent = params.get("YPositionPercent")
+        self._MaxLines = params.get("MaxLines")
+        self._MaxWordsPerLine = params.get("MaxWordsPerLine")
+        self._PreviewContent = params.get("PreviewContent")
+        self._PreviewWindowWidth = params.get("PreviewWindowWidth")
+        self._PreviewWindowHeight = params.get("PreviewWindowHeight")
+        self._BackgroundBoxColor = params.get("BackgroundBoxColor")
+        self._BackgroundBoxAlpha = params.get("BackgroundBoxAlpha")
+        self._SourceLanguage = params.get("SourceLanguage")
+        self._TargetLanguage = params.get("TargetLanguage")
+        self._Type = params.get("Type")
+        self._TranslateSubtitleFont = params.get("TranslateSubtitleFont")
+        self._TranslateSubtitleFontColor = params.get("TranslateSubtitleFontColor")
+        self._DisplayMode = params.get("DisplayMode")
+        self._DelayTimeMS = params.get("DelayTimeMS")
+        self._HotWordsConfID = params.get("HotWordsConfID")
+        self._TermBaseConfID = params.get("TermBaseConfID")
+        self._BackgroundType = params.get("BackgroundType")
+        self._TextBoxWidthPercent = params.get("TextBoxWidthPercent")
+        self._BackgroudPicURL = params.get("BackgroudPicURL")
+        self._BackgroundPicXPositionPercent = params.get("BackgroundPicXPositionPercent")
+        self._BackgroundPicYPositionPercent = params.get("BackgroundPicYPositionPercent")
+        self._BackgroundPicWidthPercent = params.get("BackgroundPicWidthPercent")
+        self._BackgroundPicHeightPercent = params.get("BackgroundPicHeightPercent")
+        self._TextBoxXPositionPercent = params.get("TextBoxXPositionPercent")
+        self._TextBoxYPositionPercent = params.get("TextBoxYPositionPercent")
+        self._AudioTranslationVoiceType = params.get("AudioTranslationVoiceType")
+        self._AuditConfId = params.get("AuditConfId")
+        self._AudioTextBizType = params.get("AudioTextBizType")
+        self._Mode = params.get("Mode")
+        self._SubtitleLangType = params.get("SubtitleLangType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class TemplateInfo(AbstractModel):
     r"""Transcoding template information.
 
@@ -23345,79 +25402,60 @@ class TemplateInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Vcodec: Codec: h264/h265/origin. Default value: h264.
-
-origin: keep the original codec.
+        :param _Vcodec: <p>Video codec: h264/h265/origin. Default value: h264.</p><p>origin: Keep the original codec.</p>
         :type Vcodec: str
-        :param _VideoBitrate: Video bitrate. Value range: 0–8,000 Kbps.
-If the value is 0, the original bitrate will be retained.
-Note: transcoding templates require a unique bitrate. The final saved bitrate may differ from the input bitrate.
+        :param _VideoBitrate: <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
         :type VideoBitrate: int
-        :param _Acodec: Audio codec: aac. Default value: aac.
-Note: This parameter will not take effect for now and will be supported soon.
+        :param _Acodec: <p>Audio coding. Default value: Auto.</p>
         :type Acodec: str
-        :param _AudioBitrate: Audio bitrate. Value range: 0–500 Kbps.
-0 by default.
+        :param _AudioBitrate: <p>Audio bitrate. Value range: 0kbps - 500kbps.<br>Default value: 0.</p>
         :type AudioBitrate: int
-        :param _Width: Width. Default value: 0.
-Value range: [0-3,000].
-The value must be a multiple of 2. The original width is 0.
+        :param _Width: <p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
         :type Width: int
-        :param _Height: Height. Default value: 0.
-Value range: [0-3,000].
-The value must be a multiple of 2. The original width is 0.
+        :param _Height: <p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>
         :type Height: int
-        :param _Fps: Frame rate. Default value: 0.
-Range: 0-60 Fps.
+        :param _Fps: <p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>
         :type Fps: int
-        :param _Gop: Keyframe interval, unit: second.
-Original interval by default
-Range: 2-6
+        :param _Gop: <p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 2-6.</p>
         :type Gop: int
-        :param _Rotate: Rotation angle. Default value: 0.
-Value range: 0, 90, 180, 270
+        :param _Rotate: <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
         :type Rotate: int
-        :param _Profile: Encoding quality:
-baseline/main/high. Default value: baseline.
+        :param _Profile: <p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>
         :type Profile: str
-        :param _BitrateToOrig: Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-0: no, 1: yes
-Default value: 0.
+        :param _BitrateToOrig: <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type BitrateToOrig: int
-        :param _HeightToOrig: Whether to use the original height when the set height is higher than the original height.
-0: no, 1: yes
-Default value: 0.
+        :param _HeightToOrig: <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type HeightToOrig: int
-        :param _FpsToOrig: Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-0: no, 1: yes
-Default value: 0.
+        :param _FpsToOrig: <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :type FpsToOrig: int
-        :param _NeedVideo: Whether to keep the video. 0: no; 1: yes.
+        :param _NeedVideo: <p>Whether to keep the video. 0: No; 1: Yes.</p>
         :type NeedVideo: int
-        :param _NeedAudio: Whether to keep the audio. 0: no; 1: yes.
+        :param _NeedAudio: <p>Whether to keep the audio. 0: No; 1: Yes.</p>
         :type NeedAudio: int
-        :param _TemplateId: Template ID.
+        :param _TemplateId: <p>Template ID.</p>
         :type TemplateId: int
-        :param _TemplateName: Template name.
+        :param _TemplateName: <p>Template name.</p>
         :type TemplateName: str
-        :param _Description: Template description.
+        :param _Description: <p>Template description.</p>
         :type Description: str
-        :param _AiTransCode: Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.
+        :param _AiTransCode: <p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>
         :type AiTransCode: int
-        :param _AdaptBitratePercent: Bitrate compression ratio of top speed code video.
-Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-
-Value range: 0.0-0.5.
+        :param _AdaptBitratePercent: <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5</p>
         :type AdaptBitratePercent: float
-        :param _ShortEdgeAsHeight: Whether to take the shorter side as height. 0: no, 1: yes. Default value: 0.
-Note: this field may return `null`, indicating that no valid value is obtained.
+        :param _ShortEdgeAsHeight: <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
         :type ShortEdgeAsHeight: int
-        :param _DRMType: The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _DRMType: <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.</p>
         :type DRMType: str
-        :param _DRMTracks: The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. Separate multiple tracks with “|”. You can choose only one video track (SD, HD, UHD1, or UHD2).
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _DRMTracks: <p>DRM encryption items, separated by |. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.</p>
         :type DRMTracks: str
+        :param _IsAdaptiveBitRate: <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+        :type IsAdaptiveBitRate: int
+        :param _AdaptiveChildren: <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+        :type AdaptiveChildren: list of ChildTemplateInfo
+        :param _AudienceDrivenTranscode: <p>Whether to transcode on demand. 0: No; 1: Yes.</p>
+        :type AudienceDrivenTranscode: int
+        :param _AudienceThreshold: <p>Threshold of the number of viewers for on-demand transcoding.</p>
+        :type AudienceThreshold: int
         """
         self._Vcodec = None
         self._VideoBitrate = None
@@ -23442,12 +25480,14 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._ShortEdgeAsHeight = None
         self._DRMType = None
         self._DRMTracks = None
+        self._IsAdaptiveBitRate = None
+        self._AdaptiveChildren = None
+        self._AudienceDrivenTranscode = None
+        self._AudienceThreshold = None
 
     @property
     def Vcodec(self):
-        r"""Codec: h264/h265/origin. Default value: h264.
-
-origin: keep the original codec.
+        r"""<p>Video codec: h264/h265/origin. Default value: h264.</p><p>origin: Keep the original codec.</p>
         :rtype: str
         """
         return self._Vcodec
@@ -23458,9 +25498,7 @@ origin: keep the original codec.
 
     @property
     def VideoBitrate(self):
-        r"""Video bitrate. Value range: 0–8,000 Kbps.
-If the value is 0, the original bitrate will be retained.
-Note: transcoding templates require a unique bitrate. The final saved bitrate may differ from the input bitrate.
+        r"""<p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
         :rtype: int
         """
         return self._VideoBitrate
@@ -23471,8 +25509,7 @@ Note: transcoding templates require a unique bitrate. The final saved bitrate ma
 
     @property
     def Acodec(self):
-        r"""Audio codec: aac. Default value: aac.
-Note: This parameter will not take effect for now and will be supported soon.
+        r"""<p>Audio coding. Default value: Auto.</p>
         :rtype: str
         """
         return self._Acodec
@@ -23483,8 +25520,7 @@ Note: This parameter will not take effect for now and will be supported soon.
 
     @property
     def AudioBitrate(self):
-        r"""Audio bitrate. Value range: 0–500 Kbps.
-0 by default.
+        r"""<p>Audio bitrate. Value range: 0kbps - 500kbps.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._AudioBitrate
@@ -23495,9 +25531,7 @@ Note: This parameter will not take effect for now and will be supported soon.
 
     @property
     def Width(self):
-        r"""Width. Default value: 0.
-Value range: [0-3,000].
-The value must be a multiple of 2. The original width is 0.
+        r"""<p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
         :rtype: int
         """
         return self._Width
@@ -23508,9 +25542,7 @@ The value must be a multiple of 2. The original width is 0.
 
     @property
     def Height(self):
-        r"""Height. Default value: 0.
-Value range: [0-3,000].
-The value must be a multiple of 2. The original width is 0.
+        r"""<p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>
         :rtype: int
         """
         return self._Height
@@ -23521,8 +25553,7 @@ The value must be a multiple of 2. The original width is 0.
 
     @property
     def Fps(self):
-        r"""Frame rate. Default value: 0.
-Range: 0-60 Fps.
+        r"""<p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>
         :rtype: int
         """
         return self._Fps
@@ -23533,9 +25564,7 @@ Range: 0-60 Fps.
 
     @property
     def Gop(self):
-        r"""Keyframe interval, unit: second.
-Original interval by default
-Range: 2-6
+        r"""<p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 2-6.</p>
         :rtype: int
         """
         return self._Gop
@@ -23546,8 +25575,7 @@ Range: 2-6
 
     @property
     def Rotate(self):
-        r"""Rotation angle. Default value: 0.
-Value range: 0, 90, 180, 270
+        r"""<p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
         :rtype: int
         """
         return self._Rotate
@@ -23558,8 +25586,7 @@ Value range: 0, 90, 180, 270
 
     @property
     def Profile(self):
-        r"""Encoding quality:
-baseline/main/high. Default value: baseline.
+        r"""<p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>
         :rtype: str
         """
         return self._Profile
@@ -23570,9 +25597,7 @@ baseline/main/high. Default value: baseline.
 
     @property
     def BitrateToOrig(self):
-        r"""Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._BitrateToOrig
@@ -23583,9 +25608,7 @@ Default value: 0.
 
     @property
     def HeightToOrig(self):
-        r"""Whether to use the original height when the set height is higher than the original height.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._HeightToOrig
@@ -23596,9 +25619,7 @@ Default value: 0.
 
     @property
     def FpsToOrig(self):
-        r"""Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-0: no, 1: yes
-Default value: 0.
+        r"""<p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
         :rtype: int
         """
         return self._FpsToOrig
@@ -23609,7 +25630,7 @@ Default value: 0.
 
     @property
     def NeedVideo(self):
-        r"""Whether to keep the video. 0: no; 1: yes.
+        r"""<p>Whether to keep the video. 0: No; 1: Yes.</p>
         :rtype: int
         """
         return self._NeedVideo
@@ -23620,7 +25641,7 @@ Default value: 0.
 
     @property
     def NeedAudio(self):
-        r"""Whether to keep the audio. 0: no; 1: yes.
+        r"""<p>Whether to keep the audio. 0: No; 1: Yes.</p>
         :rtype: int
         """
         return self._NeedAudio
@@ -23631,7 +25652,7 @@ Default value: 0.
 
     @property
     def TemplateId(self):
-        r"""Template ID.
+        r"""<p>Template ID.</p>
         :rtype: int
         """
         return self._TemplateId
@@ -23642,7 +25663,7 @@ Default value: 0.
 
     @property
     def TemplateName(self):
-        r"""Template name.
+        r"""<p>Template name.</p>
         :rtype: str
         """
         return self._TemplateName
@@ -23653,7 +25674,7 @@ Default value: 0.
 
     @property
     def Description(self):
-        r"""Template description.
+        r"""<p>Template description.</p>
         :rtype: str
         """
         return self._Description
@@ -23664,7 +25685,7 @@ Default value: 0.
 
     @property
     def AiTransCode(self):
-        r"""Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.
+        r"""<p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>
         :rtype: int
         """
         return self._AiTransCode
@@ -23675,10 +25696,7 @@ Default value: 0.
 
     @property
     def AdaptBitratePercent(self):
-        r"""Bitrate compression ratio of top speed code video.
-Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-
-Value range: 0.0-0.5.
+        r"""<p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5</p>
         :rtype: float
         """
         return self._AdaptBitratePercent
@@ -23689,8 +25707,7 @@ Value range: 0.0-0.5.
 
     @property
     def ShortEdgeAsHeight(self):
-        r"""Whether to take the shorter side as height. 0: no, 1: yes. Default value: 0.
-Note: this field may return `null`, indicating that no valid value is obtained.
+        r"""<p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
         :rtype: int
         """
         return self._ShortEdgeAsHeight
@@ -23701,8 +25718,7 @@ Note: this field may return `null`, indicating that no valid value is obtained.
 
     @property
     def DRMType(self):
-        r"""The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.</p>
         :rtype: str
         """
         return self._DRMType
@@ -23713,8 +25729,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def DRMTracks(self):
-        r"""The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. Separate multiple tracks with “|”. You can choose only one video track (SD, HD, UHD1, or UHD2).
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>DRM encryption items, separated by |. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.</p>
         :rtype: str
         """
         return self._DRMTracks
@@ -23722,6 +25737,50 @@ Note: This field may return null, indicating that no valid values can be obtaine
     @DRMTracks.setter
     def DRMTracks(self, DRMTracks):
         self._DRMTracks = DRMTracks
+
+    @property
+    def IsAdaptiveBitRate(self):
+        r"""<p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+        :rtype: int
+        """
+        return self._IsAdaptiveBitRate
+
+    @IsAdaptiveBitRate.setter
+    def IsAdaptiveBitRate(self, IsAdaptiveBitRate):
+        self._IsAdaptiveBitRate = IsAdaptiveBitRate
+
+    @property
+    def AdaptiveChildren(self):
+        r"""<p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+        :rtype: list of ChildTemplateInfo
+        """
+        return self._AdaptiveChildren
+
+    @AdaptiveChildren.setter
+    def AdaptiveChildren(self, AdaptiveChildren):
+        self._AdaptiveChildren = AdaptiveChildren
+
+    @property
+    def AudienceDrivenTranscode(self):
+        r"""<p>Whether to transcode on demand. 0: No; 1: Yes.</p>
+        :rtype: int
+        """
+        return self._AudienceDrivenTranscode
+
+    @AudienceDrivenTranscode.setter
+    def AudienceDrivenTranscode(self, AudienceDrivenTranscode):
+        self._AudienceDrivenTranscode = AudienceDrivenTranscode
+
+    @property
+    def AudienceThreshold(self):
+        r"""<p>Threshold of the number of viewers for on-demand transcoding.</p>
+        :rtype: int
+        """
+        return self._AudienceThreshold
+
+    @AudienceThreshold.setter
+    def AudienceThreshold(self, AudienceThreshold):
+        self._AudienceThreshold = AudienceThreshold
 
 
     def _deserialize(self, params):
@@ -23748,6 +25807,66 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._ShortEdgeAsHeight = params.get("ShortEdgeAsHeight")
         self._DRMType = params.get("DRMType")
         self._DRMTracks = params.get("DRMTracks")
+        self._IsAdaptiveBitRate = params.get("IsAdaptiveBitRate")
+        if params.get("AdaptiveChildren") is not None:
+            self._AdaptiveChildren = []
+            for item in params.get("AdaptiveChildren"):
+                obj = ChildTemplateInfo()
+                obj._deserialize(item)
+                self._AdaptiveChildren.append(obj)
+        self._AudienceDrivenTranscode = params.get("AudienceDrivenTranscode")
+        self._AudienceThreshold = params.get("AudienceThreshold")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TermPhrase(AbstractModel):
+    r"""Term pair
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Source: <p>Source language.</p>
+        :type Source: str
+        :param _Target: <p>Target language.</p>
+        :type Target: str
+        """
+        self._Source = None
+        self._Target = None
+
+    @property
+    def Source(self):
+        r"""<p>Source language.</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Target(self):
+        r"""<p>Target language.</p>
+        :rtype: str
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+
+    def _deserialize(self, params):
+        self._Source = params.get("Source")
+        self._Target = params.get("Target")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

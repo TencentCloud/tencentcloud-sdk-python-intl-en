@@ -4344,7 +4344,7 @@ class DescribeCloudTranscriptionRequest(AbstractModel):
         r"""
         :param _SdkAppId: SDKAppId of TRTC, which is the same as the SDKAppId of the room being transcribed.
         :type SdkAppId: int
-        :param _TaskId: The unique Id of the transcription task will be returned upon successful startup.
+        :param _TaskId: The unique Id of the transcription task will be returned upon creation.
         :type TaskId: str
         """
         self._SdkAppId = None
@@ -4363,7 +4363,7 @@ class DescribeCloudTranscriptionRequest(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""The unique Id of the transcription task will be returned upon successful startup.
+        r"""The unique Id of the transcription task will be returned upon creation.
         :rtype: str
         """
         return self._TaskId
@@ -4393,7 +4393,7 @@ class DescribeCloudTranscriptionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartTime: Time of starting the transcription task.
+        :param _StartTime: The time when the transcription task starts.
         :type StartTime: int
         :param _Status: Transcription task status. 
 
@@ -4413,7 +4413,7 @@ class DescribeCloudTranscriptionResponse(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""Time of starting the transcription task.
+        r"""The time when the transcription task starts.
         :rtype: int
         """
         return self._StartTime

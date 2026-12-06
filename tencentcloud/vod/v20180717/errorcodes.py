@@ -272,7 +272,7 @@ INVALIDPARAMETERVALUE_ENDTIMEOFFSET = 'InvalidParameterValue.EndTimeOffset'
 # Duplicate name.
 INVALIDPARAMETERVALUE_EXISTEDNAME = 'InvalidParameterValue.ExistedName'
 
-# Parameter value error: Incorrect ExpireTime format.
+# Invalid parameter value: invalid ExpireTime format.
 INVALIDPARAMETERVALUE_EXPIRETIME = 'InvalidParameterValue.ExpireTime'
 
 # ExpiredTime error.
@@ -632,7 +632,7 @@ INVALIDPARAMETERVALUE_UNSUPPORTEDSTORAGECLASS = 'InvalidParameterValue.Unsupport
 # Parameter value error: Unsupported storage type switch.
 INVALIDPARAMETERVALUE_UNSUPPORTEDTRANSITION = 'InvalidParameterValue.UnsupportedTransition'
 
-# Parameter error: invalid Url.
+# Invalid parameter: invalid Url.
 INVALIDPARAMETERVALUE_URL = 'InvalidParameterValue.Url'
 
 # Parameter value error: the custom face library filter tag is invalid.

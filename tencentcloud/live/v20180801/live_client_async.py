@@ -410,8 +410,8 @@ class LiveClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateLiveTranscodeTemplateResponse:
         """
-        This API is used to create a transcoding template. Up to 50 transcoding templates can be created in total. To use a template, you need to call [CreateLiveTranscodeRule](https://intl.cloud.tencent.com/document/product/267/32647?from_cn_redirect=1) to bind the template ID returned by this API to a stream.
-        <br>For more information about transcoding, see [Live Remuxing and Transcoding](https://intl.cloud.tencent.com/document/product/267/32736?from_cn_redirect=1).
+        This API is used to create a transcoding template. The maximum number of templates is 50. After the template id is returned, call [CreateLiveTranscodeRule](https://www.tencentcloud.com/document/product/267/32647?from_cn_redirect=1) to bind the returned template id to a stream for use.
+        <br>Transcoding-related documentation: [Live Remuxing and Transcoding](https://www.tencentcloud.com/document/product/267/32736?from_cn_redirect=1).
         """
         
         kwargs = {}
@@ -487,6 +487,42 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "CreateScreenshotTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateScreenshotTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateSubtitleTemplate(
+            self,
+            request: models.CreateSubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.CreateSubtitleTemplateResponse:
+        """
+        This API is used to create a single subtitle template.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateSubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateSubtitleTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteCustomDictTemplate(
+            self,
+            request: models.DeleteCustomDictTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCustomDictTemplateResponse:
+        """
+        This API is used to delete a subtitle hotword template.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCustomDictTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCustomDictTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -784,6 +820,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteSubtitleTemplate(
+            self,
+            request: models.DeleteSubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteSubtitleTemplateResponse:
+        """
+        This API is used to delete a subtitle template.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteSubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteSubtitleTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAllStreamPlayInfoList(
             self,
             request: models.DescribeAllStreamPlayInfoListRequest,
@@ -833,6 +887,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "DescribeConcurrentRecordStreamNum"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeConcurrentRecordStreamNumResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCustomDictTemplates(
+            self,
+            request: models.DescribeCustomDictTemplatesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomDictTemplatesResponse:
+        """
+        This API is used to return the subtitle hotword template list of the current user.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomDictTemplates"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomDictTemplatesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1459,7 +1531,7 @@ class LiveClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeLiveTranscodeTemplateResponse:
         """
-        This API is used to get a single transcoding template.
+        This API is used to obtain a single transcoding template.
         """
         
         kwargs = {}
@@ -1477,7 +1549,7 @@ class LiveClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeLiveTranscodeTemplatesResponse:
         """
-        This API is used to get the transcoding template list.
+        This API is used to obtain the transcoding template list.
         """
         
         kwargs = {}
@@ -1748,6 +1820,42 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeSubtitleTemplate(
+            self,
+            request: models.DescribeSubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubtitleTemplateResponse:
+        """
+        This API is used to obtain a single subtitle template.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubtitleTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSubtitleTemplates(
+            self,
+            request: models.DescribeSubtitleTemplatesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubtitleTemplatesResponse:
+        """
+        This API is used to return the subtitle template list of the current user.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubtitleTemplates"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubtitleTemplatesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeTimeShiftRecordDetail(
             self,
             request: models.DescribeTimeShiftRecordDetailRequest,
@@ -1928,6 +2036,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "ForbidLiveStream"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ForbidLiveStreamResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyCustomDictTemplate(
+            self,
+            request: models.ModifyCustomDictTemplateRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCustomDictTemplateResponse:
+        """
+        This API is used to create a custom lexicon template.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCustomDictTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCustomDictTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -2123,13 +2249,31 @@ class LiveClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyLiveTranscodeTemplateResponse:
         """
-        This API is used to modify the transcoding template configuration.
+        This API is used to modify a transcoding template configuration.
         """
         
         kwargs = {}
         kwargs["action"] = "ModifyLiveTranscodeTemplate"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLiveTranscodeTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifySubtitleTemplate(
+            self,
+            request: models.ModifySubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.ModifySubtitleTemplateResponse:
+        """
+        This API is used to modify a subtitle template.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySubtitleTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -501,8 +501,8 @@ class LiveClient(AbstractClient):
 
 
     def CreateLiveTranscodeTemplate(self, request):
-        r"""This API is used to create a transcoding template. Up to 50 transcoding templates can be created in total. To use a template, you need to call [CreateLiveTranscodeRule](https://intl.cloud.tencent.com/document/product/267/32647?from_cn_redirect=1) to bind the template ID returned by this API to a stream.
-        <br>For more information about transcoding, see [Live Remuxing and Transcoding](https://intl.cloud.tencent.com/document/product/267/32736?from_cn_redirect=1).
+        r"""This API is used to create a transcoding template. The maximum number of templates is 50. After the template id is returned, call [CreateLiveTranscodeRule](https://www.tencentcloud.com/document/product/267/32647?from_cn_redirect=1) to bind the returned template id to a stream for use.
+        <br>Transcoding-related documentation: [Live Remuxing and Transcoding](https://www.tencentcloud.com/document/product/267/32736?from_cn_redirect=1).
 
         :param request: Request instance for CreateLiveTranscodeTemplate.
         :type request: :class:`tencentcloud.live.v20180801.models.CreateLiveTranscodeTemplateRequest`
@@ -599,6 +599,52 @@ class LiveClient(AbstractClient):
             body = self.call("CreateScreenshotTask", params, headers=headers)
             response = json.loads(body)
             model = models.CreateScreenshotTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateSubtitleTemplate(self, request):
+        r"""This API is used to create a single subtitle template.
+
+        :param request: Request instance for CreateSubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.CreateSubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.CreateSubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateSubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateSubtitleTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteCustomDictTemplate(self, request):
+        r"""This API is used to delete a subtitle hotword template.
+
+        :param request: Request instance for DeleteCustomDictTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.DeleteCustomDictTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DeleteCustomDictTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCustomDictTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCustomDictTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -980,6 +1026,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteSubtitleTemplate(self, request):
+        r"""This API is used to delete a subtitle template.
+
+        :param request: Request instance for DeleteSubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.DeleteSubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DeleteSubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteSubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteSubtitleTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAllStreamPlayInfoList(self, request):
         r"""This API is used to get the playback data of all streams at a specified time point (accurate to the minute).
 
@@ -1040,6 +1109,29 @@ class LiveClient(AbstractClient):
             body = self.call("DescribeConcurrentRecordStreamNum", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeConcurrentRecordStreamNumResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCustomDictTemplates(self, request):
+        r"""This API is used to return the subtitle hotword template list of the current user.
+
+        :param request: Request instance for DescribeCustomDictTemplates.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeCustomDictTemplatesRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeCustomDictTemplatesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomDictTemplates", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomDictTemplatesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1830,7 +1922,7 @@ class LiveClient(AbstractClient):
 
 
     def DescribeLiveTranscodeTemplate(self, request):
-        r"""This API is used to get a single transcoding template.
+        r"""This API is used to obtain a single transcoding template.
 
         :param request: Request instance for DescribeLiveTranscodeTemplate.
         :type request: :class:`tencentcloud.live.v20180801.models.DescribeLiveTranscodeTemplateRequest`
@@ -1853,7 +1945,7 @@ class LiveClient(AbstractClient):
 
 
     def DescribeLiveTranscodeTemplates(self, request):
-        r"""This API is used to get the transcoding template list.
+        r"""This API is used to obtain the transcoding template list.
 
         :param request: Request instance for DescribeLiveTranscodeTemplates.
         :type request: :class:`tencentcloud.live.v20180801.models.DescribeLiveTranscodeTemplatesRequest`
@@ -2204,6 +2296,52 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeSubtitleTemplate(self, request):
+        r"""This API is used to obtain a single subtitle template.
+
+        :param request: Request instance for DescribeSubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubtitleTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSubtitleTemplates(self, request):
+        r"""This API is used to return the subtitle template list of the current user.
+
+        :param request: Request instance for DescribeSubtitleTemplates.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplatesRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplatesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubtitleTemplates", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubtitleTemplatesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeTimeShiftRecordDetail(self, request):
         r"""This API is used to query the time shifting details of a specific time period (up to 24 hours). You need to call `DescribeTimeShiftStreamList` first to get the request parameters of this API.
 
@@ -2430,6 +2568,29 @@ class LiveClient(AbstractClient):
             body = self.call("ForbidLiveStream", params, headers=headers)
             response = json.loads(body)
             model = models.ForbidLiveStreamResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyCustomDictTemplate(self, request):
+        r"""This API is used to create a custom lexicon template.
+
+        :param request: Request instance for ModifyCustomDictTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.ModifyCustomDictTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.ModifyCustomDictTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCustomDictTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCustomDictTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2674,7 +2835,7 @@ class LiveClient(AbstractClient):
 
 
     def ModifyLiveTranscodeTemplate(self, request):
-        r"""This API is used to modify the transcoding template configuration.
+        r"""This API is used to modify a transcoding template configuration.
 
         :param request: Request instance for ModifyLiveTranscodeTemplate.
         :type request: :class:`tencentcloud.live.v20180801.models.ModifyLiveTranscodeTemplateRequest`
@@ -2687,6 +2848,29 @@ class LiveClient(AbstractClient):
             body = self.call("ModifyLiveTranscodeTemplate", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLiveTranscodeTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifySubtitleTemplate(self, request):
+        r"""This API is used to modify a subtitle template.
+
+        :param request: Request instance for ModifySubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.ModifySubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.ModifySubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySubtitleTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
