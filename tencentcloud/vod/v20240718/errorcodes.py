@@ -14,35 +14,35 @@
 # limitations under the License.
 
 
-# The application ID does not match the bucket ID.
+# The app ID does not match the bucket id.
 FAILEDOPERATION_BUCKETIDNOTMATCH = 'FailedOperation.BucketIdNotMatch'
 
-# The incremental migration strategy for the bucket is currently being deployed.
+# The incremental data migration policy for the bucket is being deployed.
 FAILEDOPERATION_BUCKETINCREMENTALMIGRATIONSTRATEGYDEPLOYING = 'FailedOperation.BucketIncrementalMigrationStrategyDeploying'
 
-# The number of incremental migration strategies for the bucket is over the limit.
+# The bucket incremental migration policy exceeds the limit.
 FAILEDOPERATION_INCREMENTALMIGRATIONSTRATEGYOVERLIMIT = 'FailedOperation.IncrementalMigrationStrategyOverLimit'
 
-# The storage capacity in this region has exceeded the limit.
+# The number of storage entries exceeds the limit.
 FAILEDOPERATION_STORAGEREGIONBUCKETOVERLIMIT = 'FailedOperation.StorageRegionBucketOverLimit'
 
 # Internal error.
 INTERNALERROR = 'InternalError'
 
-# Invalid filter.
+# Invalid Filter
 INVALIDFILTER = 'InvalidFilter'
 
-# Invalid parameter.
+# Parameter error.
 INVALIDPARAMETER = 'InvalidParameter'
 
-# Incorrect parameter value.
+# Parameter value error.
 INVALIDPARAMETERVALUE = 'InvalidParameterValue'
 
-# Unsupported storage region.
+# Unsupported storage area.
 INVALIDPARAMETERVALUE_UNSUPPORTEDSTORAGEREGION = 'InvalidParameterValue.UnsupportedStorageRegion'
 
-# The incremental migration strategy was not found.
+# Incremental migration policy does not exist.
 RESOURCENOTFOUND_INCREMENTALMIGRATIONSTRATEGYNOTFOUND = 'ResourceNotFound.IncrementalMigrationStrategyNotFound'
 
-# Application is unauthorized.
+# Application unauthorized.
 UNAUTHORIZEDOPERATION_SUBAPP = 'UnauthorizedOperation.SubApp'

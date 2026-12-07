@@ -4501,7 +4501,7 @@ class VodClient(AbstractClient):
             opts: Dict = None,
     ) -> models.SearchMediaBySemanticsResponse:
         """
-        Use natural language to conduct semantic search on media.
+        This API is used to perform semantic search on media using natural language.
         """
         
         kwargs = {}
@@ -4748,6 +4748,24 @@ class VodClient(AbstractClient):
         kwargs["action"] = "VerifyDomainRecord"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.VerifyDomainRecordResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def VideoDepthEstimation(
+            self,
+            request: models.VideoDepthEstimationRequest,
+            opts: Dict = None,
+    ) -> models.VideoDepthEstimationResponse:
+        """
+        This API is used to estimate the depth of a video. It takes a video as input and outputs a grayscale depth video, where white indicates near and black indicates far. The depth values are relative depths normalized within a single video. The output storage is controlled by OutputConfig, and the default temporary storage expires after 7 days. After the task is submitted successfully, a task ID is returned, and the result can be queried through DescribeTaskDetail.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "VideoDepthEstimation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.VideoDepthEstimationResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

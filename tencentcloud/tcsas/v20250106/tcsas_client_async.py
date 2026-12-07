@@ -781,6 +781,114 @@ class TcsasClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAppAdvertChart(
+            self,
+            request: models.DescribeAppAdvertChartRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAppAdvertChartResponse:
+        """
+        This API is used to query the time series data of ad metrics for a superapp within a specified date range.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAppAdvertChart"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAppAdvertChartResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAppDeviceRanking(
+            self,
+            request: models.DescribeAppDeviceRankingRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAppDeviceRankingResponse:
+        """
+        This API is used to query the rankings of mini programs and mini games in a superapp by the number of active devices and the number of new devices within a specified time range.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAppDeviceRanking"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAppDeviceRankingResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAppReportDetailedData(
+            self,
+            request: models.DescribeAppReportDetailedDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAppReportDetailedDataResponse:
+        """
+        This API is used to query the daily report data of a superapp within a specified time range.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAppReportDetailedData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAppReportDetailedDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAppReportOverviewData(
+            self,
+            request: models.DescribeAppReportOverviewDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAppReportOverviewDataResponse:
+        """
+        This API is used to query overview data for a specified superapp.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAppReportOverviewData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAppReportOverviewDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAppReportOverviewTrendChart(
+            self,
+            request: models.DescribeAppReportOverviewTrendChartRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAppReportOverviewTrendChartResponse:
+        """
+        This API is used to query the time-series data of specified metrics in the superapp overview.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAppReportOverviewTrendChart"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAppReportOverviewTrendChartResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAppUsageAnalysisTrendChart(
+            self,
+            request: models.DescribeAppUsageAnalysisTrendChartRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAppUsageAnalysisTrendChartResponse:
+        """
+        This API is used to query the time-series data of a specified usage metric for a superapp within a specified time range.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAppUsageAnalysisTrendChart"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAppUsageAnalysisTrendChartResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeApplication(
             self,
             request: models.DescribeApplicationRequest,
@@ -884,6 +992,24 @@ class TcsasClient(AbstractClient):
         kwargs["action"] = "DescribeApplicationSensitiveAPIList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeApplicationSensitiveAPIListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeApplicationUsageAnalysis(
+            self,
+            request: models.DescribeApplicationUsageAnalysisRequest,
+            opts: Dict = None,
+    ) -> models.DescribeApplicationUsageAnalysisResponse:
+        """
+        This API is used to query usage analytics for a specified superapp within a specified date range.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeApplicationUsageAnalysis"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeApplicationUsageAnalysisResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

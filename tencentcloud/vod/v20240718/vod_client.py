@@ -27,7 +27,7 @@ class VodClient(AbstractClient):
 
 
     def CreateIncrementalMigrationStrategy(self, request):
-        r"""Create an incremental migration strategy for the storage of the professional application.
+        r"""Create an incremental migration policy.
 
         :param request: Request instance for CreateIncrementalMigrationStrategy.
         :type request: :class:`tencentcloud.vod.v20240718.models.CreateIncrementalMigrationStrategyRequest`
@@ -50,12 +50,12 @@ class VodClient(AbstractClient):
 
 
     def CreateStorage(self, request):
-        r"""This API is used to create storage for professional applications.
+        r"""This API is used to create a bucket for professional edition applications.
 
         Note:
-        - This API is exclusively for professional applications.
-        - When a customer creates a VOD professional application, the system automatically enables storage in certain regions by default. If the customer needs to enable storage in other regions, they can do so using this API.
-        - All storage regions and the regions where storage have already been enabled can be queried using the [DescribeStorageRegions](https://cloud.tencent.com/document/product/266/72480) API.
+        -This interface is only used for professional applications.
+        -When a customer creates a professional edition application for video-on-demand (VOD), the system default enables storage in partial regions for customers. If users need to enable storage in other regions, they can use this API.
+        -You can query ALL storage regions and regions of the storage bucket that have already been enabled via the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/72480?from_cn_redirect=1) API.
 
         :param request: Request instance for CreateStorage.
         :type request: :class:`tencentcloud.vod.v20240718.models.CreateStorageRequest`
@@ -78,7 +78,7 @@ class VodClient(AbstractClient):
 
 
     def CreateStorageCredentials(self, request):
-        r"""The API is used to generate access credentials for VOD professional applications, such as generating credentials for client uploads.
+        r"""This API is used to generate temporary access credentials for professional applications based on specified policies, such as temporary credentials for client upload.
 
         :param request: Request instance for CreateStorageCredentials.
         :type request: :class:`tencentcloud.vod.v20240718.models.CreateStorageCredentialsRequest`
@@ -101,7 +101,7 @@ class VodClient(AbstractClient):
 
 
     def DeleteIncrementalMigrationStrategy(self, request):
-        r"""Delete the incremental migration strategy.
+        r"""Delete an incremental migration policy.
 
         :param request: Request instance for DeleteIncrementalMigrationStrategy.
         :type request: :class:`tencentcloud.vod.v20240718.models.DeleteIncrementalMigrationStrategyRequest`
@@ -124,7 +124,7 @@ class VodClient(AbstractClient):
 
 
     def DescribeIncrementalMigrationStrategyInfos(self, request):
-        r"""Describe the information of the incremental migration strategy.
+        r"""Query incremental migration policy information.
 
         :param request: Request instance for DescribeIncrementalMigrationStrategyInfos.
         :type request: :class:`tencentcloud.vod.v20240718.models.DescribeIncrementalMigrationStrategyInfosRequest`
@@ -147,9 +147,10 @@ class VodClient(AbstractClient):
 
 
     def DescribeStorage(self, request):
-        r"""This API is used to query bucket information in the professional application, and it also supports paginated queries.
+        r"""This API is used to query bucket info in the professional application and simultaneously support paging query.
+
         Note:
-        - This API is exclusively for use in the professional application.
+        -This interface is only used for professional applications.
 
         :param request: Request instance for DescribeStorage.
         :type request: :class:`tencentcloud.vod.v20240718.models.DescribeStorageRequest`
@@ -172,7 +173,7 @@ class VodClient(AbstractClient):
 
 
     def ModifyIncrementalMigrationStrategy(self, request):
-        r"""Modify the information of incremental migration strategy.
+        r"""Create an incremental migration policy.
 
         :param request: Request instance for ModifyIncrementalMigrationStrategy.
         :type request: :class:`tencentcloud.vod.v20240718.models.ModifyIncrementalMigrationStrategyRequest`

@@ -15925,11 +15925,14 @@ class AigcVideoTaskOutput(AbstractModel):
         :type FileInfos: list of AigcVideoTaskOutputFileInfo
         :param _ProcedureTaskIds: <p>Task ID of the task whose task type is Procedure. If a task flow template (Procedure) is specified when initiating an <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">AIGC video generation task</a>, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
         :type ProcedureTaskIds: list of str
+        :param _TotalInputVideoDuration: <p>Input video duration.</p>
+        :type TotalInputVideoDuration: int
         :param _Usage: <p>Usage information of AIGC video tasks.</p>
         :type Usage: :class:`tencentcloud.vod.v20180717.models.AigcVideoTaskUsage`
         """
         self._FileInfos = None
         self._ProcedureTaskIds = None
+        self._TotalInputVideoDuration = None
         self._Usage = None
 
     @property
@@ -15955,6 +15958,17 @@ class AigcVideoTaskOutput(AbstractModel):
         self._ProcedureTaskIds = ProcedureTaskIds
 
     @property
+    def TotalInputVideoDuration(self):
+        r"""<p>Input video duration.</p>
+        :rtype: int
+        """
+        return self._TotalInputVideoDuration
+
+    @TotalInputVideoDuration.setter
+    def TotalInputVideoDuration(self, TotalInputVideoDuration):
+        self._TotalInputVideoDuration = TotalInputVideoDuration
+
+    @property
     def Usage(self):
         r"""<p>Usage information of AIGC video tasks.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.AigcVideoTaskUsage`
@@ -15974,6 +15988,7 @@ class AigcVideoTaskOutput(AbstractModel):
                 obj._deserialize(item)
                 self._FileInfos.append(obj)
         self._ProcedureTaskIds = params.get("ProcedureTaskIds")
+        self._TotalInputVideoDuration = params.get("TotalInputVideoDuration")
         if params.get("Usage") is not None:
             self._Usage = AigcVideoTaskUsage()
             self._Usage._deserialize(params.get("Usage"))
@@ -32655,7 +32670,7 @@ class CreatePersonSampleRequest(AbstractModel):
         :param _Description: Material description, with a length limit of 1024 characters.
         :type Description: str
         :param _FaceContents: String encoded from the material image in [Base64](https://tools.ietf.org/html/rfc4648). Only jpeg and png image formats are supported. Array length limit: 5 images.
-Note: The image must be a single portrait with clear facial features, with pixels not less than 200×200.
+Note: The image must be a single portrait with clear facial features, with pixels not less than 200*200.
         :type FaceContents: list of str
         :param _Tags: Material tag
 <li>Array length limit: 20 tags;</li>
@@ -32719,7 +32734,7 @@ Note: The image must be a single portrait with clear facial features, with pixel
     @property
     def FaceContents(self):
         r"""String encoded from the material image in [Base64](https://tools.ietf.org/html/rfc4648). Only jpeg and png image formats are supported. Array length limit: 5 images.
-Note: The image must be a single portrait with clear facial features, with pixels not less than 200×200.
+Note: The image must be a single portrait with clear facial features, with pixels not less than 200*200.
         :rtype: list of str
         """
         return self._FaceContents
@@ -41600,7 +41615,7 @@ Default value: Chinese mainland.
 <li>Henan: Henan.</li>
 <li>Hubei: Hubei.</li>
 <li>Jiangxi: Jiangxi.</li>
-<li>Hu’nan: Hunan.</li>
+<li>Hu'nan: Hunan.</li>
 <li>Guizhou: Guizhou.</li>
 <li>Yunnan: Yunnan.</li>
 <li>Chongqing: Chongqing.</li>
@@ -41745,7 +41760,7 @@ Default value: Chinese mainland.
 <li>Henan: Henan.</li>
 <li>Hubei: Hubei.</li>
 <li>Jiangxi: Jiangxi.</li>
-<li>Hu’nan: Hunan.</li>
+<li>Hu'nan: Hunan.</li>
 <li>Guizhou: Guizhou.</li>
 <li>Yunnan: Yunnan.</li>
 <li>Chongqing: Chongqing.</li>
@@ -59916,26 +59931,26 @@ Default value: 0.
 
 
 class ImageWatermarkInputForUpdate(AbstractModel):
-    r"""Input parameters of an image watermark template
+    r"""Input parameters of the image watermark template
 
     """
 
     def __init__(self):
         r"""
-        :param _ImageContent: Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. Supports jpeg and png image formats.
+        :param _ImageContent: Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. jpeg and png image formats are supported.
         :type ImageContent: str
         :param _Width: Width of a watermark, supporting two formats: % and px.
 <li>If a string ends with %, it indicates that the `Width` of a watermark is a percentage of a video's width. For example, `10%` means that `Width` is 10% of a video's width.</li>
 <li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means the Width is 100 pixels. Value range: [8, 4096].</li>
         :type Width: str
-        :param _Height: Height of a watermark, supporting two formats: % and px.
+        :param _Height: Height of the watermark. Supports two formats: % and px.
 <li>If a string ends with %, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10%` means that `Height` is 10% of a video's height.</li>
 <li>If a string ends with px, it means the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. Value range: 0 or [8, 4096].</li>
         :type Height: str
         :param _RepeatType: Watermark repeat type. Usage scenario: the watermark is a dynamic image. Value range:
-<li>once: The dynamic watermark no longer appears after it is finished playing;</li>
-<li>repeat_last_frame: After the watermark finished playing, stay on the last frame;</li>
-<li>repeat: The watermark loops until the video ends.</li>
+<li>once: The dynamic watermark will no longer appear after it has finished playing;</li>
+<li>repeat_last_frame: After the watermark finishes playing, stay on the last frame;</li>
+<li>repeat: Watermark loops until the video ends.</li>
         :type RepeatType: str
         :param _Transparency: Image transparency. Value range: [0, 100].
 <li>0: completely opaque.</li>
@@ -59950,7 +59965,7 @@ class ImageWatermarkInputForUpdate(AbstractModel):
 
     @property
     def ImageContent(self):
-        r"""Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. Supports jpeg and png image formats.
+        r"""Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. jpeg and png image formats are supported.
         :rtype: str
         """
         return self._ImageContent
@@ -59974,7 +59989,7 @@ class ImageWatermarkInputForUpdate(AbstractModel):
 
     @property
     def Height(self):
-        r"""Height of a watermark, supporting two formats: % and px.
+        r"""Height of the watermark. Supports two formats: % and px.
 <li>If a string ends with %, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10%` means that `Height` is 10% of a video's height.</li>
 <li>If a string ends with px, it means the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. Value range: 0 or [8, 4096].</li>
         :rtype: str
@@ -59988,9 +60003,9 @@ class ImageWatermarkInputForUpdate(AbstractModel):
     @property
     def RepeatType(self):
         r"""Watermark repeat type. Usage scenario: the watermark is a dynamic image. Value range:
-<li>once: The dynamic watermark no longer appears after it is finished playing;</li>
-<li>repeat_last_frame: After the watermark finished playing, stay on the last frame;</li>
-<li>repeat: The watermark loops until the video ends.</li>
+<li>once: The dynamic watermark will no longer appear after it has finished playing;</li>
+<li>repeat_last_frame: After the watermark finishes playing, stay on the last frame;</li>
+<li>repeat: Watermark loops until the video ends.</li>
         :rtype: str
         """
         return self._RepeatType
@@ -97305,35 +97320,44 @@ class SearchMediaBySemanticsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SubAppId: <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, if they access resources in on-demand applications (whether the default application or a newly created application), this field must be filled with the app ID.</b></p>
+        :param _SubAppId: <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. Customers who activate VOD on or after December 25, 2023 must set this field to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
         :type SubAppId: int
-        :param _Text: <p>Content to search</p>
+        :param _Text: <p>Content to search for</p>
         :type Text: str
-        :param _KnowledgeBaseId: <p>Knowledge base ID. If left empty, the default knowledge base will be used</p>
+        :param _FileId: <p>Image FileId to search for.</p><p>Input restriction: The media asset must be of the <strong>image</strong> type, and this parameter, <code>Text</code>, and <code>Url</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+        :type FileId: str
+        :param _Url: <p>Image Url to search for.</p><p>Input restriction: The Url must point to an <strong>image</strong>, and this parameter, <code>Text</code>, and <code>FileId</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+        :type Url: str
+        :param _KnowledgeBaseId: <p>Knowledge base ID. If this parameter is left empty, the default knowledge base is used.</p>
         :type KnowledgeBaseId: str
-        :param _Limit: <p>Number of returned records. Default value: 20.</p><p>Value range: [1, 100]</p>
+        :param _Limit: <p>Number of records to return. Default value: 20.</p><p>Value range: [1, 100]</p>
         :type Limit: int
-        :param _Categories: <p>File type. Match any element in the collection: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
+        :param _Categories: <p>File type. Match any element in the set: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
         :type Categories: list of str
-        :param _Tags: <p>Tag set, match any element in the collection.</p><p>Input parameter limits: Single tag length limit: 32 characters. Array length limit: 16.</p>
+        :param _ClassIds: <p>Set of category IDs. Match the categories with the specified IDs and all their subcategories.</p><li>Array length limit: 10.</li>
+        :type ClassIds: list of int
+        :param _Tags: <p>Set of tags. Match any element in the set.</p><p>Input restriction: Length limit of a single tag: 32 characters. Array length limit: 16.</p>
         :type Tags: list of str
-        :param _Persons: <p>Collection of people, matching recording clips where all input people appear</p><p>Input limit: array length limit: 16</p>
+        :param _Persons: <p>Set of persons. Match segments where all the specified persons appear.</p><p>Input restriction: Array length limit: 16</p>
         :type Persons: list of str
-        :param _TaskTypes: <p>Task type to search. Optional values: </p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
+        :param _TaskTypes: <p>Type of task to search for. Valid values:</p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
         :type TaskTypes: list of str
         """
         self._SubAppId = None
         self._Text = None
+        self._FileId = None
+        self._Url = None
         self._KnowledgeBaseId = None
         self._Limit = None
         self._Categories = None
+        self._ClassIds = None
         self._Tags = None
         self._Persons = None
         self._TaskTypes = None
 
     @property
     def SubAppId(self):
-        r"""<p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, if they access resources in on-demand applications (whether the default application or a newly created application), this field must be filled with the app ID.</b></p>
+        r"""<p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. Customers who activate VOD on or after December 25, 2023 must set this field to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
         :rtype: int
         """
         return self._SubAppId
@@ -97344,7 +97368,7 @@ class SearchMediaBySemanticsRequest(AbstractModel):
 
     @property
     def Text(self):
-        r"""<p>Content to search</p>
+        r"""<p>Content to search for</p>
         :rtype: str
         """
         return self._Text
@@ -97354,8 +97378,30 @@ class SearchMediaBySemanticsRequest(AbstractModel):
         self._Text = Text
 
     @property
+    def FileId(self):
+        r"""<p>Image FileId to search for.</p><p>Input restriction: The media asset must be of the <strong>image</strong> type, and this parameter, <code>Text</code>, and <code>Url</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
+
+    @property
+    def Url(self):
+        r"""<p>Image Url to search for.</p><p>Input restriction: The Url must point to an <strong>image</strong>, and this parameter, <code>Text</code>, and <code>FileId</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+    @property
     def KnowledgeBaseId(self):
-        r"""<p>Knowledge base ID. If left empty, the default knowledge base will be used</p>
+        r"""<p>Knowledge base ID. If this parameter is left empty, the default knowledge base is used.</p>
         :rtype: str
         """
         return self._KnowledgeBaseId
@@ -97366,7 +97412,7 @@ class SearchMediaBySemanticsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Number of returned records. Default value: 20.</p><p>Value range: [1, 100]</p>
+        r"""<p>Number of records to return. Default value: 20.</p><p>Value range: [1, 100]</p>
         :rtype: int
         """
         return self._Limit
@@ -97377,7 +97423,7 @@ class SearchMediaBySemanticsRequest(AbstractModel):
 
     @property
     def Categories(self):
-        r"""<p>File type. Match any element in the collection: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
+        r"""<p>File type. Match any element in the set: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
         :rtype: list of str
         """
         return self._Categories
@@ -97387,8 +97433,19 @@ class SearchMediaBySemanticsRequest(AbstractModel):
         self._Categories = Categories
 
     @property
+    def ClassIds(self):
+        r"""<p>Set of category IDs. Match the categories with the specified IDs and all their subcategories.</p><li>Array length limit: 10.</li>
+        :rtype: list of int
+        """
+        return self._ClassIds
+
+    @ClassIds.setter
+    def ClassIds(self, ClassIds):
+        self._ClassIds = ClassIds
+
+    @property
     def Tags(self):
-        r"""<p>Tag set, match any element in the collection.</p><p>Input parameter limits: Single tag length limit: 32 characters. Array length limit: 16.</p>
+        r"""<p>Set of tags. Match any element in the set.</p><p>Input restriction: Length limit of a single tag: 32 characters. Array length limit: 16.</p>
         :rtype: list of str
         """
         return self._Tags
@@ -97399,7 +97456,7 @@ class SearchMediaBySemanticsRequest(AbstractModel):
 
     @property
     def Persons(self):
-        r"""<p>Collection of people, matching recording clips where all input people appear</p><p>Input limit: array length limit: 16</p>
+        r"""<p>Set of persons. Match segments where all the specified persons appear.</p><p>Input restriction: Array length limit: 16</p>
         :rtype: list of str
         """
         return self._Persons
@@ -97410,7 +97467,7 @@ class SearchMediaBySemanticsRequest(AbstractModel):
 
     @property
     def TaskTypes(self):
-        r"""<p>Task type to search. Optional values: </p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
+        r"""<p>Type of task to search for. Valid values:</p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
         :rtype: list of str
         """
         return self._TaskTypes
@@ -97423,9 +97480,12 @@ class SearchMediaBySemanticsRequest(AbstractModel):
     def _deserialize(self, params):
         self._SubAppId = params.get("SubAppId")
         self._Text = params.get("Text")
+        self._FileId = params.get("FileId")
+        self._Url = params.get("Url")
         self._KnowledgeBaseId = params.get("KnowledgeBaseId")
         self._Limit = params.get("Limit")
         self._Categories = params.get("Categories")
+        self._ClassIds = params.get("ClassIds")
         self._Tags = params.get("Tags")
         self._Persons = params.get("Persons")
         self._TaskTypes = params.get("TaskTypes")
@@ -97446,7 +97506,7 @@ class SearchMediaBySemanticsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SearchResults: <p>Media list.</p>
+        :param _SearchResults: <p>List of media.</p>
         :type SearchResults: list of SemanticsSearchResult
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -97456,7 +97516,7 @@ class SearchMediaBySemanticsResponse(AbstractModel):
 
     @property
     def SearchResults(self):
-        r"""<p>Media list.</p>
+        r"""<p>List of media.</p>
         :rtype: list of SemanticsSearchResult
         """
         return self._SearchResults
@@ -98159,15 +98219,15 @@ class SemanticsSearchResult(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileId: <p>Media file unique identifier ID.</p>
+        :param _FileId: <p>Unique ID of the media file.</p>
         :type FileId: str
-        :param _Title: <p>Title generated by Intelligent Media Assets for the current clip</p>
+        :param _Title: <p>Title generated by smart media asset for the current segment.</p>
         :type Title: str
-        :param _Score: <p>Score of the video in this retrieval. A higher score indicates greater similarity to the retrieval value. Value ranges from 0 to 1.</p>
+        :param _Score: <p>Score of the video in this search. A higher score indicates higher similarity to the search value. Value range: [0,1].</p>
         :type Score: float
-        :param _StartTimeOffset: <p>Start time of the video clip, unit: seconds</p>
+        :param _StartTimeOffset: <p>Start time of the video segment, in seconds.</p>
         :type StartTimeOffset: float
-        :param _EndTimeOffset: <p>End time of the video segment, unit: seconds</p>
+        :param _EndTimeOffset: <p>End time of the video segment, in seconds.</p>
         :type EndTimeOffset: float
         """
         self._FileId = None
@@ -98178,7 +98238,7 @@ class SemanticsSearchResult(AbstractModel):
 
     @property
     def FileId(self):
-        r"""<p>Media file unique identifier ID.</p>
+        r"""<p>Unique ID of the media file.</p>
         :rtype: str
         """
         return self._FileId
@@ -98189,7 +98249,7 @@ class SemanticsSearchResult(AbstractModel):
 
     @property
     def Title(self):
-        r"""<p>Title generated by Intelligent Media Assets for the current clip</p>
+        r"""<p>Title generated by smart media asset for the current segment.</p>
         :rtype: str
         """
         return self._Title
@@ -98200,7 +98260,7 @@ class SemanticsSearchResult(AbstractModel):
 
     @property
     def Score(self):
-        r"""<p>Score of the video in this retrieval. A higher score indicates greater similarity to the retrieval value. Value ranges from 0 to 1.</p>
+        r"""<p>Score of the video in this search. A higher score indicates higher similarity to the search value. Value range: [0,1].</p>
         :rtype: float
         """
         return self._Score
@@ -98211,7 +98271,7 @@ class SemanticsSearchResult(AbstractModel):
 
     @property
     def StartTimeOffset(self):
-        r"""<p>Start time of the video clip, unit: seconds</p>
+        r"""<p>Start time of the video segment, in seconds.</p>
         :rtype: float
         """
         return self._StartTimeOffset
@@ -98222,7 +98282,7 @@ class SemanticsSearchResult(AbstractModel):
 
     @property
     def EndTimeOffset(self):
-        r"""<p>End time of the video segment, unit: seconds</p>
+        r"""<p>End time of the video segment, in seconds.</p>
         :rtype: float
         """
         return self._EndTimeOffset
@@ -101638,36 +101698,36 @@ Default value: 0px.
 
 
 class SvgWatermarkInputForUpdate(AbstractModel):
-    r"""SVG watermark template input parameters.
+    r"""Input parameters of the SVG watermark template
 
     """
 
     def __init__(self):
         r"""
         :param _Width: Width of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means the Width is 100 pixels. If 0px is entered and
-When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are set to 0px, it means the width of the watermark is the width of the original SVG image.</li>
+<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means Width is 100 pixels. If you enter 0px and
+When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the width of the watermark is the width of the original SVG image.</li>
 <li>If a string ends with W%, it indicates that the `Width` of a watermark is a percentage of a video's width. For example, `10W%` means that `Width` is 10% of a video's width.</li>
 <li>If a string ends with H%, it indicates that the `Width` of a watermark is a percentage of a video's height. For example, `10H%` means that `Width` is 10% of a video's height.</li>
 <li>If a string ends with S%, it indicates that the `Width` of a watermark is a percentage of a video's short side. For example, `10S%` means that `Width` is 10% of a video's short side.</li>
-<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of the video. For example, `10L%` means that `Width` is 10% of the long side of the video.</li>
+<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Width` is 10% of the long side of a video.</li>
 <li>When the string ends with %, it has the same meaning as W%.</li>
 Default value: 10W%.
         :type Width: str
         :param _Height: Height of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-<li>If a string ends with px, the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. If 0px is entered and
+<li>If a string ends with px, it means the watermark Height is in pixels; for example, 100px means the Height is 100 pixels. If 0px is entered and
 When Width is not 0px, it means the height of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the height of the watermark is the height of the original SVG image.</li>
 <li>If a string ends with W%, it indicates that the `Height` of a watermark is a percentage of a video's width. For example, `10W%` means that `Height` is 10% of a video's width.</li>
 <li>If a string ends with H%, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10H%` means that `Height` is 10% of a video's height.</li>
-<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video's short side. For example, `10S%` means that `Height` is 10% of the video's short side.</li>
+<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video short side. For example, `10S%` means that `Height` is 10% of the video short side.</li>
 <li>If a string ends with L%, it indicates that the `Height` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Height` is 10% of the long side of a video.</li>
 <li>When the string ends with %, it has the same meaning as H%.</li>
 Default value: 0px.
         :type Height: str
-        :param _CycleConfig: Watermark period configuration, which is used to configure the periodic display and hiding of watermarks.
-Main usage scenarios: to prevent watermark occlusion in videos, set watermarks in multiple places. These watermarks are displayed and hidden periodically in a fixed sequence.
+        :param _CycleConfig: Watermark cycle configuration, for configuring the periodic display and hiding of watermarks.
+Main usage scenarios: to prevent video occlusion, set watermarks in multiple places in the video. These watermarks are displayed and hidden periodically in a fixed sequence.
 For example, set four watermarks A, B, C, and D at the top-left corner, top-right corner, bottom-right corner, and bottom-left corner of the video respectively. When the video starts, { A displays for 5 seconds -> B displays for 5 seconds -> C displays for 5 seconds -> D displays for 5 seconds } -> A displays for 5 seconds -> B displays for 5 seconds -> ..., and only one watermark is displayed at any time.
-Curly braces {} indicate a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
+Curly braces {} represent a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
 You can see that A, B, C, and D are all displayed for 5 seconds and hidden for 15 seconds periodically, and they have a fixed display order.
 This configuration item is used to describe the periodic configuration of each watermark.
         :type CycleConfig: :class:`tencentcloud.vod.v20180717.models.WatermarkCycleConfigForUpdate`
@@ -101679,12 +101739,12 @@ This configuration item is used to describe the periodic configuration of each w
     @property
     def Width(self):
         r"""Width of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means the Width is 100 pixels. If 0px is entered and
-When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are set to 0px, it means the width of the watermark is the width of the original SVG image.</li>
+<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means Width is 100 pixels. If you enter 0px and
+When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the width of the watermark is the width of the original SVG image.</li>
 <li>If a string ends with W%, it indicates that the `Width` of a watermark is a percentage of a video's width. For example, `10W%` means that `Width` is 10% of a video's width.</li>
 <li>If a string ends with H%, it indicates that the `Width` of a watermark is a percentage of a video's height. For example, `10H%` means that `Width` is 10% of a video's height.</li>
 <li>If a string ends with S%, it indicates that the `Width` of a watermark is a percentage of a video's short side. For example, `10S%` means that `Width` is 10% of a video's short side.</li>
-<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of the video. For example, `10L%` means that `Width` is 10% of the long side of the video.</li>
+<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Width` is 10% of the long side of a video.</li>
 <li>When the string ends with %, it has the same meaning as W%.</li>
 Default value: 10W%.
         :rtype: str
@@ -101698,11 +101758,11 @@ Default value: 10W%.
     @property
     def Height(self):
         r"""Height of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-<li>If a string ends with px, the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. If 0px is entered and
+<li>If a string ends with px, it means the watermark Height is in pixels; for example, 100px means the Height is 100 pixels. If 0px is entered and
 When Width is not 0px, it means the height of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the height of the watermark is the height of the original SVG image.</li>
 <li>If a string ends with W%, it indicates that the `Height` of a watermark is a percentage of a video's width. For example, `10W%` means that `Height` is 10% of a video's width.</li>
 <li>If a string ends with H%, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10H%` means that `Height` is 10% of a video's height.</li>
-<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video's short side. For example, `10S%` means that `Height` is 10% of the video's short side.</li>
+<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video short side. For example, `10S%` means that `Height` is 10% of the video short side.</li>
 <li>If a string ends with L%, it indicates that the `Height` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Height` is 10% of the long side of a video.</li>
 <li>When the string ends with %, it has the same meaning as H%.</li>
 Default value: 0px.
@@ -101718,10 +101778,10 @@ Default value: 0px.
     def CycleConfig(self):
         warnings.warn("parameter `CycleConfig` is deprecated", DeprecationWarning) 
 
-        r"""Watermark period configuration, which is used to configure the periodic display and hiding of watermarks.
-Main usage scenarios: to prevent watermark occlusion in videos, set watermarks in multiple places. These watermarks are displayed and hidden periodically in a fixed sequence.
+        r"""Watermark cycle configuration, for configuring the periodic display and hiding of watermarks.
+Main usage scenarios: to prevent video occlusion, set watermarks in multiple places in the video. These watermarks are displayed and hidden periodically in a fixed sequence.
 For example, set four watermarks A, B, C, and D at the top-left corner, top-right corner, bottom-right corner, and bottom-left corner of the video respectively. When the video starts, { A displays for 5 seconds -> B displays for 5 seconds -> C displays for 5 seconds -> D displays for 5 seconds } -> A displays for 5 seconds -> B displays for 5 seconds -> ..., and only one watermark is displayed at any time.
-Curly braces {} indicate a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
+Curly braces {} represent a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
 You can see that A, B, C, and D are all displayed for 5 seconds and hidden for 15 seconds periodically, and they have a fixed display order.
 This configuration item is used to describe the periodic configuration of each watermark.
         :rtype: :class:`tencentcloud.vod.v20180717.models.WatermarkCycleConfigForUpdate`
@@ -103924,19 +103984,19 @@ Default value: 1.
 
 
 class TextWatermarkTemplateInputForUpdate(AbstractModel):
-    r"""Text watermarking template
+    r"""Text watermarking template.
 
     """
 
     def __init__(self):
         r"""
         :param _FontType: Font type. Currently two are supported:
-<li>simkai.ttf: support Chinese and English;</li>
+<li>simkai.ttf: Chinese and English supported;</li>
 <li>arial.ttf: English only.</li>
         :type FontType: str
         :param _FontSize: Font size. Format: Npx, where N is a numerical value.
         :type FontSize: str
-        :param _FontColor: Text color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
+        :param _FontColor: Font color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
         :type FontColor: str
         :param _FontAlpha: Text opacity, value ranges from 0 to 1.
 <li>0: completely transparent.</li>
@@ -103951,7 +104011,7 @@ class TextWatermarkTemplateInputForUpdate(AbstractModel):
     @property
     def FontType(self):
         r"""Font type. Currently two are supported:
-<li>simkai.ttf: support Chinese and English;</li>
+<li>simkai.ttf: Chinese and English supported;</li>
 <li>arial.ttf: English only.</li>
         :rtype: str
         """
@@ -103974,7 +104034,7 @@ class TextWatermarkTemplateInputForUpdate(AbstractModel):
 
     @property
     def FontColor(self):
-        r"""Text color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
+        r"""Font color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
         :rtype: str
         """
         return self._FontColor
@@ -106678,6 +106738,264 @@ Default value: weak.
         
 
 
+class VideoDepthEstimationOutputConfig(AbstractModel):
+    r"""Output storage configuration for video depth estimation.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StorageMode: <p>Storage mode. Valid values: Temporary (default, the output is stored temporarily for 7 days and no FileId is returned) and Permanent (the output is written to the media asset library of the current application and a FileId is returned).</p>
+        :type StorageMode: str
+        :param _MediaName: <p>Name of the output media asset. This parameter takes effect only when StorageMode is Permanent. If not specified, the default value is depthVideoGenFile.</p>
+        :type MediaName: str
+        :param _ExpireTime: <p>Expiration time of the output media asset, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>. This parameter takes effect only when StorageMode is Permanent. If not specified, the media asset never expires.</p>
+        :type ExpireTime: str
+        :param _KeepAudio: <p>Whether to retain the audio of the original video. By default, the audio is not retained.</p><p>Valid values:</p><ul><li>ON: Retain the audio</li><li>OFF: Do not retain the audio</li></ul>
+        :type KeepAudio: str
+        """
+        self._StorageMode = None
+        self._MediaName = None
+        self._ExpireTime = None
+        self._KeepAudio = None
+
+    @property
+    def StorageMode(self):
+        r"""<p>Storage mode. Valid values: Temporary (default, the output is stored temporarily for 7 days and no FileId is returned) and Permanent (the output is written to the media asset library of the current application and a FileId is returned).</p>
+        :rtype: str
+        """
+        return self._StorageMode
+
+    @StorageMode.setter
+    def StorageMode(self, StorageMode):
+        self._StorageMode = StorageMode
+
+    @property
+    def MediaName(self):
+        r"""<p>Name of the output media asset. This parameter takes effect only when StorageMode is Permanent. If not specified, the default value is depthVideoGenFile.</p>
+        :rtype: str
+        """
+        return self._MediaName
+
+    @MediaName.setter
+    def MediaName(self, MediaName):
+        self._MediaName = MediaName
+
+    @property
+    def ExpireTime(self):
+        r"""<p>Expiration time of the output media asset, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>. This parameter takes effect only when StorageMode is Permanent. If not specified, the media asset never expires.</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
+    def KeepAudio(self):
+        r"""<p>Whether to retain the audio of the original video. By default, the audio is not retained.</p><p>Valid values:</p><ul><li>ON: Retain the audio</li><li>OFF: Do not retain the audio</li></ul>
+        :rtype: str
+        """
+        return self._KeepAudio
+
+    @KeepAudio.setter
+    def KeepAudio(self, KeepAudio):
+        self._KeepAudio = KeepAudio
+
+
+    def _deserialize(self, params):
+        self._StorageMode = params.get("StorageMode")
+        self._MediaName = params.get("MediaName")
+        self._ExpireTime = params.get("ExpireTime")
+        self._KeepAudio = params.get("KeepAudio")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VideoDepthEstimationRequest(AbstractModel):
+    r"""VideoDepthEstimation request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubAppId: <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
+        :type SubAppId: int
+        :param _Url: Input video URL. Required. Three forms are supported and automatically identified by prefix:
+vod://{FileId} — References a VOD media asset under the current account. The media asset must exist and not be in a disabled state; otherwise, a parameter error will be reported. The source file is not affected.
+http(s)://... — A publicly downloadable video URL, with a maximum length of 8182 characters.
+data:{mime};base64,{payload} — Base64 inline media, suitable for small-sized materials. The maximum size after decoding is 20 MB, and the mime must be a video container type (such as video/mp4 or video/quicktime).
+        :type Url: str
+        :param _OutputConfig: Output storage configuration. If not specified, temporary storage is used.
+        :type OutputConfig: :class:`tencentcloud.vod.v20180717.models.VideoDepthEstimationOutputConfig`
+        :param _SessionId: Deduplication identifier. If a request with the same identifier was made within the last three days, the current request will return an error. The maximum length is 50 characters. If this parameter is not specified or is an empty string, no deduplication is performed.
+        :type SessionId: str
+        :param _SessionContext: Source context, used to pass through user request information. The task completion callback will return the value of this field. The maximum length is 1000 characters.
+        :type SessionContext: str
+        :param _TasksPriority: Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.
+        :type TasksPriority: int
+        :param _ExtInfo: Reserved field for special use.
+        :type ExtInfo: str
+        """
+        self._SubAppId = None
+        self._Url = None
+        self._OutputConfig = None
+        self._SessionId = None
+        self._SessionContext = None
+        self._TasksPriority = None
+        self._ExtInfo = None
+
+    @property
+    def SubAppId(self):
+        r"""<p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
+        :rtype: int
+        """
+        return self._SubAppId
+
+    @SubAppId.setter
+    def SubAppId(self, SubAppId):
+        self._SubAppId = SubAppId
+
+    @property
+    def Url(self):
+        r"""Input video URL. Required. Three forms are supported and automatically identified by prefix:
+vod://{FileId} — References a VOD media asset under the current account. The media asset must exist and not be in a disabled state; otherwise, a parameter error will be reported. The source file is not affected.
+http(s)://... — A publicly downloadable video URL, with a maximum length of 8182 characters.
+data:{mime};base64,{payload} — Base64 inline media, suitable for small-sized materials. The maximum size after decoding is 20 MB, and the mime must be a video container type (such as video/mp4 or video/quicktime).
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+    @property
+    def OutputConfig(self):
+        r"""Output storage configuration. If not specified, temporary storage is used.
+        :rtype: :class:`tencentcloud.vod.v20180717.models.VideoDepthEstimationOutputConfig`
+        """
+        return self._OutputConfig
+
+    @OutputConfig.setter
+    def OutputConfig(self, OutputConfig):
+        self._OutputConfig = OutputConfig
+
+    @property
+    def SessionId(self):
+        r"""Deduplication identifier. If a request with the same identifier was made within the last three days, the current request will return an error. The maximum length is 50 characters. If this parameter is not specified or is an empty string, no deduplication is performed.
+        :rtype: str
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def SessionContext(self):
+        r"""Source context, used to pass through user request information. The task completion callback will return the value of this field. The maximum length is 1000 characters.
+        :rtype: str
+        """
+        return self._SessionContext
+
+    @SessionContext.setter
+    def SessionContext(self, SessionContext):
+        self._SessionContext = SessionContext
+
+    @property
+    def TasksPriority(self):
+        r"""Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.
+        :rtype: int
+        """
+        return self._TasksPriority
+
+    @TasksPriority.setter
+    def TasksPriority(self, TasksPriority):
+        self._TasksPriority = TasksPriority
+
+    @property
+    def ExtInfo(self):
+        r"""Reserved field for special use.
+        :rtype: str
+        """
+        return self._ExtInfo
+
+    @ExtInfo.setter
+    def ExtInfo(self, ExtInfo):
+        self._ExtInfo = ExtInfo
+
+
+    def _deserialize(self, params):
+        self._SubAppId = params.get("SubAppId")
+        self._Url = params.get("Url")
+        if params.get("OutputConfig") is not None:
+            self._OutputConfig = VideoDepthEstimationOutputConfig()
+            self._OutputConfig._deserialize(params.get("OutputConfig"))
+        self._SessionId = params.get("SessionId")
+        self._SessionContext = params.get("SessionContext")
+        self._TasksPriority = params.get("TasksPriority")
+        self._ExtInfo = params.get("ExtInfo")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VideoDepthEstimationResponse(AbstractModel):
+    r"""VideoDepthEstimation response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: Task ID.
+        :type TaskId: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""Task ID.
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
 class VideoDubbingAsyncInput(AbstractModel):
     r"""Input file for the video dubbing task.
 
@@ -108925,12 +109243,12 @@ class WatermarkCycleConfigForUpdate(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartTime: Playback time point when the watermark first appears in the video. Unit: second.
+        :param _StartTime: Playback time point at which a watermark first appears in the video, in seconds.
         :type StartTime: float
-        :param _DisplayDuration: Duration of watermark display within a watermark cycle, in seconds.
+        :param _DisplayDuration: Duration of watermark display in a watermark cycle, in seconds.
         :type DisplayDuration: float
         :param _CycleDuration: Duration of a watermark cycle, in seconds.
-0 means a watermark lasts only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
+Set to 0, a watermark will last only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
         :type CycleDuration: float
         """
         self._StartTime = None
@@ -108939,7 +109257,7 @@ class WatermarkCycleConfigForUpdate(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""Playback time point when the watermark first appears in the video. Unit: second.
+        r"""Playback time point at which a watermark first appears in the video, in seconds.
         :rtype: float
         """
         return self._StartTime
@@ -108950,7 +109268,7 @@ class WatermarkCycleConfigForUpdate(AbstractModel):
 
     @property
     def DisplayDuration(self):
-        r"""Duration of watermark display within a watermark cycle, in seconds.
+        r"""Duration of watermark display in a watermark cycle, in seconds.
         :rtype: float
         """
         return self._DisplayDuration
@@ -108962,7 +109280,7 @@ class WatermarkCycleConfigForUpdate(AbstractModel):
     @property
     def CycleDuration(self):
         r"""Duration of a watermark cycle, in seconds.
-0 means a watermark lasts only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
+Set to 0, a watermark will last only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
         :rtype: float
         """
         return self._CycleDuration

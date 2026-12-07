@@ -992,6 +992,144 @@ class TcsasClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAppAdvertChart(self, request):
+        r"""This API is used to query the time series data of ad metrics for a superapp within a specified date range.
+
+        :param request: Request instance for DescribeAppAdvertChart.
+        :type request: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppAdvertChartRequest`
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppAdvertChartResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAppAdvertChart", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAppAdvertChartResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAppDeviceRanking(self, request):
+        r"""This API is used to query the rankings of mini programs and mini games in a superapp by the number of active devices and the number of new devices within a specified time range.
+
+        :param request: Request instance for DescribeAppDeviceRanking.
+        :type request: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppDeviceRankingRequest`
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppDeviceRankingResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAppDeviceRanking", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAppDeviceRankingResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAppReportDetailedData(self, request):
+        r"""This API is used to query the daily report data of a superapp within a specified time range.
+
+        :param request: Request instance for DescribeAppReportDetailedData.
+        :type request: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportDetailedDataRequest`
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportDetailedDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAppReportDetailedData", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAppReportDetailedDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAppReportOverviewData(self, request):
+        r"""This API is used to query overview data for a specified superapp.
+
+        :param request: Request instance for DescribeAppReportOverviewData.
+        :type request: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportOverviewDataRequest`
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportOverviewDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAppReportOverviewData", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAppReportOverviewDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAppReportOverviewTrendChart(self, request):
+        r"""This API is used to query the time-series data of specified metrics in the superapp overview.
+
+        :param request: Request instance for DescribeAppReportOverviewTrendChart.
+        :type request: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportOverviewTrendChartRequest`
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportOverviewTrendChartResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAppReportOverviewTrendChart", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAppReportOverviewTrendChartResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAppUsageAnalysisTrendChart(self, request):
+        r"""This API is used to query the time-series data of a specified usage metric for a superapp within a specified time range.
+
+        :param request: Request instance for DescribeAppUsageAnalysisTrendChart.
+        :type request: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppUsageAnalysisTrendChartRequest`
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppUsageAnalysisTrendChartResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAppUsageAnalysisTrendChart", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAppUsageAnalysisTrendChartResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeApplication(self, request):
         r"""This API is used to query the superapp details.
 
@@ -1121,6 +1259,29 @@ class TcsasClient(AbstractClient):
             body = self.call("DescribeApplicationSensitiveAPIList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeApplicationSensitiveAPIListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeApplicationUsageAnalysis(self, request):
+        r"""This API is used to query usage analytics for a specified superapp within a specified date range.
+
+        :param request: Request instance for DescribeApplicationUsageAnalysis.
+        :type request: :class:`tencentcloud.tcsas.v20250106.models.DescribeApplicationUsageAnalysisRequest`
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeApplicationUsageAnalysisResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeApplicationUsageAnalysis", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeApplicationUsageAnalysisResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

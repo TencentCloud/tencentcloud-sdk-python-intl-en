@@ -13292,7 +13292,7 @@ class DescribeNodeSpecRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>AZ ID. For more information, see https://document.capi.woa.com/document/api/1605/76892.</p>
+        :param _ZoneId: <p>AZ Id. You can query relevant information through the <a href="https://www.tencentcloud.com/document/product/1596/77929?from_cn_redirect=1">list of AZs</a>.</p>
         :type ZoneId: int
         :param _CvmPayMode: <p>0: pay-as-you-go; 1: yearly/monthly subscription; 99: pay-as-you-go and yearly/monthly subscription. Incorrect values will not display billing information.</p>
         :type CvmPayMode: int
@@ -13308,6 +13308,8 @@ class DescribeNodeSpecRequest(AbstractModel):
         :type ResourceBaseType: str
         :param _ComputeResourceId: <p>Computing resource ID.</p>
         :type ComputeResourceId: str
+        :param _NativeNodeType: <p>EMR resource node type</p><p>Valid values:</p><ul><li>common: common node</li><li>native: native node</li></ul>
+        :type NativeNodeType: str
         """
         self._ZoneId = None
         self._CvmPayMode = None
@@ -13317,10 +13319,11 @@ class DescribeNodeSpecRequest(AbstractModel):
         self._SceneName = None
         self._ResourceBaseType = None
         self._ComputeResourceId = None
+        self._NativeNodeType = None
 
     @property
     def ZoneId(self):
-        r"""<p>AZ ID. For more information, see https://document.capi.woa.com/document/api/1605/76892.</p>
+        r"""<p>AZ Id. You can query relevant information through the <a href="https://www.tencentcloud.com/document/product/1596/77929?from_cn_redirect=1">list of AZs</a>.</p>
         :rtype: int
         """
         return self._ZoneId
@@ -13406,6 +13409,17 @@ class DescribeNodeSpecRequest(AbstractModel):
     def ComputeResourceId(self, ComputeResourceId):
         self._ComputeResourceId = ComputeResourceId
 
+    @property
+    def NativeNodeType(self):
+        r"""<p>EMR resource node type</p><p>Valid values:</p><ul><li>common: common node</li><li>native: native node</li></ul>
+        :rtype: str
+        """
+        return self._NativeNodeType
+
+    @NativeNodeType.setter
+    def NativeNodeType(self, NativeNodeType):
+        self._NativeNodeType = NativeNodeType
+
 
     def _deserialize(self, params):
         self._ZoneId = params.get("ZoneId")
@@ -13416,6 +13430,7 @@ class DescribeNodeSpecRequest(AbstractModel):
         self._SceneName = params.get("SceneName")
         self._ResourceBaseType = params.get("ResourceBaseType")
         self._ComputeResourceId = params.get("ComputeResourceId")
+        self._NativeNodeType = params.get("NativeNodeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

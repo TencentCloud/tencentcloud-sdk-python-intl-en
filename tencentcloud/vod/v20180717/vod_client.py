@@ -5647,7 +5647,7 @@ class VodClient(AbstractClient):
 
 
     def SearchMediaBySemantics(self, request):
-        r"""Use natural language to conduct semantic search on media.
+        r"""This API is used to perform semantic search on media using natural language.
 
         :param request: Request instance for SearchMediaBySemantics.
         :type request: :class:`tencentcloud.vod.v20180717.models.SearchMediaBySemanticsRequest`
@@ -5960,6 +5960,29 @@ class VodClient(AbstractClient):
             body = self.call("VerifyDomainRecord", params, headers=headers)
             response = json.loads(body)
             model = models.VerifyDomainRecordResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def VideoDepthEstimation(self, request):
+        r"""This API is used to estimate the depth of a video. It takes a video as input and outputs a grayscale depth video, where white indicates near and black indicates far. The depth values are relative depths normalized within a single video. The output storage is controlled by OutputConfig, and the default temporary storage expires after 7 days. After the task is submitted successfully, a task ID is returned, and the result can be queried through DescribeTaskDetail.
+
+        :param request: Request instance for VideoDepthEstimation.
+        :type request: :class:`tencentcloud.vod.v20180717.models.VideoDepthEstimationRequest`
+        :rtype: :class:`tencentcloud.vod.v20180717.models.VideoDepthEstimationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("VideoDepthEstimation", params, headers=headers)
+            response = json.loads(body)
+            model = models.VideoDepthEstimationResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

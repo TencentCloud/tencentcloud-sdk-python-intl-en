@@ -945,6 +945,127 @@ Note: This field may return null, indicating that no valid values can be obtaine
         
 
 
+class AdvertTrendChart(AbstractModel):
+    r"""Response containing time-series data of ad metrics.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClicksNumber: <p>Number of ad clicks.</p>
+        :type ClicksNumber: list of AnalysisDataData
+        :param _ECPM: <p>Effective cost per mille (eCPM), which is the estimated earnings per 1,000 ad impressions.</p>
+        :type ECPM: list of AnalysisDataData
+        :param _EstimatedEarnings: <p>Estimated earnings.</p>
+        :type EstimatedEarnings: list of AnalysisDataData
+        :param _Impressions: <p>Number of ad impressions.</p>
+        :type Impressions: list of AnalysisDataData
+        :param _RequestsNumber: <p>Number of ad requests.</p>
+        :type RequestsNumber: list of AnalysisDataData
+        """
+        self._ClicksNumber = None
+        self._ECPM = None
+        self._EstimatedEarnings = None
+        self._Impressions = None
+        self._RequestsNumber = None
+
+    @property
+    def ClicksNumber(self):
+        r"""<p>Number of ad clicks.</p>
+        :rtype: list of AnalysisDataData
+        """
+        return self._ClicksNumber
+
+    @ClicksNumber.setter
+    def ClicksNumber(self, ClicksNumber):
+        self._ClicksNumber = ClicksNumber
+
+    @property
+    def ECPM(self):
+        r"""<p>Effective cost per mille (eCPM), which is the estimated earnings per 1,000 ad impressions.</p>
+        :rtype: list of AnalysisDataData
+        """
+        return self._ECPM
+
+    @ECPM.setter
+    def ECPM(self, ECPM):
+        self._ECPM = ECPM
+
+    @property
+    def EstimatedEarnings(self):
+        r"""<p>Estimated earnings.</p>
+        :rtype: list of AnalysisDataData
+        """
+        return self._EstimatedEarnings
+
+    @EstimatedEarnings.setter
+    def EstimatedEarnings(self, EstimatedEarnings):
+        self._EstimatedEarnings = EstimatedEarnings
+
+    @property
+    def Impressions(self):
+        r"""<p>Number of ad impressions.</p>
+        :rtype: list of AnalysisDataData
+        """
+        return self._Impressions
+
+    @Impressions.setter
+    def Impressions(self, Impressions):
+        self._Impressions = Impressions
+
+    @property
+    def RequestsNumber(self):
+        r"""<p>Number of ad requests.</p>
+        :rtype: list of AnalysisDataData
+        """
+        return self._RequestsNumber
+
+    @RequestsNumber.setter
+    def RequestsNumber(self, RequestsNumber):
+        self._RequestsNumber = RequestsNumber
+
+
+    def _deserialize(self, params):
+        if params.get("ClicksNumber") is not None:
+            self._ClicksNumber = []
+            for item in params.get("ClicksNumber"):
+                obj = AnalysisDataData()
+                obj._deserialize(item)
+                self._ClicksNumber.append(obj)
+        if params.get("ECPM") is not None:
+            self._ECPM = []
+            for item in params.get("ECPM"):
+                obj = AnalysisDataData()
+                obj._deserialize(item)
+                self._ECPM.append(obj)
+        if params.get("EstimatedEarnings") is not None:
+            self._EstimatedEarnings = []
+            for item in params.get("EstimatedEarnings"):
+                obj = AnalysisDataData()
+                obj._deserialize(item)
+                self._EstimatedEarnings.append(obj)
+        if params.get("Impressions") is not None:
+            self._Impressions = []
+            for item in params.get("Impressions"):
+                obj = AnalysisDataData()
+                obj._deserialize(item)
+                self._Impressions.append(obj)
+        if params.get("RequestsNumber") is not None:
+            self._RequestsNumber = []
+            for item in params.get("RequestsNumber"):
+                obj = AnalysisDataData()
+                obj._deserialize(item)
+                self._RequestsNumber.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AgeRatingItem(AbstractModel):
     r"""Age rating information.
 
@@ -1131,6 +1252,57 @@ class AnalysisData(AbstractModel):
     @property
     def Number(self):
         r"""<p>Data value.</p>
+        :rtype: str
+        """
+        return self._Number
+
+    @Number.setter
+    def Number(self, Number):
+        self._Number = Number
+
+
+    def _deserialize(self, params):
+        self._DataTime = params.get("DataTime")
+        self._Number = params.get("Number")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AnalysisDataData(AbstractModel):
+    r"""Data point of an ad metric.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DataTime: <p>Date.</p><p>Format: YYYYMMDD.</p>
+        :type DataTime: str
+        :param _Number: <p>Value of the metric on the specified date.</p>
+        :type Number: str
+        """
+        self._DataTime = None
+        self._Number = None
+
+    @property
+    def DataTime(self):
+        r"""<p>Date.</p><p>Format: YYYYMMDD.</p>
+        :rtype: str
+        """
+        return self._DataTime
+
+    @DataTime.setter
+    def DataTime(self, DataTime):
+        self._DataTime = DataTime
+
+    @property
+    def Number(self):
+        r"""<p>Value of the metric on the specified date.</p>
         :rtype: str
         """
         return self._Number
@@ -7749,6 +7921,1211 @@ Note: This field may return null, indicating that no valid values can be obtaine
         self._RequestId = params.get("RequestId")
 
 
+class DescribeAppAdvertChartRequest(AbstractModel):
+    r"""DescribeAppAdvertChart request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeBegin: <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type TimeBegin: str
+        :param _TimeEnd: <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type TimeEnd: str
+        :param _AdUnitType: <p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+        :type AdUnitType: str
+        :param _ApplicationIds: <p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+        :type ApplicationIds: list of str
+        :param _MNPEngineType: <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :type MNPEngineType: int
+        :param _DataType: <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :type DataType: int
+        :param _PlatformId: <p>Platform ID.</p>
+        :type PlatformId: str
+        """
+        self._TimeBegin = None
+        self._TimeEnd = None
+        self._AdUnitType = None
+        self._ApplicationIds = None
+        self._MNPEngineType = None
+        self._DataType = None
+        self._PlatformId = None
+
+    @property
+    def TimeBegin(self):
+        r"""<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: str
+        """
+        return self._TimeBegin
+
+    @TimeBegin.setter
+    def TimeBegin(self, TimeBegin):
+        self._TimeBegin = TimeBegin
+
+    @property
+    def TimeEnd(self):
+        r"""<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: str
+        """
+        return self._TimeEnd
+
+    @TimeEnd.setter
+    def TimeEnd(self, TimeEnd):
+        self._TimeEnd = TimeEnd
+
+    @property
+    def AdUnitType(self):
+        r"""<p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+        :rtype: str
+        """
+        return self._AdUnitType
+
+    @AdUnitType.setter
+    def AdUnitType(self, AdUnitType):
+        self._AdUnitType = AdUnitType
+
+    @property
+    def ApplicationIds(self):
+        r"""<p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+        :rtype: list of str
+        """
+        return self._ApplicationIds
+
+    @ApplicationIds.setter
+    def ApplicationIds(self, ApplicationIds):
+        self._ApplicationIds = ApplicationIds
+
+    @property
+    def MNPEngineType(self):
+        r"""<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :rtype: int
+        """
+        return self._MNPEngineType
+
+    @MNPEngineType.setter
+    def MNPEngineType(self, MNPEngineType):
+        self._MNPEngineType = MNPEngineType
+
+    @property
+    def DataType(self):
+        r"""<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :rtype: int
+        """
+        return self._DataType
+
+    @DataType.setter
+    def DataType(self, DataType):
+        self._DataType = DataType
+
+    @property
+    def PlatformId(self):
+        r"""<p>Platform ID.</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+
+    def _deserialize(self, params):
+        self._TimeBegin = params.get("TimeBegin")
+        self._TimeEnd = params.get("TimeEnd")
+        self._AdUnitType = params.get("AdUnitType")
+        self._ApplicationIds = params.get("ApplicationIds")
+        self._MNPEngineType = params.get("MNPEngineType")
+        self._DataType = params.get("DataType")
+        self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppAdvertChartResponse(AbstractModel):
+    r"""DescribeAppAdvertChart response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Response containing time-series data of ad metrics.</p>
+        :type Data: :class:`tencentcloud.tcsas.v20250106.models.AdvertTrendChart`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Response containing time-series data of ad metrics.</p>
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.AdvertTrendChart`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = AdvertTrendChart()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAppDeviceRankingRequest(AbstractModel):
+    r"""DescribeAppDeviceRanking request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationId: <p>Superapp ID.</p>
+        :type ApplicationId: str
+        :param _TimeBegin: <p>Start date of the data to query.</p><p>Format is YYYYMMDD</p>
+        :type TimeBegin: int
+        :param _TimeEnd: <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type TimeEnd: int
+        :param _MNPEngineType: <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :type MNPEngineType: int
+        :param _DataType: <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :type DataType: int
+        :param _PlatformId: <p>Platform ID.</p>
+        :type PlatformId: str
+        """
+        self._ApplicationId = None
+        self._TimeBegin = None
+        self._TimeEnd = None
+        self._MNPEngineType = None
+        self._DataType = None
+        self._PlatformId = None
+
+    @property
+    def ApplicationId(self):
+        r"""<p>Superapp ID.</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def TimeBegin(self):
+        r"""<p>Start date of the data to query.</p><p>Format is YYYYMMDD</p>
+        :rtype: int
+        """
+        return self._TimeBegin
+
+    @TimeBegin.setter
+    def TimeBegin(self, TimeBegin):
+        self._TimeBegin = TimeBegin
+
+    @property
+    def TimeEnd(self):
+        r"""<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: int
+        """
+        return self._TimeEnd
+
+    @TimeEnd.setter
+    def TimeEnd(self, TimeEnd):
+        self._TimeEnd = TimeEnd
+
+    @property
+    def MNPEngineType(self):
+        r"""<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :rtype: int
+        """
+        return self._MNPEngineType
+
+    @MNPEngineType.setter
+    def MNPEngineType(self, MNPEngineType):
+        self._MNPEngineType = MNPEngineType
+
+    @property
+    def DataType(self):
+        r"""<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :rtype: int
+        """
+        return self._DataType
+
+    @DataType.setter
+    def DataType(self, DataType):
+        self._DataType = DataType
+
+    @property
+    def PlatformId(self):
+        r"""<p>Platform ID.</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+
+    def _deserialize(self, params):
+        self._ApplicationId = params.get("ApplicationId")
+        self._TimeBegin = params.get("TimeBegin")
+        self._TimeEnd = params.get("TimeEnd")
+        self._MNPEngineType = params.get("MNPEngineType")
+        self._DataType = params.get("DataType")
+        self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppDeviceRankingResponse(AbstractModel):
+    r"""DescribeAppDeviceRanking response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Response of the query for mini program and mini game rankings by device count.</p>
+        :type Data: :class:`tencentcloud.tcsas.v20250106.models.DescribeDeviceRankRes`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Response of the query for mini program and mini game rankings by device count.</p>
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeDeviceRankRes`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DescribeDeviceRankRes()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAppReportDetailRes(AbstractModel):
+    r"""Response of the detailed superapp report data query.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DataList: <p>List of daily report data.</p>
+        :type DataList: list of DescribeAppReportDetailedData
+        :param _TotalCount: <p>Total number of entries.</p>
+        :type TotalCount: int
+        """
+        self._DataList = None
+        self._TotalCount = None
+
+    @property
+    def DataList(self):
+        r"""<p>List of daily report data.</p>
+        :rtype: list of DescribeAppReportDetailedData
+        """
+        return self._DataList
+
+    @DataList.setter
+    def DataList(self, DataList):
+        self._DataList = DataList
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of entries.</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        if params.get("DataList") is not None:
+            self._DataList = []
+            for item in params.get("DataList"):
+                obj = DescribeAppReportDetailedData()
+                obj._deserialize(item)
+                self._DataList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppReportDetailedData(AbstractModel):
+    r"""Detailed data of a superapp report.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ActiveDeviceNum: <p>Number of active devices.</p>
+        :type ActiveDeviceNum: int
+        :param _AdEffectiveShowNum: <p>Number of valid ad impressions.</p>
+        :type AdEffectiveShowNum: str
+        :param _AdEstimatedIncome: <p>Estimated ad earnings.</p>
+        :type AdEstimatedIncome: str
+        :param _DataTime: <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type DataTime: str
+        :param _MNGAvgDuration: <p>Average usage duration per user of mini games.</p>
+        :type MNGAvgDuration: str
+        :param _MNGOpenNum: <p>Number of mini game launches.</p>
+        :type MNGOpenNum: int
+        :param _MNPAvgDuration: <p>Average usage duration per user of mini programs.</p>
+        :type MNPAvgDuration: str
+        :param _MNPOpenNum: <p>Number of mini program launches.</p>
+        :type MNPOpenNum: int
+        :param _NewDeviceNum: <p>Number of new devices.</p>
+        :type NewDeviceNum: int
+        """
+        self._ActiveDeviceNum = None
+        self._AdEffectiveShowNum = None
+        self._AdEstimatedIncome = None
+        self._DataTime = None
+        self._MNGAvgDuration = None
+        self._MNGOpenNum = None
+        self._MNPAvgDuration = None
+        self._MNPOpenNum = None
+        self._NewDeviceNum = None
+
+    @property
+    def ActiveDeviceNum(self):
+        r"""<p>Number of active devices.</p>
+        :rtype: int
+        """
+        return self._ActiveDeviceNum
+
+    @ActiveDeviceNum.setter
+    def ActiveDeviceNum(self, ActiveDeviceNum):
+        self._ActiveDeviceNum = ActiveDeviceNum
+
+    @property
+    def AdEffectiveShowNum(self):
+        r"""<p>Number of valid ad impressions.</p>
+        :rtype: str
+        """
+        return self._AdEffectiveShowNum
+
+    @AdEffectiveShowNum.setter
+    def AdEffectiveShowNum(self, AdEffectiveShowNum):
+        self._AdEffectiveShowNum = AdEffectiveShowNum
+
+    @property
+    def AdEstimatedIncome(self):
+        r"""<p>Estimated ad earnings.</p>
+        :rtype: str
+        """
+        return self._AdEstimatedIncome
+
+    @AdEstimatedIncome.setter
+    def AdEstimatedIncome(self, AdEstimatedIncome):
+        self._AdEstimatedIncome = AdEstimatedIncome
+
+    @property
+    def DataTime(self):
+        r"""<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: str
+        """
+        return self._DataTime
+
+    @DataTime.setter
+    def DataTime(self, DataTime):
+        self._DataTime = DataTime
+
+    @property
+    def MNGAvgDuration(self):
+        r"""<p>Average usage duration per user of mini games.</p>
+        :rtype: str
+        """
+        return self._MNGAvgDuration
+
+    @MNGAvgDuration.setter
+    def MNGAvgDuration(self, MNGAvgDuration):
+        self._MNGAvgDuration = MNGAvgDuration
+
+    @property
+    def MNGOpenNum(self):
+        r"""<p>Number of mini game launches.</p>
+        :rtype: int
+        """
+        return self._MNGOpenNum
+
+    @MNGOpenNum.setter
+    def MNGOpenNum(self, MNGOpenNum):
+        self._MNGOpenNum = MNGOpenNum
+
+    @property
+    def MNPAvgDuration(self):
+        r"""<p>Average usage duration per user of mini programs.</p>
+        :rtype: str
+        """
+        return self._MNPAvgDuration
+
+    @MNPAvgDuration.setter
+    def MNPAvgDuration(self, MNPAvgDuration):
+        self._MNPAvgDuration = MNPAvgDuration
+
+    @property
+    def MNPOpenNum(self):
+        r"""<p>Number of mini program launches.</p>
+        :rtype: int
+        """
+        return self._MNPOpenNum
+
+    @MNPOpenNum.setter
+    def MNPOpenNum(self, MNPOpenNum):
+        self._MNPOpenNum = MNPOpenNum
+
+    @property
+    def NewDeviceNum(self):
+        r"""<p>Number of new devices.</p>
+        :rtype: int
+        """
+        return self._NewDeviceNum
+
+    @NewDeviceNum.setter
+    def NewDeviceNum(self, NewDeviceNum):
+        self._NewDeviceNum = NewDeviceNum
+
+
+    def _deserialize(self, params):
+        self._ActiveDeviceNum = params.get("ActiveDeviceNum")
+        self._AdEffectiveShowNum = params.get("AdEffectiveShowNum")
+        self._AdEstimatedIncome = params.get("AdEstimatedIncome")
+        self._DataTime = params.get("DataTime")
+        self._MNGAvgDuration = params.get("MNGAvgDuration")
+        self._MNGOpenNum = params.get("MNGOpenNum")
+        self._MNPAvgDuration = params.get("MNPAvgDuration")
+        self._MNPOpenNum = params.get("MNPOpenNum")
+        self._NewDeviceNum = params.get("NewDeviceNum")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppReportDetailedDataRequest(AbstractModel):
+    r"""DescribeAppReportDetailedData request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationId: <p>Superapp ID.</p>
+        :type ApplicationId: str
+        :param _TimeBegin: <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type TimeBegin: int
+        :param _TimeEnd: <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type TimeEnd: int
+        :param _MNPEngineType: <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :type MNPEngineType: int
+        :param _DataType: <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :type DataType: int
+        :param _Offset: <p>Pagination offset.</p>
+        :type Offset: int
+        :param _Limit: <p>Maximum number of entries to return per page.</p>
+        :type Limit: int
+        :param _PlatformId: <p>Platform ID.</p>
+        :type PlatformId: str
+        """
+        self._ApplicationId = None
+        self._TimeBegin = None
+        self._TimeEnd = None
+        self._MNPEngineType = None
+        self._DataType = None
+        self._Offset = None
+        self._Limit = None
+        self._PlatformId = None
+
+    @property
+    def ApplicationId(self):
+        r"""<p>Superapp ID.</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def TimeBegin(self):
+        r"""<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: int
+        """
+        return self._TimeBegin
+
+    @TimeBegin.setter
+    def TimeBegin(self, TimeBegin):
+        self._TimeBegin = TimeBegin
+
+    @property
+    def TimeEnd(self):
+        r"""<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: int
+        """
+        return self._TimeEnd
+
+    @TimeEnd.setter
+    def TimeEnd(self, TimeEnd):
+        self._TimeEnd = TimeEnd
+
+    @property
+    def MNPEngineType(self):
+        r"""<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :rtype: int
+        """
+        return self._MNPEngineType
+
+    @MNPEngineType.setter
+    def MNPEngineType(self, MNPEngineType):
+        self._MNPEngineType = MNPEngineType
+
+    @property
+    def DataType(self):
+        r"""<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :rtype: int
+        """
+        return self._DataType
+
+    @DataType.setter
+    def DataType(self, DataType):
+        self._DataType = DataType
+
+    @property
+    def Offset(self):
+        r"""<p>Pagination offset.</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>Maximum number of entries to return per page.</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def PlatformId(self):
+        r"""<p>Platform ID.</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+
+    def _deserialize(self, params):
+        self._ApplicationId = params.get("ApplicationId")
+        self._TimeBegin = params.get("TimeBegin")
+        self._TimeEnd = params.get("TimeEnd")
+        self._MNPEngineType = params.get("MNPEngineType")
+        self._DataType = params.get("DataType")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppReportDetailedDataResponse(AbstractModel):
+    r"""DescribeAppReportDetailedData response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Response of the detailed superapp report data query.</p>
+        :type Data: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportDetailRes`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Response of the detailed superapp report data query.</p>
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportDetailRes`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DescribeAppReportDetailRes()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAppReportOverviewDataRequest(AbstractModel):
+    r"""DescribeAppReportOverviewData request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DataType: <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :type DataType: int
+        :param _MNPEngineType: <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :type MNPEngineType: int
+        :param _ApplicationIds: <p>List of superapp IDs. The array can contain only one superapp ID.</p>
+        :type ApplicationIds: list of str
+        :param _PlatformId: <p>Platform ID.</p>
+        :type PlatformId: str
+        """
+        self._DataType = None
+        self._MNPEngineType = None
+        self._ApplicationIds = None
+        self._PlatformId = None
+
+    @property
+    def DataType(self):
+        r"""<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :rtype: int
+        """
+        return self._DataType
+
+    @DataType.setter
+    def DataType(self, DataType):
+        self._DataType = DataType
+
+    @property
+    def MNPEngineType(self):
+        r"""<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :rtype: int
+        """
+        return self._MNPEngineType
+
+    @MNPEngineType.setter
+    def MNPEngineType(self, MNPEngineType):
+        self._MNPEngineType = MNPEngineType
+
+    @property
+    def ApplicationIds(self):
+        r"""<p>List of superapp IDs. The array can contain only one superapp ID.</p>
+        :rtype: list of str
+        """
+        return self._ApplicationIds
+
+    @ApplicationIds.setter
+    def ApplicationIds(self, ApplicationIds):
+        self._ApplicationIds = ApplicationIds
+
+    @property
+    def PlatformId(self):
+        r"""<p>Platform ID.</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+
+    def _deserialize(self, params):
+        self._DataType = params.get("DataType")
+        self._MNPEngineType = params.get("MNPEngineType")
+        self._ApplicationIds = params.get("ApplicationIds")
+        self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppReportOverviewDataRes(AbstractModel):
+    r"""Response of the superapp overview API.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MAU: <p>Number of monthly active users (MAU).</p>
+        :type MAU: int
+        :param _MNPNum: <p>Number of created mini programs and mini games.</p>
+        :type MNPNum: int
+        :param _OnlineMNPNum: <p>Number of released mini programs and mini games.</p>
+        :type OnlineMNPNum: int
+        """
+        self._MAU = None
+        self._MNPNum = None
+        self._OnlineMNPNum = None
+
+    @property
+    def MAU(self):
+        r"""<p>Number of monthly active users (MAU).</p>
+        :rtype: int
+        """
+        return self._MAU
+
+    @MAU.setter
+    def MAU(self, MAU):
+        self._MAU = MAU
+
+    @property
+    def MNPNum(self):
+        r"""<p>Number of created mini programs and mini games.</p>
+        :rtype: int
+        """
+        return self._MNPNum
+
+    @MNPNum.setter
+    def MNPNum(self, MNPNum):
+        self._MNPNum = MNPNum
+
+    @property
+    def OnlineMNPNum(self):
+        r"""<p>Number of released mini programs and mini games.</p>
+        :rtype: int
+        """
+        return self._OnlineMNPNum
+
+    @OnlineMNPNum.setter
+    def OnlineMNPNum(self, OnlineMNPNum):
+        self._OnlineMNPNum = OnlineMNPNum
+
+
+    def _deserialize(self, params):
+        self._MAU = params.get("MAU")
+        self._MNPNum = params.get("MNPNum")
+        self._OnlineMNPNum = params.get("OnlineMNPNum")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppReportOverviewDataResponse(AbstractModel):
+    r"""DescribeAppReportOverviewData response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Response of the superapp overview API.</p>
+        :type Data: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportOverviewDataRes`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Response of the superapp overview API.</p>
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeAppReportOverviewDataRes`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DescribeAppReportOverviewDataRes()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAppReportOverviewTrendChartRequest(AbstractModel):
+    r"""DescribeAppReportOverviewTrendChart request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ReportId: <p>Report ID.</p><p>Valid value: mnp_data_analysis.</p>
+        :type ReportId: str
+        :param _IndexIds: <p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_overview_mau: Number of monthly active users (MAU)</li><li>app_overview_mnp_num: Number of created mini programs and mini games</li><li>app_overview_online_mnp_num: Number of released mini programs and mini games</li></ul><p>You can specify only one value per request.</p>
+        :type IndexIds: list of str
+        :param _QueryData: <p>Data query parameters. You must Base64-encode this parameter before passing it.</p><p>Example before Base64 encoding: {&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+        :type QueryData: str
+        :param _ApplicationIds: <p>Superapp ID.</p><p>You can specify only one superapp ID per request.</p>
+        :type ApplicationIds: list of str
+        :param _PlatformId: <p>Platform ID.</p>
+        :type PlatformId: str
+        """
+        self._ReportId = None
+        self._IndexIds = None
+        self._QueryData = None
+        self._ApplicationIds = None
+        self._PlatformId = None
+
+    @property
+    def ReportId(self):
+        r"""<p>Report ID.</p><p>Valid value: mnp_data_analysis.</p>
+        :rtype: str
+        """
+        return self._ReportId
+
+    @ReportId.setter
+    def ReportId(self, ReportId):
+        self._ReportId = ReportId
+
+    @property
+    def IndexIds(self):
+        r"""<p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_overview_mau: Number of monthly active users (MAU)</li><li>app_overview_mnp_num: Number of created mini programs and mini games</li><li>app_overview_online_mnp_num: Number of released mini programs and mini games</li></ul><p>You can specify only one value per request.</p>
+        :rtype: list of str
+        """
+        return self._IndexIds
+
+    @IndexIds.setter
+    def IndexIds(self, IndexIds):
+        self._IndexIds = IndexIds
+
+    @property
+    def QueryData(self):
+        r"""<p>Data query parameters. You must Base64-encode this parameter before passing it.</p><p>Example before Base64 encoding: {&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+        :rtype: str
+        """
+        return self._QueryData
+
+    @QueryData.setter
+    def QueryData(self, QueryData):
+        self._QueryData = QueryData
+
+    @property
+    def ApplicationIds(self):
+        r"""<p>Superapp ID.</p><p>You can specify only one superapp ID per request.</p>
+        :rtype: list of str
+        """
+        return self._ApplicationIds
+
+    @ApplicationIds.setter
+    def ApplicationIds(self, ApplicationIds):
+        self._ApplicationIds = ApplicationIds
+
+    @property
+    def PlatformId(self):
+        r"""<p>Platform ID.</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+
+    def _deserialize(self, params):
+        self._ReportId = params.get("ReportId")
+        self._IndexIds = params.get("IndexIds")
+        self._QueryData = params.get("QueryData")
+        self._ApplicationIds = params.get("ApplicationIds")
+        self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppReportOverviewTrendChartResponse(AbstractModel):
+    r"""DescribeAppReportOverviewTrendChart response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Common response of data report queries.</p>
+        :type Data: list of ReportDataResult
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Common response of data report queries.</p>
+        :rtype: list of ReportDataResult
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = ReportDataResult()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAppUsageAnalysisTrendChartRequest(AbstractModel):
+    r"""DescribeAppUsageAnalysisTrendChart request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ReportId: <p>Report ID.</p><p>Set this parameter to mnp_data_analysis.</p>
+        :type ReportId: str
+        :param _IndexIds: <p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_active_device_num_v2: Number of active devices</li><li>app_new_device_num_v2: Number of new devices</li><li>app_open_num: Number of mini program and mini game launches</li><li>app_avg_user_visit_duration: Average usage duration per user</li></ul><p>You can specify only one metric ID per request.</p>
+        :type IndexIds: list of str
+        :param _QueryData: <p>Query conditions. Convert the query conditions from JSON format to a Base64-encoded string before you pass them in.</p><p>Example of the query conditions before Base64 encoding: {&quot;BeginDate&quot;:&quot;20261027&quot;,&quot;EndDate&quot;:&quot;20261102&quot;,&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+        :type QueryData: str
+        :param _ApplicationIds: <p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+        :type ApplicationIds: list of str
+        :param _PlatformId: <p>Platform ID.</p>
+        :type PlatformId: str
+        """
+        self._ReportId = None
+        self._IndexIds = None
+        self._QueryData = None
+        self._ApplicationIds = None
+        self._PlatformId = None
+
+    @property
+    def ReportId(self):
+        r"""<p>Report ID.</p><p>Set this parameter to mnp_data_analysis.</p>
+        :rtype: str
+        """
+        return self._ReportId
+
+    @ReportId.setter
+    def ReportId(self, ReportId):
+        self._ReportId = ReportId
+
+    @property
+    def IndexIds(self):
+        r"""<p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_active_device_num_v2: Number of active devices</li><li>app_new_device_num_v2: Number of new devices</li><li>app_open_num: Number of mini program and mini game launches</li><li>app_avg_user_visit_duration: Average usage duration per user</li></ul><p>You can specify only one metric ID per request.</p>
+        :rtype: list of str
+        """
+        return self._IndexIds
+
+    @IndexIds.setter
+    def IndexIds(self, IndexIds):
+        self._IndexIds = IndexIds
+
+    @property
+    def QueryData(self):
+        r"""<p>Query conditions. Convert the query conditions from JSON format to a Base64-encoded string before you pass them in.</p><p>Example of the query conditions before Base64 encoding: {&quot;BeginDate&quot;:&quot;20261027&quot;,&quot;EndDate&quot;:&quot;20261102&quot;,&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+        :rtype: str
+        """
+        return self._QueryData
+
+    @QueryData.setter
+    def QueryData(self, QueryData):
+        self._QueryData = QueryData
+
+    @property
+    def ApplicationIds(self):
+        r"""<p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+        :rtype: list of str
+        """
+        return self._ApplicationIds
+
+    @ApplicationIds.setter
+    def ApplicationIds(self, ApplicationIds):
+        self._ApplicationIds = ApplicationIds
+
+    @property
+    def PlatformId(self):
+        r"""<p>Platform ID.</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+
+    def _deserialize(self, params):
+        self._ReportId = params.get("ReportId")
+        self._IndexIds = params.get("IndexIds")
+        self._QueryData = params.get("QueryData")
+        self._ApplicationIds = params.get("ApplicationIds")
+        self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAppUsageAnalysisTrendChartResponse(AbstractModel):
+    r"""DescribeAppUsageAnalysisTrendChart response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Common response of data report queries.</p><p>Base64-encoded result data.</p>
+        :type Data: list of ReportDataResult
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Common response of data report queries.</p><p>Base64-encoded result data.</p>
+        :rtype: list of ReportDataResult
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = ReportDataResult()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeApplicationConfigFileRequest(AbstractModel):
     r"""DescribeApplicationConfigFile request structure.
 
@@ -9835,6 +11212,445 @@ class DescribeApplicationSensitiveAPIListResponse(AbstractModel):
             self._Data = DescribeApplicationSensitiveAPIListResp()
             self._Data._deserialize(params.get("Data"))
         self._RequestId = params.get("RequestId")
+
+
+class DescribeApplicationUsageAnalysisRequest(AbstractModel):
+    r"""DescribeApplicationUsageAnalysis request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationID: <p>Superapp ID.</p>
+        :type ApplicationID: str
+        :param _StartDate: <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type StartDate: str
+        :param _EndDate: <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :type EndDate: str
+        :param _MNPEngineType: <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :type MNPEngineType: int
+        :param _DataType: <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :type DataType: int
+        :param _AdUnitType: <p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+        :type AdUnitType: str
+        :param _PlatformId: <p>Platform ID.</p>
+        :type PlatformId: str
+        """
+        self._ApplicationID = None
+        self._StartDate = None
+        self._EndDate = None
+        self._MNPEngineType = None
+        self._DataType = None
+        self._AdUnitType = None
+        self._PlatformId = None
+
+    @property
+    def ApplicationID(self):
+        r"""<p>Superapp ID.</p>
+        :rtype: str
+        """
+        return self._ApplicationID
+
+    @ApplicationID.setter
+    def ApplicationID(self, ApplicationID):
+        self._ApplicationID = ApplicationID
+
+    @property
+    def StartDate(self):
+        r"""<p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: str
+        """
+        return self._StartDate
+
+    @StartDate.setter
+    def StartDate(self, StartDate):
+        self._StartDate = StartDate
+
+    @property
+    def EndDate(self):
+        r"""<p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+        :rtype: str
+        """
+        return self._EndDate
+
+    @EndDate.setter
+    def EndDate(self, EndDate):
+        self._EndDate = EndDate
+
+    @property
+    def MNPEngineType(self):
+        r"""<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :rtype: int
+        """
+        return self._MNPEngineType
+
+    @MNPEngineType.setter
+    def MNPEngineType(self, MNPEngineType):
+        self._MNPEngineType = MNPEngineType
+
+    @property
+    def DataType(self):
+        r"""<p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+        :rtype: int
+        """
+        return self._DataType
+
+    @DataType.setter
+    def DataType(self, DataType):
+        self._DataType = DataType
+
+    @property
+    def AdUnitType(self):
+        r"""<p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+        :rtype: str
+        """
+        return self._AdUnitType
+
+    @AdUnitType.setter
+    def AdUnitType(self, AdUnitType):
+        self._AdUnitType = AdUnitType
+
+    @property
+    def PlatformId(self):
+        r"""<p>Platform ID.</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+
+    def _deserialize(self, params):
+        self._ApplicationID = params.get("ApplicationID")
+        self._StartDate = params.get("StartDate")
+        self._EndDate = params.get("EndDate")
+        self._MNPEngineType = params.get("MNPEngineType")
+        self._DataType = params.get("DataType")
+        self._AdUnitType = params.get("AdUnitType")
+        self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeApplicationUsageAnalysisRes(AbstractModel):
+    r"""Response of the superapp usage analytics query.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ActiveUsers: <p>Number of active users.</p>
+        :type ActiveUsers: int
+        :param _NewUsers: <p>Number of new devices.</p>
+        :type NewUsers: int
+        :param _StartsNums: <p>Number of mini program launches.</p>
+        :type StartsNums: int
+        :param _AvgUsageDuration: <p>Average usage duration per user.</p>
+        :type AvgUsageDuration: str
+        :param _AdvertImpressions: <p>Number of valid ad impressions.</p>
+        :type AdvertImpressions: int
+        :param _AdvertEstimatedEarnings: <p>Estimated ad earnings.</p>
+        :type AdvertEstimatedEarnings: str
+        """
+        self._ActiveUsers = None
+        self._NewUsers = None
+        self._StartsNums = None
+        self._AvgUsageDuration = None
+        self._AdvertImpressions = None
+        self._AdvertEstimatedEarnings = None
+
+    @property
+    def ActiveUsers(self):
+        r"""<p>Number of active users.</p>
+        :rtype: int
+        """
+        return self._ActiveUsers
+
+    @ActiveUsers.setter
+    def ActiveUsers(self, ActiveUsers):
+        self._ActiveUsers = ActiveUsers
+
+    @property
+    def NewUsers(self):
+        r"""<p>Number of new devices.</p>
+        :rtype: int
+        """
+        return self._NewUsers
+
+    @NewUsers.setter
+    def NewUsers(self, NewUsers):
+        self._NewUsers = NewUsers
+
+    @property
+    def StartsNums(self):
+        r"""<p>Number of mini program launches.</p>
+        :rtype: int
+        """
+        return self._StartsNums
+
+    @StartsNums.setter
+    def StartsNums(self, StartsNums):
+        self._StartsNums = StartsNums
+
+    @property
+    def AvgUsageDuration(self):
+        r"""<p>Average usage duration per user.</p>
+        :rtype: str
+        """
+        return self._AvgUsageDuration
+
+    @AvgUsageDuration.setter
+    def AvgUsageDuration(self, AvgUsageDuration):
+        self._AvgUsageDuration = AvgUsageDuration
+
+    @property
+    def AdvertImpressions(self):
+        r"""<p>Number of valid ad impressions.</p>
+        :rtype: int
+        """
+        return self._AdvertImpressions
+
+    @AdvertImpressions.setter
+    def AdvertImpressions(self, AdvertImpressions):
+        self._AdvertImpressions = AdvertImpressions
+
+    @property
+    def AdvertEstimatedEarnings(self):
+        r"""<p>Estimated ad earnings.</p>
+        :rtype: str
+        """
+        return self._AdvertEstimatedEarnings
+
+    @AdvertEstimatedEarnings.setter
+    def AdvertEstimatedEarnings(self, AdvertEstimatedEarnings):
+        self._AdvertEstimatedEarnings = AdvertEstimatedEarnings
+
+
+    def _deserialize(self, params):
+        self._ActiveUsers = params.get("ActiveUsers")
+        self._NewUsers = params.get("NewUsers")
+        self._StartsNums = params.get("StartsNums")
+        self._AvgUsageDuration = params.get("AvgUsageDuration")
+        self._AdvertImpressions = params.get("AdvertImpressions")
+        self._AdvertEstimatedEarnings = params.get("AdvertEstimatedEarnings")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeApplicationUsageAnalysisResponse(AbstractModel):
+    r"""DescribeApplicationUsageAnalysis response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Response of the superapp usage analytics query.</p>
+        :type Data: :class:`tencentcloud.tcsas.v20250106.models.DescribeApplicationUsageAnalysisRes`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Response of the superapp usage analytics query.</p>
+        :rtype: :class:`tencentcloud.tcsas.v20250106.models.DescribeApplicationUsageAnalysisRes`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DescribeApplicationUsageAnalysisRes()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDeviceRankData(AbstractModel):
+    r"""Entry in the device ranking of a superapp.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeviceNum: <p>Number of active devices.</p>
+        :type DeviceNum: int
+        :param _MNPEngineType: <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :type MNPEngineType: int
+        :param _MNPId: <p>Mini program appid.</p>
+        :type MNPId: str
+        :param _MNPName: <p>Mini program name.</p>
+        :type MNPName: str
+        :param _Rank: <p>Rank.</p>
+        :type Rank: int
+        """
+        self._DeviceNum = None
+        self._MNPEngineType = None
+        self._MNPId = None
+        self._MNPName = None
+        self._Rank = None
+
+    @property
+    def DeviceNum(self):
+        r"""<p>Number of active devices.</p>
+        :rtype: int
+        """
+        return self._DeviceNum
+
+    @DeviceNum.setter
+    def DeviceNum(self, DeviceNum):
+        self._DeviceNum = DeviceNum
+
+    @property
+    def MNPEngineType(self):
+        r"""<p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+        :rtype: int
+        """
+        return self._MNPEngineType
+
+    @MNPEngineType.setter
+    def MNPEngineType(self, MNPEngineType):
+        self._MNPEngineType = MNPEngineType
+
+    @property
+    def MNPId(self):
+        r"""<p>Mini program appid.</p>
+        :rtype: str
+        """
+        return self._MNPId
+
+    @MNPId.setter
+    def MNPId(self, MNPId):
+        self._MNPId = MNPId
+
+    @property
+    def MNPName(self):
+        r"""<p>Mini program name.</p>
+        :rtype: str
+        """
+        return self._MNPName
+
+    @MNPName.setter
+    def MNPName(self, MNPName):
+        self._MNPName = MNPName
+
+    @property
+    def Rank(self):
+        r"""<p>Rank.</p>
+        :rtype: int
+        """
+        return self._Rank
+
+    @Rank.setter
+    def Rank(self, Rank):
+        self._Rank = Rank
+
+
+    def _deserialize(self, params):
+        self._DeviceNum = params.get("DeviceNum")
+        self._MNPEngineType = params.get("MNPEngineType")
+        self._MNPId = params.get("MNPId")
+        self._MNPName = params.get("MNPName")
+        self._Rank = params.get("Rank")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDeviceRankRes(AbstractModel):
+    r"""Response of the query for mini program and mini game rankings by device count.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ActiveDeviceRank: <p>Rankings by number of active devices.</p>
+        :type ActiveDeviceRank: list of DescribeDeviceRankData
+        :param _NewDeviceRank: <p>Rankings by number of new devices.</p>
+        :type NewDeviceRank: list of DescribeDeviceRankData
+        """
+        self._ActiveDeviceRank = None
+        self._NewDeviceRank = None
+
+    @property
+    def ActiveDeviceRank(self):
+        r"""<p>Rankings by number of active devices.</p>
+        :rtype: list of DescribeDeviceRankData
+        """
+        return self._ActiveDeviceRank
+
+    @ActiveDeviceRank.setter
+    def ActiveDeviceRank(self, ActiveDeviceRank):
+        self._ActiveDeviceRank = ActiveDeviceRank
+
+    @property
+    def NewDeviceRank(self):
+        r"""<p>Rankings by number of new devices.</p>
+        :rtype: list of DescribeDeviceRankData
+        """
+        return self._NewDeviceRank
+
+    @NewDeviceRank.setter
+    def NewDeviceRank(self, NewDeviceRank):
+        self._NewDeviceRank = NewDeviceRank
+
+
+    def _deserialize(self, params):
+        if params.get("ActiveDeviceRank") is not None:
+            self._ActiveDeviceRank = []
+            for item in params.get("ActiveDeviceRank"):
+                obj = DescribeDeviceRankData()
+                obj._deserialize(item)
+                self._ActiveDeviceRank.append(obj)
+        if params.get("NewDeviceRank") is not None:
+            self._NewDeviceRank = []
+            for item in params.get("NewDeviceRank"):
+                obj = DescribeDeviceRankData()
+                obj._deserialize(item)
+                self._NewDeviceRank.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class DescribeDomainInfoParam(AbstractModel):
@@ -35124,22 +36940,19 @@ class RemoveMNPResponse(AbstractModel):
 
 
 class ReportDataResult(AbstractModel):
-    r"""General response for data query reports.
+    r"""Common response of data report queries.
 
     """
 
     def __init__(self):
         r"""
-        :param _DataResult: Result data in Base64 encoding.
+        :param _DataResult: <p>Base64-encoded result data.</p>
         :type DataResult: str
-        :param _ExecSql: Executed SQL.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _ExecSql: <p>Executed SQL statement.</p>
         :type ExecSql: str
-        :param _ExecTime: Execution time.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _ExecTime: <p>Execution duration, in milliseconds.</p>
         :type ExecTime: int
-        :param _IndexId: Query index ID.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _IndexId: <p>Metric ID.</p>
         :type IndexId: str
         """
         self._DataResult = None
@@ -35149,7 +36962,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def DataResult(self):
-        r"""Result data in Base64 encoding.
+        r"""<p>Base64-encoded result data.</p>
         :rtype: str
         """
         return self._DataResult
@@ -35160,8 +36973,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def ExecSql(self):
-        r"""Executed SQL.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Executed SQL statement.</p>
         :rtype: str
         """
         return self._ExecSql
@@ -35172,8 +36984,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def ExecTime(self):
-        r"""Execution time.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Execution duration, in milliseconds.</p>
         :rtype: int
         """
         return self._ExecTime
@@ -35184,8 +36995,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def IndexId(self):
-        r"""Query index ID.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""<p>Metric ID.</p>
         :rtype: str
         """
         return self._IndexId
