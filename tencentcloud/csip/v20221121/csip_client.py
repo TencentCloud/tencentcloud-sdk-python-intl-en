@@ -5907,6 +5907,75 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCWPMachineApps(self, request):
+        r"""Host asset fingerprint - software application list.
+
+        :param request: Request instance for DescribeCWPMachineApps.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineAppsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineAppsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineApps", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineAppsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineCoreModules(self, request):
+        r"""Host asset fingerprint - kernel module list.
+
+        :param request: Request instance for DescribeCWPMachineCoreModules.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineCoreModulesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineCoreModulesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineCoreModules", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineCoreModulesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineDatabases(self, request):
+        r"""Host asset fingerprint - database list.
+
+        :param request: Request instance for DescribeCWPMachineDatabases.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineDatabasesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineDatabasesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineDatabases", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineDatabasesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCWPMachineDetail(self, request):
         r"""Host details
 
@@ -5921,6 +5990,75 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeCWPMachineDetail", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCWPMachineDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineEnvs(self, request):
+        r"""Host asset fingerprint - environment variable list
+
+        :param request: Request instance for DescribeCWPMachineEnvs.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineEnvsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineEnvsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineEnvs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineEnvsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineInitServices(self, request):
+        r"""Host asset fingerprint - start service list
+
+        :param request: Request instance for DescribeCWPMachineInitServices.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineInitServicesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineInitServicesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineInitServices", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineInitServicesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineJars(self, request):
+        r"""Host asset fingerprint - Jar package list
+
+        :param request: Request instance for DescribeCWPMachineJars.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineJarsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineJarsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineJars", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineJarsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -5953,6 +6091,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCWPMachinePlanTasks(self, request):
+        r"""Host asset fingerprint - Scheduled task list.
+
+        :param request: Request instance for DescribeCWPMachinePlanTasks.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePlanTasksRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePlanTasksResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachinePlanTasks", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachinePlanTasksResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCWPMachinePorts(self, request):
         r"""Host asset fingerprint - port
 
@@ -5967,6 +6128,213 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeCWPMachinePorts", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCWPMachinePortsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineProcess(self, request):
+        r"""Host asset fingerprint - Process list.
+
+        :param request: Request instance for DescribeCWPMachineProcess.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineProcessRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineProcessResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineProcess", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineProcessResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineSystemPkgs(self, request):
+        r"""Host asset fingerprint - system installation package list
+
+        :param request: Request instance for DescribeCWPMachineSystemPkgs.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemPkgsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemPkgsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineSystemPkgs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineSystemPkgsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineSystems(self, request):
+        r"""Host asset fingerprint - resource monitoring list
+
+        :param request: Request instance for DescribeCWPMachineSystems.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineSystems", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineSystemsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineUsers(self, request):
+        r"""Host list
+
+        :param request: Request instance for DescribeCWPMachineUsers.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineUsersRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineUsersResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineUsers", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineUsersResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineVersionStatistics(self, request):
+        r"""This API is used to collect statistics on the number of host protection versions.
+
+        :param request: Request instance for DescribeCWPMachineVersionStatistics.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineVersionStatisticsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineVersionStatisticsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineVersionStatistics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineVersionStatisticsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebApps(self, request):
+        r"""Host asset fingerprint - Web application list
+
+        :param request: Request instance for DescribeCWPMachineWebApps.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebAppsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebAppsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebApps", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebAppsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebFrames(self, request):
+        r"""Host asset fingerprint - Web framework list
+
+        :param request: Request instance for DescribeCWPMachineWebFrames.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebFramesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebFramesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebFrames", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebFramesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebLocations(self, request):
+        r"""Host asset fingerprint - Web site list
+
+        :param request: Request instance for DescribeCWPMachineWebLocations.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebLocationsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebLocationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebLocations", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebLocationsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebServices(self, request):
+        r"""Host asset fingerprint - Web application list
+
+        :param request: Request instance for DescribeCWPMachineWebServices.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebServicesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebServicesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebServices", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebServicesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -6036,6 +6404,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeCWPScanIpInfo", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCWPScanIpInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPSummary(self, request):
+        r"""This API is used to provide an overview of host data.
+
+        :param request: Request instance for DescribeCWPSummary.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPSummaryRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPSummaryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPSummary", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPSummaryResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -7761,6 +8152,30 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeDspmAccessTopologyIps", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeDspmAccessTopologyIpsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDspmAccessTopologySummary(self, request):
+        r"""This API is used to query the overview card data of database access topology (database-level/table-level), including the number of source IPs, access accounts, accessed databases/tables, and access counts in the last 7 days and last 30 days.
+        The data is pre-aggregated in the backend, so there is no aggregation overhead on the query side. The output parameter LastCalcTime indicates the last calculation time of the data, which can be used to determine data freshness.
+
+        :param request: Request instance for DescribeDspmAccessTopologySummary.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeDspmAccessTopologySummaryRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeDspmAccessTopologySummaryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDspmAccessTopologySummary", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDspmAccessTopologySummaryResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -13382,6 +13797,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeVulFixRecommendList(self, request):
+        r"""This API is used to query other vulnerabilities that are within the same "asset + component" scope as the current vulnerability to be fixed and support one-click fixing. It is used to guide users to consolidate and deliver fixes before submitting a fix task, reducing duplicate snapshot creation and fix task queuing for the same asset.
+
+        :param request: Request instance for DescribeVulFixRecommendList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulFixRecommendListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeVulFixRecommendListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeVulFixRecommendList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeVulFixRecommendListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeVulFixTaskDetail(self, request):
         r"""This API is used to query details of a specified vulnerability repair task, including remediation status and snapshot status of each host, and supports pagination and filtering.
 
@@ -14581,6 +15019,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyCSIPRaspLicenseUnBinds", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyCSIPRaspLicenseUnBindsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyClusterAuditLogStatus(self, request):
+        r"""This API is used to modify the cluster audit log status.
+
+        :param request: Request instance for ModifyClusterAuditLogStatus.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyClusterAuditLogStatusRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyClusterAuditLogStatusResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyClusterAuditLogStatus", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyClusterAuditLogStatusResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -15823,6 +16284,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyImageVulWhitelist", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyImageVulWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisCLSDeliveryDetail(self, request):
+        r"""This API is used to save a CLS shipping rule.
+
+        :param request: Request instance for ModifyLogAnalysisCLSDeliveryDetail.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisCLSDeliveryDetailRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisCLSDeliveryDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisCLSDeliveryDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisCLSDeliveryDetailResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

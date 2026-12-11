@@ -31727,32 +31727,60 @@ class ModelStatus(AbstractModel):
 
 
 class ModelUsageDetail(AbstractModel):
-    r"""Model invocation details
+    r"""Model call details
 
     """
 
     def __init__(self):
         r"""
-        :param _CallType: <p>Invocation type, originating from billing scene_billing (corresponding to filter.call_type)</p>
+        :param _ApiKeyDisplay: <p>API Key alias or masked value; returning the plaintext key is prohibited</p>
+        :type ApiKeyDisplay: str
+        :param _BillingType: <p>Billing mode; Can be unspecified for non-model APIs or historical data; Postpaid billing does not generate PU</p>
+        :type BillingType: int
+        :param _CallType: <p>Call type, sourced from billing scene_billing (corresponding to filter.call_type)</p>
         :type CallType: str
-        :param _IsDefaultKB: <p>Whether it is the default knowledge base. It is only meaningful for the business where ResourceType=5 (knowledge base capacity)</p>
+        :param _ConsumptionPU: <p>PU consumed by this call</p>
+        :type ConsumptionPU: float
+        :param _IsDefaultKB: <p>Whether it is the default knowledge base. This is meaningful only when ResourceType=5 (knowledge base capacity)</p>
         :type IsDefaultKB: bool
         :param _ModelName: <p>Model name</p>
         :type ModelName: str
-        :param _ResourceConsumptionList: <p>List of consumption measurements for a single call in the MODEL field (authoritative field): lists each measurement type by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), and being empty indicates total_tokens; unit=PAGE_COUNT refers to the number of pages consumed by the model</p>
+        :param _ResourceConsumptionList: <p>Consumption metering list for a single call in the MODEL domain (authoritative field): Lists each metering category by unit + label. When unit=TOKEN, label distinguishes token subcategories (input, output, avg, cache), and an empty label indicates total_tokens; unit=PAGE_COUNT indicates the number of pages consumed by the model</p>
         :type ResourceConsumptionList: list of ResourceConsumption
-        :param _ConsumptionPU: <p>PU consumption of this call</p>
-        :type ConsumptionPU: float
         """
+        self._ApiKeyDisplay = None
+        self._BillingType = None
         self._CallType = None
+        self._ConsumptionPU = None
         self._IsDefaultKB = None
         self._ModelName = None
         self._ResourceConsumptionList = None
-        self._ConsumptionPU = None
+
+    @property
+    def ApiKeyDisplay(self):
+        r"""<p>API Key alias or masked value; returning the plaintext key is prohibited</p>
+        :rtype: str
+        """
+        return self._ApiKeyDisplay
+
+    @ApiKeyDisplay.setter
+    def ApiKeyDisplay(self, ApiKeyDisplay):
+        self._ApiKeyDisplay = ApiKeyDisplay
+
+    @property
+    def BillingType(self):
+        r"""<p>Billing mode; Can be unspecified for non-model APIs or historical data; Postpaid billing does not generate PU</p>
+        :rtype: int
+        """
+        return self._BillingType
+
+    @BillingType.setter
+    def BillingType(self, BillingType):
+        self._BillingType = BillingType
 
     @property
     def CallType(self):
-        r"""<p>Invocation type, originating from billing scene_billing (corresponding to filter.call_type)</p>
+        r"""<p>Call type, sourced from billing scene_billing (corresponding to filter.call_type)</p>
         :rtype: str
         """
         return self._CallType
@@ -31762,8 +31790,19 @@ class ModelUsageDetail(AbstractModel):
         self._CallType = CallType
 
     @property
+    def ConsumptionPU(self):
+        r"""<p>PU consumed by this call</p>
+        :rtype: float
+        """
+        return self._ConsumptionPU
+
+    @ConsumptionPU.setter
+    def ConsumptionPU(self, ConsumptionPU):
+        self._ConsumptionPU = ConsumptionPU
+
+    @property
     def IsDefaultKB(self):
-        r"""<p>Whether it is the default knowledge base. It is only meaningful for the business where ResourceType=5 (knowledge base capacity)</p>
+        r"""<p>Whether it is the default knowledge base. This is meaningful only when ResourceType=5 (knowledge base capacity)</p>
         :rtype: bool
         """
         return self._IsDefaultKB
@@ -31785,7 +31824,7 @@ class ModelUsageDetail(AbstractModel):
 
     @property
     def ResourceConsumptionList(self):
-        r"""<p>List of consumption measurements for a single call in the MODEL field (authoritative field): lists each measurement type by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), and being empty indicates total_tokens; unit=PAGE_COUNT refers to the number of pages consumed by the model</p>
+        r"""<p>Consumption metering list for a single call in the MODEL domain (authoritative field): Lists each metering category by unit + label. When unit=TOKEN, label distinguishes token subcategories (input, output, avg, cache), and an empty label indicates total_tokens; unit=PAGE_COUNT indicates the number of pages consumed by the model</p>
         :rtype: list of ResourceConsumption
         """
         return self._ResourceConsumptionList
@@ -31794,20 +31833,12 @@ class ModelUsageDetail(AbstractModel):
     def ResourceConsumptionList(self, ResourceConsumptionList):
         self._ResourceConsumptionList = ResourceConsumptionList
 
-    @property
-    def ConsumptionPU(self):
-        r"""<p>PU consumption of this call</p>
-        :rtype: float
-        """
-        return self._ConsumptionPU
-
-    @ConsumptionPU.setter
-    def ConsumptionPU(self, ConsumptionPU):
-        self._ConsumptionPU = ConsumptionPU
-
 
     def _deserialize(self, params):
+        self._ApiKeyDisplay = params.get("ApiKeyDisplay")
+        self._BillingType = params.get("BillingType")
         self._CallType = params.get("CallType")
+        self._ConsumptionPU = params.get("ConsumptionPU")
         self._IsDefaultKB = params.get("IsDefaultKB")
         self._ModelName = params.get("ModelName")
         if params.get("ResourceConsumptionList") is not None:
@@ -31816,7 +31847,6 @@ class ModelUsageDetail(AbstractModel):
                 obj = ResourceConsumption()
                 obj._deserialize(item)
                 self._ResourceConsumptionList.append(obj)
-        self._ConsumptionPU = params.get("ConsumptionPU")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31836,20 +31866,20 @@ class ModelUsageSummary(AbstractModel):
         r"""
         :param _CallCount: <p>Number of calls (top-level count of API calls)</p>
         :type CallCount: float
+        :param _ConsumptionPU: <p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
+        :type ConsumptionPU: float
         :param _IsDefaultKB: <p>Whether it is the default knowledge base</p>
         :type IsDefaultKB: bool
         :param _ModelName: <p>Model name, flag indicating the AI model used</p>
         :type ModelName: str
-        :param _ResourceConsumptionList: <p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
+        :param _ResourceConsumptionList: <p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input, output, avg, cache), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
         :type ResourceConsumptionList: list of ResourceConsumption
-        :param _ConsumptionPU: <p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
-        :type ConsumptionPU: float
         """
         self._CallCount = None
+        self._ConsumptionPU = None
         self._IsDefaultKB = None
         self._ModelName = None
         self._ResourceConsumptionList = None
-        self._ConsumptionPU = None
 
     @property
     def CallCount(self):
@@ -31861,6 +31891,17 @@ class ModelUsageSummary(AbstractModel):
     @CallCount.setter
     def CallCount(self, CallCount):
         self._CallCount = CallCount
+
+    @property
+    def ConsumptionPU(self):
+        r"""<p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
+        :rtype: float
+        """
+        return self._ConsumptionPU
+
+    @ConsumptionPU.setter
+    def ConsumptionPU(self, ConsumptionPU):
+        self._ConsumptionPU = ConsumptionPU
 
     @property
     def IsDefaultKB(self):
@@ -31886,7 +31927,7 @@ class ModelUsageSummary(AbstractModel):
 
     @property
     def ResourceConsumptionList(self):
-        r"""<p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
+        r"""<p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input, output, avg, cache), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
         :rtype: list of ResourceConsumption
         """
         return self._ResourceConsumptionList
@@ -31895,20 +31936,10 @@ class ModelUsageSummary(AbstractModel):
     def ResourceConsumptionList(self, ResourceConsumptionList):
         self._ResourceConsumptionList = ResourceConsumptionList
 
-    @property
-    def ConsumptionPU(self):
-        r"""<p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
-        :rtype: float
-        """
-        return self._ConsumptionPU
-
-    @ConsumptionPU.setter
-    def ConsumptionPU(self, ConsumptionPU):
-        self._ConsumptionPU = ConsumptionPU
-
 
     def _deserialize(self, params):
         self._CallCount = params.get("CallCount")
+        self._ConsumptionPU = params.get("ConsumptionPU")
         self._IsDefaultKB = params.get("IsDefaultKB")
         self._ModelName = params.get("ModelName")
         if params.get("ResourceConsumptionList") is not None:
@@ -31917,7 +31948,6 @@ class ModelUsageSummary(AbstractModel):
                 obj = ResourceConsumption()
                 obj._deserialize(item)
                 self._ResourceConsumptionList.append(obj)
-        self._ConsumptionPU = params.get("ConsumptionPU")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

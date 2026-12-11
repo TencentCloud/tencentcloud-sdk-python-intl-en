@@ -490,6 +490,29 @@ class DtsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeMigrateAccountList(self, request):
+        r"""This API is used to query all accounts and permissions of an instance.
+
+        :param request: Request instance for DescribeMigrateAccountList.
+        :type request: :class:`tencentcloud.dts.v20211206.models.DescribeMigrateAccountListRequest`
+        :rtype: :class:`tencentcloud.dts.v20211206.models.DescribeMigrateAccountListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeMigrateAccountList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeMigrateAccountListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeMigrateDBInstances(self, request):
         r"""This API is used to query migratable database instances.
 

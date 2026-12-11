@@ -26,6 +26,98 @@ class MakersClient(AbstractClient):
     _service = 'makers'
 
 
+    def BindDatabase(self, request):
+        r"""This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+
+        :param request: Request instance for BindDatabase.
+        :type request: :class:`tencentcloud.makers.v20261113.models.BindDatabaseRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.BindDatabaseResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BindDatabase", params, headers=headers)
+            response = json.loads(body)
+            model = models.BindDatabaseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def BlockProject(self, request):
+        r"""This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.
+
+        :param request: Request instance for BlockProject.
+        :type request: :class:`tencentcloud.makers.v20261113.models.BlockProjectRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.BlockProjectResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BlockProject", params, headers=headers)
+            response = json.loads(body)
+            model = models.BlockProjectResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CancelDeployment(self, request):
+        r"""This API is used to cancel a deployment in the Pending or Process state.
+
+        :param request: Request instance for CancelDeployment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CancelDeploymentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CancelDeploymentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CancelDeployment", params, headers=headers)
+            response = json.loads(body)
+            model = models.CancelDeploymentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateDatabase(self, request):
+        r"""This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+
+        :param request: Request instance for CreateDatabase.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateDatabaseRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateDatabaseResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateDatabase", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateDatabaseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateDeployment(self, request):
         r"""This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.
 
@@ -50,7 +142,7 @@ class MakersClient(AbstractClient):
 
 
     def CreateProject(self, request):
-        r"""This API is used to create a project. When uploading an artifact, pass Upload for Provider and Custom for Channel.
+        r"""This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.
 
         :param request: Request instance for CreateProject.
         :type request: :class:`tencentcloud.makers.v20261113.models.CreateProjectRequest`
@@ -63,6 +155,29 @@ class MakersClient(AbstractClient):
             body = self.call("CreateProject", params, headers=headers)
             response = json.loads(body)
             model = models.CreateProjectResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateTenantToken(self, request):
+        r"""This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+
+        :param request: Request instance for CreateTenantToken.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateTenantTokenRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateTenantTokenResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateTenantToken", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateTenantTokenResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -86,6 +201,29 @@ class MakersClient(AbstractClient):
             body = self.call("CreateZoneCustomDomain", params, headers=headers)
             response = json.loads(body)
             model = models.CreateZoneCustomDomainResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteDatabase(self, request):
+        r"""This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+
+        :param request: Request instance for DeleteDatabase.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteDatabaseRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteDatabaseResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteDatabase", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteDatabaseResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -164,6 +302,121 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteTokens(self, request):
+        r"""This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+
+        :param request: Request instance for DeleteTokens.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteTokensRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteTokensResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteTokens", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteTokensResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAgentMetricsByZone(self, request):
+        r"""This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+
+        :param request: Request instance for DescribeAgentMetricsByZone.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeAgentMetricsByZoneRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeAgentMetricsByZoneResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAgentMetricsByZone", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAgentMetricsByZoneResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeBlobStats(self, request):
+        r"""This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+
+        :param request: Request instance for DescribeBlobStats.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeBlobStatsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeBlobStatsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBlobStats", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBlobStatsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudFunctionMetrics(self, request):
+        r"""This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+
+        :param request: Request instance for DescribeCloudFunctionMetrics.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeCloudFunctionMetricsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeCloudFunctionMetricsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudFunctionMetrics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudFunctionMetricsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudFunctionProjectRequestCount(self, request):
+        r"""This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
+
+        :param request: Request instance for DescribeCloudFunctionProjectRequestCount.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeCloudFunctionProjectRequestCountRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeCloudFunctionProjectRequestCountResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudFunctionProjectRequestCount", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudFunctionProjectRequestCountResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCosTempToken(self, request):
         r"""Get the COS bucket, region, target path, and temporary key for uploading artifacts.
 
@@ -178,6 +431,121 @@ class MakersClient(AbstractClient):
             body = self.call("DescribeCosTempToken", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCosTempTokenResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDatabaseBindings(self, request):
+        r"""This API is used to list the projects bound to a database in descending order by binding time.
+
+        :param request: Request instance for DescribeDatabaseBindings.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseBindingsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseBindingsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDatabaseBindings", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDatabaseBindingsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDatabaseDetail(self, request):
+        r"""This API is used to query a single platform-managed PostgreSQL. If it does not exist or does not belong to the current account, InvalidParameter is returned.
+
+        :param request: Request instance for DescribeDatabaseDetail.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseDetailRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDatabaseDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDatabaseDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDatabaseObjects(self, request):
+        r"""This API is used to list tables and views under the public schema. The database must be in the READY state.
+
+        :param request: Request instance for DescribeDatabaseObjects.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseObjectsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseObjectsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDatabaseObjects", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDatabaseObjectsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDatabaseQuota(self, request):
+        r"""This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+
+        :param request: Request instance for DescribeDatabaseQuota.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseQuotaRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeDatabaseQuotaResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDatabaseQuota", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDatabaseQuotaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDatabases(self, request):
+        r"""This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+
+        :param request: Request instance for DescribeDatabases.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeDatabasesRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeDatabasesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDatabases", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDatabasesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -256,6 +624,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeProjectDatabases(self, request):
+        r"""This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+
+        :param request: Request instance for DescribeProjectDatabases.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeProjectDatabasesRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeProjectDatabasesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeProjectDatabases", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeProjectDatabasesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProjectEnvs(self, request):
         r"""Query project environment variables. If Env is not specified, return all application scopes.
 
@@ -302,6 +693,75 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeTimingFunctionAnalysisData(self, request):
+        r"""This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+
+        :param request: Request instance for DescribeTimingFunctionAnalysisData.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeTimingFunctionAnalysisDataRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeTimingFunctionAnalysisDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeTimingFunctionAnalysisData", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeTimingFunctionAnalysisDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeTimingFunctionRequestCountData(self, request):
+        r"""This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
+
+        :param request: Request instance for DescribeTimingFunctionRequestCountData.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeTimingFunctionRequestCountDataRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeTimingFunctionRequestCountDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeTimingFunctionRequestCountData", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeTimingFunctionRequestCountDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeTimingL7StatusCategoryData(self, request):
+        r"""This API is used to query the time series curves of L7 status code request counts for the five categories 1XX, 2XX, 3XX, 4XX, and 5XX under a site or a specified project.
+
+        :param request: Request instance for DescribeTimingL7StatusCategoryData.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeTimingL7StatusCategoryDataRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeTimingL7StatusCategoryDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeTimingL7StatusCategoryData", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeTimingL7StatusCategoryDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeZoneCustomDomains(self, request):
         r"""Queries the custom and preset domain names of a project under a site.
 
@@ -325,8 +785,77 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeZoneL7AnalysisData(self, request):
+        r"""This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+
+        :param request: Request instance for DescribeZoneL7AnalysisData.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeZoneL7AnalysisDataRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeZoneL7AnalysisDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeZoneL7AnalysisData", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeZoneL7AnalysisDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ExecuteDatabaseStatement(self, request):
+        r"""This API is used to perform PostgreSQL database management operations through the customer's own admin account.
+
+        :param request: Request instance for ExecuteDatabaseStatement.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ExecuteDatabaseStatementRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ExecuteDatabaseStatementResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ExecuteDatabaseStatement", params, headers=headers)
+            response = json.loads(body)
+            model = models.ExecuteDatabaseStatementResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyDatabaseBinding(self, request):
+        r"""This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+
+        :param request: Request instance for ModifyDatabaseBinding.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyDatabaseBindingRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyDatabaseBindingResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDatabaseBinding", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDatabaseBindingResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyProject(self, request):
-        r"""Modify the project name and build configuration. Fields not passed retain their original values.
+        r"""This API is used to modify the project name and build configuration. Fields that are not passed retain their original values.
 
         :param request: Request instance for ModifyProject.
         :type request: :class:`tencentcloud.makers.v20261113.models.ModifyProjectRequest`
@@ -385,6 +914,98 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyZoneCustomDomainEnv", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyZoneCustomDomainEnvResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RevealDatabaseCredential(self, request):
+        r"""This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+
+        :param request: Request instance for RevealDatabaseCredential.
+        :type request: :class:`tencentcloud.makers.v20261113.models.RevealDatabaseCredentialRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.RevealDatabaseCredentialResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RevealDatabaseCredential", params, headers=headers)
+            response = json.loads(body)
+            model = models.RevealDatabaseCredentialResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RevertDeployment(self, request):
+        r"""This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+
+        :param request: Request instance for RevertDeployment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.RevertDeploymentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.RevertDeploymentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RevertDeployment", params, headers=headers)
+            response = json.loads(body)
+            model = models.RevertDeploymentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RotateDatabaseCredential(self, request):
+        r"""This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+
+        :param request: Request instance for RotateDatabaseCredential.
+        :type request: :class:`tencentcloud.makers.v20261113.models.RotateDatabaseCredentialRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.RotateDatabaseCredentialResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RotateDatabaseCredential", params, headers=headers)
+            response = json.loads(body)
+            model = models.RotateDatabaseCredentialResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UnbindDatabase(self, request):
+        r"""This API is used to delete a binding between a database and a project. It does not delete the database or the project. If the binding does not exist, ResourceNotFound is returned.
+
+        :param request: Request instance for UnbindDatabase.
+        :type request: :class:`tencentcloud.makers.v20261113.models.UnbindDatabaseRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.UnbindDatabaseResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UnbindDatabase", params, headers=headers)
+            response = json.loads(body)
+            model = models.UnbindDatabaseResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

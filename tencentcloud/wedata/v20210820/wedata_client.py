@@ -1820,29 +1820,6 @@ class WedataClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
-    def DescribeDrInstancePage(self, request):
-        r"""Paginated Query of Trial Run Instance List
-
-        :param request: Request instance for DescribeDrInstancePage.
-        :type request: :class:`tencentcloud.wedata.v20210820.models.DescribeDrInstancePageRequest`
-        :rtype: :class:`tencentcloud.wedata.v20210820.models.DescribeDrInstancePageResponse`
-
-        """
-        try:
-            params = request._serialize()
-            headers = request.headers
-            body = self.call("DescribeDrInstancePage", params, headers=headers)
-            response = json.loads(body)
-            model = models.DescribeDrInstancePageResponse()
-            model._deserialize(response["Response"])
-            return model
-        except Exception as e:
-            if isinstance(e, TencentCloudSDKException):
-                raise
-            else:
-                raise TencentCloudSDKException(type(e).__name__, str(e))
-
-
     def DescribeDsFolderTree(self, request):
         r"""Query Directory Tree
 
@@ -3654,29 +3631,6 @@ class WedataClient(AbstractClient):
             body = self.call("DescribeTaskByCycle", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeTaskByCycleResponse()
-            model._deserialize(response["Response"])
-            return model
-        except Exception as e:
-            if isinstance(e, TencentCloudSDKException):
-                raise
-            else:
-                raise TencentCloudSDKException(type(e).__name__, str(e))
-
-
-    def DescribeTaskByCycleReport(self, request):
-        r"""Task Status Cycle Growth Trend
-
-        :param request: Request instance for DescribeTaskByCycleReport.
-        :type request: :class:`tencentcloud.wedata.v20210820.models.DescribeTaskByCycleReportRequest`
-        :rtype: :class:`tencentcloud.wedata.v20210820.models.DescribeTaskByCycleReportResponse`
-
-        """
-        try:
-            params = request._serialize()
-            headers = request.headers
-            body = self.call("DescribeTaskByCycleReport", params, headers=headers)
-            response = json.loads(body)
-            model = models.DescribeTaskByCycleReportResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

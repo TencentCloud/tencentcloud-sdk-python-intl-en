@@ -20249,269 +20249,6 @@ Note: This field may return null, indicating that no valid value can be obtained
         self._RequestId = params.get("RequestId")
 
 
-class DescribeDrInstancePageRequest(AbstractModel):
-    r"""DescribeDrInstancePage request structure.
-
-    """
-
-    def __init__(self):
-        r"""
-        :param _ProjectId: Project ID
-        :type ProjectId: str
-        :param _TaskSource: Task Source ADHOC || WORKFLOW
-        :type TaskSource: str
-        :param _PageIndex: Index Page Number
-        :type PageIndex: int
-        :param _PageSize: Page size
-        :type PageSize: int
-        :param _TaskName: Task Name
-        :type TaskName: str
-        :param _StartTime: Submission Start Time yyyy-MM-dd HH:mm:ss
-        :type StartTime: str
-        :param _EndTime: Submission End Time yyyy-MM-dd HH:mm:ss
-        :type EndTime: str
-        :param _FolderIds: Folder ID
-        :type FolderIds: list of str
-        :param _WorkflowIds: Workflow ID
-        :type WorkflowIds: list of str
-        :param _JustMe: View Only Mine
-        :type JustMe: bool
-        :param _TaskTypes: Task Type
-        :type TaskTypes: list of str
-        :param _SubmitUsers: Trial Run Submitter userId List
-        :type SubmitUsers: list of str
-        :param _StatusList: Trial Run Status
-        :type StatusList: list of str
-        """
-        self._ProjectId = None
-        self._TaskSource = None
-        self._PageIndex = None
-        self._PageSize = None
-        self._TaskName = None
-        self._StartTime = None
-        self._EndTime = None
-        self._FolderIds = None
-        self._WorkflowIds = None
-        self._JustMe = None
-        self._TaskTypes = None
-        self._SubmitUsers = None
-        self._StatusList = None
-
-    @property
-    def ProjectId(self):
-        r"""Project ID
-        :rtype: str
-        """
-        return self._ProjectId
-
-    @ProjectId.setter
-    def ProjectId(self, ProjectId):
-        self._ProjectId = ProjectId
-
-    @property
-    def TaskSource(self):
-        r"""Task Source ADHOC || WORKFLOW
-        :rtype: str
-        """
-        return self._TaskSource
-
-    @TaskSource.setter
-    def TaskSource(self, TaskSource):
-        self._TaskSource = TaskSource
-
-    @property
-    def PageIndex(self):
-        r"""Index Page Number
-        :rtype: int
-        """
-        return self._PageIndex
-
-    @PageIndex.setter
-    def PageIndex(self, PageIndex):
-        self._PageIndex = PageIndex
-
-    @property
-    def PageSize(self):
-        r"""Page size
-        :rtype: int
-        """
-        return self._PageSize
-
-    @PageSize.setter
-    def PageSize(self, PageSize):
-        self._PageSize = PageSize
-
-    @property
-    def TaskName(self):
-        r"""Task Name
-        :rtype: str
-        """
-        return self._TaskName
-
-    @TaskName.setter
-    def TaskName(self, TaskName):
-        self._TaskName = TaskName
-
-    @property
-    def StartTime(self):
-        r"""Submission Start Time yyyy-MM-dd HH:mm:ss
-        :rtype: str
-        """
-        return self._StartTime
-
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
-
-    @property
-    def EndTime(self):
-        r"""Submission End Time yyyy-MM-dd HH:mm:ss
-        :rtype: str
-        """
-        return self._EndTime
-
-    @EndTime.setter
-    def EndTime(self, EndTime):
-        self._EndTime = EndTime
-
-    @property
-    def FolderIds(self):
-        r"""Folder ID
-        :rtype: list of str
-        """
-        return self._FolderIds
-
-    @FolderIds.setter
-    def FolderIds(self, FolderIds):
-        self._FolderIds = FolderIds
-
-    @property
-    def WorkflowIds(self):
-        r"""Workflow ID
-        :rtype: list of str
-        """
-        return self._WorkflowIds
-
-    @WorkflowIds.setter
-    def WorkflowIds(self, WorkflowIds):
-        self._WorkflowIds = WorkflowIds
-
-    @property
-    def JustMe(self):
-        r"""View Only Mine
-        :rtype: bool
-        """
-        return self._JustMe
-
-    @JustMe.setter
-    def JustMe(self, JustMe):
-        self._JustMe = JustMe
-
-    @property
-    def TaskTypes(self):
-        r"""Task Type
-        :rtype: list of str
-        """
-        return self._TaskTypes
-
-    @TaskTypes.setter
-    def TaskTypes(self, TaskTypes):
-        self._TaskTypes = TaskTypes
-
-    @property
-    def SubmitUsers(self):
-        r"""Trial Run Submitter userId List
-        :rtype: list of str
-        """
-        return self._SubmitUsers
-
-    @SubmitUsers.setter
-    def SubmitUsers(self, SubmitUsers):
-        self._SubmitUsers = SubmitUsers
-
-    @property
-    def StatusList(self):
-        r"""Trial Run Status
-        :rtype: list of str
-        """
-        return self._StatusList
-
-    @StatusList.setter
-    def StatusList(self, StatusList):
-        self._StatusList = StatusList
-
-
-    def _deserialize(self, params):
-        self._ProjectId = params.get("ProjectId")
-        self._TaskSource = params.get("TaskSource")
-        self._PageIndex = params.get("PageIndex")
-        self._PageSize = params.get("PageSize")
-        self._TaskName = params.get("TaskName")
-        self._StartTime = params.get("StartTime")
-        self._EndTime = params.get("EndTime")
-        self._FolderIds = params.get("FolderIds")
-        self._WorkflowIds = params.get("WorkflowIds")
-        self._JustMe = params.get("JustMe")
-        self._TaskTypes = params.get("TaskTypes")
-        self._SubmitUsers = params.get("SubmitUsers")
-        self._StatusList = params.get("StatusList")
-        memeber_set = set(params.keys())
-        for name, value in vars(self).items():
-            property_name = name[1:]
-            if property_name in memeber_set:
-                memeber_set.remove(property_name)
-        if len(memeber_set) > 0:
-            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
-        
-
-
-class DescribeDrInstancePageResponse(AbstractModel):
-    r"""DescribeDrInstancePage response structure.
-
-    """
-
-    def __init__(self):
-        r"""
-        :param _Data: Result Set
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type Data: :class:`tencentcloud.wedata.v20210820.models.DrInstanceOpsDtoPage`
-        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-        :type RequestId: str
-        """
-        self._Data = None
-        self._RequestId = None
-
-    @property
-    def Data(self):
-        r"""Result Set
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: :class:`tencentcloud.wedata.v20210820.models.DrInstanceOpsDtoPage`
-        """
-        return self._Data
-
-    @Data.setter
-    def Data(self, Data):
-        self._Data = Data
-
-    @property
-    def RequestId(self):
-        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-        :rtype: str
-        """
-        return self._RequestId
-
-    @RequestId.setter
-    def RequestId(self, RequestId):
-        self._RequestId = RequestId
-
-
-    def _deserialize(self, params):
-        if params.get("Data") is not None:
-            self._Data = DrInstanceOpsDtoPage()
-            self._Data._deserialize(params.get("Data"))
-        self._RequestId = params.get("RequestId")
-
-
 class DescribeDsFolderTreeRequest(AbstractModel):
     r"""DescribeDsFolderTree request structure.
 
@@ -22585,32 +22322,62 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ProjectId: Project ID
+        :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _TaskId: Task ID
+        :param _TaskId: <p>Task ID.</p>
         :type TaskId: str
-        :param _CurRunDate: Data Timestamp
+        :param _CurRunDate: <p>Data time</p>
         :type CurRunDate: str
-        :param _BrokerIp: Server Ip
+        :param _LogLevelType: <p>Log level. Valid values: Info/Debug/Warn/Error/All</p>
+        :type LogLevelType: str
+        :param _ExecutionFileType: <p>File type. Valid values: Log/Code</p>
+        :type ExecutionFileType: str
+        :param _ExecutionJobId: <p>Execution id of the unified execution platform. Note: Either ExecutionJobId or "BrokerIp+OriginFileName" must be non-empty.</p>
+        :type ExecutionJobId: str
+        :param _BrokerIp: <p>Server Ip. Note: Either "BrokerIp+OriginFileName" or ExecutionJobId must be non-empty.</p>
         :type BrokerIp: str
-        :param _OriginFileName: File Name
+        :param _OriginFileName: <p>File Name. Note: Either &quot;BrokerIp+OriginFileName&quot; or ExecutionJobId must be non-empty.</p>
         :type OriginFileName: str
-        :param _StartCount: Starting Row
+        :param _StartCount: <p>Start line</p>
         :type StartCount: int
-        :param _LineCount: Number of Rows Per Query
+        :param _LineCount: <p>Number of lines per query</p>
         :type LineCount: int
+        :param _ExtInfo: <p>Extended log query information. It is required when querying logs by page through the unified execution platform API, and is null for the first page.</p>
+        :type ExtInfo: str
+        :param _RequestFromSource: Request source. Valid values: WEB (frontend) and CLIENT (client).
+        :type RequestFromSource: str
+        :param _InstanceLifeDetailDtoList: <p>Matches logs based on lifecycle basic data.Note: Required when Dynamic is true.</p>
+        :type InstanceLifeDetailDtoList: list of InstanceLifeDetailDto
+        :param _CurrentLifeRound: <p>Current lifecycle</p>
+        :type CurrentLifeRound: int
+        :param _MaxLifeRound: <p>Total number of lifecycles</p>
+        :type MaxLifeRound: int
+        :param _Tries: <p>Number of retries for the current lifecycle</p>
+        :type Tries: int
+        :param _Dynamic: <p>Dynamically load logs; When Dynamic is true, InstanceLifeDetailDtoList must be passed and cannot be empty.</p>
+        :type Dynamic: bool
         """
         self._ProjectId = None
         self._TaskId = None
         self._CurRunDate = None
+        self._LogLevelType = None
+        self._ExecutionFileType = None
+        self._ExecutionJobId = None
         self._BrokerIp = None
         self._OriginFileName = None
         self._StartCount = None
         self._LineCount = None
+        self._ExtInfo = None
+        self._RequestFromSource = None
+        self._InstanceLifeDetailDtoList = None
+        self._CurrentLifeRound = None
+        self._MaxLifeRound = None
+        self._Tries = None
+        self._Dynamic = None
 
     @property
     def ProjectId(self):
-        r"""Project ID
+        r"""<p>Project ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -22621,7 +22388,7 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""Task ID
+        r"""<p>Task ID.</p>
         :rtype: str
         """
         return self._TaskId
@@ -22632,7 +22399,7 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
 
     @property
     def CurRunDate(self):
-        r"""Data Timestamp
+        r"""<p>Data time</p>
         :rtype: str
         """
         return self._CurRunDate
@@ -22642,8 +22409,41 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
         self._CurRunDate = CurRunDate
 
     @property
+    def LogLevelType(self):
+        r"""<p>Log level. Valid values: Info/Debug/Warn/Error/All</p>
+        :rtype: str
+        """
+        return self._LogLevelType
+
+    @LogLevelType.setter
+    def LogLevelType(self, LogLevelType):
+        self._LogLevelType = LogLevelType
+
+    @property
+    def ExecutionFileType(self):
+        r"""<p>File type. Valid values: Log/Code</p>
+        :rtype: str
+        """
+        return self._ExecutionFileType
+
+    @ExecutionFileType.setter
+    def ExecutionFileType(self, ExecutionFileType):
+        self._ExecutionFileType = ExecutionFileType
+
+    @property
+    def ExecutionJobId(self):
+        r"""<p>Execution id of the unified execution platform. Note: Either ExecutionJobId or "BrokerIp+OriginFileName" must be non-empty.</p>
+        :rtype: str
+        """
+        return self._ExecutionJobId
+
+    @ExecutionJobId.setter
+    def ExecutionJobId(self, ExecutionJobId):
+        self._ExecutionJobId = ExecutionJobId
+
+    @property
     def BrokerIp(self):
-        r"""Server Ip
+        r"""<p>Server Ip. Note: Either "BrokerIp+OriginFileName" or ExecutionJobId must be non-empty.</p>
         :rtype: str
         """
         return self._BrokerIp
@@ -22654,7 +22454,7 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
 
     @property
     def OriginFileName(self):
-        r"""File Name
+        r"""<p>File Name. Note: Either &quot;BrokerIp+OriginFileName&quot; or ExecutionJobId must be non-empty.</p>
         :rtype: str
         """
         return self._OriginFileName
@@ -22665,7 +22465,7 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
 
     @property
     def StartCount(self):
-        r"""Starting Row
+        r"""<p>Start line</p>
         :rtype: int
         """
         return self._StartCount
@@ -22676,7 +22476,7 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
 
     @property
     def LineCount(self):
-        r"""Number of Rows Per Query
+        r"""<p>Number of lines per query</p>
         :rtype: int
         """
         return self._LineCount
@@ -22685,15 +22485,107 @@ class DescribeInstanceLogDetailRequest(AbstractModel):
     def LineCount(self, LineCount):
         self._LineCount = LineCount
 
+    @property
+    def ExtInfo(self):
+        r"""<p>Extended log query information. It is required when querying logs by page through the unified execution platform API, and is null for the first page.</p>
+        :rtype: str
+        """
+        return self._ExtInfo
+
+    @ExtInfo.setter
+    def ExtInfo(self, ExtInfo):
+        self._ExtInfo = ExtInfo
+
+    @property
+    def RequestFromSource(self):
+        r"""Request source. Valid values: WEB (frontend) and CLIENT (client).
+        :rtype: str
+        """
+        return self._RequestFromSource
+
+    @RequestFromSource.setter
+    def RequestFromSource(self, RequestFromSource):
+        self._RequestFromSource = RequestFromSource
+
+    @property
+    def InstanceLifeDetailDtoList(self):
+        r"""<p>Matches logs based on lifecycle basic data.Note: Required when Dynamic is true.</p>
+        :rtype: list of InstanceLifeDetailDto
+        """
+        return self._InstanceLifeDetailDtoList
+
+    @InstanceLifeDetailDtoList.setter
+    def InstanceLifeDetailDtoList(self, InstanceLifeDetailDtoList):
+        self._InstanceLifeDetailDtoList = InstanceLifeDetailDtoList
+
+    @property
+    def CurrentLifeRound(self):
+        r"""<p>Current lifecycle</p>
+        :rtype: int
+        """
+        return self._CurrentLifeRound
+
+    @CurrentLifeRound.setter
+    def CurrentLifeRound(self, CurrentLifeRound):
+        self._CurrentLifeRound = CurrentLifeRound
+
+    @property
+    def MaxLifeRound(self):
+        r"""<p>Total number of lifecycles</p>
+        :rtype: int
+        """
+        return self._MaxLifeRound
+
+    @MaxLifeRound.setter
+    def MaxLifeRound(self, MaxLifeRound):
+        self._MaxLifeRound = MaxLifeRound
+
+    @property
+    def Tries(self):
+        r"""<p>Number of retries for the current lifecycle</p>
+        :rtype: int
+        """
+        return self._Tries
+
+    @Tries.setter
+    def Tries(self, Tries):
+        self._Tries = Tries
+
+    @property
+    def Dynamic(self):
+        r"""<p>Dynamically load logs; When Dynamic is true, InstanceLifeDetailDtoList must be passed and cannot be empty.</p>
+        :rtype: bool
+        """
+        return self._Dynamic
+
+    @Dynamic.setter
+    def Dynamic(self, Dynamic):
+        self._Dynamic = Dynamic
+
 
     def _deserialize(self, params):
         self._ProjectId = params.get("ProjectId")
         self._TaskId = params.get("TaskId")
         self._CurRunDate = params.get("CurRunDate")
+        self._LogLevelType = params.get("LogLevelType")
+        self._ExecutionFileType = params.get("ExecutionFileType")
+        self._ExecutionJobId = params.get("ExecutionJobId")
         self._BrokerIp = params.get("BrokerIp")
         self._OriginFileName = params.get("OriginFileName")
         self._StartCount = params.get("StartCount")
         self._LineCount = params.get("LineCount")
+        self._ExtInfo = params.get("ExtInfo")
+        self._RequestFromSource = params.get("RequestFromSource")
+        if params.get("InstanceLifeDetailDtoList") is not None:
+            self._InstanceLifeDetailDtoList = []
+            for item in params.get("InstanceLifeDetailDtoList"):
+                obj = InstanceLifeDetailDto()
+                obj._deserialize(item)
+                self._InstanceLifeDetailDtoList.append(obj)
+        self._CurrentLifeRound = params.get("CurrentLifeRound")
+        self._MaxLifeRound = params.get("MaxLifeRound")
+        self._Tries = params.get("Tries")
+        self._Dynamic = params.get("Dynamic")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22711,8 +22603,7 @@ class DescribeInstanceLogDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: Log results
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _Data: <p>Log result</p>
         :type Data: :class:`tencentcloud.wedata.v20210820.models.InstanceLogInfoOpsDto`
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -22722,8 +22613,7 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def Data(self):
-        r"""Log results
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""<p>Log result</p>
         :rtype: :class:`tencentcloud.wedata.v20210820.models.InstanceLogInfoOpsDto`
         """
         return self._Data
@@ -33072,137 +32962,6 @@ Note: This field may return null, indicating that no valid value can be obtained
         self._RequestId = params.get("RequestId")
 
 
-class DescribeTaskByCycleReportRequest(AbstractModel):
-    r"""DescribeTaskByCycleReport request structure.
-
-    """
-
-    def __init__(self):
-        r"""
-        :param _ProjectId: Project ID
-        :type ProjectId: str
-        :param _Type: Task Cycle Type
-        :type Type: str
-        :param _StartTime: Start Time
-        :type StartTime: str
-        :param _EndTime: End time
-        :type EndTime: str
-        """
-        self._ProjectId = None
-        self._Type = None
-        self._StartTime = None
-        self._EndTime = None
-
-    @property
-    def ProjectId(self):
-        r"""Project ID
-        :rtype: str
-        """
-        return self._ProjectId
-
-    @ProjectId.setter
-    def ProjectId(self, ProjectId):
-        self._ProjectId = ProjectId
-
-    @property
-    def Type(self):
-        r"""Task Cycle Type
-        :rtype: str
-        """
-        return self._Type
-
-    @Type.setter
-    def Type(self, Type):
-        self._Type = Type
-
-    @property
-    def StartTime(self):
-        r"""Start Time
-        :rtype: str
-        """
-        return self._StartTime
-
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
-
-    @property
-    def EndTime(self):
-        r"""End time
-        :rtype: str
-        """
-        return self._EndTime
-
-    @EndTime.setter
-    def EndTime(self, EndTime):
-        self._EndTime = EndTime
-
-
-    def _deserialize(self, params):
-        self._ProjectId = params.get("ProjectId")
-        self._Type = params.get("Type")
-        self._StartTime = params.get("StartTime")
-        self._EndTime = params.get("EndTime")
-        memeber_set = set(params.keys())
-        for name, value in vars(self).items():
-            property_name = name[1:]
-            if property_name in memeber_set:
-                memeber_set.remove(property_name)
-        if len(memeber_set) > 0:
-            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
-        
-
-
-class DescribeTaskByCycleReportResponse(AbstractModel):
-    r"""DescribeTaskByCycleReport response structure.
-
-    """
-
-    def __init__(self):
-        r"""
-        :param _Data: Task Cycle Growth Trend Statistics
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type Data: list of TaskByStatus
-        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-        :type RequestId: str
-        """
-        self._Data = None
-        self._RequestId = None
-
-    @property
-    def Data(self):
-        r"""Task Cycle Growth Trend Statistics
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: list of TaskByStatus
-        """
-        return self._Data
-
-    @Data.setter
-    def Data(self, Data):
-        self._Data = Data
-
-    @property
-    def RequestId(self):
-        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-        :rtype: str
-        """
-        return self._RequestId
-
-    @RequestId.setter
-    def RequestId(self, RequestId):
-        self._RequestId = RequestId
-
-
-    def _deserialize(self, params):
-        if params.get("Data") is not None:
-            self._Data = []
-            for item in params.get("Data"):
-                obj = TaskByStatus()
-                obj._deserialize(item)
-                self._Data.append(obj)
-        self._RequestId = params.get("RequestId")
-
-
 class DescribeTaskByCycleRequest(AbstractModel):
     r"""DescribeTaskByCycle request structure.
 
@@ -36037,374 +35796,6 @@ Note: This field may return null, indicating that no valid value can be obtained
         self._MinInputFiles = params.get("MinInputFiles")
         self._TargetFileSizeBytes = params.get("TargetFileSizeBytes")
         self._IntervalMin = params.get("IntervalMin")
-        memeber_set = set(params.keys())
-        for name, value in vars(self).items():
-            property_name = name[1:]
-            if property_name in memeber_set:
-                memeber_set.remove(property_name)
-        if len(memeber_set) > 0:
-            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
-        
-
-
-class DrInstanceOpsDto(AbstractModel):
-    r"""Trial Run Record
-
-    """
-
-    def __init__(self):
-        r"""
-        :param _TaskSource: Task Source
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type TaskSource: str
-        :param _JobId: Orchestration Space jobId
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type JobId: str
-        :param _RecordId: Task Submission Record Id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type RecordId: int
-        :param _SonRecordId: Subtask record id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type SonRecordId: int
-        :param _InstanceId: Task instance Id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type InstanceId: str
-        :param _TaskId: For orchestration space, the task id; for development space, the script id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type TaskId: str
-        :param _RemotePath: Script COS address
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type RemotePath: str
-        :param _ScriptContent: Trial run content
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type ScriptContent: str
-        :param _CreateTime: Task submission time
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type CreateTime: str
-        :param _StartTime: Task start time
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type StartTime: str
-        :param _Duration: Running duration (seconds)
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type Duration: str
-        :param _Status: Trial run status
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type Status: str
-        :param _TaskName: For orchestration space, the task name; for development space, the script name
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type TaskName: str
-        :param _SubmitUserName: Trial run submitter
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type SubmitUserName: str
-        :param _SubmitUserId: Trial run submitter userId
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type SubmitUserId: str
-        :param _TaskType: Task TypeNote: This field may return null, indicating that no valid value can be obtained.
-        :type TaskType: str
-        :param _HasResultSet: Contains result set
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type HasResultSet: bool
-        """
-        self._TaskSource = None
-        self._JobId = None
-        self._RecordId = None
-        self._SonRecordId = None
-        self._InstanceId = None
-        self._TaskId = None
-        self._RemotePath = None
-        self._ScriptContent = None
-        self._CreateTime = None
-        self._StartTime = None
-        self._Duration = None
-        self._Status = None
-        self._TaskName = None
-        self._SubmitUserName = None
-        self._SubmitUserId = None
-        self._TaskType = None
-        self._HasResultSet = None
-
-    @property
-    def TaskSource(self):
-        r"""Task Source
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._TaskSource
-
-    @TaskSource.setter
-    def TaskSource(self, TaskSource):
-        self._TaskSource = TaskSource
-
-    @property
-    def JobId(self):
-        r"""Orchestration Space jobId
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._JobId
-
-    @JobId.setter
-    def JobId(self, JobId):
-        self._JobId = JobId
-
-    @property
-    def RecordId(self):
-        r"""Task Submission Record Id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: int
-        """
-        return self._RecordId
-
-    @RecordId.setter
-    def RecordId(self, RecordId):
-        self._RecordId = RecordId
-
-    @property
-    def SonRecordId(self):
-        r"""Subtask record id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: int
-        """
-        return self._SonRecordId
-
-    @SonRecordId.setter
-    def SonRecordId(self, SonRecordId):
-        self._SonRecordId = SonRecordId
-
-    @property
-    def InstanceId(self):
-        r"""Task instance Id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._InstanceId
-
-    @InstanceId.setter
-    def InstanceId(self, InstanceId):
-        self._InstanceId = InstanceId
-
-    @property
-    def TaskId(self):
-        r"""For orchestration space, the task id; for development space, the script id
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._TaskId
-
-    @TaskId.setter
-    def TaskId(self, TaskId):
-        self._TaskId = TaskId
-
-    @property
-    def RemotePath(self):
-        r"""Script COS address
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._RemotePath
-
-    @RemotePath.setter
-    def RemotePath(self, RemotePath):
-        self._RemotePath = RemotePath
-
-    @property
-    def ScriptContent(self):
-        r"""Trial run content
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._ScriptContent
-
-    @ScriptContent.setter
-    def ScriptContent(self, ScriptContent):
-        self._ScriptContent = ScriptContent
-
-    @property
-    def CreateTime(self):
-        r"""Task submission time
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._CreateTime
-
-    @CreateTime.setter
-    def CreateTime(self, CreateTime):
-        self._CreateTime = CreateTime
-
-    @property
-    def StartTime(self):
-        r"""Task start time
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._StartTime
-
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
-
-    @property
-    def Duration(self):
-        r"""Running duration (seconds)
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._Duration
-
-    @Duration.setter
-    def Duration(self, Duration):
-        self._Duration = Duration
-
-    @property
-    def Status(self):
-        r"""Trial run status
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
-
-    @property
-    def TaskName(self):
-        r"""For orchestration space, the task name; for development space, the script name
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._TaskName
-
-    @TaskName.setter
-    def TaskName(self, TaskName):
-        self._TaskName = TaskName
-
-    @property
-    def SubmitUserName(self):
-        r"""Trial run submitter
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._SubmitUserName
-
-    @SubmitUserName.setter
-    def SubmitUserName(self, SubmitUserName):
-        self._SubmitUserName = SubmitUserName
-
-    @property
-    def SubmitUserId(self):
-        r"""Trial run submitter userId
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._SubmitUserId
-
-    @SubmitUserId.setter
-    def SubmitUserId(self, SubmitUserId):
-        self._SubmitUserId = SubmitUserId
-
-    @property
-    def TaskType(self):
-        r"""Task TypeNote: This field may return null, indicating that no valid value can be obtained.
-        :rtype: str
-        """
-        return self._TaskType
-
-    @TaskType.setter
-    def TaskType(self, TaskType):
-        self._TaskType = TaskType
-
-    @property
-    def HasResultSet(self):
-        r"""Contains result set
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: bool
-        """
-        return self._HasResultSet
-
-    @HasResultSet.setter
-    def HasResultSet(self, HasResultSet):
-        self._HasResultSet = HasResultSet
-
-
-    def _deserialize(self, params):
-        self._TaskSource = params.get("TaskSource")
-        self._JobId = params.get("JobId")
-        self._RecordId = params.get("RecordId")
-        self._SonRecordId = params.get("SonRecordId")
-        self._InstanceId = params.get("InstanceId")
-        self._TaskId = params.get("TaskId")
-        self._RemotePath = params.get("RemotePath")
-        self._ScriptContent = params.get("ScriptContent")
-        self._CreateTime = params.get("CreateTime")
-        self._StartTime = params.get("StartTime")
-        self._Duration = params.get("Duration")
-        self._Status = params.get("Status")
-        self._TaskName = params.get("TaskName")
-        self._SubmitUserName = params.get("SubmitUserName")
-        self._SubmitUserId = params.get("SubmitUserId")
-        self._TaskType = params.get("TaskType")
-        self._HasResultSet = params.get("HasResultSet")
-        memeber_set = set(params.keys())
-        for name, value in vars(self).items():
-            property_name = name[1:]
-            if property_name in memeber_set:
-                memeber_set.remove(property_name)
-        if len(memeber_set) > 0:
-            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
-        
-
-
-class DrInstanceOpsDtoPage(AbstractModel):
-    r"""Trial Run Record
-
-    """
-
-    def __init__(self):
-        r"""
-        :param _TotalCount: Total Record Count
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type TotalCount: int
-        :param _Items: Record List
-Note: This field may return null, indicating that no valid value can be obtained.
-        :type Items: list of DrInstanceOpsDto
-        """
-        self._TotalCount = None
-        self._Items = None
-
-    @property
-    def TotalCount(self):
-        r"""Total Record Count
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: int
-        """
-        return self._TotalCount
-
-    @TotalCount.setter
-    def TotalCount(self, TotalCount):
-        self._TotalCount = TotalCount
-
-    @property
-    def Items(self):
-        r"""Record List
-Note: This field may return null, indicating that no valid value can be obtained.
-        :rtype: list of DrInstanceOpsDto
-        """
-        return self._Items
-
-    @Items.setter
-    def Items(self, Items):
-        self._Items = Items
-
-
-    def _deserialize(self, params):
-        self._TotalCount = params.get("TotalCount")
-        if params.get("Items") is not None:
-            self._Items = []
-            for item in params.get("Items"):
-                obj = DrInstanceOpsDto()
-                obj._deserialize(item)
-                self._Items.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43175,34 +42566,30 @@ class InstanceLifeDetailDto(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _State: Indicates the status of an instance.
--[0] Indicates waiting for event.
--[12] indicates waiting for upstream.
--[6, 7, 9, 10, 18] indicates awaiting execution.
--[1, 19, 22]  indicate running.
--[21] skip running.
--[3] indicates retry on failure.
--[8, 4, 5, 13] indicates a failure.
--[2] indicates a success.
-Note: This field may return null, indicating that no valid values can be obtained.
+        :param _State: **Instance status**
+- [0] indicates waiting for an event
+- [12] indicates waiting for upstream
+- [6, 7, 9, 10, 18] indicates waiting to run
+- [1, 19, 22] indicates running
+- [21] indicates skipped
+- [3] indicates failed retry
+- [8, 4, 5, 13] indicates failed
+- [2] indicates success
         :type State: str
-        :param _StartTime: Start Time of the State
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _StartTime: Time when the status started
         :type StartTime: str
-        :param _DetailState: Instance lifecycle phase status.
+        :param _DetailState: **Instance lifecycle stage status**
 
--WAIT_UPSTREAM indicates waiting for an event or upstream status.
--WAIT_RUN indicates waiting for running status.
--RUNNING indicates the running state.
--COMPLETE indicates terminal state - completed.
--FAILED indicates terminal state - retry after failure.
--EXPIRED indicates terminal state - failure.
--SKIP_RUNNING indicates terminal state - a branch skipped by the upstream branch node.
--HISTORY indicates compatibility with historical instances before march 30, 2024. no need to pay attention to this enumeration type for instances afterward.
-Note: This field may return null, indicating that no valid values can be obtained.
+- WAIT_UPSTREAM indicates waiting for event/upstream status
+- WAIT_RUN indicates waiting for running status
+- RUNNING indicates running status
+- COMPLETE indicates final state - completed
+- FAILED indicates final state - failed retry
+- EXPIRED indicates final state - failed
+- SKIP_RUNNING indicates final state - branch skipped by upstream branch node
+- HISTORY indicates compatibility with historical instances before 2024-03-30. Instances after that date do not need to pay attention to this enum type.
         :type DetailState: str
-        :param _EndTime: End Time of the State
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _EndTime: Time when the status ended
         :type EndTime: str
         """
         self._State = None
@@ -43212,16 +42599,15 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def State(self):
-        r"""Indicates the status of an instance.
--[0] Indicates waiting for event.
--[12] indicates waiting for upstream.
--[6, 7, 9, 10, 18] indicates awaiting execution.
--[1, 19, 22]  indicate running.
--[21] skip running.
--[3] indicates retry on failure.
--[8, 4, 5, 13] indicates a failure.
--[2] indicates a success.
-Note: This field may return null, indicating that no valid values can be obtained.
+        r"""**Instance status**
+- [0] indicates waiting for an event
+- [12] indicates waiting for upstream
+- [6, 7, 9, 10, 18] indicates waiting to run
+- [1, 19, 22] indicates running
+- [21] indicates skipped
+- [3] indicates failed retry
+- [8, 4, 5, 13] indicates failed
+- [2] indicates success
         :rtype: str
         """
         return self._State
@@ -43232,8 +42618,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def StartTime(self):
-        r"""Start Time of the State
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""Time when the status started
         :rtype: str
         """
         return self._StartTime
@@ -43244,17 +42629,16 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def DetailState(self):
-        r"""Instance lifecycle phase status.
+        r"""**Instance lifecycle stage status**
 
--WAIT_UPSTREAM indicates waiting for an event or upstream status.
--WAIT_RUN indicates waiting for running status.
--RUNNING indicates the running state.
--COMPLETE indicates terminal state - completed.
--FAILED indicates terminal state - retry after failure.
--EXPIRED indicates terminal state - failure.
--SKIP_RUNNING indicates terminal state - a branch skipped by the upstream branch node.
--HISTORY indicates compatibility with historical instances before march 30, 2024. no need to pay attention to this enumeration type for instances afterward.
-Note: This field may return null, indicating that no valid values can be obtained.
+- WAIT_UPSTREAM indicates waiting for event/upstream status
+- WAIT_RUN indicates waiting for running status
+- RUNNING indicates running status
+- COMPLETE indicates final state - completed
+- FAILED indicates final state - failed retry
+- EXPIRED indicates final state - failed
+- SKIP_RUNNING indicates final state - branch skipped by upstream branch node
+- HISTORY indicates compatibility with historical instances before 2024-03-30. Instances after that date do not need to pay attention to this enum type.
         :rtype: str
         """
         return self._DetailState
@@ -43265,8 +42649,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
 
     @property
     def EndTime(self):
-        r"""End Time of the State
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""Time when the status ended
         :rtype: str
         """
         return self._EndTime
@@ -43769,24 +43152,30 @@ class InstanceLogInfoOpsDto(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LogInfo: Instance running log
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _LogInfo: <p>Instance running log</p>
         :type LogInfo: str
-        :param _YarnLogInfo: The Yarn log address submitted by the instance run
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _YarnLogInfo: <p>yarn log address submitted by the running instance</p>
         :type YarnLogInfo: list of str
-        :param _DataLogInfo: The datax log generated by the instance run
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _DataLogInfo: <p>datax log generated by the running instance</p>
         :type DataLogInfo: str
-        :param _ThirdTaskRunLogInfo: Third-party Task Execution Log
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _ThirdTaskRunLogInfo: <p>Third-party task running log</p>
         :type ThirdTaskRunLogInfo: str
-        :param _ThirdTaskLogUrlDesc: Third-party Task Log Link Description
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _ThirdTaskLogUrlDesc: <p>Description of the third-party task log link</p>
         :type ThirdTaskLogUrlDesc: str
-        :param _LineCount: Number of Log Lines
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _LineCount: <p>Number of log lines</p>
         :type LineCount: int
+        :param _ExtInfo: <p>Pagination query parameters for unified execution platform logs</p>
+        :type ExtInfo: str
+        :param _IsEnd: <p>Whether the last page is reached in log pagination query</p>
+        :type IsEnd: bool
+        :param _FileSize: <p>File size</p>
+        :type FileSize: str
+        :param _MatchedBrokerIp: <p>Log matching node information</p>
+        :type MatchedBrokerIp: str
+        :param _ExecutionExtendedProps: <p>General protocol of the execution platform</p>
+        :type ExecutionExtendedProps: list of PairDto
+        :param _LogDiagnosisRules: <p>Log diagnosis rule</p>
+        :type LogDiagnosisRules: :class:`tencentcloud.wedata.v20210820.models.LogDiagnosisRules`
         """
         self._LogInfo = None
         self._YarnLogInfo = None
@@ -43794,11 +43183,16 @@ Note: This field may return null, indicating that no valid value can be obtained
         self._ThirdTaskRunLogInfo = None
         self._ThirdTaskLogUrlDesc = None
         self._LineCount = None
+        self._ExtInfo = None
+        self._IsEnd = None
+        self._FileSize = None
+        self._MatchedBrokerIp = None
+        self._ExecutionExtendedProps = None
+        self._LogDiagnosisRules = None
 
     @property
     def LogInfo(self):
-        r"""Instance running log
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""<p>Instance running log</p>
         :rtype: str
         """
         return self._LogInfo
@@ -43809,8 +43203,7 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def YarnLogInfo(self):
-        r"""The Yarn log address submitted by the instance run
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""<p>yarn log address submitted by the running instance</p>
         :rtype: list of str
         """
         return self._YarnLogInfo
@@ -43821,8 +43214,7 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def DataLogInfo(self):
-        r"""The datax log generated by the instance run
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""<p>datax log generated by the running instance</p>
         :rtype: str
         """
         return self._DataLogInfo
@@ -43833,8 +43225,7 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def ThirdTaskRunLogInfo(self):
-        r"""Third-party Task Execution Log
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""<p>Third-party task running log</p>
         :rtype: str
         """
         return self._ThirdTaskRunLogInfo
@@ -43845,8 +43236,7 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def ThirdTaskLogUrlDesc(self):
-        r"""Third-party Task Log Link Description
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""<p>Description of the third-party task log link</p>
         :rtype: str
         """
         return self._ThirdTaskLogUrlDesc
@@ -43857,8 +43247,7 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def LineCount(self):
-        r"""Number of Log Lines
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""<p>Number of log lines</p>
         :rtype: int
         """
         return self._LineCount
@@ -43866,6 +43255,76 @@ Note: This field may return null, indicating that no valid value can be obtained
     @LineCount.setter
     def LineCount(self, LineCount):
         self._LineCount = LineCount
+
+    @property
+    def ExtInfo(self):
+        r"""<p>Pagination query parameters for unified execution platform logs</p>
+        :rtype: str
+        """
+        return self._ExtInfo
+
+    @ExtInfo.setter
+    def ExtInfo(self, ExtInfo):
+        self._ExtInfo = ExtInfo
+
+    @property
+    def IsEnd(self):
+        r"""<p>Whether the last page is reached in log pagination query</p>
+        :rtype: bool
+        """
+        return self._IsEnd
+
+    @IsEnd.setter
+    def IsEnd(self, IsEnd):
+        self._IsEnd = IsEnd
+
+    @property
+    def FileSize(self):
+        r"""<p>File size</p>
+        :rtype: str
+        """
+        return self._FileSize
+
+    @FileSize.setter
+    def FileSize(self, FileSize):
+        self._FileSize = FileSize
+
+    @property
+    def MatchedBrokerIp(self):
+        r"""<p>Log matching node information</p>
+        :rtype: str
+        """
+        return self._MatchedBrokerIp
+
+    @MatchedBrokerIp.setter
+    def MatchedBrokerIp(self, MatchedBrokerIp):
+        self._MatchedBrokerIp = MatchedBrokerIp
+
+    @property
+    def ExecutionExtendedProps(self):
+        r"""<p>General protocol of the execution platform</p>
+        :rtype: list of PairDto
+        """
+        return self._ExecutionExtendedProps
+
+    @ExecutionExtendedProps.setter
+    def ExecutionExtendedProps(self, ExecutionExtendedProps):
+        self._ExecutionExtendedProps = ExecutionExtendedProps
+
+    @property
+    def LogDiagnosisRules(self):
+        warnings.warn("parameter `LogDiagnosisRules` is deprecated", DeprecationWarning) 
+
+        r"""<p>Log diagnosis rule</p>
+        :rtype: :class:`tencentcloud.wedata.v20210820.models.LogDiagnosisRules`
+        """
+        return self._LogDiagnosisRules
+
+    @LogDiagnosisRules.setter
+    def LogDiagnosisRules(self, LogDiagnosisRules):
+        warnings.warn("parameter `LogDiagnosisRules` is deprecated", DeprecationWarning) 
+
+        self._LogDiagnosisRules = LogDiagnosisRules
 
 
     def _deserialize(self, params):
@@ -43875,6 +43334,19 @@ Note: This field may return null, indicating that no valid value can be obtained
         self._ThirdTaskRunLogInfo = params.get("ThirdTaskRunLogInfo")
         self._ThirdTaskLogUrlDesc = params.get("ThirdTaskLogUrlDesc")
         self._LineCount = params.get("LineCount")
+        self._ExtInfo = params.get("ExtInfo")
+        self._IsEnd = params.get("IsEnd")
+        self._FileSize = params.get("FileSize")
+        self._MatchedBrokerIp = params.get("MatchedBrokerIp")
+        if params.get("ExecutionExtendedProps") is not None:
+            self._ExecutionExtendedProps = []
+            for item in params.get("ExecutionExtendedProps"):
+                obj = PairDto()
+                obj._deserialize(item)
+                self._ExecutionExtendedProps.append(obj)
+        if params.get("LogDiagnosisRules") is not None:
+            self._LogDiagnosisRules = LogDiagnosisRules()
+            self._LogDiagnosisRules._deserialize(params.get("LogDiagnosisRules"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -49647,6 +49119,267 @@ Note: This field may return null, indicating that no valid value can be obtained
         self._PkgLogId = params.get("PkgLogId")
         self._Time = params.get("Time")
         self._ContainerName = params.get("ContainerName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogDiagnosisRules(AbstractModel):
+    r"""LogDiagnosisRules
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>id</p>
+        :type Id: int
+        :param _ErrorCode: <p>errorCode</p>
+        :type ErrorCode: int
+        :param _CreateTime: <p>createTime</p>
+        :type CreateTime: str
+        :param _LastUpdate: <p>lastUpdate</p>
+        :type LastUpdate: str
+        :param _Owner: <p>owner</p>
+        :type Owner: str
+        :param _ErrorTitle: <p>Exception summary</p>
+        :type ErrorTitle: str
+        :param _ErrorMessage: <p>Exception keyword</p>
+        :type ErrorMessage: str
+        :param _ErrorReason: <p>Exception cause</p>
+        :type ErrorReason: str
+        :param _ErrorSolution: <p>Solution</p>
+        :type ErrorSolution: str
+        :param _ErrorOrder: <p>Display order</p>
+        :type ErrorOrder: str
+        :param _ErrorExample: <p>Example</p>
+        :type ErrorExample: str
+        :param _ExtToolsUrl: <p>Extended description</p>
+        :type ExtToolsUrl: str
+        :param _ErrorLevel: <p>Exception level</p>
+        :type ErrorLevel: str
+        :param _ErrorTypeAggregation: <p>Exception type: user/system</p>
+        :type ErrorTypeAggregation: str
+        :param _ErrorSystem: <p>Exception system type</p>
+        :type ErrorSystem: str
+        :param _ErrorLogSystem: <p>Exception log source</p>
+        :type ErrorLogSystem: str
+        """
+        self._Id = None
+        self._ErrorCode = None
+        self._CreateTime = None
+        self._LastUpdate = None
+        self._Owner = None
+        self._ErrorTitle = None
+        self._ErrorMessage = None
+        self._ErrorReason = None
+        self._ErrorSolution = None
+        self._ErrorOrder = None
+        self._ErrorExample = None
+        self._ExtToolsUrl = None
+        self._ErrorLevel = None
+        self._ErrorTypeAggregation = None
+        self._ErrorSystem = None
+        self._ErrorLogSystem = None
+
+    @property
+    def Id(self):
+        r"""<p>id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def ErrorCode(self):
+        r"""<p>errorCode</p>
+        :rtype: int
+        """
+        return self._ErrorCode
+
+    @ErrorCode.setter
+    def ErrorCode(self, ErrorCode):
+        self._ErrorCode = ErrorCode
+
+    @property
+    def CreateTime(self):
+        r"""<p>createTime</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def LastUpdate(self):
+        r"""<p>lastUpdate</p>
+        :rtype: str
+        """
+        return self._LastUpdate
+
+    @LastUpdate.setter
+    def LastUpdate(self, LastUpdate):
+        self._LastUpdate = LastUpdate
+
+    @property
+    def Owner(self):
+        r"""<p>owner</p>
+        :rtype: str
+        """
+        return self._Owner
+
+    @Owner.setter
+    def Owner(self, Owner):
+        self._Owner = Owner
+
+    @property
+    def ErrorTitle(self):
+        r"""<p>Exception summary</p>
+        :rtype: str
+        """
+        return self._ErrorTitle
+
+    @ErrorTitle.setter
+    def ErrorTitle(self, ErrorTitle):
+        self._ErrorTitle = ErrorTitle
+
+    @property
+    def ErrorMessage(self):
+        r"""<p>Exception keyword</p>
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def ErrorReason(self):
+        r"""<p>Exception cause</p>
+        :rtype: str
+        """
+        return self._ErrorReason
+
+    @ErrorReason.setter
+    def ErrorReason(self, ErrorReason):
+        self._ErrorReason = ErrorReason
+
+    @property
+    def ErrorSolution(self):
+        r"""<p>Solution</p>
+        :rtype: str
+        """
+        return self._ErrorSolution
+
+    @ErrorSolution.setter
+    def ErrorSolution(self, ErrorSolution):
+        self._ErrorSolution = ErrorSolution
+
+    @property
+    def ErrorOrder(self):
+        r"""<p>Display order</p>
+        :rtype: str
+        """
+        return self._ErrorOrder
+
+    @ErrorOrder.setter
+    def ErrorOrder(self, ErrorOrder):
+        self._ErrorOrder = ErrorOrder
+
+    @property
+    def ErrorExample(self):
+        r"""<p>Example</p>
+        :rtype: str
+        """
+        return self._ErrorExample
+
+    @ErrorExample.setter
+    def ErrorExample(self, ErrorExample):
+        self._ErrorExample = ErrorExample
+
+    @property
+    def ExtToolsUrl(self):
+        r"""<p>Extended description</p>
+        :rtype: str
+        """
+        return self._ExtToolsUrl
+
+    @ExtToolsUrl.setter
+    def ExtToolsUrl(self, ExtToolsUrl):
+        self._ExtToolsUrl = ExtToolsUrl
+
+    @property
+    def ErrorLevel(self):
+        r"""<p>Exception level</p>
+        :rtype: str
+        """
+        return self._ErrorLevel
+
+    @ErrorLevel.setter
+    def ErrorLevel(self, ErrorLevel):
+        self._ErrorLevel = ErrorLevel
+
+    @property
+    def ErrorTypeAggregation(self):
+        r"""<p>Exception type: user/system</p>
+        :rtype: str
+        """
+        return self._ErrorTypeAggregation
+
+    @ErrorTypeAggregation.setter
+    def ErrorTypeAggregation(self, ErrorTypeAggregation):
+        self._ErrorTypeAggregation = ErrorTypeAggregation
+
+    @property
+    def ErrorSystem(self):
+        r"""<p>Exception system type</p>
+        :rtype: str
+        """
+        return self._ErrorSystem
+
+    @ErrorSystem.setter
+    def ErrorSystem(self, ErrorSystem):
+        self._ErrorSystem = ErrorSystem
+
+    @property
+    def ErrorLogSystem(self):
+        r"""<p>Exception log source</p>
+        :rtype: str
+        """
+        return self._ErrorLogSystem
+
+    @ErrorLogSystem.setter
+    def ErrorLogSystem(self, ErrorLogSystem):
+        self._ErrorLogSystem = ErrorLogSystem
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._ErrorCode = params.get("ErrorCode")
+        self._CreateTime = params.get("CreateTime")
+        self._LastUpdate = params.get("LastUpdate")
+        self._Owner = params.get("Owner")
+        self._ErrorTitle = params.get("ErrorTitle")
+        self._ErrorMessage = params.get("ErrorMessage")
+        self._ErrorReason = params.get("ErrorReason")
+        self._ErrorSolution = params.get("ErrorSolution")
+        self._ErrorOrder = params.get("ErrorOrder")
+        self._ErrorExample = params.get("ErrorExample")
+        self._ExtToolsUrl = params.get("ExtToolsUrl")
+        self._ErrorLevel = params.get("ErrorLevel")
+        self._ErrorTypeAggregation = params.get("ErrorTypeAggregation")
+        self._ErrorSystem = params.get("ErrorSystem")
+        self._ErrorLogSystem = params.get("ErrorLogSystem")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -57297,19 +57030,20 @@ class PairDto(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Key: Key Name
-Note: This field may return null, indicating that no valid value can be obtained.
+        :param _Key: Key name
         :type Key: str
-        :param _Value: ValueNote: This field may return null, indicating that no valid value can be obtained.
+        :param _Value: Value.
         :type Value: str
+        :param _Description: Description.
+        :type Description: str
         """
         self._Key = None
         self._Value = None
+        self._Description = None
 
     @property
     def Key(self):
-        r"""Key Name
-Note: This field may return null, indicating that no valid value can be obtained.
+        r"""Key name
         :rtype: str
         """
         return self._Key
@@ -57320,7 +57054,7 @@ Note: This field may return null, indicating that no valid value can be obtained
 
     @property
     def Value(self):
-        r"""ValueNote: This field may return null, indicating that no valid value can be obtained.
+        r"""Value.
         :rtype: str
         """
         return self._Value
@@ -57329,10 +57063,22 @@ Note: This field may return null, indicating that no valid value can be obtained
     def Value(self, Value):
         self._Value = Value
 
+    @property
+    def Description(self):
+        r"""Description.
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
 
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        self._Description = params.get("Description")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

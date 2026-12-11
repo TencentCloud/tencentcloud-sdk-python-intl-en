@@ -1429,24 +1429,6 @@ class WedataClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
-    async def DescribeDrInstancePage(
-            self,
-            request: models.DescribeDrInstancePageRequest,
-            opts: Dict = None,
-    ) -> models.DescribeDrInstancePageResponse:
-        """
-        Paginated Query of Trial Run Instance List
-        """
-        
-        kwargs = {}
-        kwargs["action"] = "DescribeDrInstancePage"
-        kwargs["params"] = request._serialize()
-        kwargs["resp_cls"] = models.DescribeDrInstancePageResponse
-        kwargs["headers"] = request.headers
-        kwargs["opts"] = opts or {}
-        
-        return await self.call_and_deserialize(**kwargs)
-        
     async def DescribeDsFolderTree(
             self,
             request: models.DescribeDsFolderTreeRequest,
@@ -2867,24 +2849,6 @@ class WedataClient(AbstractClient):
         kwargs["action"] = "DescribeTaskByCycle"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeTaskByCycleResponse
-        kwargs["headers"] = request.headers
-        kwargs["opts"] = opts or {}
-        
-        return await self.call_and_deserialize(**kwargs)
-        
-    async def DescribeTaskByCycleReport(
-            self,
-            request: models.DescribeTaskByCycleReportRequest,
-            opts: Dict = None,
-    ) -> models.DescribeTaskByCycleReportResponse:
-        """
-        Task Status Cycle Growth Trend
-        """
-        
-        kwargs = {}
-        kwargs["action"] = "DescribeTaskByCycleReport"
-        kwargs["params"] = request._serialize()
-        kwargs["resp_cls"] = models.DescribeTaskByCycleReportResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

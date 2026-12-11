@@ -389,6 +389,24 @@ class DtsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeMigrateAccountList(
+            self,
+            request: models.DescribeMigrateAccountListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeMigrateAccountListResponse:
+        """
+        This API is used to query all accounts and permissions of an instance.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeMigrateAccountList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeMigrateAccountListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeMigrateDBInstances(
             self,
             request: models.DescribeMigrateDBInstancesRequest,

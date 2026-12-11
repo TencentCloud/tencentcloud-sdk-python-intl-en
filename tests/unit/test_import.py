@@ -709,6 +709,11 @@ def test_import_teo_v20220901():
     from tencentcloud.teo.v20220901 import models
 
 
+def test_import_thpc_v20230321():
+    from tencentcloud.thpc.v20230321 import thpc_client
+    from tencentcloud.thpc.v20230321 import models
+
+
 def test_import_tione_v20211111():
     from tencentcloud.tione.v20211111 import tione_client
     from tencentcloud.tione.v20211111 import models

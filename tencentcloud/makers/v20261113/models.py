@@ -18,6 +18,1968 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class AgentMetricChart(AbstractModel):
+    r"""Agent time series chart
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>Chart ID</p>
+        :type Key: str
+        :param _Title: <p>Chart title</p>
+        :type Title: str
+        :param _Unit: <p>Unit</p>
+        :type Unit: str
+        :param _IsMultiLine: <p>Whether multiple curves are displayed</p>
+        :type IsMultiLine: bool
+        :param _Series: <p>List of time series data points</p>
+        :type Series: list of AgentMetricPoint
+        """
+        self._Key = None
+        self._Title = None
+        self._Unit = None
+        self._IsMultiLine = None
+        self._Series = None
+
+    @property
+    def Key(self):
+        r"""<p>Chart ID</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Title(self):
+        r"""<p>Chart title</p>
+        :rtype: str
+        """
+        return self._Title
+
+    @Title.setter
+    def Title(self, Title):
+        self._Title = Title
+
+    @property
+    def Unit(self):
+        r"""<p>Unit</p>
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def IsMultiLine(self):
+        r"""<p>Whether multiple curves are displayed</p>
+        :rtype: bool
+        """
+        return self._IsMultiLine
+
+    @IsMultiLine.setter
+    def IsMultiLine(self, IsMultiLine):
+        self._IsMultiLine = IsMultiLine
+
+    @property
+    def Series(self):
+        r"""<p>List of time series data points</p>
+        :rtype: list of AgentMetricPoint
+        """
+        return self._Series
+
+    @Series.setter
+    def Series(self, Series):
+        self._Series = Series
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Title = params.get("Title")
+        self._Unit = params.get("Unit")
+        self._IsMultiLine = params.get("IsMultiLine")
+        if params.get("Series") is not None:
+            self._Series = []
+            for item in params.get("Series"):
+                obj = AgentMetricPoint()
+                obj._deserialize(item)
+                self._Series.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AgentMetricPoint(AbstractModel):
+    r"""Agent chart data point
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>Unix timestamp in seconds</p>
+        :type Name: int
+        :param _Data: <p>Metric value</p>
+        :type Data: float
+        :param _Type: <p>Series name in multi-curve scenarios</p>
+        :type Type: str
+        """
+        self._Name = None
+        self._Data = None
+        self._Type = None
+
+    @property
+    def Name(self):
+        r"""<p>Unix timestamp in seconds</p>
+        :rtype: int
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Data(self):
+        r"""<p>Metric value</p>
+        :rtype: float
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def Type(self):
+        r"""<p>Series name in multi-curve scenarios</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Data = params.get("Data")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AgentOverviewItem(AbstractModel):
+    r"""Agent overview metric card
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>
+        :type Key: str
+        :param _Label: <p>Metric display name</p>
+        :type Label: str
+        :param _Value: <p>Metric value</p>
+        :type Value: float
+        :param _Unit: <p>Unit, such as % and s</p>
+        :type Unit: str
+        :param _Yoy: <p>Percentage change compared to the previous period or the same period last year</p>
+        :type Yoy: float
+        :param _DeltaSemantic: <p>Change semantics: higherIsBetter or lowerIsBetter</p>
+        :type DeltaSemantic: str
+        """
+        self._Key = None
+        self._Label = None
+        self._Value = None
+        self._Unit = None
+        self._Yoy = None
+        self._DeltaSemantic = None
+
+    @property
+    def Key(self):
+        r"""<p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Label(self):
+        r"""<p>Metric display name</p>
+        :rtype: str
+        """
+        return self._Label
+
+    @Label.setter
+    def Label(self, Label):
+        self._Label = Label
+
+    @property
+    def Value(self):
+        r"""<p>Metric value</p>
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Unit(self):
+        r"""<p>Unit, such as % and s</p>
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def Yoy(self):
+        r"""<p>Percentage change compared to the previous period or the same period last year</p>
+        :rtype: float
+        """
+        return self._Yoy
+
+    @Yoy.setter
+    def Yoy(self, Yoy):
+        self._Yoy = Yoy
+
+    @property
+    def DeltaSemantic(self):
+        r"""<p>Change semantics: higherIsBetter or lowerIsBetter</p>
+        :rtype: str
+        """
+        return self._DeltaSemantic
+
+    @DeltaSemantic.setter
+    def DeltaSemantic(self, DeltaSemantic):
+        self._DeltaSemantic = DeltaSemantic
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Label = params.get("Label")
+        self._Value = params.get("Value")
+        self._Unit = params.get("Unit")
+        self._Yoy = params.get("Yoy")
+        self._DeltaSemantic = params.get("DeltaSemantic")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AgentZoneProjectMetric(AbstractModel):
+    r"""Call details of a single Agent project under the site
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProjectId: <p>Project ID.</p>
+        :type ProjectId: str
+        :param _ProjectName: <p>Project name.</p>
+        :type ProjectName: str
+        :param _AgentCall: <p>Number of Agent invocations</p>
+        :type AgentCall: int
+        :param _ModelCall: <p>Number of model invocations</p>
+        :type ModelCall: int
+        """
+        self._ProjectId = None
+        self._ProjectName = None
+        self._AgentCall = None
+        self._ModelCall = None
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def ProjectName(self):
+        r"""<p>Project name.</p>
+        :rtype: str
+        """
+        return self._ProjectName
+
+    @ProjectName.setter
+    def ProjectName(self, ProjectName):
+        self._ProjectName = ProjectName
+
+    @property
+    def AgentCall(self):
+        r"""<p>Number of Agent invocations</p>
+        :rtype: int
+        """
+        return self._AgentCall
+
+    @AgentCall.setter
+    def AgentCall(self, AgentCall):
+        self._AgentCall = AgentCall
+
+    @property
+    def ModelCall(self):
+        r"""<p>Number of model invocations</p>
+        :rtype: int
+        """
+        return self._ModelCall
+
+    @ModelCall.setter
+    def ModelCall(self, ModelCall):
+        self._ModelCall = ModelCall
+
+
+    def _deserialize(self, params):
+        self._ProjectId = params.get("ProjectId")
+        self._ProjectName = params.get("ProjectName")
+        self._AgentCall = params.get("AgentCall")
+        self._ModelCall = params.get("ModelCall")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AnalysisFilter(AbstractModel):
+    r"""Analysis query filter conditions
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>Filter field name, such as domain, host, and functionName</p>
+        :type Key: str
+        :param _Operator: <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>
+        :type Operator: str
+        :param _Value: <p>List of filter values</p>
+        :type Value: list of str
+        """
+        self._Key = None
+        self._Operator = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""<p>Filter field name, such as domain, host, and functionName</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Operator(self):
+        r"""<p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>
+        :rtype: str
+        """
+        return self._Operator
+
+    @Operator.setter
+    def Operator(self, Operator):
+        self._Operator = Operator
+
+    @property
+    def Value(self):
+        r"""<p>List of filter values</p>
+        :rtype: list of str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Operator = params.get("Operator")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BindDatabaseRequest(AbstractModel):
+    r"""BindDatabase request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>Project ID.</p><p>Project ID. It must be in the same site as the database.</p>
+        :type ProjectId: str
+        :param _Alias: <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+        :type Alias: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p><p>Project ID. It must be in the same site as the database.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BindDatabaseResponse(AbstractModel):
+    r"""BindDatabase response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>
+        :type BindingId: str
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
+        :type ProjectId: str
+        :param _Alias: <p>Prefix of the bound environment variable.</p><p>Alias.</p>
+        :type Alias: str
+        :param _CreatedOn: <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        :type CreatedOn: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+        self._CreatedOn = None
+        self._RequestId = None
+
+    @property
+    def BindingId(self):
+        r"""<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p><p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>Prefix of the bound environment variable.</p><p>Alias.</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def CreatedOn(self):
+        r"""<p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._CreatedOn = params.get("CreatedOn")
+        self._RequestId = params.get("RequestId")
+
+
+class BlobStoragePoint(AbstractModel):
+    r"""Blob storage capacity snapshot point
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SnapshotTime: <p>Snapshot time</p>
+        :type SnapshotTime: str
+        :param _TotalSizeBytes: <p>Total storage size (in bytes)</p>
+        :type TotalSizeBytes: int
+        :param _ObjectCount: <p>Total number of objects</p>
+        :type ObjectCount: int
+        """
+        self._SnapshotTime = None
+        self._TotalSizeBytes = None
+        self._ObjectCount = None
+
+    @property
+    def SnapshotTime(self):
+        r"""<p>Snapshot time</p>
+        :rtype: str
+        """
+        return self._SnapshotTime
+
+    @SnapshotTime.setter
+    def SnapshotTime(self, SnapshotTime):
+        self._SnapshotTime = SnapshotTime
+
+    @property
+    def TotalSizeBytes(self):
+        r"""<p>Total storage size (in bytes)</p>
+        :rtype: int
+        """
+        return self._TotalSizeBytes
+
+    @TotalSizeBytes.setter
+    def TotalSizeBytes(self, TotalSizeBytes):
+        self._TotalSizeBytes = TotalSizeBytes
+
+    @property
+    def ObjectCount(self):
+        r"""<p>Total number of objects</p>
+        :rtype: int
+        """
+        return self._ObjectCount
+
+    @ObjectCount.setter
+    def ObjectCount(self, ObjectCount):
+        self._ObjectCount = ObjectCount
+
+
+    def _deserialize(self, params):
+        self._SnapshotTime = params.get("SnapshotTime")
+        self._TotalSizeBytes = params.get("TotalSizeBytes")
+        self._ObjectCount = params.get("ObjectCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BlobTimeSeriesItem(AbstractModel):
+    r"""Blob request and traffic time series points
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeBucket: <p>Time bucket ID</p>
+        :type TimeBucket: str
+        :param _SimpleOps: <p>Number of simple operations (reads)</p>
+        :type SimpleOps: int
+        :param _ComplexOps: <p>Number of complex operations (writes)</p>
+        :type ComplexOps: int
+        :param _EgressBytes: <p>Outbound public traffic (bytes)</p>
+        :type EgressBytes: int
+        :param _IngressBytes: <p>Inbound traffic (bytes)</p>
+        :type IngressBytes: int
+        """
+        self._TimeBucket = None
+        self._SimpleOps = None
+        self._ComplexOps = None
+        self._EgressBytes = None
+        self._IngressBytes = None
+
+    @property
+    def TimeBucket(self):
+        r"""<p>Time bucket ID</p>
+        :rtype: str
+        """
+        return self._TimeBucket
+
+    @TimeBucket.setter
+    def TimeBucket(self, TimeBucket):
+        self._TimeBucket = TimeBucket
+
+    @property
+    def SimpleOps(self):
+        r"""<p>Number of simple operations (reads)</p>
+        :rtype: int
+        """
+        return self._SimpleOps
+
+    @SimpleOps.setter
+    def SimpleOps(self, SimpleOps):
+        self._SimpleOps = SimpleOps
+
+    @property
+    def ComplexOps(self):
+        r"""<p>Number of complex operations (writes)</p>
+        :rtype: int
+        """
+        return self._ComplexOps
+
+    @ComplexOps.setter
+    def ComplexOps(self, ComplexOps):
+        self._ComplexOps = ComplexOps
+
+    @property
+    def EgressBytes(self):
+        r"""<p>Outbound public traffic (bytes)</p>
+        :rtype: int
+        """
+        return self._EgressBytes
+
+    @EgressBytes.setter
+    def EgressBytes(self, EgressBytes):
+        self._EgressBytes = EgressBytes
+
+    @property
+    def IngressBytes(self):
+        r"""<p>Inbound traffic (bytes)</p>
+        :rtype: int
+        """
+        return self._IngressBytes
+
+    @IngressBytes.setter
+    def IngressBytes(self, IngressBytes):
+        self._IngressBytes = IngressBytes
+
+
+    def _deserialize(self, params):
+        self._TimeBucket = params.get("TimeBucket")
+        self._SimpleOps = params.get("SimpleOps")
+        self._ComplexOps = params.get("ComplexOps")
+        self._EgressBytes = params.get("EgressBytes")
+        self._IngressBytes = params.get("IngressBytes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BlockProjectRequest(AbstractModel):
+    r"""BlockProject request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        :param _Status: <p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+        :type Status: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Status = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Status(self):
+        r"""<p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BlockProjectResponse(AbstractModel):
+    r"""BlockProject response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CancelDeploymentRequest(AbstractModel):
+    r"""CancelDeployment request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID.</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID.</p>
+        :type ProjectId: str
+        :param _DeploymentId: <p>Deployment ID. Only deployments in Pending or Process status can be canceled.</p>
+        :type DeploymentId: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._DeploymentId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def DeploymentId(self):
+        r"""<p>Deployment ID. Only deployments in Pending or Process status can be canceled.</p>
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._DeploymentId = params.get("DeploymentId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CancelDeploymentResponse(AbstractModel):
+    r"""CancelDeployment response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeploymentId: <p>ID of the canceled deployment</p>
+        :type DeploymentId: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DeploymentId = None
+        self._RequestId = None
+
+    @property
+    def DeploymentId(self):
+        r"""<p>ID of the canceled deployment</p>
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DeploymentId = params.get("DeploymentId")
+        self._RequestId = params.get("RequestId")
+
+
+class CloudFunctionErrorRatePoint(AbstractModel):
+    r"""Time series data point of cloud function and Agent error rate
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>Bucket start UTC millisecond timestamp</p>
+        :type Ts: int
+        :param _ErrorCount: <p>Number of error requests</p>
+        :type ErrorCount: int
+        :param _TotalCount: <p>Total number of requests</p>
+        :type TotalCount: int
+        :param _ErrorRate: <p>Error rate (0–1)</p>
+        :type ErrorRate: float
+        """
+        self._Ts = None
+        self._ErrorCount = None
+        self._TotalCount = None
+        self._ErrorRate = None
+
+    @property
+    def Ts(self):
+        r"""<p>Bucket start UTC millisecond timestamp</p>
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def ErrorCount(self):
+        r"""<p>Number of error requests</p>
+        :rtype: int
+        """
+        return self._ErrorCount
+
+    @ErrorCount.setter
+    def ErrorCount(self, ErrorCount):
+        self._ErrorCount = ErrorCount
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of requests</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ErrorRate(self):
+        r"""<p>Error rate (0–1)</p>
+        :rtype: float
+        """
+        return self._ErrorRate
+
+    @ErrorRate.setter
+    def ErrorRate(self, ErrorRate):
+        self._ErrorRate = ErrorRate
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._ErrorCount = params.get("ErrorCount")
+        self._TotalCount = params.get("TotalCount")
+        self._ErrorRate = params.get("ErrorRate")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMaxAvgPoint(AbstractModel):
+    r"""Time series point of maximum and average values for cloud functions and Agent
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>Bucket start UTC timestamp in milliseconds</p>
+        :type Ts: int
+        :param _Max: <p>Peak value in the interval</p>
+        :type Max: float
+        :param _Avg: <p>Average value in the interval. If there is no invocation, the value is null.</p>
+        :type Avg: float
+        """
+        self._Ts = None
+        self._Max = None
+        self._Avg = None
+
+    @property
+    def Ts(self):
+        r"""<p>Bucket start UTC timestamp in milliseconds</p>
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Max(self):
+        r"""<p>Peak value in the interval</p>
+        :rtype: float
+        """
+        return self._Max
+
+    @Max.setter
+    def Max(self, Max):
+        self._Max = Max
+
+    @property
+    def Avg(self):
+        r"""<p>Average value in the interval. If there is no invocation, the value is null.</p>
+        :rtype: float
+        """
+        return self._Avg
+
+    @Avg.setter
+    def Avg(self, Avg):
+        self._Avg = Avg
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Max = params.get("Max")
+        self._Avg = params.get("Avg")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMemDurationPoint(AbstractModel):
+    r"""Time series data point of cloud function and Agent resource usage
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>Bucket start UTC millisecond timestamp</p>
+        :type Ts: int
+        :param _Sum: <p>Resource usage (MB·ms)</p>
+        :type Sum: float
+        :param _GbSeconds: <p>Billing metric GB·s</p>
+        :type GbSeconds: float
+        """
+        self._Ts = None
+        self._Sum = None
+        self._GbSeconds = None
+
+    @property
+    def Ts(self):
+        r"""<p>Bucket start UTC millisecond timestamp</p>
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Sum(self):
+        r"""<p>Resource usage (MB·ms)</p>
+        :rtype: float
+        """
+        return self._Sum
+
+    @Sum.setter
+    def Sum(self, Sum):
+        self._Sum = Sum
+
+    @property
+    def GbSeconds(self):
+        r"""<p>Billing metric GB·s</p>
+        :rtype: float
+        """
+        return self._GbSeconds
+
+    @GbSeconds.setter
+    def GbSeconds(self, GbSeconds):
+        self._GbSeconds = GbSeconds
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Sum = params.get("Sum")
+        self._GbSeconds = params.get("GbSeconds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMetricsData(AbstractModel):
+    r"""Response body of cloud function and Agent time series metrics
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Interval: <p>Aggregation granularity: 5min, hour, and day</p>
+        :type Interval: str
+        :param _Site: <p>Site region: mainland or intl</p>
+        :type Site: str
+        :param _ProjectType: <p>Project type echo: cloud_function or agent. If not passed, the value is null</p>
+        :type ProjectType: str
+        :param _Scope: <p>Query scope</p>
+        :type Scope: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsScope`
+        :param _StartTime: <p>Aligned query start UTC millisecond timestamp</p>
+        :type StartTime: int
+        :param _EndTime: <p>Aligned query end UTC millisecond timestamp</p>
+        :type EndTime: int
+        :param _Series: <p>Time series data of each metric</p>
+        :type Series: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsSeries`
+        """
+        self._Interval = None
+        self._Site = None
+        self._ProjectType = None
+        self._Scope = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Series = None
+
+    @property
+    def Interval(self):
+        r"""<p>Aggregation granularity: 5min, hour, and day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Site(self):
+        r"""<p>Site region: mainland or intl</p>
+        :rtype: str
+        """
+        return self._Site
+
+    @Site.setter
+    def Site(self, Site):
+        self._Site = Site
+
+    @property
+    def ProjectType(self):
+        r"""<p>Project type echo: cloud_function or agent. If not passed, the value is null</p>
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+    @property
+    def Scope(self):
+        r"""<p>Query scope</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsScope`
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def StartTime(self):
+        r"""<p>Aligned query start UTC millisecond timestamp</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>Aligned query end UTC millisecond timestamp</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Series(self):
+        r"""<p>Time series data of each metric</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsSeries`
+        """
+        return self._Series
+
+    @Series.setter
+    def Series(self, Series):
+        self._Series = Series
+
+
+    def _deserialize(self, params):
+        self._Interval = params.get("Interval")
+        self._Site = params.get("Site")
+        self._ProjectType = params.get("ProjectType")
+        if params.get("Scope") is not None:
+            self._Scope = CloudFunctionMetricsScope()
+            self._Scope._deserialize(params.get("Scope"))
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        if params.get("Series") is not None:
+            self._Series = CloudFunctionMetricsSeries()
+            self._Series._deserialize(params.get("Series"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMetricsScope(AbstractModel):
+    r"""Scope of time series metric query for cloud functions and agents
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>Account AppId</p>
+        :type AppId: str
+        :param _ZoneId: <p>Site ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        """
+        self._AppId = None
+        self._ZoneId = None
+        self._ProjectId = None
+
+    @property
+    def AppId(self):
+        r"""<p>Account AppId</p>
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def ZoneId(self):
+        r"""<p>Site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMetricsSeries(AbstractModel):
+    r"""Time series collection of cloud function and Agent metrics (returned as needed based on the Metrics parameter)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestCount: <p>Invocation count time series</p>
+        :type RequestCount: list of CloudFunctionRequestCountPoint
+        :param _Duration: <p>Execution duration (ms) time series</p>
+        :type Duration: list of CloudFunctionMaxAvgPoint
+        :param _MemUsage: <p>Memory usage time series</p>
+        :type MemUsage: list of CloudFunctionMaxAvgPoint
+        :param _MemDuration: <p>Resource usage time series</p>
+        :type MemDuration: list of CloudFunctionMemDurationPoint
+        :param _StatusCode: <p>Status code distribution time series</p>
+        :type StatusCode: list of CloudFunctionStatusCodePoint
+        :param _PathTop: <p>Top list of request paths</p>
+        :type PathTop: list of CloudFunctionPathTopItem
+        :param _ErrorRate: <p>Error rate time series</p>
+        :type ErrorRate: list of CloudFunctionErrorRatePoint
+        """
+        self._RequestCount = None
+        self._Duration = None
+        self._MemUsage = None
+        self._MemDuration = None
+        self._StatusCode = None
+        self._PathTop = None
+        self._ErrorRate = None
+
+    @property
+    def RequestCount(self):
+        r"""<p>Invocation count time series</p>
+        :rtype: list of CloudFunctionRequestCountPoint
+        """
+        return self._RequestCount
+
+    @RequestCount.setter
+    def RequestCount(self, RequestCount):
+        self._RequestCount = RequestCount
+
+    @property
+    def Duration(self):
+        r"""<p>Execution duration (ms) time series</p>
+        :rtype: list of CloudFunctionMaxAvgPoint
+        """
+        return self._Duration
+
+    @Duration.setter
+    def Duration(self, Duration):
+        self._Duration = Duration
+
+    @property
+    def MemUsage(self):
+        r"""<p>Memory usage time series</p>
+        :rtype: list of CloudFunctionMaxAvgPoint
+        """
+        return self._MemUsage
+
+    @MemUsage.setter
+    def MemUsage(self, MemUsage):
+        self._MemUsage = MemUsage
+
+    @property
+    def MemDuration(self):
+        r"""<p>Resource usage time series</p>
+        :rtype: list of CloudFunctionMemDurationPoint
+        """
+        return self._MemDuration
+
+    @MemDuration.setter
+    def MemDuration(self, MemDuration):
+        self._MemDuration = MemDuration
+
+    @property
+    def StatusCode(self):
+        r"""<p>Status code distribution time series</p>
+        :rtype: list of CloudFunctionStatusCodePoint
+        """
+        return self._StatusCode
+
+    @StatusCode.setter
+    def StatusCode(self, StatusCode):
+        self._StatusCode = StatusCode
+
+    @property
+    def PathTop(self):
+        r"""<p>Top list of request paths</p>
+        :rtype: list of CloudFunctionPathTopItem
+        """
+        return self._PathTop
+
+    @PathTop.setter
+    def PathTop(self, PathTop):
+        self._PathTop = PathTop
+
+    @property
+    def ErrorRate(self):
+        r"""<p>Error rate time series</p>
+        :rtype: list of CloudFunctionErrorRatePoint
+        """
+        return self._ErrorRate
+
+    @ErrorRate.setter
+    def ErrorRate(self, ErrorRate):
+        self._ErrorRate = ErrorRate
+
+
+    def _deserialize(self, params):
+        if params.get("RequestCount") is not None:
+            self._RequestCount = []
+            for item in params.get("RequestCount"):
+                obj = CloudFunctionRequestCountPoint()
+                obj._deserialize(item)
+                self._RequestCount.append(obj)
+        if params.get("Duration") is not None:
+            self._Duration = []
+            for item in params.get("Duration"):
+                obj = CloudFunctionMaxAvgPoint()
+                obj._deserialize(item)
+                self._Duration.append(obj)
+        if params.get("MemUsage") is not None:
+            self._MemUsage = []
+            for item in params.get("MemUsage"):
+                obj = CloudFunctionMaxAvgPoint()
+                obj._deserialize(item)
+                self._MemUsage.append(obj)
+        if params.get("MemDuration") is not None:
+            self._MemDuration = []
+            for item in params.get("MemDuration"):
+                obj = CloudFunctionMemDurationPoint()
+                obj._deserialize(item)
+                self._MemDuration.append(obj)
+        if params.get("StatusCode") is not None:
+            self._StatusCode = []
+            for item in params.get("StatusCode"):
+                obj = CloudFunctionStatusCodePoint()
+                obj._deserialize(item)
+                self._StatusCode.append(obj)
+        if params.get("PathTop") is not None:
+            self._PathTop = []
+            for item in params.get("PathTop"):
+                obj = CloudFunctionPathTopItem()
+                obj._deserialize(item)
+                self._PathTop.append(obj)
+        if params.get("ErrorRate") is not None:
+            self._ErrorRate = []
+            for item in params.get("ErrorRate"):
+                obj = CloudFunctionErrorRatePoint()
+                obj._deserialize(item)
+                self._ErrorRate.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionPathTopItem(AbstractModel):
+    r"""Top items of cloud function and Agent request paths
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Path: <p>Request path</p>
+        :type Path: str
+        :param _Calls: <p>Number of invocations</p>
+        :type Calls: int
+        """
+        self._Path = None
+        self._Calls = None
+
+    @property
+    def Path(self):
+        r"""<p>Request path</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Calls(self):
+        r"""<p>Number of invocations</p>
+        :rtype: int
+        """
+        return self._Calls
+
+    @Calls.setter
+    def Calls(self, Calls):
+        self._Calls = Calls
+
+
+    def _deserialize(self, params):
+        self._Path = params.get("Path")
+        self._Calls = params.get("Calls")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionProjectRequestCountData(AbstractModel):
+    r"""Response body of cloud function and Agent request count aggregated by project
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Site: <p>Site region: mainland or intl</p>
+        :type Site: str
+        :param _Scope: <p>Query scope</p>
+        :type Scope: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountScope`
+        :param _StartTime: <p>Aligned query start UTC millisecond timestamp</p>
+        :type StartTime: int
+        :param _EndTime: <p>Aligned query end UTC millisecond timestamp</p>
+        :type EndTime: int
+        :param _Items: <p>List of projects sorted by request count in descending order, up to 1,000 entries</p>
+        :type Items: list of CloudFunctionProjectRequestCountItem
+        """
+        self._Site = None
+        self._Scope = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Items = None
+
+    @property
+    def Site(self):
+        r"""<p>Site region: mainland or intl</p>
+        :rtype: str
+        """
+        return self._Site
+
+    @Site.setter
+    def Site(self, Site):
+        self._Site = Site
+
+    @property
+    def Scope(self):
+        r"""<p>Query scope</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountScope`
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def StartTime(self):
+        r"""<p>Aligned query start UTC millisecond timestamp</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>Aligned query end UTC millisecond timestamp</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Items(self):
+        r"""<p>List of projects sorted by request count in descending order, up to 1,000 entries</p>
+        :rtype: list of CloudFunctionProjectRequestCountItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Site = params.get("Site")
+        if params.get("Scope") is not None:
+            self._Scope = CloudFunctionProjectRequestCountScope()
+            self._Scope._deserialize(params.get("Scope"))
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = CloudFunctionProjectRequestCountItem()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionProjectRequestCountItem(AbstractModel):
+    r"""Summary of cloud function and Agent request counts for a single project
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        :param _RequestCount: <p>Total number of requests within the time range</p>
+        :type RequestCount: int
+        """
+        self._ProjectId = None
+        self._RequestCount = None
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def RequestCount(self):
+        r"""<p>Total number of requests within the time range</p>
+        :rtype: int
+        """
+        return self._RequestCount
+
+    @RequestCount.setter
+    def RequestCount(self, RequestCount):
+        self._RequestCount = RequestCount
+
+
+    def _deserialize(self, params):
+        self._ProjectId = params.get("ProjectId")
+        self._RequestCount = params.get("RequestCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionProjectRequestCountScope(AbstractModel):
+    r"""Query scope for the number of cloud function and Agent requests aggregated by project
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>Account AppId</p>
+        :type AppId: str
+        :param _ZoneId: <p>Site ID</p>
+        :type ZoneId: str
+        :param _ProjectType: <p>Project type: cloud_function or agent</p>
+        :type ProjectType: str
+        """
+        self._AppId = None
+        self._ZoneId = None
+        self._ProjectType = None
+
+    @property
+    def AppId(self):
+        r"""<p>Account AppId</p>
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def ZoneId(self):
+        r"""<p>Site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectType(self):
+        r"""<p>Project type: cloud_function or agent</p>
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectType = params.get("ProjectType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionRequestCountPoint(AbstractModel):
+    r"""Time series point of cloud function and Agent request count
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>Bucket start UTC millisecond timestamp</p>
+        :type Ts: int
+        :param _Value: <p>Number of calls</p>
+        :type Value: int
+        """
+        self._Ts = None
+        self._Value = None
+
+    @property
+    def Ts(self):
+        r"""<p>Bucket start UTC millisecond timestamp</p>
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Value(self):
+        r"""<p>Number of calls</p>
+        :rtype: int
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionStatusCodePoint(AbstractModel):
+    r"""Time series point of cloud function and Agent application-layer status code distribution
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>Bucket start UTC timestamp in milliseconds</p>
+        :type Ts: int
+        :param _Code2xx: <p>Number of 2xx responses</p>
+        :type Code2xx: int
+        :param _Code3xx: <p>Number of 3xx responses</p>
+        :type Code3xx: int
+        :param _Code4xx: <p>Number of 4xx responses</p>
+        :type Code4xx: int
+        :param _Code5xx: <p>Number of 5xx responses</p>
+        :type Code5xx: int
+        """
+        self._Ts = None
+        self._Code2xx = None
+        self._Code3xx = None
+        self._Code4xx = None
+        self._Code5xx = None
+
+    @property
+    def Ts(self):
+        r"""<p>Bucket start UTC timestamp in milliseconds</p>
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Code2xx(self):
+        r"""<p>Number of 2xx responses</p>
+        :rtype: int
+        """
+        return self._Code2xx
+
+    @Code2xx.setter
+    def Code2xx(self, Code2xx):
+        self._Code2xx = Code2xx
+
+    @property
+    def Code3xx(self):
+        r"""<p>Number of 3xx responses</p>
+        :rtype: int
+        """
+        return self._Code3xx
+
+    @Code3xx.setter
+    def Code3xx(self, Code3xx):
+        self._Code3xx = Code3xx
+
+    @property
+    def Code4xx(self):
+        r"""<p>Number of 4xx responses</p>
+        :rtype: int
+        """
+        return self._Code4xx
+
+    @Code4xx.setter
+    def Code4xx(self, Code4xx):
+        self._Code4xx = Code4xx
+
+    @property
+    def Code5xx(self):
+        r"""<p>Number of 5xx responses</p>
+        :rtype: int
+        """
+        return self._Code5xx
+
+    @Code5xx.setter
+    def Code5xx(self, Code5xx):
+        self._Code5xx = Code5xx
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Code2xx = params.get("Code2xx")
+        self._Code3xx = params.get("Code3xx")
+        self._Code4xx = params.get("Code4xx")
+        self._Code5xx = params.get("Code5xx")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CosCredentials(AbstractModel):
     r"""COS Temporary Key
 
@@ -82,6 +2044,355 @@ class CosCredentials(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class CreateDatabaseRequest(AbstractModel):
+    r"""CreateDatabase request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _Name: <p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+        :type Name: str
+        :param _DatabaseRegion: <p>Database region: ap-guangzhou or ap-singapore. It cannot be replaced by the common parameter Region.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore.</p>
+        :type DatabaseRegion: str
+        :param _ProjectId: <p>ID of the project to bind. If omitted, no project is bound.</p><p>Project ID. If not specified, no project is bound. If specified, the project is bound after the database becomes READY, and the alias defaults to Name.</p>
+        :type ProjectId: str
+        :param _Alias: <p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+        :type Alias: str
+        :param _DisplayName: <p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+        :type DisplayName: str
+        """
+        self._ZoneId = None
+        self._Name = None
+        self._DatabaseRegion = None
+        self._ProjectId = None
+        self._Alias = None
+        self._DisplayName = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Name(self):
+        r"""<p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DatabaseRegion(self):
+        r"""<p>Database region: ap-guangzhou or ap-singapore. It cannot be replaced by the common parameter Region.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore.</p>
+        :rtype: str
+        """
+        return self._DatabaseRegion
+
+    @DatabaseRegion.setter
+    def DatabaseRegion(self, DatabaseRegion):
+        self._DatabaseRegion = DatabaseRegion
+
+    @property
+    def ProjectId(self):
+        r"""<p>ID of the project to bind. If omitted, no project is bound.</p><p>Project ID. If not specified, no project is bound. If specified, the project is bound after the database becomes READY, and the alias defaults to Name.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def DisplayName(self):
+        r"""<p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Name = params.get("Name")
+        self._DatabaseRegion = params.get("DatabaseRegion")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._DisplayName = params.get("DisplayName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateDatabaseResponse(AbstractModel):
+    r"""CreateDatabase response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+        :type DatabaseId: str
+        :param _Name: <p>Database name.</p><p>Database name</p>
+        :type Name: str
+        :param _DisplayName: <p>Display name of the database.</p><p>Display name</p>
+        :type DisplayName: str
+        :param _Plan: <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :type Plan: str
+        :param _Region: <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :type Region: str
+        :param _ZoneId: <p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
+        :type ZoneId: str
+        :param _Status: <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
+        :type Status: str
+        :param _FailureCode: <p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>
+        :type FailureCode: str
+        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>
+        :type StorageOverLimit: bool
+        :param _DataApiHost: <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+        :type DataApiUrl: str
+        :param _PublishableKey: <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
+        :type PublishableKey: str
+        :param _CreatedOn: <p>Creation time.</p><p>Creation time in ISO 8601 format</p>
+        :type CreatedOn: str
+        :param _ModifiedOn: <p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>
+        :type ModifiedOn: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Plan = None
+        self._Region = None
+        self._ZoneId = None
+        self._Status = None
+        self._FailureCode = None
+        self._StorageOverLimit = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._PublishableKey = None
+        self._CreatedOn = None
+        self._ModifiedOn = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>Database name.</p><p>Database name</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>Display name of the database.</p><p>Display name</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Plan(self):
+        r"""<p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Region(self):
+        r"""<p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Status(self):
+        r"""<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureCode(self):
+        r"""<p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def CreatedOn(self):
+        r"""<p>Creation time.</p><p>Creation time in ISO 8601 format</p>
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Plan = params.get("Plan")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        self._Status = params.get("Status")
+        self._FailureCode = params.get("FailureCode")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._PublishableKey = params.get("PublishableKey")
+        self._CreatedOn = params.get("CreatedOn")
+        self._ModifiedOn = params.get("ModifiedOn")
+        self._RequestId = params.get("RequestId")
 
 
 class CreateDeploymentRequest(AbstractModel):
@@ -350,46 +2661,48 @@ class CreateProjectRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
         :param _Name: <p>Project name.</p>
         :type Name: str
-        :param _Channel: <p>Create Source. Template, Custom, CLI, Guest</p>
+        :param _Channel: <p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>
         :type Channel: str
-        :param _Provider: <p>Code source. Upload, Github, Gitee, Gitlab, Coding</p>
+        :param _Provider: <p>Code source. Valid values: Upload, Github, Gitee, Gitlab, and Coding.</p>
         :type Provider: str
-        :param _Source: <p>Accessing party identifier.</p>
+        :param _Source: <p>Access party identifier.</p>
         :type Source: str
-        :param _Area: <p>Acceleration region. mainland, overseas, global</p>
+        :param _Area: <p>Acceleration region. Valid values: mainland, overseas, and global.</p>
         :type Area: str
-        :param _NodeJsVersion: <p>Node.js version. 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, 24.18.0</p>
+        :param _NodeJsVersion: <p>Node.js version. Valid values: 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, and 24.18.0.</p>
         :type NodeJsVersion: str
-        :param _RootDir: <p>Project root directory</p>
+        :param _RootDir: <p>Project root directory.</p>
         :type RootDir: str
-        :param _OutputDir: <p>Build artifact directory</p>
+        :param _OutputDir: <p>Build artifact directory.</p>
         :type OutputDir: str
-        :param _BuildCmd: <p>Build command</p>
+        :param _BuildCmd: <p>Build command.</p>
         :type BuildCmd: str
-        :param _InstallCmd: <p>Installation command</p>
+        :param _InstallCmd: <p>Install command.</p>
         :type InstallCmd: str
-        :param _Framework: <p>Framework</p>
+        :param _Framework: <p>Framework.</p>
         :type Framework: str
-        :param _TemplateId: <p>Template ID</p>
+        :param _TemplateId: <p>Template ID.</p>
         :type TemplateId: str
-        :param _RepoUrl: <p>Repository address</p>
+        :param _RepoUrl: <p>Repository URL.</p>
         :type RepoUrl: str
-        :param _RepoOwner: <p>Repository owner</p>
+        :param _RepoOwner: <p>Repository owner.</p>
         :type RepoOwner: str
-        :param _RepoName: <p>Repository name</p>
+        :param _RepoName: <p>Repository name.</p>
         :type RepoName: str
-        :param _RepoBranch: <p>Production branch</p>
+        :param _RepoBranch: <p>Production branch.</p>
         :type RepoBranch: str
         :param _EnvVars: <p>Initial environment variable.</p>
         :type EnvVars: list of EnvVar
-        :param _Namespace: <p>Coding namespace. Used when the Provider is Coding.</p>
+        :param _Namespace: <p>Coding namespace. Used when Provider is Coding.</p>
         :type Namespace: str
-        :param _CodingProjectId: <p>Coding project ID. Used when the Provider is Coding</p>
+        :param _CodingProjectId: <p>Coding project ID. Used when Provider is Coding.</p>
         :type CodingProjectId: int
+        :param _BuildMachine: <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+        :type BuildMachine: str
         """
         self._ZoneId = None
         self._Name = None
@@ -411,10 +2724,11 @@ class CreateProjectRequest(AbstractModel):
         self._EnvVars = None
         self._Namespace = None
         self._CodingProjectId = None
+        self._BuildMachine = None
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -436,7 +2750,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def Channel(self):
-        r"""<p>Create Source. Template, Custom, CLI, Guest</p>
+        r"""<p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>
         :rtype: str
         """
         return self._Channel
@@ -447,7 +2761,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def Provider(self):
-        r"""<p>Code source. Upload, Github, Gitee, Gitlab, Coding</p>
+        r"""<p>Code source. Valid values: Upload, Github, Gitee, Gitlab, and Coding.</p>
         :rtype: str
         """
         return self._Provider
@@ -458,7 +2772,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def Source(self):
-        r"""<p>Accessing party identifier.</p>
+        r"""<p>Access party identifier.</p>
         :rtype: str
         """
         return self._Source
@@ -469,7 +2783,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>Acceleration region. mainland, overseas, global</p>
+        r"""<p>Acceleration region. Valid values: mainland, overseas, and global.</p>
         :rtype: str
         """
         return self._Area
@@ -480,7 +2794,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def NodeJsVersion(self):
-        r"""<p>Node.js version. 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, 24.18.0</p>
+        r"""<p>Node.js version. Valid values: 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, and 24.18.0.</p>
         :rtype: str
         """
         return self._NodeJsVersion
@@ -491,7 +2805,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def RootDir(self):
-        r"""<p>Project root directory</p>
+        r"""<p>Project root directory.</p>
         :rtype: str
         """
         return self._RootDir
@@ -502,7 +2816,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def OutputDir(self):
-        r"""<p>Build artifact directory</p>
+        r"""<p>Build artifact directory.</p>
         :rtype: str
         """
         return self._OutputDir
@@ -513,7 +2827,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def BuildCmd(self):
-        r"""<p>Build command</p>
+        r"""<p>Build command.</p>
         :rtype: str
         """
         return self._BuildCmd
@@ -524,7 +2838,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def InstallCmd(self):
-        r"""<p>Installation command</p>
+        r"""<p>Install command.</p>
         :rtype: str
         """
         return self._InstallCmd
@@ -535,7 +2849,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def Framework(self):
-        r"""<p>Framework</p>
+        r"""<p>Framework.</p>
         :rtype: str
         """
         return self._Framework
@@ -546,7 +2860,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def TemplateId(self):
-        r"""<p>Template ID</p>
+        r"""<p>Template ID.</p>
         :rtype: str
         """
         return self._TemplateId
@@ -557,7 +2871,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def RepoUrl(self):
-        r"""<p>Repository address</p>
+        r"""<p>Repository URL.</p>
         :rtype: str
         """
         return self._RepoUrl
@@ -568,7 +2882,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def RepoOwner(self):
-        r"""<p>Repository owner</p>
+        r"""<p>Repository owner.</p>
         :rtype: str
         """
         return self._RepoOwner
@@ -579,7 +2893,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def RepoName(self):
-        r"""<p>Repository name</p>
+        r"""<p>Repository name.</p>
         :rtype: str
         """
         return self._RepoName
@@ -590,7 +2904,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def RepoBranch(self):
-        r"""<p>Production branch</p>
+        r"""<p>Production branch.</p>
         :rtype: str
         """
         return self._RepoBranch
@@ -612,7 +2926,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""<p>Coding namespace. Used when the Provider is Coding.</p>
+        r"""<p>Coding namespace. Used when Provider is Coding.</p>
         :rtype: str
         """
         return self._Namespace
@@ -623,7 +2937,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def CodingProjectId(self):
-        r"""<p>Coding project ID. Used when the Provider is Coding</p>
+        r"""<p>Coding project ID. Used when Provider is Coding.</p>
         :rtype: int
         """
         return self._CodingProjectId
@@ -631,6 +2945,17 @@ class CreateProjectRequest(AbstractModel):
     @CodingProjectId.setter
     def CodingProjectId(self, CodingProjectId):
         self._CodingProjectId = CodingProjectId
+
+    @property
+    def BuildMachine(self):
+        r"""<p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+        :rtype: str
+        """
+        return self._BuildMachine
+
+    @BuildMachine.setter
+    def BuildMachine(self, BuildMachine):
+        self._BuildMachine = BuildMachine
 
 
     def _deserialize(self, params):
@@ -659,6 +2984,7 @@ class CreateProjectRequest(AbstractModel):
                 self._EnvVars.append(obj)
         self._Namespace = params.get("Namespace")
         self._CodingProjectId = params.get("CodingProjectId")
+        self._BuildMachine = params.get("BuildMachine")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -676,7 +3002,7 @@ class CreateProjectResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -686,7 +3012,7 @@ class CreateProjectResponse(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -709,6 +3035,177 @@ class CreateProjectResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._ProjectId = params.get("ProjectId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateTenantTokenRequest(AbstractModel):
+    r"""CreateTenantToken request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _Name: <p>Token name, 1 to 128 characters.</p>
+        :type Name: str
+        :param _TenantId: <p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+        :type TenantId: str
+        :param _Expired: <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+        :type Expired: int
+        """
+        self._ZoneId = None
+        self._Name = None
+        self._TenantId = None
+        self._Expired = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Name(self):
+        r"""<p>Token name, 1 to 128 characters.</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def TenantId(self):
+        r"""<p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+        :rtype: str
+        """
+        return self._TenantId
+
+    @TenantId.setter
+    def TenantId(self, TenantId):
+        self._TenantId = TenantId
+
+    @property
+    def Expired(self):
+        r"""<p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+        :rtype: int
+        """
+        return self._Expired
+
+    @Expired.setter
+    def Expired(self, Expired):
+        self._Expired = Expired
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Name = params.get("Name")
+        self._TenantId = params.get("TenantId")
+        self._Expired = params.get("Expired")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTenantTokenResponse(AbstractModel):
+    r"""CreateTenantToken response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TokenData: <p>Issued sub-token</p>
+        :type TokenData: :class:`tencentcloud.makers.v20261113.models.TenantTokenData`
+        :param _AppId: <p>AppId of the account</p>
+        :type AppId: int
+        :param _Uin: <p>Uin of the root account</p>
+        :type Uin: str
+        :param _SubAccountUin: <p>Uin of the caller sub-account</p>
+        :type SubAccountUin: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TokenData = None
+        self._AppId = None
+        self._Uin = None
+        self._SubAccountUin = None
+        self._RequestId = None
+
+    @property
+    def TokenData(self):
+        r"""<p>Issued sub-token</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.TenantTokenData`
+        """
+        return self._TokenData
+
+    @TokenData.setter
+    def TokenData(self, TokenData):
+        self._TokenData = TokenData
+
+    @property
+    def AppId(self):
+        r"""<p>AppId of the account</p>
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def Uin(self):
+        r"""<p>Uin of the root account</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubAccountUin(self):
+        r"""<p>Uin of the caller sub-account</p>
+        :rtype: str
+        """
+        return self._SubAccountUin
+
+    @SubAccountUin.setter
+    def SubAccountUin(self, SubAccountUin):
+        self._SubAccountUin = SubAccountUin
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("TokenData") is not None:
+            self._TokenData = TenantTokenData()
+            self._TokenData._deserialize(params.get("TokenData"))
+        self._AppId = params.get("AppId")
+        self._Uin = params.get("Uin")
+        self._SubAccountUin = params.get("SubAccountUin")
         self._RequestId = params.get("RequestId")
 
 
@@ -966,6 +3463,559 @@ class CustomDomainItem(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class Database(AbstractModel):
+    r"""Platform-managed PostgreSQL database
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits.</p>
+        :type DatabaseId: str
+        :param _Name: <p>Database name</p>
+        :type Name: str
+        :param _DisplayName: <p>Display name</p>
+        :type DisplayName: str
+        :param _Plan: <p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :type Plan: str
+        :param _Region: <p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :type Region: str
+        :param _ZoneId: <p>Site to which the database belongs</p>
+        :type ZoneId: str
+        :param _Status: <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+        :type Status: str
+        :param _FailureCode: <p>Failure code. Empty when the operation succeeds.</p>
+        :type FailureCode: str
+        :param _StorageOverLimit: <p>Whether the database is set to read-only when the storage quota is reached. If the query fails, this parameter is set to false.</p>
+        :type StorageOverLimit: bool
+        :param _DataApiHost: <p>Data API hostname. This parameter is not returned if the region is unknown.</p>
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>
+        :type DataApiUrl: str
+        :param _PublishableKey: <p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>
+        :type PublishableKey: str
+        :param _CreatedOn: <p>Creation time in ISO 8601 format.</p>
+        :type CreatedOn: str
+        :param _ModifiedOn: <p>Last modified time in ISO 8601 format.</p>
+        :type ModifiedOn: str
+        """
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Plan = None
+        self._Region = None
+        self._ZoneId = None
+        self._Status = None
+        self._FailureCode = None
+        self._StorageOverLimit = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._PublishableKey = None
+        self._CreatedOn = None
+        self._ModifiedOn = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>Database name</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>Display name</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Plan(self):
+        r"""<p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Region(self):
+        r"""<p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>Site to which the database belongs</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Status(self):
+        r"""<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureCode(self):
+        r"""<p>Failure code. Empty when the operation succeeds.</p>
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>Whether the database is set to read-only when the storage quota is reached. If the query fails, this parameter is set to false.</p>
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Data API hostname. This parameter is not returned if the region is unknown.</p>
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def CreatedOn(self):
+        r"""<p>Creation time in ISO 8601 format.</p>
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>Last modified time in ISO 8601 format.</p>
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Plan = params.get("Plan")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        self._Status = params.get("Status")
+        self._FailureCode = params.get("FailureCode")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._PublishableKey = params.get("PublishableKey")
+        self._CreatedOn = params.get("CreatedOn")
+        self._ModifiedOn = params.get("ModifiedOn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatabaseBinding(AbstractModel):
+    r"""Projects bound to the database.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>Binding record ID.</p>
+        :type BindingId: str
+        :param _ProjectId: <p>Project ID.</p>
+        :type ProjectId: str
+        :param _Alias: <p>Environment variable prefix.</p>
+        :type Alias: str
+        :param _CreatedOn: <p>Binding time in ISO 8601 format.</p>
+        :type CreatedOn: str
+        """
+        self._BindingId = None
+        self._ProjectId = None
+        self._Alias = None
+        self._CreatedOn = None
+
+    @property
+    def BindingId(self):
+        r"""<p>Binding record ID.</p>
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>Environment variable prefix.</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def CreatedOn(self):
+        r"""<p>Binding time in ISO 8601 format.</p>
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._CreatedOn = params.get("CreatedOn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatabaseFilter(AbstractModel):
+    r"""Filtering conditions for the database list.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>
+        :type Name: str
+        :param _Status: <p>Exact match. Valid values: CREATING, READY, MIGRATING, DELETING, and FAILED. DELETED is not accepted.</p>
+        :type Status: str
+        :param _Region: <p>Exact match by database region. Valid values: ap-guangzhou and ap-singapore.</p>
+        :type Region: str
+        :param _ZoneId: <p>Exact match by site. Maximum length: 64.</p>
+        :type ZoneId: str
+        """
+        self._Name = None
+        self._Status = None
+        self._Region = None
+        self._ZoneId = None
+
+    @property
+    def Name(self):
+        r"""<p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>Exact match. Valid values: CREATING, READY, MIGRATING, DELETING, and FAILED. DELETED is not accepted.</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Region(self):
+        r"""<p>Exact match by database region. Valid values: ap-guangzhou and ap-singapore.</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>Exact match by site. Maximum length: 64.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatabaseTable(AbstractModel):
+    r"""Tables or views under public.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>Table name.</p>
+        :type Name: str
+        :param _Type: <p>BASE TABLE, VIEW, etc.</p>
+        :type Type: str
+        """
+        self._Name = None
+        self._Type = None
+
+    @property
+    def Name(self):
+        r"""<p>Table name.</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>BASE TABLE, VIEW, etc.</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteDatabaseRequest(AbstractModel):
+    r"""DeleteDatabase request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteDatabaseResponse(AbstractModel):
+    r"""DeleteDatabase response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+        :type DatabaseId: str
+        :param _Status: <p>DELETED on success.</p><p>DELETED on success</p>
+        :type Status: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Status = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Status(self):
+        r"""<p>DELETED on success.</p><p>DELETED on success</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Status = params.get("Status")
+        self._RequestId = params.get("RequestId")
 
 
 class DeleteProjectCustomDomainsRequest(AbstractModel):
@@ -1237,6 +4287,115 @@ class DeleteProjectResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteTokensRequest(AbstractModel):
+    r"""DeleteTokens request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID.</p>
+        :type ZoneId: str
+        :param _TokenIds: <p>List of Token IDs to delete.</p>
+        :type TokenIds: list of str
+        :param _TenantId: <p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+        :type TenantId: str
+        """
+        self._ZoneId = None
+        self._TokenIds = None
+        self._TenantId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def TokenIds(self):
+        r"""<p>List of Token IDs to delete.</p>
+        :rtype: list of str
+        """
+        return self._TokenIds
+
+    @TokenIds.setter
+    def TokenIds(self, TokenIds):
+        self._TokenIds = TokenIds
+
+    @property
+    def TenantId(self):
+        r"""<p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+        :rtype: str
+        """
+        return self._TenantId
+
+    @TenantId.setter
+    def TenantId(self, TenantId):
+        self._TenantId = TenantId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._TokenIds = params.get("TokenIds")
+        self._TenantId = params.get("TenantId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteTokensResponse(AbstractModel):
+    r"""DeleteTokens response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeleteCount: <p>Number of deleted tokens.</p>
+        :type DeleteCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DeleteCount = None
+        self._RequestId = None
+
+    @property
+    def DeleteCount(self):
+        r"""<p>Number of deleted tokens.</p>
+        :rtype: int
+        """
+        return self._DeleteCount
+
+    @DeleteCount.setter
+    def DeleteCount(self, DeleteCount):
+        self._DeleteCount = DeleteCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DeleteCount = params.get("DeleteCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -1597,6 +4756,741 @@ class DeploymentFilter(AbstractModel):
         
 
 
+class DescribeAgentMetricsByZoneRequest(AbstractModel):
+    r"""DescribeAgentMetricsByZone request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+        :type StartTime: int
+        :param _EndTime: <p>End time in Unix seconds</p>
+        :type EndTime: int
+        :param _TimeRange: <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+        :type TimeRange: str
+        :param _Environment: <p>Environment filter: all, production, preview. Default: all</p>
+        :type Environment: str
+        :param _Offset: <p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+        :type Offset: int
+        :param _Limit: <p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+        :type Limit: int
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._TimeRange = None
+        self._Environment = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time in Unix seconds</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def TimeRange(self):
+        r"""<p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+        :rtype: str
+        """
+        return self._TimeRange
+
+    @TimeRange.setter
+    def TimeRange(self, TimeRange):
+        self._TimeRange = TimeRange
+
+    @property
+    def Environment(self):
+        r"""<p>Environment filter: all, production, preview. Default: all</p>
+        :rtype: str
+        """
+        return self._Environment
+
+    @Environment.setter
+    def Environment(self, Environment):
+        self._Environment = Environment
+
+    @property
+    def Offset(self):
+        r"""<p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._TimeRange = params.get("TimeRange")
+        self._Environment = params.get("Environment")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAgentMetricsByZoneResponse(AbstractModel):
+    r"""DescribeAgentMetricsByZone response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Overview: <p>Overview KPI metric list</p>
+        :type Overview: list of AgentOverviewItem
+        :param _Charts: <p>Time series chart list</p>
+        :type Charts: list of AgentMetricChart
+        :param _Total: <p>Total number of Agent projects under the site</p>
+        :type Total: int
+        :param _Projects: <p>Detailed list of the current page grouped by project</p>
+        :type Projects: list of AgentZoneProjectMetric
+        :param _HitLimit: <p>Whether the APM single-return limit is reached</p>
+        :type HitLimit: bool
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Overview = None
+        self._Charts = None
+        self._Total = None
+        self._Projects = None
+        self._HitLimit = None
+        self._RequestId = None
+
+    @property
+    def Overview(self):
+        r"""<p>Overview KPI metric list</p>
+        :rtype: list of AgentOverviewItem
+        """
+        return self._Overview
+
+    @Overview.setter
+    def Overview(self, Overview):
+        self._Overview = Overview
+
+    @property
+    def Charts(self):
+        r"""<p>Time series chart list</p>
+        :rtype: list of AgentMetricChart
+        """
+        return self._Charts
+
+    @Charts.setter
+    def Charts(self, Charts):
+        self._Charts = Charts
+
+    @property
+    def Total(self):
+        r"""<p>Total number of Agent projects under the site</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def Projects(self):
+        r"""<p>Detailed list of the current page grouped by project</p>
+        :rtype: list of AgentZoneProjectMetric
+        """
+        return self._Projects
+
+    @Projects.setter
+    def Projects(self, Projects):
+        self._Projects = Projects
+
+    @property
+    def HitLimit(self):
+        r"""<p>Whether the APM single-return limit is reached</p>
+        :rtype: bool
+        """
+        return self._HitLimit
+
+    @HitLimit.setter
+    def HitLimit(self, HitLimit):
+        self._HitLimit = HitLimit
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Overview") is not None:
+            self._Overview = []
+            for item in params.get("Overview"):
+                obj = AgentOverviewItem()
+                obj._deserialize(item)
+                self._Overview.append(obj)
+        if params.get("Charts") is not None:
+            self._Charts = []
+            for item in params.get("Charts"):
+                obj = AgentMetricChart()
+                obj._deserialize(item)
+                self._Charts.append(obj)
+        self._Total = params.get("Total")
+        if params.get("Projects") is not None:
+            self._Projects = []
+            for item in params.get("Projects"):
+                obj = AgentZoneProjectMetric()
+                obj._deserialize(item)
+                self._Projects.append(obj)
+        self._HitLimit = params.get("HitLimit")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeBlobStatsRequest(AbstractModel):
+    r"""DescribeBlobStats request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _Granularity: <p>Aggregation granularity: 5min, 1hour, or 1day</p>
+        :type Granularity: str
+        :param _StartTime: <p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>
+        :type StartTime: str
+        :param _EndTime: <p>UTC end time in the format of YYYY-MM-DD HH:mm:ss</p>
+        :type EndTime: str
+        :param _ProjectId: <p>Project ID. If not specified, data is aggregated by site.</p>
+        :type ProjectId: str
+        :param _TimezoneOffset: <p>Timezone offset in minutes. Positive values indicate east of UTC. For example, the offset for UTC+8 is 480.</p>
+        :type TimezoneOffset: int
+        """
+        self._ZoneId = None
+        self._Granularity = None
+        self._StartTime = None
+        self._EndTime = None
+        self._ProjectId = None
+        self._TimezoneOffset = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Granularity(self):
+        r"""<p>Aggregation granularity: 5min, 1hour, or 1day</p>
+        :rtype: str
+        """
+        return self._Granularity
+
+    @Granularity.setter
+    def Granularity(self, Granularity):
+        self._Granularity = Granularity
+
+    @property
+    def StartTime(self):
+        r"""<p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>UTC end time in the format of YYYY-MM-DD HH:mm:ss</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID. If not specified, data is aggregated by site.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def TimezoneOffset(self):
+        r"""<p>Timezone offset in minutes. Positive values indicate east of UTC. For example, the offset for UTC+8 is 480.</p>
+        :rtype: int
+        """
+        return self._TimezoneOffset
+
+    @TimezoneOffset.setter
+    def TimezoneOffset(self, TimezoneOffset):
+        self._TimezoneOffset = TimezoneOffset
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Granularity = params.get("Granularity")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._ProjectId = params.get("ProjectId")
+        self._TimezoneOffset = params.get("TimezoneOffset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeBlobStatsResponse(AbstractModel):
+    r"""DescribeBlobStats response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeSeries: <p>Request and traffic time series list</p>
+        :type TimeSeries: list of BlobTimeSeriesItem
+        :param _Storage: <p>Storage capacity snapshot curve</p>
+        :type Storage: list of BlobStoragePoint
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TimeSeries = None
+        self._Storage = None
+        self._RequestId = None
+
+    @property
+    def TimeSeries(self):
+        r"""<p>Request and traffic time series list</p>
+        :rtype: list of BlobTimeSeriesItem
+        """
+        return self._TimeSeries
+
+    @TimeSeries.setter
+    def TimeSeries(self, TimeSeries):
+        self._TimeSeries = TimeSeries
+
+    @property
+    def Storage(self):
+        r"""<p>Storage capacity snapshot curve</p>
+        :rtype: list of BlobStoragePoint
+        """
+        return self._Storage
+
+    @Storage.setter
+    def Storage(self, Storage):
+        self._Storage = Storage
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("TimeSeries") is not None:
+            self._TimeSeries = []
+            for item in params.get("TimeSeries"):
+                obj = BlobTimeSeriesItem()
+                obj._deserialize(item)
+                self._TimeSeries.append(obj)
+        if params.get("Storage") is not None:
+            self._Storage = []
+            for item in params.get("Storage"):
+                obj = BlobStoragePoint()
+                obj._deserialize(item)
+                self._Storage.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudFunctionMetricsRequest(AbstractModel):
+    r"""DescribeCloudFunctionMetrics request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+        :type StartTime: str
+        :param _EndTime: <p>End time in the same format as StartTime</p>
+        :type EndTime: str
+        :param _Interval: <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+        :type Interval: str
+        :param _Metrics: <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+        :type Metrics: list of str
+        :param _ProjectId: <p>Project ID, filter by single project</p>
+        :type ProjectId: str
+        :param _ProjectType: <p>Project type: cloud_function, agent</p>
+        :type ProjectType: str
+        :param _Env: <p>Deployment environment slug (case-sensitive): Production, Preview</p>
+        :type Env: str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._Metrics = None
+        self._ProjectId = None
+        self._ProjectType = None
+        self._Env = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time in the same format as StartTime</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Metrics(self):
+        r"""<p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+        :rtype: list of str
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID, filter by single project</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def ProjectType(self):
+        r"""<p>Project type: cloud_function, agent</p>
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+    @property
+    def Env(self):
+        r"""<p>Deployment environment slug (case-sensitive): Production, Preview</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._Metrics = params.get("Metrics")
+        self._ProjectId = params.get("ProjectId")
+        self._ProjectType = params.get("ProjectType")
+        self._Env = params.get("Env")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudFunctionMetricsResponse(AbstractModel):
+    r"""DescribeCloudFunctionMetrics response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Time series metric data</p>
+        :type Data: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsData`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Time series metric data</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsData`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CloudFunctionMetricsData()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudFunctionProjectRequestCountRequest(AbstractModel):
+    r"""DescribeCloudFunctionProjectRequestCount request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+        :type StartTime: str
+        :param _EndTime: <p>End time in the same format as StartTime</p>
+        :type EndTime: str
+        :param _ProjectType: <p>Project type: cloud_function, agent</p>
+        :type ProjectType: str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._ProjectType = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time in the same format as StartTime</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ProjectType(self):
+        r"""<p>Project type: cloud_function, agent</p>
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._ProjectType = params.get("ProjectType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudFunctionProjectRequestCountResponse(AbstractModel):
+    r"""DescribeCloudFunctionProjectRequestCount response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Aggregated request count result by project</p>
+        :type Data: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountData`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Aggregated request count result by project</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountData`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CloudFunctionProjectRequestCountData()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCosTempTokenRequest(AbstractModel):
     r"""DescribeCosTempToken request structure.
 
@@ -1780,6 +5674,808 @@ class DescribeCosTempTokenResponse(AbstractModel):
         if params.get("Credentials") is not None:
             self._Credentials = CosCredentials()
             self._Credentials._deserialize(params.get("Credentials"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseBindingsRequest(AbstractModel):
+    r"""DescribeDatabaseBindings request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>Database ID.</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>Database ID.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseBindingsResponse(AbstractModel):
+    r"""DescribeDatabaseBindings response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Bindings: <p>Binding list.</p>
+        :type Bindings: list of DatabaseBinding
+        :param _TotalCount: <p>Total quantity.</p>
+        :type TotalCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Bindings = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Bindings(self):
+        r"""<p>Binding list.</p>
+        :rtype: list of DatabaseBinding
+        """
+        return self._Bindings
+
+    @Bindings.setter
+    def Bindings(self, Bindings):
+        self._Bindings = Bindings
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total quantity.</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Bindings") is not None:
+            self._Bindings = []
+            for item in params.get("Bindings"):
+                obj = DatabaseBinding()
+                obj._deserialize(item)
+                self._Bindings.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseDetailRequest(AbstractModel):
+    r"""DescribeDatabaseDetail request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseDetailResponse(AbstractModel):
+    r"""DescribeDatabaseDetail response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of "makers-" plus 8 lowercase letters or digits.</p>
+        :type DatabaseId: str
+        :param _Name: <p>Database name.</p><p>Database name.</p>
+        :type Name: str
+        :param _DisplayName: <p>Display name of the database.</p><p>Display name.</p>
+        :type DisplayName: str
+        :param _Plan: <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :type Plan: str
+        :param _Region: <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :type Region: str
+        :param _ZoneId: <p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>
+        :type ZoneId: str
+        :param _Status: <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+        :type Status: str
+        :param _FailureCode: <p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>
+        :type FailureCode: str
+        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>
+        :type StorageOverLimit: bool
+        :param _DataApiHost: <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+        :type DataApiUrl: str
+        :param _PublishableKey: <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
+        :type PublishableKey: str
+        :param _CreatedOn: <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        :type CreatedOn: str
+        :param _ModifiedOn: <p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>
+        :type ModifiedOn: str
+        :param _StorageUsedBytes: <p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>
+        :type StorageUsedBytes: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Plan = None
+        self._Region = None
+        self._ZoneId = None
+        self._Status = None
+        self._FailureCode = None
+        self._StorageOverLimit = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._PublishableKey = None
+        self._CreatedOn = None
+        self._ModifiedOn = None
+        self._StorageUsedBytes = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of "makers-" plus 8 lowercase letters or digits.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>Database name.</p><p>Database name.</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>Display name of the database.</p><p>Display name.</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Plan(self):
+        r"""<p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Region(self):
+        r"""<p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Status(self):
+        r"""<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureCode(self):
+        r"""<p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def CreatedOn(self):
+        r"""<p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+    @property
+    def StorageUsedBytes(self):
+        r"""<p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>
+        :rtype: int
+        """
+        return self._StorageUsedBytes
+
+    @StorageUsedBytes.setter
+    def StorageUsedBytes(self, StorageUsedBytes):
+        self._StorageUsedBytes = StorageUsedBytes
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Plan = params.get("Plan")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        self._Status = params.get("Status")
+        self._FailureCode = params.get("FailureCode")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._PublishableKey = params.get("PublishableKey")
+        self._CreatedOn = params.get("CreatedOn")
+        self._ModifiedOn = params.get("ModifiedOn")
+        self._StorageUsedBytes = params.get("StorageUsedBytes")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseObjectsRequest(AbstractModel):
+    r"""DescribeDatabaseObjects request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>Database ID. The database must be READY.</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>Database ID. The database must be READY.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseObjectsResponse(AbstractModel):
+    r"""DescribeDatabaseObjects response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>Database ID.</p>
+        :type DatabaseId: str
+        :param _Tables: <p>Tables and views under public.</p>
+        :type Tables: list of DatabaseTable
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Tables = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>Database ID.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Tables(self):
+        r"""<p>Tables and views under public.</p>
+        :rtype: list of DatabaseTable
+        """
+        return self._Tables
+
+    @Tables.setter
+    def Tables(self, Tables):
+        self._Tables = Tables
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        if params.get("Tables") is not None:
+            self._Tables = []
+            for item in params.get("Tables"):
+                obj = DatabaseTable()
+                obj._deserialize(item)
+                self._Tables.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseQuotaRequest(AbstractModel):
+    r"""DescribeDatabaseQuota request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        """
+        self._ZoneId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseQuotaResponse(AbstractModel):
+    r"""DescribeDatabaseQuota response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Plan: <p>Echoes the input plan. Default value: plan-free.</p>
+        :type Plan: str
+        :param _Limit: <p>Maximum number of databases for this plan. For allowlisted AppIds, the value is 9007199254740991, indicating no upper limit.</p>
+        :type Limit: int
+        :param _Used: <p>Number of undeleted databases under this AppId.</p>
+        :type Used: int
+        :param _StorageQuotaMb: <p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
+        :type StorageQuotaMb: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Plan = None
+        self._Limit = None
+        self._Used = None
+        self._StorageQuotaMb = None
+        self._RequestId = None
+
+    @property
+    def Plan(self):
+        r"""<p>Echoes the input plan. Default value: plan-free.</p>
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Limit(self):
+        r"""<p>Maximum number of databases for this plan. For allowlisted AppIds, the value is 9007199254740991, indicating no upper limit.</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Used(self):
+        r"""<p>Number of undeleted databases under this AppId.</p>
+        :rtype: int
+        """
+        return self._Used
+
+    @Used.setter
+    def Used(self, Used):
+        self._Used = Used
+
+    @property
+    def StorageQuotaMb(self):
+        r"""<p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
+        :rtype: int
+        """
+        return self._StorageQuotaMb
+
+    @StorageQuotaMb.setter
+    def StorageQuotaMb(self, StorageQuotaMb):
+        self._StorageQuotaMb = StorageQuotaMb
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Plan = params.get("Plan")
+        self._Limit = params.get("Limit")
+        self._Used = params.get("Used")
+        self._StorageQuotaMb = params.get("StorageQuotaMb")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabasesRequest(AbstractModel):
+    r"""DescribeDatabases request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _PageNumber: <p>Page number, starting from 1. Ignored if PageSize is not specified.</p>
+        :type PageNumber: int
+        :param _PageSize: <p>Number of items per page, from 1 to 100. If not specified, all items are returned.</p>
+        :type PageSize: int
+        :param _Filters: <p>Filter condition. An object.</p>
+        :type Filters: :class:`tencentcloud.makers.v20261113.models.DatabaseFilter`
+        """
+        self._ZoneId = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._Filters = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def PageNumber(self):
+        r"""<p>Page number, starting from 1. Ignored if PageSize is not specified.</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>Number of items per page, from 1 to 100. If not specified, all items are returned.</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def Filters(self):
+        r"""<p>Filter condition. An object.</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DatabaseFilter`
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        if params.get("Filters") is not None:
+            self._Filters = DatabaseFilter()
+            self._Filters._deserialize(params.get("Filters"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabasesResponse(AbstractModel):
+    r"""DescribeDatabases response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Databases: <p>Database list</p>
+        :type Databases: list of Database
+        :param _TotalCount: <p>Total number of filtered entries, ignoring pagination</p>
+        :type TotalCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Databases = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Databases(self):
+        r"""<p>Database list</p>
+        :rtype: list of Database
+        """
+        return self._Databases
+
+    @Databases.setter
+    def Databases(self, Databases):
+        self._Databases = Databases
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of filtered entries, ignoring pagination</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Databases") is not None:
+            self._Databases = []
+            for item in params.get("Databases"):
+                obj = Database()
+                obj._deserialize(item)
+                self._Databases.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -2245,6 +6941,120 @@ class DescribeEnvironmentsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeProjectDatabasesRequest(AbstractModel):
+    r"""DescribeProjectDatabases request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
+        :type ProjectId: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p><p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProjectDatabasesResponse(AbstractModel):
+    r"""DescribeProjectDatabases response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Databases: <p>Undeleted databases bound to the project.</p><p>Bound databases</p>
+        :type Databases: list of ProjectDatabase
+        :param _TotalCount: <p>Total number of matched entries.</p><p>Total number of entries</p>
+        :type TotalCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Databases = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Databases(self):
+        r"""<p>Undeleted databases bound to the project.</p><p>Bound databases</p>
+        :rtype: list of ProjectDatabase
+        """
+        return self._Databases
+
+    @Databases.setter
+    def Databases(self, Databases):
+        self._Databases = Databases
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of matched entries.</p><p>Total number of entries</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Databases") is not None:
+            self._Databases = []
+            for item in params.get("Databases"):
+                obj = ProjectDatabase()
+                obj._deserialize(item)
+                self._Databases.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeProjectEnvsRequest(AbstractModel):
     r"""DescribeProjectEnvs request structure.
 
@@ -2583,6 +7393,628 @@ class DescribeProjectsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
+    r"""DescribeTimingFunctionAnalysisData request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>Start time in ISO 8601 with a time zone</p>
+        :type StartTime: str
+        :param _EndTime: <p>End time in ISO 8601 with a time zone</p>
+        :type EndTime: str
+        :param _Interval: <p>Time granularity: min, 5min, hour, day</p>
+        :type Interval: str
+        :param _MetricNames: <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+        :type MetricNames: list of str
+        :param _Filters: <p>List of filter conditions</p>
+        :type Filters: list of AnalysisFilter
+        :param _Area: <p>Statistical region: global, mainland, overseas</p>
+        :type Area: str
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        :param _Env: <p>Deployment environment slug</p>
+        :type Env: str
+        :param _Hosts: <p>List of specified domain names</p>
+        :type Hosts: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._MetricNames = None
+        self._Filters = None
+        self._Area = None
+        self._ProjectId = None
+        self._Env = None
+        self._Hosts = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>Start time in ISO 8601 with a time zone</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time in ISO 8601 with a time zone</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>Time granularity: min, 5min, hour, day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def MetricNames(self):
+        r"""<p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+        :rtype: list of str
+        """
+        return self._MetricNames
+
+    @MetricNames.setter
+    def MetricNames(self, MetricNames):
+        self._MetricNames = MetricNames
+
+    @property
+    def Filters(self):
+        r"""<p>List of filter conditions</p>
+        :rtype: list of AnalysisFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Area(self):
+        r"""<p>Statistical region: global, mainland, overseas</p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Env(self):
+        r"""<p>Deployment environment slug</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+    @property
+    def Hosts(self):
+        r"""<p>List of specified domain names</p>
+        :rtype: list of str
+        """
+        return self._Hosts
+
+    @Hosts.setter
+    def Hosts(self, Hosts):
+        self._Hosts = Hosts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._MetricNames = params.get("MetricNames")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = AnalysisFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Area = params.get("Area")
+        self._ProjectId = params.get("ProjectId")
+        self._Env = params.get("Env")
+        self._Hosts = params.get("Hosts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTimingFunctionAnalysisDataResponse(AbstractModel):
+    r"""DescribeTimingFunctionAnalysisData response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>List of edge function time series data</p>
+        :type Data: list of L7AnalysisDataItem
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>List of edge function time series data</p>
+        :rtype: list of L7AnalysisDataItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = L7AnalysisDataItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeTimingFunctionRequestCountDataRequest(AbstractModel):
+    r"""DescribeTimingFunctionRequestCountData request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>Start time in ISO 8601 format with timezone</p>
+        :type StartTime: str
+        :param _EndTime: <p>End time in ISO 8601 format with timezone</p>
+        :type EndTime: str
+        :param _Interval: <p>Time granularity: min, 5min, hour, day</p>
+        :type Interval: str
+        :param _Area: <p>Statistical region: global, mainland, overseas</p>
+        :type Area: str
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        :param _Env: <p>Deployment environment slug</p>
+        :type Env: str
+        :param _Hosts: <p>Specified domain list</p>
+        :type Hosts: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._Area = None
+        self._ProjectId = None
+        self._Env = None
+        self._Hosts = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>Start time in ISO 8601 format with timezone</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time in ISO 8601 format with timezone</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>Time granularity: min, 5min, hour, day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Area(self):
+        r"""<p>Statistical region: global, mainland, overseas</p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Env(self):
+        r"""<p>Deployment environment slug</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+    @property
+    def Hosts(self):
+        r"""<p>Specified domain list</p>
+        :rtype: list of str
+        """
+        return self._Hosts
+
+    @Hosts.setter
+    def Hosts(self, Hosts):
+        self._Hosts = Hosts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._Area = params.get("Area")
+        self._ProjectId = params.get("ProjectId")
+        self._Env = params.get("Env")
+        self._Hosts = params.get("Hosts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTimingFunctionRequestCountDataResponse(AbstractModel):
+    r"""DescribeTimingFunctionRequestCountData response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Three curves: Total requests/successful executions/failed executions</p>
+        :type Data: list of GroupedTypeValueItem
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Three curves: Total requests/successful executions/failed executions</p>
+        :rtype: list of GroupedTypeValueItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = GroupedTypeValueItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
+    r"""DescribeTimingL7StatusCategoryData request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>Start time in ISO 8601 format with a time zone</p>
+        :type StartTime: str
+        :param _EndTime: <p>End time in ISO 8601 format with a time zone</p>
+        :type EndTime: str
+        :param _Interval: <p>Time granularity: min, 5min, hour, and day</p>
+        :type Interval: str
+        :param _Filters: <p>List of filter conditions</p>
+        :type Filters: list of AnalysisFilter
+        :param _Area: <p>Statistical region: global, mainland, and overseas</p>
+        :type Area: str
+        :param _ProjectId: <p>Project ID, used to filter by a single project</p>
+        :type ProjectId: str
+        :param _Env: <p>Deployment environment slug</p>
+        :type Env: str
+        :param _Hosts: <p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+        :type Hosts: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._Filters = None
+        self._Area = None
+        self._ProjectId = None
+        self._Env = None
+        self._Hosts = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>Start time in ISO 8601 format with a time zone</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time in ISO 8601 format with a time zone</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>Time granularity: min, 5min, hour, and day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Filters(self):
+        r"""<p>List of filter conditions</p>
+        :rtype: list of AnalysisFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Area(self):
+        r"""<p>Statistical region: global, mainland, and overseas</p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID, used to filter by a single project</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Env(self):
+        r"""<p>Deployment environment slug</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+    @property
+    def Hosts(self):
+        r"""<p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+        :rtype: list of str
+        """
+        return self._Hosts
+
+    @Hosts.setter
+    def Hosts(self, Hosts):
+        self._Hosts = Hosts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = AnalysisFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Area = params.get("Area")
+        self._ProjectId = params.get("ProjectId")
+        self._Env = params.get("Env")
+        self._Hosts = params.get("Hosts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTimingL7StatusCategoryDataResponse(AbstractModel):
+    r"""DescribeTimingL7StatusCategoryData response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>Five time series curves categorized by status code</p>
+        :type Data: list of GroupedTypeValueItem
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>Five time series curves categorized by status code</p>
+        :rtype: list of GroupedTypeValueItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = GroupedTypeValueItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeZoneCustomDomainsRequest(AbstractModel):
     r"""DescribeZoneCustomDomains request structure.
 
@@ -2717,6 +8149,150 @@ class DescribeZoneCustomDomainsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeZoneL7AnalysisDataRequest(AbstractModel):
+    r"""DescribeZoneL7AnalysisData request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+        :type StartTime: str
+        :param _EndTime: <p>End time in ISO 8601 format with a time zone</p>
+        :type EndTime: str
+        :param _Interval: <p>Time granularity: min, 5min, hour, and day</p>
+        :type Interval: str
+        :param _MetricNames: <p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>
+        :type MetricNames: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._MetricNames = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time in ISO 8601 format with a time zone</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>Time granularity: min, 5min, hour, and day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def MetricNames(self):
+        r"""<p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>
+        :rtype: list of str
+        """
+        return self._MetricNames
+
+    @MetricNames.setter
+    def MetricNames(self, MetricNames):
+        self._MetricNames = MetricNames
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._MetricNames = params.get("MetricNames")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeZoneL7AnalysisDataResponse(AbstractModel):
+    r"""DescribeZoneL7AnalysisData response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>List of L7 access time series data</p>
+        :type Data: list of L7AnalysisDataItem
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>List of L7 access time series data</p>
+        :rtype: list of L7AnalysisDataItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = L7AnalysisDataItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DnsVerification(AbstractModel):
     r"""DNS ownership verification record
 
@@ -2784,21 +8360,21 @@ class DnsVerification(AbstractModel):
 
 
 class EnvVar(AbstractModel):
-    r"""Environment variable. An empty or default Env array means global. When writing, it unfolds to all current environments of the project.
+    r"""Environment variables. If Env is omitted or an empty array, it indicates global. When writing, it is expanded to all current environments of the project.
 
     """
 
     def __init__(self):
         r"""
-        :param _Key: <p>Variable name, up to 255 characters</p>
+        :param _Key: <p>Variable name, up to 255 characters.</p>
         :type Key: str
-        :param _Value: <p>Variable value, up to 1000</p>
+        :param _Value: <p>Variable value, up to 1000 characters.</p>
         :type Value: str
-        :param _Id: <p>Variable ID. It is not passed in upon creation.</p>
+        :param _Id: <p>Variable ID. Do not pass this parameter when creating.</p>
         :type Id: int
-        :param _Comment: <p>Remark. Up to 255 characters</p>
+        :param _Comment: <p>Remarks, up to 255 characters.</p>
         :type Comment: str
-        :param _Env: <p>Effective environment slug, for example, Production, Preview. Multi-line environments with the same Key must not overlap</p>
+        :param _Env: <p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>
         :type Env: list of str
         """
         self._Key = None
@@ -2809,7 +8385,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>Variable name, up to 255 characters</p>
+        r"""<p>Variable name, up to 255 characters.</p>
         :rtype: str
         """
         return self._Key
@@ -2820,7 +8396,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>Variable value, up to 1000</p>
+        r"""<p>Variable value, up to 1000 characters.</p>
         :rtype: str
         """
         return self._Value
@@ -2831,7 +8407,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Id(self):
-        r"""<p>Variable ID. It is not passed in upon creation.</p>
+        r"""<p>Variable ID. Do not pass this parameter when creating.</p>
         :rtype: int
         """
         return self._Id
@@ -2842,7 +8418,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Comment(self):
-        r"""<p>Remark. Up to 255 characters</p>
+        r"""<p>Remarks, up to 255 characters.</p>
         :rtype: str
         """
         return self._Comment
@@ -2853,7 +8429,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Effective environment slug, for example, Production, Preview. Multi-line environments with the same Key must not overlap</p>
+        r"""<p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>
         :rtype: list of str
         """
         return self._Env
@@ -3136,6 +8712,235 @@ class EnvironmentEnvVar(AbstractModel):
         
 
 
+class ExecuteDatabaseStatementRequest(AbstractModel):
+    r"""ExecuteDatabaseStatement request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
+        :type DatabaseId: str
+        :param _Scope: <p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+        :type Scope: str
+        :param _SQL: <p>SQL statement to execute, up to 10,000 characters. When executed through the console, each statement has a timeout of 15 seconds and returns up to 200 rows.</p>
+        :type SQL: str
+        :param _Parameters: <p>Binding parameters, as a JSON array string. Only one SQL statement is allowed when this parameter is used.</p>
+        :type Parameters: str
+        :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p>
+        :type ZoneId: str
+        """
+        self._DatabaseId = None
+        self._Scope = None
+        self._SQL = None
+        self._Parameters = None
+        self._ZoneId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def SQL(self):
+        r"""<p>SQL statement to execute, up to 10,000 characters. When executed through the console, each statement has a timeout of 15 seconds and returns up to 200 rows.</p>
+        :rtype: str
+        """
+        return self._SQL
+
+    @SQL.setter
+    def SQL(self, SQL):
+        self._SQL = SQL
+
+    @property
+    def Parameters(self):
+        r"""<p>Binding parameters, as a JSON array string. Only one SQL statement is allowed when this parameter is used.</p>
+        :rtype: str
+        """
+        return self._Parameters
+
+    @Parameters.setter
+    def Parameters(self, Parameters):
+        self._Parameters = Parameters
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID. It must belong to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        self._SQL = params.get("SQL")
+        self._Parameters = params.get("Parameters")
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExecuteDatabaseStatementResponse(AbstractModel):
+    r"""ExecuteDatabaseStatement response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p>
+        :type DatabaseId: str
+        :param _Scope: <p>Actual execution scope. ADMIN is returned.</p>
+        :type Scope: str
+        :param _Command: <p>PostgreSQL command tag of the last statement.</p>
+        :type Command: str
+        :param _RowCount: <p>Number of rows affected or returned by the last statement.</p>
+        :type RowCount: int
+        :param _Rows: <p>Row results of the last statement, as a JSON array string.</p>
+        :type Rows: str
+        :param _Truncated: <p>Indicates whether the results of the last statement are truncated.</p>
+        :type Truncated: bool
+        :param _Results: <p>JSON array string of row-by-row results. The decoded Rows is an array.</p>
+        :type Results: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Scope = None
+        self._Command = None
+        self._RowCount = None
+        self._Rows = None
+        self._Truncated = None
+        self._Results = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>Actual execution scope. ADMIN is returned.</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Command(self):
+        r"""<p>PostgreSQL command tag of the last statement.</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def RowCount(self):
+        r"""<p>Number of rows affected or returned by the last statement.</p>
+        :rtype: int
+        """
+        return self._RowCount
+
+    @RowCount.setter
+    def RowCount(self, RowCount):
+        self._RowCount = RowCount
+
+    @property
+    def Rows(self):
+        r"""<p>Row results of the last statement, as a JSON array string.</p>
+        :rtype: str
+        """
+        return self._Rows
+
+    @Rows.setter
+    def Rows(self, Rows):
+        self._Rows = Rows
+
+    @property
+    def Truncated(self):
+        r"""<p>Indicates whether the results of the last statement are truncated.</p>
+        :rtype: bool
+        """
+        return self._Truncated
+
+    @Truncated.setter
+    def Truncated(self, Truncated):
+        self._Truncated = Truncated
+
+    @property
+    def Results(self):
+        r"""<p>JSON array string of row-by-row results. The decoded Rows is an array.</p>
+        :rtype: str
+        """
+        return self._Results
+
+    @Results.setter
+    def Results(self, Results):
+        self._Results = Results
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        self._Command = params.get("Command")
+        self._RowCount = params.get("RowCount")
+        self._Rows = params.get("Rows")
+        self._Truncated = params.get("Truncated")
+        self._Results = params.get("Results")
+        self._RequestId = params.get("RequestId")
+
+
 class FileVerification(AbstractModel):
     r"""File ownership verification info
 
@@ -3238,6 +9043,77 @@ class ForceRedirectConfig(AbstractModel):
         
 
 
+class GroupedTypeValueItem(AbstractModel):
+    r"""Grouped time series curve (such as status code category or execution status)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>Group identifier, such as 1XX–5XX or total/ok/exception</p>
+        :type Type: str
+        :param _Legend: <p>Curve legend name</p>
+        :type Legend: str
+        :param _TypeValue: <p>List of metric time series in this group</p>
+        :type TypeValue: list of MetricTypeValue
+        """
+        self._Type = None
+        self._Legend = None
+        self._TypeValue = None
+
+    @property
+    def Type(self):
+        r"""<p>Group identifier, such as 1XX–5XX or total/ok/exception</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Legend(self):
+        r"""<p>Curve legend name</p>
+        :rtype: str
+        """
+        return self._Legend
+
+    @Legend.setter
+    def Legend(self, Legend):
+        self._Legend = Legend
+
+    @property
+    def TypeValue(self):
+        r"""<p>List of metric time series in this group</p>
+        :rtype: list of MetricTypeValue
+        """
+        return self._TypeValue
+
+    @TypeValue.setter
+    def TypeValue(self, TypeValue):
+        self._TypeValue = TypeValue
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Legend = params.get("Legend")
+        if params.get("TypeValue") is not None:
+            self._TypeValue = []
+            for item in params.get("TypeValue"):
+                obj = MetricTypeValue()
+                obj._deserialize(item)
+                self._TypeValue.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class HstsConfig(AbstractModel):
     r"""HSTS configuration
 
@@ -3317,6 +9193,317 @@ class HstsConfig(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class L7AnalysisDataItem(AbstractModel):
+    r"""L7 or edge function time series data block
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TypeValue: <p>List of time series data for each metric</p>
+        :type TypeValue: list of MetricTypeValue
+        """
+        self._TypeValue = None
+
+    @property
+    def TypeValue(self):
+        r"""<p>List of time series data for each metric</p>
+        :rtype: list of MetricTypeValue
+        """
+        return self._TypeValue
+
+    @TypeValue.setter
+    def TypeValue(self, TypeValue):
+        self._TypeValue = TypeValue
+
+
+    def _deserialize(self, params):
+        if params.get("TypeValue") is not None:
+            self._TypeValue = []
+            for item in params.get("TypeValue"):
+                obj = MetricTypeValue()
+                obj._deserialize(item)
+                self._TypeValue.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MetricTypeValue(AbstractModel):
+    r"""Single-metric time series and summary statistics
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MetricName: <p>Metric name.</p>
+        :type MetricName: str
+        :param _Sum: <p>Cumulative value over the interval</p>
+        :type Sum: float
+        :param _Max: <p>Maximum value over the interval</p>
+        :type Max: float
+        :param _Avg: <p>Average value over the interval</p>
+        :type Avg: float
+        :param _Detail: <p>Time series detail points</p>
+        :type Detail: list of TimingDetail
+        """
+        self._MetricName = None
+        self._Sum = None
+        self._Max = None
+        self._Avg = None
+        self._Detail = None
+
+    @property
+    def MetricName(self):
+        r"""<p>Metric name.</p>
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def Sum(self):
+        r"""<p>Cumulative value over the interval</p>
+        :rtype: float
+        """
+        return self._Sum
+
+    @Sum.setter
+    def Sum(self, Sum):
+        self._Sum = Sum
+
+    @property
+    def Max(self):
+        r"""<p>Maximum value over the interval</p>
+        :rtype: float
+        """
+        return self._Max
+
+    @Max.setter
+    def Max(self, Max):
+        self._Max = Max
+
+    @property
+    def Avg(self):
+        r"""<p>Average value over the interval</p>
+        :rtype: float
+        """
+        return self._Avg
+
+    @Avg.setter
+    def Avg(self, Avg):
+        self._Avg = Avg
+
+    @property
+    def Detail(self):
+        r"""<p>Time series detail points</p>
+        :rtype: list of TimingDetail
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+
+    def _deserialize(self, params):
+        self._MetricName = params.get("MetricName")
+        self._Sum = params.get("Sum")
+        self._Max = params.get("Max")
+        self._Avg = params.get("Avg")
+        if params.get("Detail") is not None:
+            self._Detail = []
+            for item in params.get("Detail"):
+                obj = TimingDetail()
+                obj._deserialize(item)
+                self._Detail.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDatabaseBindingRequest(AbstractModel):
+    r"""ModifyDatabaseBinding request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>Project ID.</p><p>Project ID</p>
+        :type ProjectId: str
+        :param _Alias: <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+        :type Alias: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p><p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDatabaseBindingResponse(AbstractModel):
+    r"""ModifyDatabaseBinding response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+        :type BindingId: str
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
+        :type ProjectId: str
+        :param _Alias: <p>Bound environment variable prefix.</p><p>Alias.</p>
+        :type Alias: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+        self._RequestId = None
+
+    @property
+    def BindingId(self):
+        r"""<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p><p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>Bound environment variable prefix.</p><p>Alias.</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._RequestId = params.get("RequestId")
 
 
 class ModifyProjectEnvsRequest(AbstractModel):
@@ -3425,26 +9612,28 @@ class ModifyProjectRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
         :param _Name: <p>Project name.</p>
         :type Name: str
-        :param _RootDir: <p>Project root directory</p>
+        :param _RootDir: <p>Project root directory.</p>
         :type RootDir: str
-        :param _OutputDir: <p>Build artifact directory</p>
+        :param _OutputDir: <p>Build artifact directory.</p>
         :type OutputDir: str
-        :param _BuildCmd: <p>Build command</p>
+        :param _BuildCmd: <p>Build command.</p>
         :type BuildCmd: str
-        :param _InstallCmd: <p>Installation command</p>
+        :param _InstallCmd: <p>Install command.</p>
         :type InstallCmd: str
-        :param _Framework: <p>Framework</p>
+        :param _Framework: <p>Framework.</p>
         :type Framework: str
-        :param _CoverUrl: <p>Address of a cover</p>
+        :param _CoverUrl: <p>Cover URL.</p>
         :type CoverUrl: str
-        :param _NodeJsVersion: <p>Node.js version</p>
+        :param _NodeJsVersion: <p>Node.js version.</p>
         :type NodeJsVersion: str
+        :param _BuildMachine: <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+        :type BuildMachine: str
         """
         self._ZoneId = None
         self._ProjectId = None
@@ -3456,10 +9645,11 @@ class ModifyProjectRequest(AbstractModel):
         self._Framework = None
         self._CoverUrl = None
         self._NodeJsVersion = None
+        self._BuildMachine = None
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -3470,7 +9660,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -3492,7 +9682,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def RootDir(self):
-        r"""<p>Project root directory</p>
+        r"""<p>Project root directory.</p>
         :rtype: str
         """
         return self._RootDir
@@ -3503,7 +9693,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def OutputDir(self):
-        r"""<p>Build artifact directory</p>
+        r"""<p>Build artifact directory.</p>
         :rtype: str
         """
         return self._OutputDir
@@ -3514,7 +9704,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def BuildCmd(self):
-        r"""<p>Build command</p>
+        r"""<p>Build command.</p>
         :rtype: str
         """
         return self._BuildCmd
@@ -3525,7 +9715,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def InstallCmd(self):
-        r"""<p>Installation command</p>
+        r"""<p>Install command.</p>
         :rtype: str
         """
         return self._InstallCmd
@@ -3536,7 +9726,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def Framework(self):
-        r"""<p>Framework</p>
+        r"""<p>Framework.</p>
         :rtype: str
         """
         return self._Framework
@@ -3547,7 +9737,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def CoverUrl(self):
-        r"""<p>Address of a cover</p>
+        r"""<p>Cover URL.</p>
         :rtype: str
         """
         return self._CoverUrl
@@ -3558,7 +9748,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def NodeJsVersion(self):
-        r"""<p>Node.js version</p>
+        r"""<p>Node.js version.</p>
         :rtype: str
         """
         return self._NodeJsVersion
@@ -3566,6 +9756,17 @@ class ModifyProjectRequest(AbstractModel):
     @NodeJsVersion.setter
     def NodeJsVersion(self, NodeJsVersion):
         self._NodeJsVersion = NodeJsVersion
+
+    @property
+    def BuildMachine(self):
+        r"""<p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+        :rtype: str
+        """
+        return self._BuildMachine
+
+    @BuildMachine.setter
+    def BuildMachine(self, BuildMachine):
+        self._BuildMachine = BuildMachine
 
 
     def _deserialize(self, params):
@@ -3579,6 +9780,7 @@ class ModifyProjectRequest(AbstractModel):
         self._Framework = params.get("Framework")
         self._CoverUrl = params.get("CoverUrl")
         self._NodeJsVersion = params.get("NodeJsVersion")
+        self._BuildMachine = params.get("BuildMachine")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4334,6 +10536,147 @@ class Project(AbstractModel):
         
 
 
+class ProjectDatabase(AbstractModel):
+    r"""Databases bound to the project
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p>
+        :type BindingId: str
+        :param _DatabaseId: <p>Database ID</p>
+        :type DatabaseId: str
+        :param _Name: <p>Database name</p>
+        :type Name: str
+        :param _DisplayName: <p>Display name</p>
+        :type DisplayName: str
+        :param _Status: <p>Database status</p>
+        :type Status: str
+        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>
+        :type StorageOverLimit: bool
+        :param _Alias: <p>Environment variable prefix</p>
+        :type Alias: str
+        :param _DataApiUrl: <p>Data API address. This parameter is not returned if it does not exist.</p>
+        :type DataApiUrl: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Status = None
+        self._StorageOverLimit = None
+        self._Alias = None
+        self._DataApiUrl = None
+
+    @property
+    def BindingId(self):
+        r"""<p>Binding record ID, starting with pgbind-.</p>
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>Database ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>Database name</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>Display name</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Status(self):
+        r"""<p>Database status</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def Alias(self):
+        r"""<p>Environment variable prefix</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API address. This parameter is not returned if it does not exist.</p>
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Status = params.get("Status")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._Alias = params.get("Alias")
+        self._DataApiUrl = params.get("DataApiUrl")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ProjectDeployment(AbstractModel):
     r"""Last deployment of the project
 
@@ -4718,6 +11061,423 @@ class Regions(AbstractModel):
         
 
 
+class RevealDatabaseCredentialRequest(AbstractModel):
+    r"""RevealDatabaseCredential request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+        :type DatabaseId: str
+        :param _Scope: <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+        :type Scope: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._Scope = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RevealDatabaseCredentialResponse(AbstractModel):
+    r"""RevealDatabaseCredential response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :type DatabaseId: str
+        :param _Scope: <p>Fixed to authenticator.</p><p>Fixed authenticator.</p>
+        :type Scope: str
+        :param _PublishableKey: <p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>
+        :type PublishableKey: str
+        :param _SecretKey: <p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>
+        :type SecretKey: str
+        :param _DataApiHost: <p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>
+        :type DataApiUrl: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Scope = None
+        self._PublishableKey = None
+        self._SecretKey = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>Fixed to authenticator.</p><p>Fixed authenticator.</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def SecretKey(self):
+        r"""<p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>
+        :rtype: str
+        """
+        return self._SecretKey
+
+    @SecretKey.setter
+    def SecretKey(self, SecretKey):
+        self._SecretKey = SecretKey
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        self._PublishableKey = params.get("PublishableKey")
+        self._SecretKey = params.get("SecretKey")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._RequestId = params.get("RequestId")
+
+
+class RevertDeploymentRequest(AbstractModel):
+    r"""RevertDeployment request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID.</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID.</p>
+        :type ProjectId: str
+        :param _DeploymentId: <p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
+        :type DeploymentId: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._DeploymentId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def DeploymentId(self):
+        r"""<p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._DeploymentId = params.get("DeploymentId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RevertDeploymentResponse(AbstractModel):
+    r"""RevertDeployment response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeploymentId: <p>ID of the production deployment after the switch</p>
+        :type DeploymentId: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DeploymentId = None
+        self._RequestId = None
+
+    @property
+    def DeploymentId(self):
+        r"""<p>ID of the production deployment after the switch</p>
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DeploymentId = params.get("DeploymentId")
+        self._RequestId = params.get("RequestId")
+
+
+class RotateDatabaseCredentialRequest(AbstractModel):
+    r"""RotateDatabaseCredential request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
+        :type DatabaseId: str
+        :param _CredentialType: <p>PUBLISHABLE_KEY: rotates only the PublishableKey. SECRET_KEY: rotates only the SecretKey. ALL: rotates both keys. No default value.</p>
+        :type CredentialType: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._CredentialType = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID. It must belong to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def CredentialType(self):
+        r"""<p>PUBLISHABLE_KEY: rotates only the PublishableKey. SECRET_KEY: rotates only the SecretKey. ALL: rotates both keys. No default value.</p>
+        :rtype: str
+        """
+        return self._CredentialType
+
+    @CredentialType.setter
+    def CredentialType(self, CredentialType):
+        self._CredentialType = CredentialType
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._CredentialType = params.get("CredentialType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RotateDatabaseCredentialResponse(AbstractModel):
+    r"""RotateDatabaseCredential response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>ID of the database whose credential has been rotated.</p>
+        :type DatabaseId: str
+        :param _CredentialType: <p>Scope of this rotation, which is the same as the requested value.</p>
+        :type CredentialType: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._CredentialType = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the database whose credential has been rotated.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def CredentialType(self):
+        r"""<p>Scope of this rotation, which is the same as the requested value.</p>
+        :rtype: str
+        """
+        return self._CredentialType
+
+    @CredentialType.setter
+    def CredentialType(self, CredentialType):
+        self._CredentialType = CredentialType
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._CredentialType = params.get("CredentialType")
+        self._RequestId = params.get("RequestId")
+
+
 class SwitchConfig(AbstractModel):
     r"""Switch configuration
 
@@ -4752,6 +11512,322 @@ class SwitchConfig(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class TenantTokenData(AbstractModel):
+    r"""Sub-API Token
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TokenId: <p>Token ID</p>
+        :type TokenId: str
+        :param _Token: <p>Token in plaintext. The CLI in the sandbox uses it to call the Token gateway.</p>
+        :type Token: str
+        :param _Name: <p>Token name.</p>
+        :type Name: str
+        :param _Type: <p>Token type. It is always tenant.</p>
+        :type Type: str
+        :param _Active: <p>Last active time, in Unix seconds. It is empty if never used.</p>
+        :type Active: int
+        :param _Expired: <p>Expiration time, in Unix seconds.</p>
+        :type Expired: int
+        :param _CreatedOn: <p>Creation time.</p>
+        :type CreatedOn: str
+        """
+        self._TokenId = None
+        self._Token = None
+        self._Name = None
+        self._Type = None
+        self._Active = None
+        self._Expired = None
+        self._CreatedOn = None
+
+    @property
+    def TokenId(self):
+        r"""<p>Token ID</p>
+        :rtype: str
+        """
+        return self._TokenId
+
+    @TokenId.setter
+    def TokenId(self, TokenId):
+        self._TokenId = TokenId
+
+    @property
+    def Token(self):
+        r"""<p>Token in plaintext. The CLI in the sandbox uses it to call the Token gateway.</p>
+        :rtype: str
+        """
+        return self._Token
+
+    @Token.setter
+    def Token(self, Token):
+        self._Token = Token
+
+    @property
+    def Name(self):
+        r"""<p>Token name.</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>Token type. It is always tenant.</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Active(self):
+        r"""<p>Last active time, in Unix seconds. It is empty if never used.</p>
+        :rtype: int
+        """
+        return self._Active
+
+    @Active.setter
+    def Active(self, Active):
+        self._Active = Active
+
+    @property
+    def Expired(self):
+        r"""<p>Expiration time, in Unix seconds.</p>
+        :rtype: int
+        """
+        return self._Expired
+
+    @Expired.setter
+    def Expired(self, Expired):
+        self._Expired = Expired
+
+    @property
+    def CreatedOn(self):
+        r"""<p>Creation time.</p>
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+
+    def _deserialize(self, params):
+        self._TokenId = params.get("TokenId")
+        self._Token = params.get("Token")
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        self._Active = params.get("Active")
+        self._Expired = params.get("Expired")
+        self._CreatedOn = params.get("CreatedOn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TimingDetail(AbstractModel):
+    r"""Time series data point
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Timestamp: <p>Unix timestamp in seconds</p>
+        :type Timestamp: int
+        :param _Value: <p>Metric value at this time point</p>
+        :type Value: float
+        """
+        self._Timestamp = None
+        self._Value = None
+
+    @property
+    def Timestamp(self):
+        r"""<p>Unix timestamp in seconds</p>
+        :rtype: int
+        """
+        return self._Timestamp
+
+    @Timestamp.setter
+    def Timestamp(self, Timestamp):
+        self._Timestamp = Timestamp
+
+    @property
+    def Value(self):
+        r"""<p>Metric value at this time point</p>
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Timestamp = params.get("Timestamp")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UnbindDatabaseRequest(AbstractModel):
+    r"""UnbindDatabase request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>Project ID.</p><p>Project ID</p>
+        :type ProjectId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p><p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UnbindDatabaseResponse(AbstractModel):
+    r"""UnbindDatabase response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+        :type BindingId: str
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
+        :type ProjectId: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._RequestId = None
+
+    @property
+    def BindingId(self):
+        r"""<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID.</p><p>Project ID.</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._RequestId = params.get("RequestId")
 
 
 class ZoneDomain(AbstractModel):

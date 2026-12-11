@@ -2909,6 +2909,29 @@ class CdbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyDBInstanceReadOnlyStatus(self, request):
+        r"""This API is used to set a MySQL cloud database instance to read-only.
+
+        :param request: Request instance for ModifyDBInstanceReadOnlyStatus.
+        :type request: :class:`tencentcloud.cdb.v20170320.models.ModifyDBInstanceReadOnlyStatusRequest`
+        :rtype: :class:`tencentcloud.cdb.v20170320.models.ModifyDBInstanceReadOnlyStatusResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDBInstanceReadOnlyStatus", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDBInstanceReadOnlyStatusResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyDBInstanceSecurityGroups(self, request):
         r"""This API (ModifyDBInstanceSecurityGroups) is used to modify the security groups bound to a TencentDB instance.
 

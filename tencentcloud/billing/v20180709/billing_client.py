@@ -1302,7 +1302,7 @@ class BillingClient(AbstractClient):
 
 
     def DescribeVoucherInfo(self, request):
-        r"""This API is used to query vouchers.
+        r"""This API is used to query voucher information for the past two years.
 
         :param request: Request instance for DescribeVoucherInfo.
         :type request: :class:`tencentcloud.billing.v20180709.models.DescribeVoucherInfoRequest`
@@ -1325,7 +1325,7 @@ class BillingClient(AbstractClient):
 
 
     def DescribeVoucherUsageDetails(self, request):
-        r"""This API is used to query voucher usage details.
+        r"""This API is used to query voucher usage records for the past two years.
 
         :param request: Request instance for DescribeVoucherUsageDetails.
         :type request: :class:`tencentcloud.billing.v20180709.models.DescribeVoucherUsageDetailsRequest`

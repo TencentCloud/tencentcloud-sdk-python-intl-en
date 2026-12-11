@@ -4631,6 +4631,60 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCWPMachineApps(
+            self,
+            request: models.DescribeCWPMachineAppsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineAppsResponse:
+        """
+        Host asset fingerprint - software application list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineApps"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineAppsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineCoreModules(
+            self,
+            request: models.DescribeCWPMachineCoreModulesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineCoreModulesResponse:
+        """
+        Host asset fingerprint - kernel module list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineCoreModules"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineCoreModulesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineDatabases(
+            self,
+            request: models.DescribeCWPMachineDatabasesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineDatabasesResponse:
+        """
+        Host asset fingerprint - database list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineDatabases"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineDatabasesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCWPMachineDetail(
             self,
             request: models.DescribeCWPMachineDetailRequest,
@@ -4644,6 +4698,60 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeCWPMachineDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCWPMachineDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineEnvs(
+            self,
+            request: models.DescribeCWPMachineEnvsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineEnvsResponse:
+        """
+        Host asset fingerprint - environment variable list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineEnvs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineEnvsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineInitServices(
+            self,
+            request: models.DescribeCWPMachineInitServicesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineInitServicesResponse:
+        """
+        Host asset fingerprint - start service list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineInitServices"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineInitServicesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineJars(
+            self,
+            request: models.DescribeCWPMachineJarsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineJarsResponse:
+        """
+        Host asset fingerprint - Jar package list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineJars"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineJarsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -4667,6 +4775,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCWPMachinePlanTasks(
+            self,
+            request: models.DescribeCWPMachinePlanTasksRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachinePlanTasksResponse:
+        """
+        Host asset fingerprint - Scheduled task list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachinePlanTasks"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachinePlanTasksResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCWPMachinePorts(
             self,
             request: models.DescribeCWPMachinePortsRequest,
@@ -4680,6 +4806,168 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeCWPMachinePorts"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCWPMachinePortsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineProcess(
+            self,
+            request: models.DescribeCWPMachineProcessRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineProcessResponse:
+        """
+        Host asset fingerprint - Process list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineProcess"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineProcessResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineSystemPkgs(
+            self,
+            request: models.DescribeCWPMachineSystemPkgsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineSystemPkgsResponse:
+        """
+        Host asset fingerprint - system installation package list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineSystemPkgs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineSystemPkgsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineSystems(
+            self,
+            request: models.DescribeCWPMachineSystemsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineSystemsResponse:
+        """
+        Host asset fingerprint - resource monitoring list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineSystems"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineSystemsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineUsers(
+            self,
+            request: models.DescribeCWPMachineUsersRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineUsersResponse:
+        """
+        Host list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineUsers"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineUsersResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineVersionStatistics(
+            self,
+            request: models.DescribeCWPMachineVersionStatisticsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineVersionStatisticsResponse:
+        """
+        This API is used to collect statistics on the number of host protection versions.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineVersionStatistics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineVersionStatisticsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebApps(
+            self,
+            request: models.DescribeCWPMachineWebAppsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebAppsResponse:
+        """
+        Host asset fingerprint - Web application list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebApps"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebAppsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebFrames(
+            self,
+            request: models.DescribeCWPMachineWebFramesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebFramesResponse:
+        """
+        Host asset fingerprint - Web framework list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebFrames"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebFramesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebLocations(
+            self,
+            request: models.DescribeCWPMachineWebLocationsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebLocationsResponse:
+        """
+        Host asset fingerprint - Web site list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebLocations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebLocationsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebServices(
+            self,
+            request: models.DescribeCWPMachineWebServicesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebServicesResponse:
+        """
+        Host asset fingerprint - Web application list
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebServices"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebServicesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -4734,6 +5022,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeCWPScanIpInfo"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCWPScanIpInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPSummary(
+            self,
+            request: models.DescribeCWPSummaryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPSummaryResponse:
+        """
+        This API is used to provide an overview of host data.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPSummary"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPSummaryResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -6084,6 +6390,25 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeDspmAccessTopologyIps"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeDspmAccessTopologyIpsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDspmAccessTopologySummary(
+            self,
+            request: models.DescribeDspmAccessTopologySummaryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDspmAccessTopologySummaryResponse:
+        """
+        This API is used to query the overview card data of database access topology (database-level/table-level), including the number of source IPs, access accounts, accessed databases/tables, and access counts in the last 7 days and last 30 days.
+        The data is pre-aggregated in the backend, so there is no aggregation overhead on the query side. The output parameter LastCalcTime indicates the last calculation time of the data, which can be used to determine data freshness.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDspmAccessTopologySummary"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDspmAccessTopologySummaryResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10481,6 +10806,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeVulFixRecommendList(
+            self,
+            request: models.DescribeVulFixRecommendListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeVulFixRecommendListResponse:
+        """
+        This API is used to query other vulnerabilities that are within the same "asset + component" scope as the current vulnerability to be fixed and support one-click fixing. It is used to guide users to consolidate and deliver fixes before submitting a fix task, reducing duplicate snapshot creation and fix task queuing for the same asset.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeVulFixRecommendList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeVulFixRecommendListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeVulFixTaskDetail(
             self,
             request: models.DescribeVulFixTaskDetailRequest,
@@ -11424,6 +11767,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyCSIPRaspLicenseUnBinds"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyCSIPRaspLicenseUnBindsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyClusterAuditLogStatus(
+            self,
+            request: models.ModifyClusterAuditLogStatusRequest,
+            opts: Dict = None,
+    ) -> models.ModifyClusterAuditLogStatusResponse:
+        """
+        This API is used to modify the cluster audit log status.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyClusterAuditLogStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyClusterAuditLogStatusResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -12396,6 +12757,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisCLSDeliveryDetail(
+            self,
+            request: models.ModifyLogAnalysisCLSDeliveryDetailRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisCLSDeliveryDetailResponse:
+        """
+        This API is used to save a CLS shipping rule.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

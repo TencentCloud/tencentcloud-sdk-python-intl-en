@@ -25,6 +25,78 @@ class MakersClient(AbstractClient):
     _endpoint = 'makers.intl.tencentcloudapi.com'
     _service = 'makers'
 
+    async def BindDatabase(
+            self,
+            request: models.BindDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.BindDatabaseResponse:
+        """
+        This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BindDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BindDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BlockProject(
+            self,
+            request: models.BlockProjectRequest,
+            opts: Dict = None,
+    ) -> models.BlockProjectResponse:
+        """
+        This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BlockProject"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BlockProjectResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CancelDeployment(
+            self,
+            request: models.CancelDeploymentRequest,
+            opts: Dict = None,
+    ) -> models.CancelDeploymentResponse:
+        """
+        This API is used to cancel a deployment in the Pending or Process state.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CancelDeployment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CancelDeploymentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateDatabase(
+            self,
+            request: models.CreateDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.CreateDatabaseResponse:
+        """
+        This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateDeployment(
             self,
             request: models.CreateDeploymentRequest,
@@ -49,13 +121,31 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateProjectResponse:
         """
-        This API is used to create a project. When uploading an artifact, pass Upload for Provider and Custom for Channel.
+        This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.
         """
         
         kwargs = {}
         kwargs["action"] = "CreateProject"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateProjectResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateTenantToken(
+            self,
+            request: models.CreateTenantTokenRequest,
+            opts: Dict = None,
+    ) -> models.CreateTenantTokenResponse:
+        """
+        This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateTenantToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateTenantTokenResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -74,6 +164,24 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "CreateZoneCustomDomain"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateZoneCustomDomainResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteDatabase(
+            self,
+            request: models.DeleteDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.DeleteDatabaseResponse:
+        """
+        This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteDatabaseResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -133,6 +241,96 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteTokens(
+            self,
+            request: models.DeleteTokensRequest,
+            opts: Dict = None,
+    ) -> models.DeleteTokensResponse:
+        """
+        This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteTokens"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteTokensResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAgentMetricsByZone(
+            self,
+            request: models.DescribeAgentMetricsByZoneRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAgentMetricsByZoneResponse:
+        """
+        This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAgentMetricsByZone"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAgentMetricsByZoneResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeBlobStats(
+            self,
+            request: models.DescribeBlobStatsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBlobStatsResponse:
+        """
+        This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBlobStats"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBlobStatsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudFunctionMetrics(
+            self,
+            request: models.DescribeCloudFunctionMetricsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudFunctionMetricsResponse:
+        """
+        This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudFunctionMetrics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudFunctionMetricsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudFunctionProjectRequestCount(
+            self,
+            request: models.DescribeCloudFunctionProjectRequestCountRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudFunctionProjectRequestCountResponse:
+        """
+        This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudFunctionProjectRequestCount"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudFunctionProjectRequestCountResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCosTempToken(
             self,
             request: models.DescribeCosTempTokenRequest,
@@ -146,6 +344,96 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DescribeCosTempToken"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCosTempTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseBindings(
+            self,
+            request: models.DescribeDatabaseBindingsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseBindingsResponse:
+        """
+        This API is used to list the projects bound to a database in descending order by binding time.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseBindings"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseBindingsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseDetail(
+            self,
+            request: models.DescribeDatabaseDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseDetailResponse:
+        """
+        This API is used to query a single platform-managed PostgreSQL. If it does not exist or does not belong to the current account, InvalidParameter is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseObjects(
+            self,
+            request: models.DescribeDatabaseObjectsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseObjectsResponse:
+        """
+        This API is used to list tables and views under the public schema. The database must be in the READY state.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseObjects"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseObjectsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseQuota(
+            self,
+            request: models.DescribeDatabaseQuotaRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseQuotaResponse:
+        """
+        This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabases(
+            self,
+            request: models.DescribeDatabasesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabasesResponse:
+        """
+        This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabases"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabasesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -205,6 +493,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeProjectDatabases(
+            self,
+            request: models.DescribeProjectDatabasesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeProjectDatabasesResponse:
+        """
+        This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeProjectDatabases"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeProjectDatabasesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectEnvs(
             self,
             request: models.DescribeProjectEnvsRequest,
@@ -241,6 +547,60 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeTimingFunctionAnalysisData(
+            self,
+            request: models.DescribeTimingFunctionAnalysisDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeTimingFunctionAnalysisDataResponse:
+        """
+        This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTimingFunctionAnalysisData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTimingFunctionAnalysisDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeTimingFunctionRequestCountData(
+            self,
+            request: models.DescribeTimingFunctionRequestCountDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeTimingFunctionRequestCountDataResponse:
+        """
+        This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTimingFunctionRequestCountData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTimingFunctionRequestCountDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeTimingL7StatusCategoryData(
+            self,
+            request: models.DescribeTimingL7StatusCategoryDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeTimingL7StatusCategoryDataResponse:
+        """
+        This API is used to query the time series curves of L7 status code request counts for the five categories 1XX, 2XX, 3XX, 4XX, and 5XX under a site or a specified project.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTimingL7StatusCategoryData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTimingL7StatusCategoryDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeZoneCustomDomains(
             self,
             request: models.DescribeZoneCustomDomainsRequest,
@@ -259,13 +619,67 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeZoneL7AnalysisData(
+            self,
+            request: models.DescribeZoneL7AnalysisDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeZoneL7AnalysisDataResponse:
+        """
+        This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeZoneL7AnalysisData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeZoneL7AnalysisDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ExecuteDatabaseStatement(
+            self,
+            request: models.ExecuteDatabaseStatementRequest,
+            opts: Dict = None,
+    ) -> models.ExecuteDatabaseStatementResponse:
+        """
+        This API is used to perform PostgreSQL database management operations through the customer's own admin account.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ExecuteDatabaseStatement"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ExecuteDatabaseStatementResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyDatabaseBinding(
+            self,
+            request: models.ModifyDatabaseBindingRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDatabaseBindingResponse:
+        """
+        This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDatabaseBinding"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDatabaseBindingResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyProject(
             self,
             request: models.ModifyProjectRequest,
             opts: Dict = None,
     ) -> models.ModifyProjectResponse:
         """
-        Modify the project name and build configuration. Fields not passed retain their original values.
+        This API is used to modify the project name and build configuration. Fields that are not passed retain their original values.
         """
         
         kwargs = {}
@@ -308,6 +722,78 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "ModifyZoneCustomDomainEnv"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyZoneCustomDomainEnvResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RevealDatabaseCredential(
+            self,
+            request: models.RevealDatabaseCredentialRequest,
+            opts: Dict = None,
+    ) -> models.RevealDatabaseCredentialResponse:
+        """
+        This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RevealDatabaseCredential"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RevealDatabaseCredentialResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RevertDeployment(
+            self,
+            request: models.RevertDeploymentRequest,
+            opts: Dict = None,
+    ) -> models.RevertDeploymentResponse:
+        """
+        This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RevertDeployment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RevertDeploymentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RotateDatabaseCredential(
+            self,
+            request: models.RotateDatabaseCredentialRequest,
+            opts: Dict = None,
+    ) -> models.RotateDatabaseCredentialResponse:
+        """
+        This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RotateDatabaseCredential"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RotateDatabaseCredentialResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UnbindDatabase(
+            self,
+            request: models.UnbindDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.UnbindDatabaseResponse:
+        """
+        This API is used to delete a binding between a database and a project. It does not delete the database or the project. If the binding does not exist, ResourceNotFound is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UnbindDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UnbindDatabaseResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

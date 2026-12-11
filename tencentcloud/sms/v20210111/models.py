@@ -1144,6 +1144,22 @@ class DescribeSignListStatus(AbstractModel):
         :type SignName: str
         :param _CreateTime: Application submission time in the format of UNIX timestamp in seconds.
         :type CreateTime: int
+        :param _QualificationId: Qualification ID for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is 0.
+        :type QualificationId: int
+        :param _QualificationName: Qualification name for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is an empty string.
+        :type QualificationName: str
+        :param _QualificationStatusCode: Qualification status for Mainland China SMS. Valid values:
+0: under review;
+1: approved;
+2: rejected;
+3: pending resubmission after supplementation;
+4: under review after modification;
+5: rejected after modification.
+This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is 0.
+        :type QualificationStatusCode: int
         """
         self._SignId = None
         self._International = None
@@ -1151,6 +1167,9 @@ class DescribeSignListStatus(AbstractModel):
         self._ReviewReply = None
         self._SignName = None
         self._CreateTime = None
+        self._QualificationId = None
+        self._QualificationName = None
+        self._QualificationStatusCode = None
 
     @property
     def SignId(self):
@@ -1219,6 +1238,49 @@ class DescribeSignListStatus(AbstractModel):
     def CreateTime(self, CreateTime):
         self._CreateTime = CreateTime
 
+    @property
+    def QualificationId(self):
+        r"""Qualification ID for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is 0.
+        :rtype: int
+        """
+        return self._QualificationId
+
+    @QualificationId.setter
+    def QualificationId(self, QualificationId):
+        self._QualificationId = QualificationId
+
+    @property
+    def QualificationName(self):
+        r"""Qualification name for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is an empty string.
+        :rtype: str
+        """
+        return self._QualificationName
+
+    @QualificationName.setter
+    def QualificationName(self, QualificationName):
+        self._QualificationName = QualificationName
+
+    @property
+    def QualificationStatusCode(self):
+        r"""Qualification status for Mainland China SMS. Valid values:
+0: under review;
+1: approved;
+2: rejected;
+3: pending resubmission after supplementation;
+4: under review after modification;
+5: rejected after modification.
+This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is 0.
+        :rtype: int
+        """
+        return self._QualificationStatusCode
+
+    @QualificationStatusCode.setter
+    def QualificationStatusCode(self, QualificationStatusCode):
+        self._QualificationStatusCode = QualificationStatusCode
+
 
     def _deserialize(self, params):
         self._SignId = params.get("SignId")
@@ -1227,6 +1289,9 @@ class DescribeSignListStatus(AbstractModel):
         self._ReviewReply = params.get("ReviewReply")
         self._SignName = params.get("SignName")
         self._CreateTime = params.get("CreateTime")
+        self._QualificationId = params.get("QualificationId")
+        self._QualificationName = params.get("QualificationName")
+        self._QualificationStatusCode = params.get("QualificationStatusCode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2243,9 +2308,9 @@ class PhoneNumberInfo(AbstractModel):
         :type SubscriberNumber: str
         :param _PhoneNumber: The standardized mobile number in E.164 format after parsing, which is consistent with the parsed number for SMS message delivery. If the parsing fails, the original number will be returned.
         :type PhoneNumber: str
-        :param _IsoCode: Country or region code such as CN and US. If the country or region code cannot be identified, `DEF` will be returned by default.
+        :param _IsoCode: Country or region code such as SG and US. If the country or region code cannot be identified, `DEF` will be returned by default.
         :type IsoCode: str
-        :param _IsoName: Country code or region name such as China. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
+        :param _IsoName: Country code or region name such as Singapore. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
         :type IsoName: str
         """
         self._Code = None
@@ -2313,7 +2378,7 @@ class PhoneNumberInfo(AbstractModel):
 
     @property
     def IsoCode(self):
-        r"""Country or region code such as CN and US. If the country or region code cannot be identified, `DEF` will be returned by default.
+        r"""Country or region code such as SG and US. If the country or region code cannot be identified, `DEF` will be returned by default.
         :rtype: str
         """
         return self._IsoCode
@@ -2324,7 +2389,7 @@ class PhoneNumberInfo(AbstractModel):
 
     @property
     def IsoName(self):
-        r"""Country code or region name such as China. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
+        r"""Country code or region name such as Singapore. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
         :rtype: str
         """
         return self._IsoName

@@ -2288,6 +2288,24 @@ class CdbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyDBInstanceReadOnlyStatus(
+            self,
+            request: models.ModifyDBInstanceReadOnlyStatusRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDBInstanceReadOnlyStatusResponse:
+        """
+        This API is used to set a MySQL cloud database instance to read-only.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDBInstanceReadOnlyStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDBInstanceReadOnlyStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyDBInstanceSecurityGroups(
             self,
             request: models.ModifyDBInstanceSecurityGroupsRequest,

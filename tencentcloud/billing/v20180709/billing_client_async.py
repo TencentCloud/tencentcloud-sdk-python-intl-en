@@ -1031,7 +1031,7 @@ class BillingClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVoucherInfoResponse:
         """
-        This API is used to query vouchers.
+        This API is used to query voucher information for the past two years.
         """
         
         kwargs = {}
@@ -1049,7 +1049,7 @@ class BillingClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVoucherUsageDetailsResponse:
         """
-        This API is used to query voucher usage details.
+        This API is used to query voucher usage records for the past two years.
         """
         
         kwargs = {}

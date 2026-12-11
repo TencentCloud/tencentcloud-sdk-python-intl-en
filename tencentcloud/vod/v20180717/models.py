@@ -99193,7 +99193,7 @@ class SnapshotByTimeOffset2017(AbstractModel):
 
 
 class SnapshotByTimeOffsetTask2017(AbstractModel):
-    r"""Video screenshot at specified time task information. This structure is only used for tasks initiated by the 2017 SnapshotByTimeOffset API (https://www.tencentcloud.com/document/product/266/8102?from_cn_redirect=1).
+    r"""Video screenshot at specified time task information. This structure is only used for tasks initiated by the 2017 SnapshotByTimeOffset API.
 
     """
 
