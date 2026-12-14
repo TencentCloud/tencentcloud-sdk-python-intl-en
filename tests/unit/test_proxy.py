@@ -23,11 +23,13 @@ def request_proxy(monkeypatch, host, is_http=False, proxy=None, request_url=None
     connection = ProxyConnection(host, is_http=is_http, proxy=proxy)
     monkeypatch.setattr(connection._session, "send", send)
     scheme = "http" if is_http else "https"
+    url = request_url or "%s://%s/" % (scheme, host)
     try:
-        connection.request("GET", request_url or "%s://%s/" % (scheme, host), headers={})
+        connection.request("GET", url, headers={})
     finally:
         connection._session.close()
-    return sent["proxies"].get(scheme)
+    # Same selection HTTPAdapter performs, so "all" (ALL_PROXY) keys are honored too.
+    return requests.utils.select_proxy(url, sent["proxies"])
 
 
 @pytest.mark.parametrize("is_http", [False, True])
@@ -106,13 +108,75 @@ def test_url_host_proxy_bypass(monkeypatch, is_http, no_proxy, bypass):
 
 
 @pytest.mark.parametrize("is_http", [False, True])
-def test_explicit_proxy_takes_precedence(monkeypatch, is_http):
-    name = "HTTP_PROXY" if is_http else "HTTPS_PROXY"
+@pytest.mark.parametrize("env", [
+    {},
+    {"HTTPS_PROXY": "http://environment.example:8080", "HTTP_PROXY": "http://environment.example:8080"},
+    {"ALL_PROXY": "http://all.example:8080"},
+    {"HTTPS_PROXY": "http://environment.example:8080", "NO_PROXY": "*"},
+    {"HTTPS_PROXY": "http://environment.example:8080", "NO_PROXY": ".tencentcloudapi.com"},
+    {"HTTP_PROXY": "http://environment.example:8080", "NO_PROXY": "cvm.tencentcloudapi.com"},
+    {"HTTPS_PROXY": "http://environment.example:8080", "NO_PROXY": "localhost"},
+])
+def test_explicit_proxy_takes_precedence(monkeypatch, is_http, env):
     proxy = "http://explicit.example:8080"
-    monkeypatch.setenv(name, "http://environment.example:8080")
-    monkeypatch.setenv("NO_PROXY", "*")
+    for k, v in env.items():
+        monkeypatch.setenv(k, v)
 
     assert request_proxy(monkeypatch, "cvm.tencentcloudapi.com", is_http=is_http, proxy=proxy) == proxy
+
+
+def test_explicit_proxy_is_pinned_for_both_schemes():
+    proxy = "http://explicit.example:8080"
+    connection = ProxyConnection("cvm.tencentcloudapi.com", proxy=proxy)
+    try:
+        assert connection.proxy == {"http": proxy, "https": proxy}
+    finally:
+        connection._session.close()
+
+
+@pytest.mark.parametrize("is_http", [False, True])
+@pytest.mark.parametrize("explicit", [None, ""])
+def test_empty_explicit_proxy_falls_back_to_environment(monkeypatch, is_http, explicit):
+    name = "HTTP_PROXY" if is_http else "HTTPS_PROXY"
+    proxy = "http://environment.example:8080"
+    monkeypatch.setenv(name, proxy)
+
+    assert request_proxy(monkeypatch, "cvm.tencentcloudapi.com", is_http=is_http, proxy=explicit) == proxy
+
+
+@pytest.mark.parametrize("is_http", [False, True])
+@pytest.mark.parametrize("all_proxy_name", ["all_proxy", "ALL_PROXY"])
+def test_all_proxy_used_when_scheme_proxy_missing(monkeypatch, is_http, all_proxy_name):
+    proxy = "http://all.example:8080"
+    monkeypatch.setenv(all_proxy_name, proxy)
+
+    assert request_proxy(monkeypatch, "cvm.tencentcloudapi.com", is_http=is_http) == proxy
+
+
+@pytest.mark.parametrize("is_http", [False, True])
+def test_scheme_proxy_takes_precedence_over_all_proxy(monkeypatch, is_http):
+    name = "HTTP_PROXY" if is_http else "HTTPS_PROXY"
+    proxy = "http://scheme.example:8080"
+    monkeypatch.setenv("ALL_PROXY", "http://all.example:8080")
+    monkeypatch.setenv(name, proxy)
+
+    assert request_proxy(monkeypatch, "cvm.tencentcloudapi.com", is_http=is_http) == proxy
+
+
+@pytest.mark.parametrize("is_http", [False, True])
+def test_no_proxy_bypasses_all_proxy(monkeypatch, is_http):
+    monkeypatch.setenv("ALL_PROXY", "http://all.example:8080")
+    monkeypatch.setenv("NO_PROXY", ".tencentcloudapi.com")
+
+    assert request_proxy(monkeypatch, "cvm.tencentcloudapi.com", is_http=is_http) is None
+
+
+def test_cgi_ignores_uppercase_http_proxy(monkeypatch):
+    # httpoxy (CVE-2016-5385): in CGI, HTTP_PROXY can be injected via the "Proxy" request header.
+    monkeypatch.setenv("REQUEST_METHOD", "GET")
+    monkeypatch.setenv("HTTP_PROXY", "http://attacker.example:8080")
+
+    assert request_proxy(monkeypatch, "cvm.tencentcloudapi.com", is_http=True) is None
 
 
 @pytest.mark.parametrize("lowercase,uppercase,expected", [
