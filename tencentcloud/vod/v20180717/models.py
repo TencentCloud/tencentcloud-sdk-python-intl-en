@@ -872,6 +872,9 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         :type SubtitleInfoSet: list of SubtitleInfoInput
         :param _DrmInfo: <p>Third-party DRM encryption information. It is not currently supported to initiate tasks using third-party DRM information via task flow.</p>
         :type DrmInfo: :class:`tencentcloud.vod.v20180717.models.ThirdPartyDrmInfo`
+        :param _OutputObjectPath: <p>The save path of the output file.</p>
+<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        :type OutputObjectPath: str
         """
         self._Definition = None
         self._WatermarkSet = None
@@ -881,6 +884,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         self._SubtitleSet = None
         self._SubtitleInfoSet = None
         self._DrmInfo = None
+        self._OutputObjectPath = None
 
     @property
     def Definition(self):
@@ -970,6 +974,18 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
     def DrmInfo(self, DrmInfo):
         self._DrmInfo = DrmInfo
 
+    @property
+    def OutputObjectPath(self):
+        r"""<p>The save path of the output file.</p>
+<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        :rtype: str
+        """
+        return self._OutputObjectPath
+
+    @OutputObjectPath.setter
+    def OutputObjectPath(self, OutputObjectPath):
+        self._OutputObjectPath = OutputObjectPath
+
 
     def _deserialize(self, params):
         self._Definition = params.get("Definition")
@@ -998,6 +1014,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         if params.get("DrmInfo") is not None:
             self._DrmInfo = ThirdPartyDrmInfo()
             self._DrmInfo._deserialize(params.get("DrmInfo"))
+        self._OutputObjectPath = params.get("OutputObjectPath")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13562,8 +13579,14 @@ class AigcImageTaskOutput(AbstractModel):
         r"""
         :param _FileInfos: <p>Information of the output file of an AIGC image generation task.</p>
         :type FileInfos: list of AigcImageTaskOutputFileInfo
+        :param _Usage: <p>Usage of AIGC image generation tasks.</p>
+        :type Usage: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskUsage`
+        :param _SvgUsage: <p>Average usage of AIGC image generation tasks.</p>
+        :type SvgUsage: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskSvgUsage`
         """
         self._FileInfos = None
+        self._Usage = None
+        self._SvgUsage = None
 
     @property
     def FileInfos(self):
@@ -13576,6 +13599,28 @@ class AigcImageTaskOutput(AbstractModel):
     def FileInfos(self, FileInfos):
         self._FileInfos = FileInfos
 
+    @property
+    def Usage(self):
+        r"""<p>Usage of AIGC image generation tasks.</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskUsage`
+        """
+        return self._Usage
+
+    @Usage.setter
+    def Usage(self, Usage):
+        self._Usage = Usage
+
+    @property
+    def SvgUsage(self):
+        r"""<p>Average usage of AIGC image generation tasks.</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskSvgUsage`
+        """
+        return self._SvgUsage
+
+    @SvgUsage.setter
+    def SvgUsage(self, SvgUsage):
+        self._SvgUsage = SvgUsage
+
 
     def _deserialize(self, params):
         if params.get("FileInfos") is not None:
@@ -13584,6 +13629,12 @@ class AigcImageTaskOutput(AbstractModel):
                 obj = AigcImageTaskOutputFileInfo()
                 obj._deserialize(item)
                 self._FileInfos.append(obj)
+        if params.get("Usage") is not None:
+            self._Usage = AigcImageTaskUsage()
+            self._Usage._deserialize(params.get("Usage"))
+        if params.get("SvgUsage") is not None:
+            self._SvgUsage = AigcImageTaskSvgUsage()
+            self._SvgUsage._deserialize(params.get("SvgUsage"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13727,6 +13778,168 @@ class AigcImageTaskOutputFileInfo(AbstractModel):
         if params.get("MetaData") is not None:
             self._MetaData = MediaMetaData()
             self._MetaData._deserialize(params.get("MetaData"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AigcImageTaskSvgUsage(AbstractModel):
+    r"""SVG usage of AIGC image generation tasks.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InputTokens: <p>Number of input tokens for this task.</p>
+        :type InputTokens: int
+        :param _Model: <p>Name of the model used for this task.</p>
+        :type Model: str
+        :param _OutputTokens: <p>Number of output tokens for this task.</p>
+        :type OutputTokens: int
+        :param _ReasoningTokens: <p>Number of reasoning tokens for this task.</p>
+        :type ReasoningTokens: int
+        :param _TotalTokens: <p>Total number of tokens for this task.</p>
+        :type TotalTokens: int
+        """
+        self._InputTokens = None
+        self._Model = None
+        self._OutputTokens = None
+        self._ReasoningTokens = None
+        self._TotalTokens = None
+
+    @property
+    def InputTokens(self):
+        r"""<p>Number of input tokens for this task.</p>
+        :rtype: int
+        """
+        return self._InputTokens
+
+    @InputTokens.setter
+    def InputTokens(self, InputTokens):
+        self._InputTokens = InputTokens
+
+    @property
+    def Model(self):
+        r"""<p>Name of the model used for this task.</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def OutputTokens(self):
+        r"""<p>Number of output tokens for this task.</p>
+        :rtype: int
+        """
+        return self._OutputTokens
+
+    @OutputTokens.setter
+    def OutputTokens(self, OutputTokens):
+        self._OutputTokens = OutputTokens
+
+    @property
+    def ReasoningTokens(self):
+        r"""<p>Number of reasoning tokens for this task.</p>
+        :rtype: int
+        """
+        return self._ReasoningTokens
+
+    @ReasoningTokens.setter
+    def ReasoningTokens(self, ReasoningTokens):
+        self._ReasoningTokens = ReasoningTokens
+
+    @property
+    def TotalTokens(self):
+        r"""<p>Total number of tokens for this task.</p>
+        :rtype: int
+        """
+        return self._TotalTokens
+
+    @TotalTokens.setter
+    def TotalTokens(self, TotalTokens):
+        self._TotalTokens = TotalTokens
+
+
+    def _deserialize(self, params):
+        self._InputTokens = params.get("InputTokens")
+        self._Model = params.get("Model")
+        self._OutputTokens = params.get("OutputTokens")
+        self._ReasoningTokens = params.get("ReasoningTokens")
+        self._TotalTokens = params.get("TotalTokens")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AigcImageTaskUsage(AbstractModel):
+    r"""Usage of AIGC image generation tasks.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InputTextTokens: <p>Number of tokens in the input text.</p>
+        :type InputTextTokens: int
+        :param _InputImageTokens: <p>Number of tokens in the input image.</p>
+        :type InputImageTokens: int
+        :param _OutputImageTokens: <p>Number of tokens in the output image.</p>
+        :type OutputImageTokens: int
+        """
+        self._InputTextTokens = None
+        self._InputImageTokens = None
+        self._OutputImageTokens = None
+
+    @property
+    def InputTextTokens(self):
+        r"""<p>Number of tokens in the input text.</p>
+        :rtype: int
+        """
+        return self._InputTextTokens
+
+    @InputTextTokens.setter
+    def InputTextTokens(self, InputTextTokens):
+        self._InputTextTokens = InputTextTokens
+
+    @property
+    def InputImageTokens(self):
+        r"""<p>Number of tokens in the input image.</p>
+        :rtype: int
+        """
+        return self._InputImageTokens
+
+    @InputImageTokens.setter
+    def InputImageTokens(self, InputImageTokens):
+        self._InputImageTokens = InputImageTokens
+
+    @property
+    def OutputImageTokens(self):
+        r"""<p>Number of tokens in the output image.</p>
+        :rtype: int
+        """
+        return self._OutputImageTokens
+
+    @OutputImageTokens.setter
+    def OutputImageTokens(self, OutputImageTokens):
+        self._OutputImageTokens = OutputImageTokens
+
+
+    def _deserialize(self, params):
+        self._InputTextTokens = params.get("InputTextTokens")
+        self._InputImageTokens = params.get("InputImageTokens")
+        self._OutputImageTokens = params.get("OutputImageTokens")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -104514,6 +104727,9 @@ class TranscodeTaskInput(AbstractModel):
         :type OverrideParameter: :class:`tencentcloud.vod.v20180717.models.OverrideTranscodeParameter`
         :param _SubtitleInfoSet: <p>Subtitle suppression information list. Up to 2 supported.</p>
         :type SubtitleInfoSet: list of SubtitleInfoInput
+        :param _OutputObjectPath: <p>The save path of the output file.</p>
+<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        :type OutputObjectPath: str
         """
         self._Definition = None
         self._WatermarkSet = None
@@ -104526,6 +104742,7 @@ class TranscodeTaskInput(AbstractModel):
         self._EndTimeOffset = None
         self._OverrideParameter = None
         self._SubtitleInfoSet = None
+        self._OutputObjectPath = None
 
     @property
     def Definition(self):
@@ -104648,6 +104865,18 @@ class TranscodeTaskInput(AbstractModel):
     def SubtitleInfoSet(self, SubtitleInfoSet):
         self._SubtitleInfoSet = SubtitleInfoSet
 
+    @property
+    def OutputObjectPath(self):
+        r"""<p>The save path of the output file.</p>
+<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        :rtype: str
+        """
+        return self._OutputObjectPath
+
+    @OutputObjectPath.setter
+    def OutputObjectPath(self, OutputObjectPath):
+        self._OutputObjectPath = OutputObjectPath
+
 
     def _deserialize(self, params):
         self._Definition = params.get("Definition")
@@ -104689,6 +104918,7 @@ class TranscodeTaskInput(AbstractModel):
                 obj = SubtitleInfoInput()
                 obj._deserialize(item)
                 self._SubtitleInfoSet.append(obj)
+        self._OutputObjectPath = params.get("OutputObjectPath")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
