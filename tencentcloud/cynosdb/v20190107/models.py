@@ -4723,7 +4723,7 @@ class BizTaskInfo(AbstractModel):
         :type Operator: str
         :param _Output: <p>Task output information</p>
         :type Output: str
-        :param _Status: <p>Task status.</p>
+        :param _Status: <p>Task status</p><p>Valid values:</p><ul><li>waiting: Waiting for execution</li><li>processing: In progress</li><li>success: Succeeded</li><li>fail: Failed</li><li>paused: Paused (existing task status)</li><li>undoing: Rolling back</li><li>undoed: Rolled back</li></ul>
         :type Status: str
         :param _TaskType: <p>Task type</p>
         :type TaskType: str
@@ -4998,7 +4998,7 @@ class BizTaskInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Task status.</p>
+        r"""<p>Task status</p><p>Valid values:</p><ul><li>waiting: Waiting for execution</li><li>processing: In progress</li><li>success: Succeeded</li><li>fail: Failed</li><li>paused: Paused (existing task status)</li><li>undoing: Rolling back</li><li>undoed: Rolled back</li></ul>
         :rtype: str
         """
         return self._Status
@@ -5938,6 +5938,132 @@ class CancelTaskResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
+
+
+class CertDetail(AbstractModel):
+    r"""Certificate details
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: <p>Certificate ID</p>
+        :type CertId: str
+        :param _Alias: <p>Certificate alias</p>
+        :type Alias: str
+        :param _Domain: <p>Primary domain bound to the certificate</p>
+        :type Domain: str
+        :param _Source: <p>Certificate source</p>
+        :type Source: str
+        :param _EndTime: <p>Expiration time (second-level timestamp)</p><p>Unit: second</p>
+        :type EndTime: int
+        :param _RemainDays: <p>Remaining days before certificate expiration</p>
+        :type RemainDays: int
+        :param _CertStatus: <p>Certificate status. 1 indicates approved.</p>
+        :type CertStatus: int
+        """
+        self._CertId = None
+        self._Alias = None
+        self._Domain = None
+        self._Source = None
+        self._EndTime = None
+        self._RemainDays = None
+        self._CertStatus = None
+
+    @property
+    def CertId(self):
+        r"""<p>Certificate ID</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def Alias(self):
+        r"""<p>Certificate alias</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def Domain(self):
+        r"""<p>Primary domain bound to the certificate</p>
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def Source(self):
+        r"""<p>Certificate source</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def EndTime(self):
+        r"""<p>Expiration time (second-level timestamp)</p><p>Unit: second</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def RemainDays(self):
+        r"""<p>Remaining days before certificate expiration</p>
+        :rtype: int
+        """
+        return self._RemainDays
+
+    @RemainDays.setter
+    def RemainDays(self, RemainDays):
+        self._RemainDays = RemainDays
+
+    @property
+    def CertStatus(self):
+        r"""<p>Certificate status. 1 indicates approved.</p>
+        :rtype: int
+        """
+        return self._CertStatus
+
+    @CertStatus.setter
+    def CertStatus(self, CertStatus):
+        self._CertStatus = CertStatus
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._Alias = params.get("Alias")
+        self._Domain = params.get("Domain")
+        self._Source = params.get("Source")
+        self._EndTime = params.get("EndTime")
+        self._RemainDays = params.get("RemainDays")
+        self._CertStatus = params.get("CertStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class CheckCreateLibraDBInstanceRequest(AbstractModel):
@@ -6927,6 +7053,8 @@ class ClusterInstanceDetail(AbstractModel):
         :type NodeList: list of str
         :param _ServerlessStatus: <p>serverless instance sub-status</p>
         :type ServerlessStatus: str
+        :param _ServerlessQuotaInfo: <p>Serverless elastic configuration information of the instance.</p>
+        :type ServerlessQuotaInfo: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
         :param _AIOptimizerStatus: <p>AI optimizer status</p>
         :type AIOptimizerStatus: :class:`tencentcloud.cynosdb.v20190107.models.AIOptimizerStatus`
         :param _ProjectId: <p>Project ID.</p>
@@ -7025,6 +7153,7 @@ class ClusterInstanceDetail(AbstractModel):
         self._DbMode = None
         self._NodeList = None
         self._ServerlessStatus = None
+        self._ServerlessQuotaInfo = None
         self._AIOptimizerStatus = None
         self._ProjectId = None
         self._Region = None
@@ -7398,6 +7527,17 @@ class ClusterInstanceDetail(AbstractModel):
     @ServerlessStatus.setter
     def ServerlessStatus(self, ServerlessStatus):
         self._ServerlessStatus = ServerlessStatus
+
+    @property
+    def ServerlessQuotaInfo(self):
+        r"""<p>Serverless elastic configuration information of the instance.</p>
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
+        """
+        return self._ServerlessQuotaInfo
+
+    @ServerlessQuotaInfo.setter
+    def ServerlessQuotaInfo(self, ServerlessQuotaInfo):
+        self._ServerlessQuotaInfo = ServerlessQuotaInfo
 
     @property
     def AIOptimizerStatus(self):
@@ -7809,6 +7949,9 @@ class ClusterInstanceDetail(AbstractModel):
         self._DbMode = params.get("DbMode")
         self._NodeList = params.get("NodeList")
         self._ServerlessStatus = params.get("ServerlessStatus")
+        if params.get("ServerlessQuotaInfo") is not None:
+            self._ServerlessQuotaInfo = InstanceServerlessQuotaInfo()
+            self._ServerlessQuotaInfo._deserialize(params.get("ServerlessQuotaInfo"))
         if params.get("AIOptimizerStatus") is not None:
             self._AIOptimizerStatus = AIOptimizerStatus()
             self._AIOptimizerStatus._deserialize(params.get("AIOptimizerStatus"))
@@ -7913,6 +8056,72 @@ class ClusterReadOnlyValue(AbstractModel):
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
         self._ReadOnlyValue = params.get("ReadOnlyValue")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClusterServerlessQuotaConfig(AbstractModel):
+    r"""serverless elastic configuration of the cluster.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceType: <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :type InstanceType: str
+        :param _MaxCcu: <p>Serverless elastic CCU upper limit of the instance.</p>
+        :type MaxCcu: float
+        :param _Status: <p>Serverless elastic status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
+        :type Status: str
+        """
+        self._InstanceType = None
+        self._MaxCcu = None
+        self._Status = None
+
+    @property
+    def InstanceType(self):
+        r"""<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def MaxCcu(self):
+        r"""<p>Serverless elastic CCU upper limit of the instance.</p>
+        :rtype: float
+        """
+        return self._MaxCcu
+
+    @MaxCcu.setter
+    def MaxCcu(self, MaxCcu):
+        self._MaxCcu = MaxCcu
+
+    @property
+    def Status(self):
+        r"""<p>Serverless elastic status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._InstanceType = params.get("InstanceType")
+        self._MaxCcu = params.get("MaxCcu")
+        self._Status = params.get("Status")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9177,6 +9386,8 @@ class CreateClustersRequest(AbstractModel):
         :type AutoArchive: str
         :param _AutoArchiveDelayHours: <p>Archiving processing time after pausing</p><p>Unit: hour</p><p>Default value: 12</p><p>This parameter takes effect only when the primary instance of the current cluster is SERVERLESS</p>
         :type AutoArchiveDelayHours: int
+        :param _StorageVersion: <p>Storage architecture type. </p><p>Valid values:</p><ul><li>1.0: Version 1.0, the default value</li><li>2.0: Version 2.0</li></ul>
+        :type StorageVersion: str
         :param _ClusterLevel: <p>Cluster level, nullable. For example, P0, P1. (This field can be ignored.)</p>
         :type ClusterLevel: str
         :param _CynosVersion: <p>Kernel minor version number.</p>
@@ -9185,6 +9396,8 @@ class CreateClustersRequest(AbstractModel):
         :type SyncWay: str
         :param _SemiSyncTimeout: <p>Semi-sync timeout period, in milliseconds. To ensure business stability, semi-sync replication has a degradation logic. When the primary availability zone cluster waits for the standby availability zone cluster to confirm a transaction, if the timeout period is exceeded, the replication method will degrade to asynchronous replication.</p><p>Value range: [1000, 4294967295]</p><p>Unit: ms</p><p>Default value: 10000</p>
         :type SemiSyncTimeout: int
+        :param _ServerlessQuotaConfigs: <p>Serverless elastic configuration of the cluster instance.</p>
+        :type ServerlessQuotaConfigs: list of ServerlessQuotaConfig
         """
         self._Zone = None
         self._VpcId = None
@@ -9231,10 +9444,12 @@ class CreateClustersRequest(AbstractModel):
         self._ProxyConfig = None
         self._AutoArchive = None
         self._AutoArchiveDelayHours = None
+        self._StorageVersion = None
         self._ClusterLevel = None
         self._CynosVersion = None
         self._SyncWay = None
         self._SemiSyncTimeout = None
+        self._ServerlessQuotaConfigs = None
 
     @property
     def Zone(self):
@@ -9732,6 +9947,17 @@ class CreateClustersRequest(AbstractModel):
         self._AutoArchiveDelayHours = AutoArchiveDelayHours
 
     @property
+    def StorageVersion(self):
+        r"""<p>Storage architecture type. </p><p>Valid values:</p><ul><li>1.0: Version 1.0, the default value</li><li>2.0: Version 2.0</li></ul>
+        :rtype: str
+        """
+        return self._StorageVersion
+
+    @StorageVersion.setter
+    def StorageVersion(self, StorageVersion):
+        self._StorageVersion = StorageVersion
+
+    @property
     def ClusterLevel(self):
         r"""<p>Cluster level, nullable. For example, P0, P1. (This field can be ignored.)</p>
         :rtype: str
@@ -9774,6 +10000,17 @@ class CreateClustersRequest(AbstractModel):
     @SemiSyncTimeout.setter
     def SemiSyncTimeout(self, SemiSyncTimeout):
         self._SemiSyncTimeout = SemiSyncTimeout
+
+    @property
+    def ServerlessQuotaConfigs(self):
+        r"""<p>Serverless elastic configuration of the cluster instance.</p>
+        :rtype: list of ServerlessQuotaConfig
+        """
+        return self._ServerlessQuotaConfigs
+
+    @ServerlessQuotaConfigs.setter
+    def ServerlessQuotaConfigs(self, ServerlessQuotaConfigs):
+        self._ServerlessQuotaConfigs = ServerlessQuotaConfigs
 
 
     def _deserialize(self, params):
@@ -9839,10 +10076,17 @@ class CreateClustersRequest(AbstractModel):
             self._ProxyConfig._deserialize(params.get("ProxyConfig"))
         self._AutoArchive = params.get("AutoArchive")
         self._AutoArchiveDelayHours = params.get("AutoArchiveDelayHours")
+        self._StorageVersion = params.get("StorageVersion")
         self._ClusterLevel = params.get("ClusterLevel")
         self._CynosVersion = params.get("CynosVersion")
         self._SyncWay = params.get("SyncWay")
         self._SemiSyncTimeout = params.get("SemiSyncTimeout")
+        if params.get("ServerlessQuotaConfigs") is not None:
+            self._ServerlessQuotaConfigs = []
+            for item in params.get("ServerlessQuotaConfigs"):
+                obj = ServerlessQuotaConfig()
+                obj._deserialize(item)
+                self._ServerlessQuotaConfigs.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11665,6 +11909,120 @@ class CreateProxyEndPointResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateProxyEndPointsRequest(AbstractModel):
+    r"""CreateProxyEndPoints request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>Cluster ID.</p>
+        :type ClusterId: str
+        :param _ProxyEndPointItems: <p>Parameter configuration of proxyEndPoint</p>
+        :type ProxyEndPointItems: list of ProxyEndPointItem
+        """
+        self._ClusterId = None
+        self._ProxyEndPointItems = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>Cluster ID.</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def ProxyEndPointItems(self):
+        r"""<p>Parameter configuration of proxyEndPoint</p>
+        :rtype: list of ProxyEndPointItem
+        """
+        return self._ProxyEndPointItems
+
+    @ProxyEndPointItems.setter
+    def ProxyEndPointItems(self, ProxyEndPointItems):
+        self._ProxyEndPointItems = ProxyEndPointItems
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        if params.get("ProxyEndPointItems") is not None:
+            self._ProxyEndPointItems = []
+            for item in params.get("ProxyEndPointItems"):
+                obj = ProxyEndPointItem()
+                obj._deserialize(item)
+                self._ProxyEndPointItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateProxyEndPointsResponse(AbstractModel):
+    r"""CreateProxyEndPoints response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>Async flow ID.</p>
+        :type FlowId: int
+        :param _TaskId: <p>Async task ID.</p>
+        :type TaskId: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._FlowId = None
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""<p>Async flow ID.</p>
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def TaskId(self):
+        r"""<p>Async task ID.</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateProxyRequest(AbstractModel):
     r"""CreateProxy request structure.
 
@@ -11672,34 +12030,37 @@ class CreateProxyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _Cpu: Number of CPU cores
+        :param _Cpu: <p>Number of cpu cores</p>
         :type Cpu: int
-        :param _Mem: memory
+        :param _Mem: <p>Memory</p>
         :type Mem: int
-        :param _UniqueVpcId: VPC ID. Default value: the VPC ID of the cluster.
+        :param _ProxyVersion: <p>Proxy kernel version. If not specified, the latest stable version is used by default (for allowlist users, the appoint policy prevails). If explicitly specified, the system checks in real time whether the version is in the set of proxy versions supported by the current cluster. If not, an error is returned. If the cluster has read-only instances with columnar indexes enabled, the selected version must not be lower than the minimum version required for columnar forwarding (for example, 1.4.7).</p>
+        :type ProxyVersion: str
+        :param _UniqueVpcId: <p>VPC ID. By default, it is the same as the cluster VPC ID.</p>
         :type UniqueVpcId: str
-        :param _UniqueSubnetId: VPC subnet ID. Default value: the cluster subnet ID.
+        :param _UniqueSubnetId: <p>VPC subnet ID. By default, it is the same as the cluster subnet ID.</p>
         :type UniqueSubnetId: str
-        :param _ProxyCount: Number of database proxy group nodes (this parameter is no longer recommended. Use ProxyZones instead)
+        :param _ProxyCount: <p>Number of database proxy group nodes. This parameter is no longer recommended. Use ProxyZones instead.</p>
         :type ProxyCount: int
-        :param _ConnectionPoolType: Connection pool type: SessionConnectionPool (session-level connection pool)
+        :param _ConnectionPoolType: <p>Connection pool type: SessionConnectionPool (session-level connection pool)</p>
         :type ConnectionPoolType: str
-        :param _OpenConnectionPool: Whether connection pool is enabled. yes: enabled; no: not enabled
+        :param _OpenConnectionPool: <p>Whether to enable the connection pool. yes: enable; no: disable.</p>
         :type OpenConnectionPool: str
-        :param _ConnectionPoolTimeOut: Connection pool threshold. Unit: second
+        :param _ConnectionPoolTimeOut: <p>Connection pool threshold, in seconds.</p>
         :type ConnectionPoolTimeOut: int
-        :param _SecurityGroupIds: Security group ID array
+        :param _SecurityGroupIds: <p>Array of security group IDs.</p>
         :type SecurityGroupIds: list of str
-        :param _Description: Description.
+        :param _Description: <p>Description.</p>
         :type Description: str
-        :param _ProxyZones: Database node information (either this parameter or ProxyCount is required)
+        :param _ProxyZones: <p>Database node information. Either this parameter or ProxyCount must be specified.</p>
         :type ProxyZones: list of ProxyZone
         """
         self._ClusterId = None
         self._Cpu = None
         self._Mem = None
+        self._ProxyVersion = None
         self._UniqueVpcId = None
         self._UniqueSubnetId = None
         self._ProxyCount = None
@@ -11712,7 +12073,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -11723,7 +12084,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def Cpu(self):
-        r"""Number of CPU cores
+        r"""<p>Number of cpu cores</p>
         :rtype: int
         """
         return self._Cpu
@@ -11734,7 +12095,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def Mem(self):
-        r"""memory
+        r"""<p>Memory</p>
         :rtype: int
         """
         return self._Mem
@@ -11744,8 +12105,19 @@ class CreateProxyRequest(AbstractModel):
         self._Mem = Mem
 
     @property
+    def ProxyVersion(self):
+        r"""<p>Proxy kernel version. If not specified, the latest stable version is used by default (for allowlist users, the appoint policy prevails). If explicitly specified, the system checks in real time whether the version is in the set of proxy versions supported by the current cluster. If not, an error is returned. If the cluster has read-only instances with columnar indexes enabled, the selected version must not be lower than the minimum version required for columnar forwarding (for example, 1.4.7).</p>
+        :rtype: str
+        """
+        return self._ProxyVersion
+
+    @ProxyVersion.setter
+    def ProxyVersion(self, ProxyVersion):
+        self._ProxyVersion = ProxyVersion
+
+    @property
     def UniqueVpcId(self):
-        r"""VPC ID. Default value: the VPC ID of the cluster.
+        r"""<p>VPC ID. By default, it is the same as the cluster VPC ID.</p>
         :rtype: str
         """
         return self._UniqueVpcId
@@ -11756,7 +12128,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def UniqueSubnetId(self):
-        r"""VPC subnet ID. Default value: the cluster subnet ID.
+        r"""<p>VPC subnet ID. By default, it is the same as the cluster subnet ID.</p>
         :rtype: str
         """
         return self._UniqueSubnetId
@@ -11767,7 +12139,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def ProxyCount(self):
-        r"""Number of database proxy group nodes (this parameter is no longer recommended. Use ProxyZones instead)
+        r"""<p>Number of database proxy group nodes. This parameter is no longer recommended. Use ProxyZones instead.</p>
         :rtype: int
         """
         return self._ProxyCount
@@ -11778,7 +12150,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def ConnectionPoolType(self):
-        r"""Connection pool type: SessionConnectionPool (session-level connection pool)
+        r"""<p>Connection pool type: SessionConnectionPool (session-level connection pool)</p>
         :rtype: str
         """
         return self._ConnectionPoolType
@@ -11789,7 +12161,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def OpenConnectionPool(self):
-        r"""Whether connection pool is enabled. yes: enabled; no: not enabled
+        r"""<p>Whether to enable the connection pool. yes: enable; no: disable.</p>
         :rtype: str
         """
         return self._OpenConnectionPool
@@ -11800,7 +12172,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def ConnectionPoolTimeOut(self):
-        r"""Connection pool threshold. Unit: second
+        r"""<p>Connection pool threshold, in seconds.</p>
         :rtype: int
         """
         return self._ConnectionPoolTimeOut
@@ -11811,7 +12183,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""Security group ID array
+        r"""<p>Array of security group IDs.</p>
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -11822,7 +12194,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""Description.
+        r"""<p>Description.</p>
         :rtype: str
         """
         return self._Description
@@ -11833,7 +12205,7 @@ class CreateProxyRequest(AbstractModel):
 
     @property
     def ProxyZones(self):
-        r"""Database node information (either this parameter or ProxyCount is required)
+        r"""<p>Database node information. Either this parameter or ProxyCount must be specified.</p>
         :rtype: list of ProxyZone
         """
         return self._ProxyZones
@@ -11847,6 +12219,7 @@ class CreateProxyRequest(AbstractModel):
         self._ClusterId = params.get("ClusterId")
         self._Cpu = params.get("Cpu")
         self._Mem = params.get("Mem")
+        self._ProxyVersion = params.get("ProxyVersion")
         self._UniqueVpcId = params.get("UniqueVpcId")
         self._UniqueSubnetId = params.get("UniqueSubnetId")
         self._ProxyCount = params.get("ProxyCount")
@@ -11878,11 +12251,11 @@ class CreateProxyResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: Async process ID
+        :param _FlowId: <p>Async process ID.</p>
         :type FlowId: int
-        :param _TaskId: Asynchronous Task ID
+        :param _TaskId: <p>Async task ID.</p>
         :type TaskId: int
-        :param _ProxyGroupId: Database Proxy Group ID
+        :param _ProxyGroupId: <p>Database proxy group ID.</p>
         :type ProxyGroupId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -11894,7 +12267,7 @@ class CreateProxyResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""Async process ID
+        r"""<p>Async process ID.</p>
         :rtype: int
         """
         return self._FlowId
@@ -11905,7 +12278,7 @@ class CreateProxyResponse(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""Asynchronous Task ID
+        r"""<p>Async task ID.</p>
         :rtype: int
         """
         return self._TaskId
@@ -11916,7 +12289,7 @@ class CreateProxyResponse(AbstractModel):
 
     @property
     def ProxyGroupId(self):
-        r"""Database Proxy Group ID
+        r"""<p>Database proxy group ID.</p>
         :rtype: str
         """
         return self._ProxyGroupId
@@ -13242,6 +13615,8 @@ class CynosdbClusterDetail(AbstractModel):
         :type StorageOverUse: str
         :param _StorageAutoExpand: <p>Auto-scaling enabled status</p><p>Enumeration value:</p><ul><li>yes: On</li><li>no: Off</li></ul><p>Default value: no</p>
         :type StorageAutoExpand: str
+        :param _IsInInstantRollbackChain: <p>Indicates whether the instance is in the second-level rollback link.</p>
+        :type IsInInstantRollbackChain: bool
         """
         self._ClusterId = None
         self._ClusterName = None
@@ -13304,6 +13679,7 @@ class CynosdbClusterDetail(AbstractModel):
         self._RealZone = None
         self._StorageOverUse = None
         self._StorageAutoExpand = None
+        self._IsInInstantRollbackChain = None
 
     @property
     def ClusterId(self):
@@ -13976,6 +14352,17 @@ class CynosdbClusterDetail(AbstractModel):
     def StorageAutoExpand(self, StorageAutoExpand):
         self._StorageAutoExpand = StorageAutoExpand
 
+    @property
+    def IsInInstantRollbackChain(self):
+        r"""<p>Indicates whether the instance is in the second-level rollback link.</p>
+        :rtype: bool
+        """
+        return self._IsInInstantRollbackChain
+
+    @IsInInstantRollbackChain.setter
+    def IsInInstantRollbackChain(self, IsInInstantRollbackChain):
+        self._IsInInstantRollbackChain = IsInInstantRollbackChain
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -14071,6 +14458,7 @@ class CynosdbClusterDetail(AbstractModel):
         self._RealZone = params.get("RealZone")
         self._StorageOverUse = params.get("StorageOverUse")
         self._StorageAutoExpand = params.get("StorageAutoExpand")
+        self._IsInInstantRollbackChain = params.get("IsInInstantRollbackChain")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14274,6 +14662,8 @@ class CynosdbInstance(AbstractModel):
         :type GdnId: str
         :param _RealZone: <p>Current instance availability zone</p>
         :type RealZone: str
+        :param _ServerlessQuotaInfo: <p>Serverless elastic information of the instance.</p>
+        :type ServerlessQuotaInfo: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
         """
         self._Uin = None
         self._AppId = None
@@ -14335,6 +14725,7 @@ class CynosdbInstance(AbstractModel):
         self._NodeList = None
         self._GdnId = None
         self._RealZone = None
+        self._ServerlessQuotaInfo = None
 
     @property
     def Uin(self):
@@ -14996,6 +15387,17 @@ class CynosdbInstance(AbstractModel):
     def RealZone(self, RealZone):
         self._RealZone = RealZone
 
+    @property
+    def ServerlessQuotaInfo(self):
+        r"""<p>Serverless elastic information of the instance.</p>
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
+        """
+        return self._ServerlessQuotaInfo
+
+    @ServerlessQuotaInfo.setter
+    def ServerlessQuotaInfo(self, ServerlessQuotaInfo):
+        self._ServerlessQuotaInfo = ServerlessQuotaInfo
+
 
     def _deserialize(self, params):
         self._Uin = params.get("Uin")
@@ -15080,6 +15482,9 @@ class CynosdbInstance(AbstractModel):
         self._NodeList = params.get("NodeList")
         self._GdnId = params.get("GdnId")
         self._RealZone = params.get("RealZone")
+        if params.get("ServerlessQuotaInfo") is not None:
+            self._ServerlessQuotaInfo = InstanceServerlessQuotaInfo()
+            self._ServerlessQuotaInfo._deserialize(params.get("ServerlessQuotaInfo"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15175,6 +15580,8 @@ class CynosdbInstanceDetail(AbstractModel):
         :type SlaveZones: list of str
         :param _StorageVersion: <p>Storage edition</p><p>Enumeration values:</p><ul><li>1.0: 1.0 storage</li><li>2.0: 2.0 storage</li></ul>
         :type StorageVersion: str
+        :param _ServerlessQuotaInfo: <p>Serverless elastic information of the instance.</p>
+        :type ServerlessQuotaInfo: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
         """
         self._Uin = None
         self._AppId = None
@@ -15215,6 +15622,7 @@ class CynosdbInstanceDetail(AbstractModel):
         self._RealZone = None
         self._SlaveZones = None
         self._StorageVersion = None
+        self._ServerlessQuotaInfo = None
 
     @property
     def Uin(self):
@@ -15645,6 +16053,17 @@ class CynosdbInstanceDetail(AbstractModel):
     def StorageVersion(self, StorageVersion):
         self._StorageVersion = StorageVersion
 
+    @property
+    def ServerlessQuotaInfo(self):
+        r"""<p>Serverless elastic information of the instance.</p>
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
+        """
+        return self._ServerlessQuotaInfo
+
+    @ServerlessQuotaInfo.setter
+    def ServerlessQuotaInfo(self, ServerlessQuotaInfo):
+        self._ServerlessQuotaInfo = ServerlessQuotaInfo
+
 
     def _deserialize(self, params):
         self._Uin = params.get("Uin")
@@ -15686,6 +16105,9 @@ class CynosdbInstanceDetail(AbstractModel):
         self._RealZone = params.get("RealZone")
         self._SlaveZones = params.get("SlaveZones")
         self._StorageVersion = params.get("StorageVersion")
+        if params.get("ServerlessQuotaInfo") is not None:
+            self._ServerlessQuotaInfo = InstanceServerlessQuotaInfo()
+            self._ServerlessQuotaInfo._deserialize(params.get("ServerlessQuotaInfo"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21532,20 +21954,23 @@ class DescribeClusterDatabasesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID.
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _Offset: Pagination Offset
+        :param _FuzzyDBNames: <p>DB name (fuzzy match supported).</p>
+        :type FuzzyDBNames: list of str
+        :param _Offset: <p>Pagination offset.</p>
         :type Offset: int
-        :param _Limit: Page limit
+        :param _Limit: <p>Pagination limit.</p>
         :type Limit: int
         """
         self._ClusterId = None
+        self._FuzzyDBNames = None
         self._Offset = None
         self._Limit = None
 
     @property
     def ClusterId(self):
-        r"""Cluster ID.
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -21555,8 +21980,19 @@ class DescribeClusterDatabasesRequest(AbstractModel):
         self._ClusterId = ClusterId
 
     @property
+    def FuzzyDBNames(self):
+        r"""<p>DB name (fuzzy match supported).</p>
+        :rtype: list of str
+        """
+        return self._FuzzyDBNames
+
+    @FuzzyDBNames.setter
+    def FuzzyDBNames(self, FuzzyDBNames):
+        self._FuzzyDBNames = FuzzyDBNames
+
+    @property
     def Offset(self):
-        r"""Pagination Offset
+        r"""<p>Pagination offset.</p>
         :rtype: int
         """
         return self._Offset
@@ -21567,7 +22003,7 @@ class DescribeClusterDatabasesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""Page limit
+        r"""<p>Pagination limit.</p>
         :rtype: int
         """
         return self._Limit
@@ -21579,6 +22015,7 @@ class DescribeClusterDatabasesRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
+        self._FuzzyDBNames = params.get("FuzzyDBNames")
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
         memeber_set = set(params.keys())
@@ -21598,13 +22035,13 @@ class DescribeClusterDatabasesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: Total number of entries.
+        :param _TotalCount: <p>Total quantity.</p>
         :type TotalCount: int
-        :param _Offset: Pagination Offset
+        :param _Offset: <p>Pagination offset.</p>
         :type Offset: int
-        :param _Databases: Database list.
+        :param _Databases: <p>Database list.</p>
         :type Databases: list of str
-        :param _Limit: Pagination limit
+        :param _Limit: <p>Pagination limit.</p>
         :type Limit: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -21617,7 +22054,7 @@ class DescribeClusterDatabasesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""Total number of entries.
+        r"""<p>Total quantity.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -21628,7 +22065,7 @@ class DescribeClusterDatabasesResponse(AbstractModel):
 
     @property
     def Offset(self):
-        r"""Pagination Offset
+        r"""<p>Pagination offset.</p>
         :rtype: int
         """
         return self._Offset
@@ -21639,7 +22076,7 @@ class DescribeClusterDatabasesResponse(AbstractModel):
 
     @property
     def Databases(self):
-        r"""Database list.
+        r"""<p>Database list.</p>
         :rtype: list of str
         """
         return self._Databases
@@ -21650,7 +22087,7 @@ class DescribeClusterDatabasesResponse(AbstractModel):
 
     @property
     def Limit(self):
-        r"""Pagination limit
+        r"""<p>Pagination limit.</p>
         :rtype: int
         """
         return self._Limit
@@ -23668,6 +24105,125 @@ class DescribeInstanceParamsResponse(AbstractModel):
                 obj = InstanceParamItem()
                 obj._deserialize(item)
                 self._Items.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeInstanceServerlessQuotaRequest(AbstractModel):
+    r"""DescribeInstanceServerlessQuota request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>Cluster ID.</p>
+        :type ClusterId: str
+        :param _InstanceType: <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :type InstanceType: str
+        """
+        self._ClusterId = None
+        self._InstanceType = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>Cluster ID.</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def InstanceType(self):
+        r"""<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._InstanceType = params.get("InstanceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeInstanceServerlessQuotaResponse(AbstractModel):
+    r"""DescribeInstanceServerlessQuota response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QuotaConfigs: <p>Serverless elastic configuration of the cluster instance.</p>
+        :type QuotaConfigs: list of ClusterServerlessQuotaConfig
+        :param _InstanceQuotas: <p>Serverless elastic status of the cluster instance.</p>
+        :type InstanceQuotas: list of InstanceServerlessQuotaInfo
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._QuotaConfigs = None
+        self._InstanceQuotas = None
+        self._RequestId = None
+
+    @property
+    def QuotaConfigs(self):
+        r"""<p>Serverless elastic configuration of the cluster instance.</p>
+        :rtype: list of ClusterServerlessQuotaConfig
+        """
+        return self._QuotaConfigs
+
+    @QuotaConfigs.setter
+    def QuotaConfigs(self, QuotaConfigs):
+        self._QuotaConfigs = QuotaConfigs
+
+    @property
+    def InstanceQuotas(self):
+        r"""<p>Serverless elastic status of the cluster instance.</p>
+        :rtype: list of InstanceServerlessQuotaInfo
+        """
+        return self._InstanceQuotas
+
+    @InstanceQuotas.setter
+    def InstanceQuotas(self, InstanceQuotas):
+        self._InstanceQuotas = InstanceQuotas
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("QuotaConfigs") is not None:
+            self._QuotaConfigs = []
+            for item in params.get("QuotaConfigs"):
+                obj = ClusterServerlessQuotaConfig()
+                obj._deserialize(item)
+                self._QuotaConfigs.append(obj)
+        if params.get("InstanceQuotas") is not None:
+            self._InstanceQuotas = []
+            for item in params.get("InstanceQuotas"):
+                obj = InstanceServerlessQuotaInfo()
+                obj._deserialize(item)
+                self._InstanceQuotas.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -29720,6 +30276,147 @@ class DescribeSQLExecutionPlanResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeSSLStatusRequest(AbstractModel):
+    r"""DescribeSSLStatus request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: Cluster ID
+        :type ClusterId: str
+        :param _InstanceId: Instance ID.
+        :type InstanceId: str
+        """
+        self._ClusterId = None
+        self._InstanceId = None
+
+    @property
+    def ClusterId(self):
+        r"""Cluster ID
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def InstanceId(self):
+        r"""Instance ID.
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSSLStatusResponse(AbstractModel):
+    r"""DescribeSSLStatus response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _IsOpenSSL: yes-enabled, no-disabled
+        :type IsOpenSSL: str
+        :param _DownloadUrl: Certificate download address.
+        :type DownloadUrl: str
+        :param _CertType: <p>Certificate type</p><p>Valid values:</p><ul><li>platform: cloud certificate</li><li>custom: custom certificate</li></ul>
+        :type CertType: str
+        :param _CertDetail: <p>Custom certificate details. This parameter has a value only when CertType=custom.</p>
+        :type CertDetail: :class:`tencentcloud.cynosdb.v20190107.models.CertDetail`
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._IsOpenSSL = None
+        self._DownloadUrl = None
+        self._CertType = None
+        self._CertDetail = None
+        self._RequestId = None
+
+    @property
+    def IsOpenSSL(self):
+        r"""yes-enabled, no-disabled
+        :rtype: str
+        """
+        return self._IsOpenSSL
+
+    @IsOpenSSL.setter
+    def IsOpenSSL(self, IsOpenSSL):
+        self._IsOpenSSL = IsOpenSSL
+
+    @property
+    def DownloadUrl(self):
+        r"""Certificate download address.
+        :rtype: str
+        """
+        return self._DownloadUrl
+
+    @DownloadUrl.setter
+    def DownloadUrl(self, DownloadUrl):
+        self._DownloadUrl = DownloadUrl
+
+    @property
+    def CertType(self):
+        r"""<p>Certificate type</p><p>Valid values:</p><ul><li>platform: cloud certificate</li><li>custom: custom certificate</li></ul>
+        :rtype: str
+        """
+        return self._CertType
+
+    @CertType.setter
+    def CertType(self, CertType):
+        self._CertType = CertType
+
+    @property
+    def CertDetail(self):
+        r"""<p>Custom certificate details. This parameter has a value only when CertType=custom.</p>
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.CertDetail`
+        """
+        return self._CertDetail
+
+    @CertDetail.setter
+    def CertDetail(self, CertDetail):
+        self._CertDetail = CertDetail
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._IsOpenSSL = params.get("IsOpenSSL")
+        self._DownloadUrl = params.get("DownloadUrl")
+        self._CertType = params.get("CertType")
+        if params.get("CertDetail") is not None:
+            self._CertDetail = CertDetail()
+            self._CertDetail._deserialize(params.get("CertDetail"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeSaveBackupClustersRequest(AbstractModel):
     r"""DescribeSaveBackupClusters request structure.
 
@@ -30242,17 +30939,29 @@ class DescribeSupportProxyVersionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID. Either this parameter or Zone/DbVersion/CynosVersion is required: It is required when querying proxy versions supported by existing clusters; If not passed, it indicates a pre-creation query scenario, in which case Zone, DbVersion, and CynosVersion must be passed at the same time.</p>
         :type ClusterId: str
-        :param _ProxyGroupId: Database Proxy Group ID
+        :param _ProxyGroupId: <p>Database proxy group ID. It is valid only when ClusterId is passed. If passed, the current proxy version is returned.</p>
         :type ProxyGroupId: str
+        :param _Zone: <p>AZ, such as ap-guangzhou-3. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+        :type Zone: str
+        :param _DbVersion: <p>Database engine version, such as 5.7 and 8.0. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+        :type DbVersion: str
+        :param _CynosVersion: <p>Target kernel version, such as 3.1.20.001. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+        :type CynosVersion: str
+        :param _StorageVersion: <p>Storage version. Valid values: 1.0 and 2.0. This parameter is optional and valid only in the pre-creation query scenario.</p>
+        :type StorageVersion: str
         """
         self._ClusterId = None
         self._ProxyGroupId = None
+        self._Zone = None
+        self._DbVersion = None
+        self._CynosVersion = None
+        self._StorageVersion = None
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID. Either this parameter or Zone/DbVersion/CynosVersion is required: It is required when querying proxy versions supported by existing clusters; If not passed, it indicates a pre-creation query scenario, in which case Zone, DbVersion, and CynosVersion must be passed at the same time.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -30263,7 +30972,7 @@ class DescribeSupportProxyVersionRequest(AbstractModel):
 
     @property
     def ProxyGroupId(self):
-        r"""Database Proxy Group ID
+        r"""<p>Database proxy group ID. It is valid only when ClusterId is passed. If passed, the current proxy version is returned.</p>
         :rtype: str
         """
         return self._ProxyGroupId
@@ -30272,10 +30981,58 @@ class DescribeSupportProxyVersionRequest(AbstractModel):
     def ProxyGroupId(self, ProxyGroupId):
         self._ProxyGroupId = ProxyGroupId
 
+    @property
+    def Zone(self):
+        r"""<p>AZ, such as ap-guangzhou-3. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def DbVersion(self):
+        r"""<p>Database engine version, such as 5.7 and 8.0. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+        :rtype: str
+        """
+        return self._DbVersion
+
+    @DbVersion.setter
+    def DbVersion(self, DbVersion):
+        self._DbVersion = DbVersion
+
+    @property
+    def CynosVersion(self):
+        r"""<p>Target kernel version, such as 3.1.20.001. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+        :rtype: str
+        """
+        return self._CynosVersion
+
+    @CynosVersion.setter
+    def CynosVersion(self, CynosVersion):
+        self._CynosVersion = CynosVersion
+
+    @property
+    def StorageVersion(self):
+        r"""<p>Storage version. Valid values: 1.0 and 2.0. This parameter is optional and valid only in the pre-creation query scenario.</p>
+        :rtype: str
+        """
+        return self._StorageVersion
+
+    @StorageVersion.setter
+    def StorageVersion(self, StorageVersion):
+        self._StorageVersion = StorageVersion
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
         self._ProxyGroupId = params.get("ProxyGroupId")
+        self._Zone = params.get("Zone")
+        self._DbVersion = params.get("DbVersion")
+        self._CynosVersion = params.get("CynosVersion")
+        self._StorageVersion = params.get("StorageVersion")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -30293,11 +31050,11 @@ class DescribeSupportProxyVersionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SupportProxyVersions: Collection of supported database proxy versions
+        :param _SupportProxyVersions: <p>Supported database proxy versions</p>
         :type SupportProxyVersions: list of str
-        :param _CurrentProxyVersion: Current proxy version number
+        :param _CurrentProxyVersion: <p>Current proxy version</p>
         :type CurrentProxyVersion: str
-        :param _SupportProxyVersionDetail: Proxy version details
+        :param _SupportProxyVersionDetail: <p>Proxy version details</p>
         :type SupportProxyVersionDetail: list of ProxyVersionInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -30309,7 +31066,7 @@ class DescribeSupportProxyVersionResponse(AbstractModel):
 
     @property
     def SupportProxyVersions(self):
-        r"""Collection of supported database proxy versions
+        r"""<p>Supported database proxy versions</p>
         :rtype: list of str
         """
         return self._SupportProxyVersions
@@ -30320,7 +31077,7 @@ class DescribeSupportProxyVersionResponse(AbstractModel):
 
     @property
     def CurrentProxyVersion(self):
-        r"""Current proxy version number
+        r"""<p>Current proxy version</p>
         :rtype: str
         """
         return self._CurrentProxyVersion
@@ -30331,7 +31088,7 @@ class DescribeSupportProxyVersionResponse(AbstractModel):
 
     @property
     def SupportProxyVersionDetail(self):
-        r"""Proxy version details
+        r"""<p>Proxy version details</p>
         :rtype: list of ProxyVersionInfo
         """
         return self._SupportProxyVersionDetail
@@ -35331,6 +36088,102 @@ class InstanceParamItem(AbstractModel):
         
 
 
+class InstanceServerlessQuotaInfo(AbstractModel):
+    r"""serverless elastic configuration details of the instance.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>Instance ID.</p>
+        :type InstanceId: str
+        :param _InstanceType: <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :type InstanceType: str
+        :param _MaxCcu: <p>Maximum CCU specification.</p>
+        :type MaxCcu: float
+        :param _Status: <p>Serverless elastic enablement status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
+        :type Status: str
+        :param _EnableTime: <p>Time when Serverless elasticity is enabled.</p>
+        :type EnableTime: str
+        """
+        self._InstanceId = None
+        self._InstanceType = None
+        self._MaxCcu = None
+        self._Status = None
+        self._EnableTime = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>Instance ID.</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceType(self):
+        r"""<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def MaxCcu(self):
+        r"""<p>Maximum CCU specification.</p>
+        :rtype: float
+        """
+        return self._MaxCcu
+
+    @MaxCcu.setter
+    def MaxCcu(self, MaxCcu):
+        self._MaxCcu = MaxCcu
+
+    @property
+    def Status(self):
+        r"""<p>Serverless elastic enablement status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def EnableTime(self):
+        r"""<p>Time when Serverless elasticity is enabled.</p>
+        :rtype: str
+        """
+        return self._EnableTime
+
+    @EnableTime.setter
+    def EnableTime(self, EnableTime):
+        self._EnableTime = EnableTime
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceType = params.get("InstanceType")
+        self._MaxCcu = params.get("MaxCcu")
+        self._Status = params.get("Status")
+        self._EnableTime = params.get("EnableTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class InstanceSet(AbstractModel):
     r"""Instance information
 
@@ -36007,26 +36860,29 @@ class IsolateClusterRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _DbType: This parameter has been deprecated.
+        :param _DbType: <p>This parameter is deprecated.</p>
         :type DbType: str
-        :param _IsolateReasonTypes: Reason type for instance return
+        :param _IsolateReasonTypes: <p>Reason type for instance return.</p>
         :type IsolateReasonTypes: list of int
-        :param _IsolateReason: Supplementary reason for instance return
+        :param _IsolateReason: <p>Additional reasons for instance return.</p>
         :type IsolateReason: str
-        :param _SaveBackup: Retain backup. true: retain (fees will be incurred)
+        :param _SaveBackup: <p>Whether to retain backups. true: retain (fees will be incurred).</p>
         :type SaveBackup: bool
+        :param _ImmediateRecycleRo: <p>Immediately and permanently deletes the read-only instance.</p>
+        :type ImmediateRecycleRo: bool
         """
         self._ClusterId = None
         self._DbType = None
         self._IsolateReasonTypes = None
         self._IsolateReason = None
         self._SaveBackup = None
+        self._ImmediateRecycleRo = None
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -36037,7 +36893,7 @@ class IsolateClusterRequest(AbstractModel):
 
     @property
     def DbType(self):
-        r"""This parameter has been deprecated.
+        r"""<p>This parameter is deprecated.</p>
         :rtype: str
         """
         return self._DbType
@@ -36048,7 +36904,7 @@ class IsolateClusterRequest(AbstractModel):
 
     @property
     def IsolateReasonTypes(self):
-        r"""Reason type for instance return
+        r"""<p>Reason type for instance return.</p>
         :rtype: list of int
         """
         return self._IsolateReasonTypes
@@ -36059,7 +36915,7 @@ class IsolateClusterRequest(AbstractModel):
 
     @property
     def IsolateReason(self):
-        r"""Supplementary reason for instance return
+        r"""<p>Additional reasons for instance return.</p>
         :rtype: str
         """
         return self._IsolateReason
@@ -36070,7 +36926,7 @@ class IsolateClusterRequest(AbstractModel):
 
     @property
     def SaveBackup(self):
-        r"""Retain backup. true: retain (fees will be incurred)
+        r"""<p>Whether to retain backups. true: retain (fees will be incurred).</p>
         :rtype: bool
         """
         return self._SaveBackup
@@ -36079,6 +36935,17 @@ class IsolateClusterRequest(AbstractModel):
     def SaveBackup(self, SaveBackup):
         self._SaveBackup = SaveBackup
 
+    @property
+    def ImmediateRecycleRo(self):
+        r"""<p>Immediately and permanently deletes the read-only instance.</p>
+        :rtype: bool
+        """
+        return self._ImmediateRecycleRo
+
+    @ImmediateRecycleRo.setter
+    def ImmediateRecycleRo(self, ImmediateRecycleRo):
+        self._ImmediateRecycleRo = ImmediateRecycleRo
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -36086,6 +36953,7 @@ class IsolateClusterRequest(AbstractModel):
         self._IsolateReasonTypes = params.get("IsolateReasonTypes")
         self._IsolateReason = params.get("IsolateReason")
         self._SaveBackup = params.get("SaveBackup")
+        self._ImmediateRecycleRo = params.get("ImmediateRecycleRo")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -36103,9 +36971,9 @@ class IsolateClusterResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: Task flow ID (returned for postpaid or serverless resources; to sync task status if necessary, please use the DescribeFlow API)
+        :param _FlowId: <p>Task flow ID (returned for postpaid or serverless resources. To synchronize the task status, use the DescribeFlow API).</p>
         :type FlowId: int
-        :param _DealNames: Refund order number (returned for prepaid resources. If you need to synchronize the order status, please use the billing product's DescribeDealsByCond to synchronize the order status.)
+        :param _DealNames: <p>Refund order number (returned for prepaid resources. To synchronize the order status, use the DescribeDealsByCond API of the billing service).</p>
         :type DealNames: list of str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -36116,7 +36984,7 @@ class IsolateClusterResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""Task flow ID (returned for postpaid or serverless resources; to sync task status if necessary, please use the DescribeFlow API)
+        r"""<p>Task flow ID (returned for postpaid or serverless resources. To synchronize the task status, use the DescribeFlow API).</p>
         :rtype: int
         """
         return self._FlowId
@@ -36127,7 +36995,7 @@ class IsolateClusterResponse(AbstractModel):
 
     @property
     def DealNames(self):
-        r"""Refund order number (returned for prepaid resources. If you need to synchronize the order status, please use the billing product's DescribeDealsByCond to synchronize the order status.)
+        r"""<p>Refund order number (returned for prepaid resources. To synchronize the order status, use the DescribeDealsByCond API of the billing service).</p>
         :rtype: list of str
         """
         return self._DealNames
@@ -36161,18 +37029,20 @@ class IsolateInstanceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _InstanceIdList: Instance ID array, for example, ["cynosdbbmysql-ins-asd","cynosdbmysql-ins-zxc"]
+        :param _InstanceIdList: <p>Instance ID array, for example, [&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>
         :type InstanceIdList: list of str
-        :param _DbType: This parameter has been deprecated.
+        :param _DbType: <p>This parameter is deprecated.</p>
         :type DbType: str
-        :param _IsolateReasonTypes: Refund reason type of the instance
+        :param _IsolateReasonTypes: <p>Reason type for instance return</p>
         :type IsolateReasonTypes: list of int
-        :param _IsolateReason: Supplementary reason for instance return
+        :param _IsolateReason: <p>Additional information about the instance return reason</p>
         :type IsolateReason: str
-        :param _SaveBackup: Retain backups
+        :param _SaveBackup: <p>Retain backups</p>
         :type SaveBackup: bool
+        :param _ImmediateRecycleRo: <p>Immediately and permanently delete the read-only instance</p>
+        :type ImmediateRecycleRo: bool
         """
         self._ClusterId = None
         self._InstanceIdList = None
@@ -36180,10 +37050,11 @@ class IsolateInstanceRequest(AbstractModel):
         self._IsolateReasonTypes = None
         self._IsolateReason = None
         self._SaveBackup = None
+        self._ImmediateRecycleRo = None
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -36194,7 +37065,7 @@ class IsolateInstanceRequest(AbstractModel):
 
     @property
     def InstanceIdList(self):
-        r"""Instance ID array, for example, ["cynosdbbmysql-ins-asd","cynosdbmysql-ins-zxc"]
+        r"""<p>Instance ID array, for example, [&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>
         :rtype: list of str
         """
         return self._InstanceIdList
@@ -36205,7 +37076,7 @@ class IsolateInstanceRequest(AbstractModel):
 
     @property
     def DbType(self):
-        r"""This parameter has been deprecated.
+        r"""<p>This parameter is deprecated.</p>
         :rtype: str
         """
         return self._DbType
@@ -36216,7 +37087,7 @@ class IsolateInstanceRequest(AbstractModel):
 
     @property
     def IsolateReasonTypes(self):
-        r"""Refund reason type of the instance
+        r"""<p>Reason type for instance return</p>
         :rtype: list of int
         """
         return self._IsolateReasonTypes
@@ -36227,7 +37098,7 @@ class IsolateInstanceRequest(AbstractModel):
 
     @property
     def IsolateReason(self):
-        r"""Supplementary reason for instance return
+        r"""<p>Additional information about the instance return reason</p>
         :rtype: str
         """
         return self._IsolateReason
@@ -36238,7 +37109,7 @@ class IsolateInstanceRequest(AbstractModel):
 
     @property
     def SaveBackup(self):
-        r"""Retain backups
+        r"""<p>Retain backups</p>
         :rtype: bool
         """
         return self._SaveBackup
@@ -36246,6 +37117,17 @@ class IsolateInstanceRequest(AbstractModel):
     @SaveBackup.setter
     def SaveBackup(self, SaveBackup):
         self._SaveBackup = SaveBackup
+
+    @property
+    def ImmediateRecycleRo(self):
+        r"""<p>Immediately and permanently delete the read-only instance</p>
+        :rtype: bool
+        """
+        return self._ImmediateRecycleRo
+
+    @ImmediateRecycleRo.setter
+    def ImmediateRecycleRo(self, ImmediateRecycleRo):
+        self._ImmediateRecycleRo = ImmediateRecycleRo
 
 
     def _deserialize(self, params):
@@ -36255,6 +37137,7 @@ class IsolateInstanceRequest(AbstractModel):
         self._IsolateReasonTypes = params.get("IsolateReasonTypes")
         self._IsolateReason = params.get("IsolateReason")
         self._SaveBackup = params.get("SaveBackup")
+        self._ImmediateRecycleRo = params.get("ImmediateRecycleRo")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -36272,9 +37155,9 @@ class IsolateInstanceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: Task flow id.
+        :param _FlowId: <p>Task flow id.</p>
         :type FlowId: int
-        :param _DealNames: Order ID of the isolated instance (prepaid instance)
+        :param _DealNames: <p>Order id of the isolated instance (prepaid instance).</p>
         :type DealNames: list of str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -36285,7 +37168,7 @@ class IsolateInstanceResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""Task flow id.
+        r"""<p>Task flow id.</p>
         :rtype: int
         """
         return self._FlowId
@@ -36296,7 +37179,7 @@ class IsolateInstanceResponse(AbstractModel):
 
     @property
     def DealNames(self):
-        r"""Order ID of the isolated instance (prepaid instance)
+        r"""<p>Order id of the isolated instance (prepaid instance).</p>
         :rtype: list of str
         """
         return self._DealNames
@@ -41312,11 +42195,11 @@ class ModifyClusterParamRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _ParamList: List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the old value and is not validated.
+        :param _ParamList: <p>List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the previous value and is not verified.</p>
         :type ParamList: list of ParamItem
-        :param _IsInMaintainPeriod: Execute during the maintenance period - yes, immediate execution - no
+        :param _IsInMaintainPeriod: <p>Whether to execute during the maintenance window. yes: execute during the maintenance window; no: execute immediately.</p>
         :type IsInMaintainPeriod: str
         """
         self._ClusterId = None
@@ -41325,7 +42208,7 @@ class ModifyClusterParamRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -41336,7 +42219,7 @@ class ModifyClusterParamRequest(AbstractModel):
 
     @property
     def ParamList(self):
-        r"""List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the old value and is not validated.
+        r"""<p>List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the previous value and is not verified.</p>
         :rtype: list of ParamItem
         """
         return self._ParamList
@@ -41347,7 +42230,7 @@ class ModifyClusterParamRequest(AbstractModel):
 
     @property
     def IsInMaintainPeriod(self):
-        r"""Execute during the maintenance period - yes, immediate execution - no
+        r"""<p>Whether to execute during the maintenance window. yes: execute during the maintenance window; no: execute immediately.</p>
         :rtype: str
         """
         return self._IsInMaintainPeriod
@@ -41383,17 +42266,20 @@ class ModifyClusterParamResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AsyncRequestId: Async request Id, used for querying results
+        :param _AsyncRequestId: <p>Async request Id, used to query the result</p>
         :type AsyncRequestId: str
+        :param _TaskId: <p>Task ID</p>
+        :type TaskId: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._AsyncRequestId = None
+        self._TaskId = None
         self._RequestId = None
 
     @property
     def AsyncRequestId(self):
-        r"""Async request Id, used for querying results
+        r"""<p>Async request Id, used to query the result</p>
         :rtype: str
         """
         return self._AsyncRequestId
@@ -41401,6 +42287,17 @@ class ModifyClusterParamResponse(AbstractModel):
     @AsyncRequestId.setter
     def AsyncRequestId(self, AsyncRequestId):
         self._AsyncRequestId = AsyncRequestId
+
+    @property
+    def TaskId(self):
+        r"""<p>Task ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
 
     @property
     def RequestId(self):
@@ -41416,6 +42313,7 @@ class ModifyClusterParamResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._AsyncRequestId = params.get("AsyncRequestId")
+        self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
 
 
@@ -42326,15 +43224,15 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _InstanceIds: Instance ID.
+        :param _InstanceIds: <p>Instance ID.</p>
         :type InstanceIds: list of str
-        :param _ClusterParamList: Cluster parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+        :param _ClusterParamList: <p>List of cluster parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}].</p>
         :type ClusterParamList: list of ModifyParamItem
-        :param _InstanceParamList: Instance parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+        :param _InstanceParamList: <p>List of instance parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}].</p>
         :type InstanceParamList: list of ModifyParamItem
-        :param _IsInMaintainPeriod: yes: modify within the Ops time window. no: immediately execute (default value).
+        :param _IsInMaintainPeriod: <p>yes: modify within the maintenance window. no: execute immediately (default value).</p>
         :type IsInMaintainPeriod: str
         """
         self._ClusterId = None
@@ -42345,7 +43243,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -42356,7 +43254,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def InstanceIds(self):
-        r"""Instance ID.
+        r"""<p>Instance ID.</p>
         :rtype: list of str
         """
         return self._InstanceIds
@@ -42367,7 +43265,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def ClusterParamList(self):
-        r"""Cluster parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+        r"""<p>List of cluster parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}].</p>
         :rtype: list of ModifyParamItem
         """
         return self._ClusterParamList
@@ -42378,7 +43276,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def InstanceParamList(self):
-        r"""Instance parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+        r"""<p>List of instance parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}].</p>
         :rtype: list of ModifyParamItem
         """
         return self._InstanceParamList
@@ -42389,7 +43287,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def IsInMaintainPeriod(self):
-        r"""yes: modify within the Ops time window. no: immediately execute (default value).
+        r"""<p>yes: modify within the maintenance window. no: execute immediately (default value).</p>
         :rtype: str
         """
         return self._IsInMaintainPeriod
@@ -42432,17 +43330,31 @@ class ModifyInstanceParamResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: Task ID.
+        :param _TaskId: <p>Task ID</p>
+        :type TaskId: int
+        :param _FlowId: <p>Async task flow ID</p>
         :type FlowId: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
+        self._TaskId = None
         self._FlowId = None
         self._RequestId = None
 
     @property
+    def TaskId(self):
+        r"""<p>Task ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
     def FlowId(self):
-        r"""Task ID.
+        r"""<p>Async task flow ID</p>
         :rtype: int
         """
         return self._FlowId
@@ -42464,6 +43376,7 @@ class ModifyInstanceParamResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._FlowId = params.get("FlowId")
         self._RequestId = params.get("RequestId")
 
@@ -44555,6 +45468,130 @@ class ModifyResourcePackagesDeductionPriorityResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySSLRequest(AbstractModel):
+    r"""ModifySSL request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: Cluster ID
+        :type ClusterId: str
+        :param _InstanceId: Instance ID.
+        :type InstanceId: str
+        :param _CertType: <p>Certificate type.</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul>
+        :type CertType: str
+        :param _CertId: <p>Certificate ID. Required when CertType is custom.</p>
+        :type CertId: str
+        """
+        self._ClusterId = None
+        self._InstanceId = None
+        self._CertType = None
+        self._CertId = None
+
+    @property
+    def ClusterId(self):
+        r"""Cluster ID
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def InstanceId(self):
+        r"""Instance ID.
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def CertType(self):
+        r"""<p>Certificate type.</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul>
+        :rtype: str
+        """
+        return self._CertType
+
+    @CertType.setter
+    def CertType(self, CertType):
+        self._CertType = CertType
+
+    @property
+    def CertId(self):
+        r"""<p>Certificate ID. Required when CertType is custom.</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._InstanceId = params.get("InstanceId")
+        self._CertType = params.get("CertType")
+        self._CertId = params.get("CertId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySSLResponse(AbstractModel):
+    r"""ModifySSL response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>Task ID.</p>
+        :type TaskId: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>Task ID.</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
 
 
@@ -46727,11 +47764,11 @@ class OpenClusterReadOnlyInstanceGroupAccessRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _Port: Port.
+        :param _Port: <p>Port.</p>
         :type Port: str
-        :param _SecurityGroupIds: Security group ID
+        :param _SecurityGroupIds: <p>Security group ID.</p>
         :type SecurityGroupIds: list of str
         """
         self._ClusterId = None
@@ -46740,7 +47777,7 @@ class OpenClusterReadOnlyInstanceGroupAccessRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -46751,7 +47788,7 @@ class OpenClusterReadOnlyInstanceGroupAccessRequest(AbstractModel):
 
     @property
     def Port(self):
-        r"""Port.
+        r"""<p>Port.</p>
         :rtype: str
         """
         return self._Port
@@ -46762,7 +47799,7 @@ class OpenClusterReadOnlyInstanceGroupAccessRequest(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""Security group ID
+        r"""<p>Security group ID.</p>
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -46793,7 +47830,7 @@ class OpenClusterReadOnlyInstanceGroupAccessResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: Process ID for initiation
+        :param _FlowId: <p>Enablement process ID.</p>
         :type FlowId: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -46803,7 +47840,7 @@ class OpenClusterReadOnlyInstanceGroupAccessResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""Process ID for initiation
+        r"""<p>Enablement process ID.</p>
         :rtype: int
         """
         return self._FlowId
@@ -47121,6 +48158,145 @@ class OpenReadOnlyInstanceExclusiveAccessResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._FlowId = params.get("FlowId")
+        self._RequestId = params.get("RequestId")
+
+
+class OpenSSLRequest(AbstractModel):
+    r"""OpenSSL request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: Cluster ID
+        :type ClusterId: str
+        :param _InstanceId: Instance ID.
+        :type InstanceId: str
+        :param _CertType: <p>Certificate type</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul><p>Default value: platform</p>
+        :type CertType: str
+        :param _CertId: <p>Certificate ID. Required when CertType is custom.</p>
+        :type CertId: str
+        """
+        self._ClusterId = None
+        self._InstanceId = None
+        self._CertType = None
+        self._CertId = None
+
+    @property
+    def ClusterId(self):
+        r"""Cluster ID
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def InstanceId(self):
+        r"""Instance ID.
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def CertType(self):
+        r"""<p>Certificate type</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul><p>Default value: platform</p>
+        :rtype: str
+        """
+        return self._CertType
+
+    @CertType.setter
+    def CertType(self, CertType):
+        self._CertType = CertType
+
+    @property
+    def CertId(self):
+        r"""<p>Certificate ID. Required when CertType is custom.</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._InstanceId = params.get("InstanceId")
+        self._CertType = params.get("CertType")
+        self._CertId = params.get("CertId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class OpenSSLResponse(AbstractModel):
+    r"""OpenSSL response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: Task flow ID.
+        :type FlowId: int
+        :param _TaskId: Task ID.
+        :type TaskId: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._FlowId = None
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""Task flow ID.
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def TaskId(self):
+        r"""Task ID.
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
 
 
@@ -48989,6 +50165,8 @@ class ProxyConfig(AbstractModel):
         :type Description: str
         :param _ProxyZones: <p>Database node information (this parameter is used in combination with ProxyCount; either one is required as input)</p>
         :type ProxyZones: list of ProxyZone
+        :param _ProxyVersion: <p>proxy version</p>
+        :type ProxyVersion: str
         """
         self._ProxyCount = None
         self._Cpu = None
@@ -48998,6 +50176,7 @@ class ProxyConfig(AbstractModel):
         self._ConnectionPoolTimeOut = None
         self._Description = None
         self._ProxyZones = None
+        self._ProxyVersion = None
 
     @property
     def ProxyCount(self):
@@ -49091,6 +50270,17 @@ class ProxyConfig(AbstractModel):
     def ProxyZones(self, ProxyZones):
         self._ProxyZones = ProxyZones
 
+    @property
+    def ProxyVersion(self):
+        r"""<p>proxy version</p>
+        :rtype: str
+        """
+        return self._ProxyVersion
+
+    @ProxyVersion.setter
+    def ProxyVersion(self, ProxyVersion):
+        self._ProxyVersion = ProxyVersion
+
 
     def _deserialize(self, params):
         self._ProxyCount = params.get("ProxyCount")
@@ -49106,6 +50296,7 @@ class ProxyConfig(AbstractModel):
                 obj = ProxyZone()
                 obj._deserialize(item)
                 self._ProxyZones.append(obj)
+        self._ProxyVersion = params.get("ProxyVersion")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -49404,6 +50595,287 @@ class ProxyEndPointConfigInfo(AbstractModel):
                 obj = InstanceNameWeight()
                 obj._deserialize(item)
                 self._InstanceNameWeights.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ProxyEndPointItem(AbstractModel):
+    r"""Batch proxy access point configuration
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _UniqueVpcId: <p>vpc id</p>
+        :type UniqueVpcId: str
+        :param _UniqueSubnetId: <p>Subnet ID.</p>
+        :type UniqueSubnetId: str
+        :param _SecurityGroupIds: <p>Security group list.</p>
+        :type SecurityGroupIds: list of str
+        :param _WeightMode: <p>Weight mode.</p><p>Valid values:</p><ul><li>system: system allocation</li><li>custom: custom</li></ul>
+        :type WeightMode: str
+        :param _AutoAddRo: <p>Whether to automatically add read-only instances.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+        :type AutoAddRo: str
+        :param _RwType: <p>Read/write type.</p><p>Valid values:</p><ul><li>READWRITE: read/write</li><li>READONLY: read-only</li></ul>
+        :type RwType: str
+        :param _FailOver: <p>Whether to enable failover.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+        :type FailOver: str
+        :param _ConsistencyTimeOut: <p>Consistency timeout period.</p>
+        :type ConsistencyTimeOut: int
+        :param _ConsistencyType: <p>Consistency type.</p><p>Valid values:</p><ul><li>eventual: eventual consistency</li><li>global: global consistency</li><li>session: session consistency</li></ul><p>This parameter can be set only when the value of RwType is READWRITE.</p>
+        :type ConsistencyType: str
+        :param _TransSplit: <p>Whether to enable transaction splitting.</p><p>After it is enabled, reads and writes in a transaction are split to different instances for execution.</p>
+        :type TransSplit: bool
+        :param _AccessMode: <p>Access mode.</p><p>Valid values:</p><ul><li>nearby: Nearby access</li><li>balance: Balanced allocation</li></ul>
+        :type AccessMode: str
+        :param _InstanceWeights: <p>Instances and weights.</p>
+        :type InstanceWeights: list of ProxyInstanceWeight
+        :param _Description: <p>Description.</p>
+        :type Description: str
+        :param _LoadBalanceMode: <p>Automatic load mode.</p><p>Valid values:</p><ul><li>static: Static</li><li>dynamic: Adaptive</li></ul>
+        :type LoadBalanceMode: str
+        :param _OpenConnectionPool: <p>Whether to enable connection pool.</p><p>Valid values:</p><ul><li>yes: Enable</li><li>no: Disable</li></ul>
+        :type OpenConnectionPool: str
+        :param _ConnectionPoolType: <p>Connection pool type.</p><p>Valid values:</p><ul><li>SessionConnectionPool: Session-level connection pool</li><li>TransactionConnectionPool: Transaction-level connection pool</li></ul>
+        :type ConnectionPoolType: str
+        :param _ConnectionPoolTimeOut: <p>Connection pool threshold.</p>
+        :type ConnectionPoolTimeOut: int
+        """
+        self._UniqueVpcId = None
+        self._UniqueSubnetId = None
+        self._SecurityGroupIds = None
+        self._WeightMode = None
+        self._AutoAddRo = None
+        self._RwType = None
+        self._FailOver = None
+        self._ConsistencyTimeOut = None
+        self._ConsistencyType = None
+        self._TransSplit = None
+        self._AccessMode = None
+        self._InstanceWeights = None
+        self._Description = None
+        self._LoadBalanceMode = None
+        self._OpenConnectionPool = None
+        self._ConnectionPoolType = None
+        self._ConnectionPoolTimeOut = None
+
+    @property
+    def UniqueVpcId(self):
+        r"""<p>vpc id</p>
+        :rtype: str
+        """
+        return self._UniqueVpcId
+
+    @UniqueVpcId.setter
+    def UniqueVpcId(self, UniqueVpcId):
+        self._UniqueVpcId = UniqueVpcId
+
+    @property
+    def UniqueSubnetId(self):
+        r"""<p>Subnet ID.</p>
+        :rtype: str
+        """
+        return self._UniqueSubnetId
+
+    @UniqueSubnetId.setter
+    def UniqueSubnetId(self, UniqueSubnetId):
+        self._UniqueSubnetId = UniqueSubnetId
+
+    @property
+    def SecurityGroupIds(self):
+        r"""<p>Security group list.</p>
+        :rtype: list of str
+        """
+        return self._SecurityGroupIds
+
+    @SecurityGroupIds.setter
+    def SecurityGroupIds(self, SecurityGroupIds):
+        self._SecurityGroupIds = SecurityGroupIds
+
+    @property
+    def WeightMode(self):
+        r"""<p>Weight mode.</p><p>Valid values:</p><ul><li>system: system allocation</li><li>custom: custom</li></ul>
+        :rtype: str
+        """
+        return self._WeightMode
+
+    @WeightMode.setter
+    def WeightMode(self, WeightMode):
+        self._WeightMode = WeightMode
+
+    @property
+    def AutoAddRo(self):
+        r"""<p>Whether to automatically add read-only instances.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+        :rtype: str
+        """
+        return self._AutoAddRo
+
+    @AutoAddRo.setter
+    def AutoAddRo(self, AutoAddRo):
+        self._AutoAddRo = AutoAddRo
+
+    @property
+    def RwType(self):
+        r"""<p>Read/write type.</p><p>Valid values:</p><ul><li>READWRITE: read/write</li><li>READONLY: read-only</li></ul>
+        :rtype: str
+        """
+        return self._RwType
+
+    @RwType.setter
+    def RwType(self, RwType):
+        self._RwType = RwType
+
+    @property
+    def FailOver(self):
+        r"""<p>Whether to enable failover.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+        :rtype: str
+        """
+        return self._FailOver
+
+    @FailOver.setter
+    def FailOver(self, FailOver):
+        self._FailOver = FailOver
+
+    @property
+    def ConsistencyTimeOut(self):
+        r"""<p>Consistency timeout period.</p>
+        :rtype: int
+        """
+        return self._ConsistencyTimeOut
+
+    @ConsistencyTimeOut.setter
+    def ConsistencyTimeOut(self, ConsistencyTimeOut):
+        self._ConsistencyTimeOut = ConsistencyTimeOut
+
+    @property
+    def ConsistencyType(self):
+        r"""<p>Consistency type.</p><p>Valid values:</p><ul><li>eventual: eventual consistency</li><li>global: global consistency</li><li>session: session consistency</li></ul><p>This parameter can be set only when the value of RwType is READWRITE.</p>
+        :rtype: str
+        """
+        return self._ConsistencyType
+
+    @ConsistencyType.setter
+    def ConsistencyType(self, ConsistencyType):
+        self._ConsistencyType = ConsistencyType
+
+    @property
+    def TransSplit(self):
+        r"""<p>Whether to enable transaction splitting.</p><p>After it is enabled, reads and writes in a transaction are split to different instances for execution.</p>
+        :rtype: bool
+        """
+        return self._TransSplit
+
+    @TransSplit.setter
+    def TransSplit(self, TransSplit):
+        self._TransSplit = TransSplit
+
+    @property
+    def AccessMode(self):
+        r"""<p>Access mode.</p><p>Valid values:</p><ul><li>nearby: Nearby access</li><li>balance: Balanced allocation</li></ul>
+        :rtype: str
+        """
+        return self._AccessMode
+
+    @AccessMode.setter
+    def AccessMode(self, AccessMode):
+        self._AccessMode = AccessMode
+
+    @property
+    def InstanceWeights(self):
+        r"""<p>Instances and weights.</p>
+        :rtype: list of ProxyInstanceWeight
+        """
+        return self._InstanceWeights
+
+    @InstanceWeights.setter
+    def InstanceWeights(self, InstanceWeights):
+        self._InstanceWeights = InstanceWeights
+
+    @property
+    def Description(self):
+        r"""<p>Description.</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def LoadBalanceMode(self):
+        r"""<p>Automatic load mode.</p><p>Valid values:</p><ul><li>static: Static</li><li>dynamic: Adaptive</li></ul>
+        :rtype: str
+        """
+        return self._LoadBalanceMode
+
+    @LoadBalanceMode.setter
+    def LoadBalanceMode(self, LoadBalanceMode):
+        self._LoadBalanceMode = LoadBalanceMode
+
+    @property
+    def OpenConnectionPool(self):
+        r"""<p>Whether to enable connection pool.</p><p>Valid values:</p><ul><li>yes: Enable</li><li>no: Disable</li></ul>
+        :rtype: str
+        """
+        return self._OpenConnectionPool
+
+    @OpenConnectionPool.setter
+    def OpenConnectionPool(self, OpenConnectionPool):
+        self._OpenConnectionPool = OpenConnectionPool
+
+    @property
+    def ConnectionPoolType(self):
+        r"""<p>Connection pool type.</p><p>Valid values:</p><ul><li>SessionConnectionPool: Session-level connection pool</li><li>TransactionConnectionPool: Transaction-level connection pool</li></ul>
+        :rtype: str
+        """
+        return self._ConnectionPoolType
+
+    @ConnectionPoolType.setter
+    def ConnectionPoolType(self, ConnectionPoolType):
+        self._ConnectionPoolType = ConnectionPoolType
+
+    @property
+    def ConnectionPoolTimeOut(self):
+        r"""<p>Connection pool threshold.</p>
+        :rtype: int
+        """
+        return self._ConnectionPoolTimeOut
+
+    @ConnectionPoolTimeOut.setter
+    def ConnectionPoolTimeOut(self, ConnectionPoolTimeOut):
+        self._ConnectionPoolTimeOut = ConnectionPoolTimeOut
+
+
+    def _deserialize(self, params):
+        self._UniqueVpcId = params.get("UniqueVpcId")
+        self._UniqueSubnetId = params.get("UniqueSubnetId")
+        self._SecurityGroupIds = params.get("SecurityGroupIds")
+        self._WeightMode = params.get("WeightMode")
+        self._AutoAddRo = params.get("AutoAddRo")
+        self._RwType = params.get("RwType")
+        self._FailOver = params.get("FailOver")
+        self._ConsistencyTimeOut = params.get("ConsistencyTimeOut")
+        self._ConsistencyType = params.get("ConsistencyType")
+        self._TransSplit = params.get("TransSplit")
+        self._AccessMode = params.get("AccessMode")
+        if params.get("InstanceWeights") is not None:
+            self._InstanceWeights = []
+            for item in params.get("InstanceWeights"):
+                obj = ProxyInstanceWeight()
+                obj._deserialize(item)
+                self._InstanceWeights.append(obj)
+        self._Description = params.get("Description")
+        self._LoadBalanceMode = params.get("LoadBalanceMode")
+        self._OpenConnectionPool = params.get("OpenConnectionPool")
+        self._ConnectionPoolType = params.get("ConnectionPoolType")
+        self._ConnectionPoolTimeOut = params.get("ConnectionPoolTimeOut")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -52618,25 +54090,23 @@ class RollBackClusterRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: Cluster ID
+        :param _ClusterId: <p>Cluster ID.</p>
         :type ClusterId: str
-        :param _RollbackStrategy: Rollback policy. timeRollback: rollback by time point. snapRollback: rollback by backup file.
+        :param _RollbackStrategy: <p>Rollback policy. timeRollback: roll back by point in time; snapRollback: roll back by backup file.</p>
         :type RollbackStrategy: str
-        :param _RollbackId: Backup file ID.
-Required when the rollback policy is rollback by backup file.
+        :param _RollbackId: <p>Backup file ID.<br>Required when the rollback policy is snapRollback.</p>
         :type RollbackId: int
-        :param _ExpectTime: Expected restore time.
-Required if the rollback policy is timeRollback for rollback by time point.
+        :param _ExpectTime: <p>Expected rollback time.<br>Required when the rollback policy is timeRollback.</p>
         :type ExpectTime: str
-        :param _ExpectTimeThresh: Expected threshold (abandoned)
+        :param _ExpectTimeThresh: <p>Expected threshold (deprecated).</p>
         :type ExpectTimeThresh: int
-        :param _RollbackDatabases: Database list for rollback
+        :param _RollbackDatabases: <p>List of databases to roll back</p>
         :type RollbackDatabases: list of RollbackDatabase
-        :param _RollbackTables: List of rollback database tables
+        :param _RollbackTables: <p>List of database tables to roll back</p>
         :type RollbackTables: list of RollbackTable
-        :param _RollbackMode: Point-in-Time Restore Mode. full: ordinary; db: quick; table: ultra-fast (ordinary is selected by default)
+        :param _RollbackMode: <p>Rollback mode by point in time. full: normal; db: fast; table: ultra-fast. Default value: full.</p>
         :type RollbackMode: str
-        :param _VaultId: Safe id
+        :param _VaultId: <p>Vault id</p>
         :type VaultId: str
         """
         self._ClusterId = None
@@ -52651,7 +54121,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def ClusterId(self):
-        r"""Cluster ID
+        r"""<p>Cluster ID.</p>
         :rtype: str
         """
         return self._ClusterId
@@ -52662,7 +54132,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def RollbackStrategy(self):
-        r"""Rollback policy. timeRollback: rollback by time point. snapRollback: rollback by backup file.
+        r"""<p>Rollback policy. timeRollback: roll back by point in time; snapRollback: roll back by backup file.</p>
         :rtype: str
         """
         return self._RollbackStrategy
@@ -52673,8 +54143,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def RollbackId(self):
-        r"""Backup file ID.
-Required when the rollback policy is rollback by backup file.
+        r"""<p>Backup file ID.<br>Required when the rollback policy is snapRollback.</p>
         :rtype: int
         """
         return self._RollbackId
@@ -52685,8 +54154,7 @@ Required when the rollback policy is rollback by backup file.
 
     @property
     def ExpectTime(self):
-        r"""Expected restore time.
-Required if the rollback policy is timeRollback for rollback by time point.
+        r"""<p>Expected rollback time.<br>Required when the rollback policy is timeRollback.</p>
         :rtype: str
         """
         return self._ExpectTime
@@ -52697,7 +54165,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def ExpectTimeThresh(self):
-        r"""Expected threshold (abandoned)
+        r"""<p>Expected threshold (deprecated).</p>
         :rtype: int
         """
         return self._ExpectTimeThresh
@@ -52708,7 +54176,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def RollbackDatabases(self):
-        r"""Database list for rollback
+        r"""<p>List of databases to roll back</p>
         :rtype: list of RollbackDatabase
         """
         return self._RollbackDatabases
@@ -52719,7 +54187,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def RollbackTables(self):
-        r"""List of rollback database tables
+        r"""<p>List of database tables to roll back</p>
         :rtype: list of RollbackTable
         """
         return self._RollbackTables
@@ -52730,7 +54198,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def RollbackMode(self):
-        r"""Point-in-Time Restore Mode. full: ordinary; db: quick; table: ultra-fast (ordinary is selected by default)
+        r"""<p>Rollback mode by point in time. full: normal; db: fast; table: ultra-fast. Default value: full.</p>
         :rtype: str
         """
         return self._RollbackMode
@@ -52741,7 +54209,7 @@ Required if the rollback policy is timeRollback for rollback by time point.
 
     @property
     def VaultId(self):
-        r"""Safe id
+        r"""<p>Vault id</p>
         :rtype: str
         """
         return self._VaultId
@@ -52788,17 +54256,31 @@ class RollBackClusterResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: Task flow ID.
+        :param _TaskId: <p>Task ID</p>
+        :type TaskId: int
+        :param _FlowId: <p>Async task flow ID</p>
         :type FlowId: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
+        self._TaskId = None
         self._FlowId = None
         self._RequestId = None
 
     @property
+    def TaskId(self):
+        r"""<p>Task ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
     def FlowId(self):
-        r"""Task flow ID.
+        r"""<p>Async task flow ID</p>
         :rtype: int
         """
         return self._FlowId
@@ -52820,6 +54302,7 @@ class RollBackClusterResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._FlowId = params.get("FlowId")
         self._RequestId = params.get("RequestId")
 
@@ -55482,6 +56965,72 @@ class SecurityGroup(AbstractModel):
         
 
 
+class ServerlessQuotaConfig(AbstractModel):
+    r"""serverless elastic quota.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceType: <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :type InstanceType: str
+        :param _MaxCcu: <p>Maximum CCU.</p>
+        :type MaxCcu: float
+        :param _Enabled: <p>Switch.</p>
+        :type Enabled: bool
+        """
+        self._InstanceType = None
+        self._MaxCcu = None
+        self._Enabled = None
+
+    @property
+    def InstanceType(self):
+        r"""<p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def MaxCcu(self):
+        r"""<p>Maximum CCU.</p>
+        :rtype: float
+        """
+        return self._MaxCcu
+
+    @MaxCcu.setter
+    def MaxCcu(self, MaxCcu):
+        self._MaxCcu = MaxCcu
+
+    @property
+    def Enabled(self):
+        r"""<p>Switch.</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+
+    def _deserialize(self, params):
+        self._InstanceType = params.get("InstanceType")
+        self._MaxCcu = params.get("MaxCcu")
+        self._Enabled = params.get("Enabled")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ServerlessSpec(AbstractModel):
     r"""serverless specification
 
@@ -55697,6 +57246,105 @@ class ServerlessZoneStockInfo(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class SetInstanceServerlessQuotaRequest(AbstractModel):
+    r"""SetInstanceServerlessQuota request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>Cluster ID.</p>
+        :type ClusterId: str
+        :param _ServerlessQuotaConfigs: <p>SLS specification configuration of the instance.</p>
+        :type ServerlessQuotaConfigs: list of ServerlessQuotaConfig
+        """
+        self._ClusterId = None
+        self._ServerlessQuotaConfigs = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>Cluster ID.</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def ServerlessQuotaConfigs(self):
+        r"""<p>SLS specification configuration of the instance.</p>
+        :rtype: list of ServerlessQuotaConfig
+        """
+        return self._ServerlessQuotaConfigs
+
+    @ServerlessQuotaConfigs.setter
+    def ServerlessQuotaConfigs(self, ServerlessQuotaConfigs):
+        self._ServerlessQuotaConfigs = ServerlessQuotaConfigs
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        if params.get("ServerlessQuotaConfigs") is not None:
+            self._ServerlessQuotaConfigs = []
+            for item in params.get("ServerlessQuotaConfigs"):
+                obj = ServerlessQuotaConfig()
+                obj._deserialize(item)
+                self._ServerlessQuotaConfigs.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SetInstanceServerlessQuotaResponse(AbstractModel):
+    r"""SetInstanceServerlessQuota response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>Task ID.</p>
+        :type TaskId: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>Task ID.</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
 
 
 class SetLibraDBClusterRenewFlagRequest(AbstractModel):
@@ -59638,20 +61286,23 @@ class UserHostPrivilege(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DbUserName: Authorized user
+        :param _DbUserName: <p>Authorized user.</p>
         :type DbUserName: str
-        :param _DbHost: Client IP
+        :param _DbHost: <p>Client ip.</p>
         :type DbHost: str
-        :param _DbPrivilege: User permission
+        :param _DbPrivilege: <p>User permission.</p>
         :type DbPrivilege: str
+        :param _PrivilegeList: <p>List of permission details.</p>
+        :type PrivilegeList: list of str
         """
         self._DbUserName = None
         self._DbHost = None
         self._DbPrivilege = None
+        self._PrivilegeList = None
 
     @property
     def DbUserName(self):
-        r"""Authorized user
+        r"""<p>Authorized user.</p>
         :rtype: str
         """
         return self._DbUserName
@@ -59662,7 +61313,7 @@ class UserHostPrivilege(AbstractModel):
 
     @property
     def DbHost(self):
-        r"""Client IP
+        r"""<p>Client ip.</p>
         :rtype: str
         """
         return self._DbHost
@@ -59673,7 +61324,7 @@ class UserHostPrivilege(AbstractModel):
 
     @property
     def DbPrivilege(self):
-        r"""User permission
+        r"""<p>User permission.</p>
         :rtype: str
         """
         return self._DbPrivilege
@@ -59682,11 +61333,23 @@ class UserHostPrivilege(AbstractModel):
     def DbPrivilege(self, DbPrivilege):
         self._DbPrivilege = DbPrivilege
 
+    @property
+    def PrivilegeList(self):
+        r"""<p>List of permission details.</p>
+        :rtype: list of str
+        """
+        return self._PrivilegeList
+
+    @PrivilegeList.setter
+    def PrivilegeList(self, PrivilegeList):
+        self._PrivilegeList = PrivilegeList
+
 
     def _deserialize(self, params):
         self._DbUserName = params.get("DbUserName")
         self._DbHost = params.get("DbHost")
         self._DbPrivilege = params.get("DbPrivilege")
+        self._PrivilegeList = params.get("PrivilegeList")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

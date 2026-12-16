@@ -337,7 +337,7 @@ class CynosdbClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CloseSSLResponse:
         """
-        Disable SSL encryption
+        This API is used to disable SSL encryption.
         """
         
         kwargs = {}
@@ -614,6 +614,24 @@ class CynosdbClient(AbstractClient):
         kwargs["action"] = "CreateProxyEndPoint"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateProxyEndPointResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateProxyEndPoints(
+            self,
+            request: models.CreateProxyEndPointsRequest,
+            opts: Dict = None,
+    ) -> models.CreateProxyEndPointsResponse:
+        """
+        This API is used to create database proxy connection points in batches.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateProxyEndPoints"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateProxyEndPointsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1519,6 +1537,24 @@ class CynosdbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeInstanceServerlessQuota(
+            self,
+            request: models.DescribeInstanceServerlessQuotaRequest,
+            opts: Dict = None,
+    ) -> models.DescribeInstanceServerlessQuotaResponse:
+        """
+        This API is used to query the serverless elastic configuration of a cluster.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeInstanceServerlessQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeInstanceServerlessQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeInstanceSlowQueries(
             self,
             request: models.DescribeInstanceSlowQueriesRequest,
@@ -2162,6 +2198,24 @@ class CynosdbClient(AbstractClient):
         kwargs["action"] = "DescribeSQLExecutionPlan"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeSQLExecutionPlanResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSSLStatus(
+            self,
+            request: models.DescribeSSLStatusRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSSLStatusResponse:
+        """
+        This API is used to query the SSL status of an instance.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSSLStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSSLStatusResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -3283,6 +3337,24 @@ class CynosdbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifySSL(
+            self,
+            request: models.ModifySSLRequest,
+            opts: Dict = None,
+    ) -> models.ModifySSLResponse:
+        """
+        This API is used to replace an SSL certificate.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySSL"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySSLResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyServerlessStrategy(
             self,
             request: models.ModifyServerlessStrategyRequest,
@@ -3530,6 +3602,24 @@ class CynosdbClient(AbstractClient):
         kwargs["action"] = "OpenReadOnlyInstanceExclusiveAccess"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.OpenReadOnlyInstanceExclusiveAccessResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def OpenSSL(
+            self,
+            request: models.OpenSSLRequest,
+            opts: Dict = None,
+    ) -> models.OpenSSLResponse:
+        """
+        This API is used to enable SSL encryption.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "OpenSSL"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.OpenSSLResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -3836,6 +3926,24 @@ class CynosdbClient(AbstractClient):
         kwargs["action"] = "SearchClusterTables"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.SearchClusterTablesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def SetInstanceServerlessQuota(
+            self,
+            request: models.SetInstanceServerlessQuotaRequest,
+            opts: Dict = None,
+    ) -> models.SetInstanceServerlessQuotaResponse:
+        """
+        This API is used to convert a standard cluster into a Serverless cluster.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "SetInstanceServerlessQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.SetInstanceServerlessQuotaResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

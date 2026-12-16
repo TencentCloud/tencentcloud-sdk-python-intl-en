@@ -2654,6 +2654,364 @@ class CreateDeploymentResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateEnvironmentRequest(AbstractModel):
+    r"""CreateEnvironment request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        :param _Name: <p>Environment name, 2 to 32 characters</p>
+        :type Name: str
+        :param _Slug: <p>Environment identifier, 2 to 32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It must be unique within the project (case-insensitive). If not passed, it is automatically generated from Name</p>
+        :type Slug: str
+        :param _Branches: <p>List of associated Git branch rules. glob wildcards are supported, and each rule can be up to 255 characters. The rules cannot overlap with branch rules of other environments in the project. If not passed, the default is empty</p>
+        :type Branches: list of str
+        :param _AutoDeploy: <p>Whether to automatically deploy when associated branches are pushed. Default value: false</p>
+        :type AutoDeploy: bool
+        :param _EnvVars: <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment</p>
+        :type EnvVars: list of EnvironmentVariableInput
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Name = None
+        self._Slug = None
+        self._Branches = None
+        self._AutoDeploy = None
+        self._EnvVars = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Name(self):
+        r"""<p>Environment name, 2 to 32 characters</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Slug(self):
+        r"""<p>Environment identifier, 2 to 32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It must be unique within the project (case-insensitive). If not passed, it is automatically generated from Name</p>
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+    @property
+    def Branches(self):
+        r"""<p>List of associated Git branch rules. glob wildcards are supported, and each rule can be up to 255 characters. The rules cannot overlap with branch rules of other environments in the project. If not passed, the default is empty</p>
+        :rtype: list of str
+        """
+        return self._Branches
+
+    @Branches.setter
+    def Branches(self, Branches):
+        self._Branches = Branches
+
+    @property
+    def AutoDeploy(self):
+        r"""<p>Whether to automatically deploy when associated branches are pushed. Default value: false</p>
+        :rtype: bool
+        """
+        return self._AutoDeploy
+
+    @AutoDeploy.setter
+    def AutoDeploy(self, AutoDeploy):
+        self._AutoDeploy = AutoDeploy
+
+    @property
+    def EnvVars(self):
+        r"""<p>Environment-specific environment variables. After creation, the scope is fixed to the current environment</p>
+        :rtype: list of EnvironmentVariableInput
+        """
+        return self._EnvVars
+
+    @EnvVars.setter
+    def EnvVars(self, EnvVars):
+        self._EnvVars = EnvVars
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._Name = params.get("Name")
+        self._Slug = params.get("Slug")
+        self._Branches = params.get("Branches")
+        self._AutoDeploy = params.get("AutoDeploy")
+        if params.get("EnvVars") is not None:
+            self._EnvVars = []
+            for item in params.get("EnvVars"):
+                obj = EnvironmentVariableInput()
+                obj._deserialize(item)
+                self._EnvVars.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEnvironmentResponse(AbstractModel):
+    r"""CreateEnvironment response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Slug: <p>Identifier of the created environment</p>
+        :type Slug: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Slug = None
+        self._RequestId = None
+
+    @property
+    def Slug(self):
+        r"""<p>Identifier of the created environment</p>
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Slug = params.get("Slug")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEventSubscriptionsRequest(AbstractModel):
+    r"""CreateEventSubscriptions request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _EventTypes: <p>List of subscribed event types. At least 1 event type is required. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
+        :type EventTypes: list of str
+        :param _NotificationType: <p>Notification method. Valid values: webhook (Webhook push) and internal (in-app message)</p>
+        :type NotificationType: str
+        :param _ProjectIds: <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If not specified, all projects under the site are subscribed (including projects created later)</p>
+        :type ProjectIds: list of str
+        :param _TargetUrl: <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. This parameter is required when NotificationType is webhook</p>
+        :type TargetUrl: str
+        :param _WebhookToken: <p>Webhook authentication Token, 8 to 128 characters in length. It is carried during push for the receiver to verify the source. If not specified, it is automatically generated and returned in the output parameters</p>
+        :type WebhookToken: str
+        :param _IsActive: <p>Whether to enable the subscription. Default value: true</p>
+        :type IsActive: bool
+        """
+        self._ZoneId = None
+        self._EventTypes = None
+        self._NotificationType = None
+        self._ProjectIds = None
+        self._TargetUrl = None
+        self._WebhookToken = None
+        self._IsActive = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def EventTypes(self):
+        r"""<p>List of subscribed event types. At least 1 event type is required. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
+        :rtype: list of str
+        """
+        return self._EventTypes
+
+    @EventTypes.setter
+    def EventTypes(self, EventTypes):
+        self._EventTypes = EventTypes
+
+    @property
+    def NotificationType(self):
+        r"""<p>Notification method. Valid values: webhook (Webhook push) and internal (in-app message)</p>
+        :rtype: str
+        """
+        return self._NotificationType
+
+    @NotificationType.setter
+    def NotificationType(self, NotificationType):
+        self._NotificationType = NotificationType
+
+    @property
+    def ProjectIds(self):
+        r"""<p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If not specified, all projects under the site are subscribed (including projects created later)</p>
+        :rtype: list of str
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
+    @property
+    def TargetUrl(self):
+        r"""<p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. This parameter is required when NotificationType is webhook</p>
+        :rtype: str
+        """
+        return self._TargetUrl
+
+    @TargetUrl.setter
+    def TargetUrl(self, TargetUrl):
+        self._TargetUrl = TargetUrl
+
+    @property
+    def WebhookToken(self):
+        r"""<p>Webhook authentication Token, 8 to 128 characters in length. It is carried during push for the receiver to verify the source. If not specified, it is automatically generated and returned in the output parameters</p>
+        :rtype: str
+        """
+        return self._WebhookToken
+
+    @WebhookToken.setter
+    def WebhookToken(self, WebhookToken):
+        self._WebhookToken = WebhookToken
+
+    @property
+    def IsActive(self):
+        r"""<p>Whether to enable the subscription. Default value: true</p>
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._EventTypes = params.get("EventTypes")
+        self._NotificationType = params.get("NotificationType")
+        self._ProjectIds = params.get("ProjectIds")
+        self._TargetUrl = params.get("TargetUrl")
+        self._WebhookToken = params.get("WebhookToken")
+        self._IsActive = params.get("IsActive")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEventSubscriptionsResponse(AbstractModel):
+    r"""CreateEventSubscriptions response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubscriptionId: <p>Subscription ID</p>
+        :type SubscriptionId: str
+        :param _WebhookToken: <p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs</p>
+        :type WebhookToken: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._SubscriptionId = None
+        self._WebhookToken = None
+        self._RequestId = None
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>Subscription ID</p>
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def WebhookToken(self):
+        r"""<p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs</p>
+        :rtype: str
+        """
+        return self._WebhookToken
+
+    @WebhookToken.setter
+    def WebhookToken(self, WebhookToken):
+        self._WebhookToken = WebhookToken
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SubscriptionId = params.get("SubscriptionId")
+        self._WebhookToken = params.get("WebhookToken")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateProjectRequest(AbstractModel):
     r"""CreateProject request structure.
 
@@ -4015,6 +4373,179 @@ class DeleteDatabaseResponse(AbstractModel):
     def _deserialize(self, params):
         self._DatabaseId = params.get("DatabaseId")
         self._Status = params.get("Status")
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEnvironmentRequest(AbstractModel):
+    r"""DeleteEnvironment request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        :param _Slug: <p>Identifier of the environment to delete (case-insensitive)</p>
+        :type Slug: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Slug = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Slug(self):
+        r"""<p>Identifier of the environment to delete (case-insensitive)</p>
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._Slug = params.get("Slug")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEnvironmentResponse(AbstractModel):
+    r"""DeleteEnvironment response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEventSubscriptionsRequest(AbstractModel):
+    r"""DeleteEventSubscriptions request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _SubscriptionIds: <p>List of subscription IDs to delete. Each ID is a numeric string. You can specify up to 100 IDs</p>
+        :type SubscriptionIds: list of str
+        """
+        self._ZoneId = None
+        self._SubscriptionIds = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def SubscriptionIds(self):
+        r"""<p>List of subscription IDs to delete. Each ID is a numeric string. You can specify up to 100 IDs</p>
+        :rtype: list of str
+        """
+        return self._SubscriptionIds
+
+    @SubscriptionIds.setter
+    def SubscriptionIds(self, SubscriptionIds):
+        self._SubscriptionIds = SubscriptionIds
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._SubscriptionIds = params.get("SubscriptionIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEventSubscriptionsResponse(AbstractModel):
+    r"""DeleteEventSubscriptions response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -6941,6 +7472,195 @@ class DescribeEnvironmentsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeEventSubscriptionsRequest(AbstractModel):
+    r"""DescribeEventSubscriptions request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _PageNumber: <p>Page number, starting from 1</p>
+        :type PageNumber: int
+        :param _PageSize: <p>Number of entries per page. Valid values: 1 to 100</p>
+        :type PageSize: int
+        :param _ProjectId: <p>Filter by project ID. Returns records that subscribe to the specified project or to all projects</p>
+        :type ProjectId: str
+        :param _EventType: <p>Filter by event type. Returns subscriptions that include the specified event type. Valid values are the same as EventTypes in CreateEventSubscriptions</p>
+        :type EventType: str
+        :param _NotificationType: <p>Filter by notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
+        :type NotificationType: str
+        :param _IsActive: <p>Filter by enabled status</p>
+        :type IsActive: bool
+        """
+        self._ZoneId = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._ProjectId = None
+        self._EventType = None
+        self._NotificationType = None
+        self._IsActive = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def PageNumber(self):
+        r"""<p>Page number, starting from 1</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>Number of entries per page. Valid values: 1 to 100</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def ProjectId(self):
+        r"""<p>Filter by project ID. Returns records that subscribe to the specified project or to all projects</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def EventType(self):
+        r"""<p>Filter by event type. Returns subscriptions that include the specified event type. Valid values are the same as EventTypes in CreateEventSubscriptions</p>
+        :rtype: str
+        """
+        return self._EventType
+
+    @EventType.setter
+    def EventType(self, EventType):
+        self._EventType = EventType
+
+    @property
+    def NotificationType(self):
+        r"""<p>Filter by notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
+        :rtype: str
+        """
+        return self._NotificationType
+
+    @NotificationType.setter
+    def NotificationType(self, NotificationType):
+        self._NotificationType = NotificationType
+
+    @property
+    def IsActive(self):
+        r"""<p>Filter by enabled status</p>
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._ProjectId = params.get("ProjectId")
+        self._EventType = params.get("EventType")
+        self._NotificationType = params.get("NotificationType")
+        self._IsActive = params.get("IsActive")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEventSubscriptionsResponse(AbstractModel):
+    r"""DescribeEventSubscriptions response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>Total number of subscriptions that meet the conditions</p>
+        :type TotalCount: int
+        :param _SubscriptionList: <p>Subscription list</p>
+        :type SubscriptionList: list of EventSubscription
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._SubscriptionList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of subscriptions that meet the conditions</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def SubscriptionList(self):
+        r"""<p>Subscription list</p>
+        :rtype: list of EventSubscription
+        """
+        return self._SubscriptionList
+
+    @SubscriptionList.setter
+    def SubscriptionList(self, SubscriptionList):
+        self._SubscriptionList = SubscriptionList
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("SubscriptionList") is not None:
+            self._SubscriptionList = []
+            for item in params.get("SubscriptionList"):
+                obj = EventSubscription()
+                obj._deserialize(item)
+                self._SubscriptionList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeProjectDatabasesRequest(AbstractModel):
     r"""DescribeProjectDatabases request structure.
 
@@ -8712,6 +9432,243 @@ class EnvironmentEnvVar(AbstractModel):
         
 
 
+class EnvironmentVariableInput(AbstractModel):
+    r"""Environment-specific environment variables
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>Environment variable ID. Only used by ModifyEnvironment: Passing the ID of an existing variable modifies the variable by ID (the Key can be changed). CreateEnvironment ignores this field</p>
+        :type Id: int
+        :param _Key: <p>Variable name, up to 255 characters, and must be unique within the same request</p>
+        :type Key: str
+        :param _Value: <p>Variable value, up to 1,000 characters</p>
+        :type Value: str
+        :param _Comment: <p>Remarks, up to 255 characters</p>
+        :type Comment: str
+        """
+        self._Id = None
+        self._Key = None
+        self._Value = None
+        self._Comment = None
+
+    @property
+    def Id(self):
+        r"""<p>Environment variable ID. Only used by ModifyEnvironment: Passing the ID of an existing variable modifies the variable by ID (the Key can be changed). CreateEnvironment ignores this field</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Key(self):
+        r"""<p>Variable name, up to 255 characters, and must be unique within the same request</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""<p>Variable value, up to 1,000 characters</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Comment(self):
+        r"""<p>Remarks, up to 255 characters</p>
+        :rtype: str
+        """
+        return self._Comment
+
+    @Comment.setter
+    def Comment(self, Comment):
+        self._Comment = Comment
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        self._Comment = params.get("Comment")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EventSubscription(AbstractModel):
+    r"""Event subscription details
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubscriptionId: <p>Subscription ID</p>
+        :type SubscriptionId: str
+        :param _ZoneId: <p>Site ID</p>
+        :type ZoneId: str
+        :param _ProjectIds: <p>List of subscribed project IDs. null indicates all projects under the site are subscribed</p>
+        :type ProjectIds: list of str
+        :param _EventTypes: <p>List of subscribed event types</p>
+        :type EventTypes: list of str
+        :param _NotificationType: <p>Notification method: webhook (Webhook push) or internal (inbox message)</p>
+        :type NotificationType: str
+        :param _TargetUrl: <p>Webhook push URL. null for non-webhook methods</p>
+        :type TargetUrl: str
+        :param _IsActive: <p>Whether to enable.</p>
+        :type IsActive: bool
+        :param _CreatedAt: <p>Creation time in ISO 8601 format (UTC)</p>
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>Update time in ISO 8601 format (UTC)</p>
+        :type UpdatedAt: str
+        """
+        self._SubscriptionId = None
+        self._ZoneId = None
+        self._ProjectIds = None
+        self._EventTypes = None
+        self._NotificationType = None
+        self._TargetUrl = None
+        self._IsActive = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>Subscription ID</p>
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def ZoneId(self):
+        r"""<p>Site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectIds(self):
+        r"""<p>List of subscribed project IDs. null indicates all projects under the site are subscribed</p>
+        :rtype: list of str
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
+    @property
+    def EventTypes(self):
+        r"""<p>List of subscribed event types</p>
+        :rtype: list of str
+        """
+        return self._EventTypes
+
+    @EventTypes.setter
+    def EventTypes(self, EventTypes):
+        self._EventTypes = EventTypes
+
+    @property
+    def NotificationType(self):
+        r"""<p>Notification method: webhook (Webhook push) or internal (inbox message)</p>
+        :rtype: str
+        """
+        return self._NotificationType
+
+    @NotificationType.setter
+    def NotificationType(self, NotificationType):
+        self._NotificationType = NotificationType
+
+    @property
+    def TargetUrl(self):
+        r"""<p>Webhook push URL. null for non-webhook methods</p>
+        :rtype: str
+        """
+        return self._TargetUrl
+
+    @TargetUrl.setter
+    def TargetUrl(self, TargetUrl):
+        self._TargetUrl = TargetUrl
+
+    @property
+    def IsActive(self):
+        r"""<p>Whether to enable.</p>
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+    @property
+    def CreatedAt(self):
+        r"""<p>Creation time in ISO 8601 format (UTC)</p>
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>Update time in ISO 8601 format (UTC)</p>
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+
+    def _deserialize(self, params):
+        self._SubscriptionId = params.get("SubscriptionId")
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectIds = params.get("ProjectIds")
+        self._EventTypes = params.get("EventTypes")
+        self._NotificationType = params.get("NotificationType")
+        self._TargetUrl = params.get("TargetUrl")
+        self._IsActive = params.get("IsActive")
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ExecuteDatabaseStatementRequest(AbstractModel):
     r"""ExecuteDatabaseStatement request structure.
 
@@ -9503,6 +10460,334 @@ class ModifyDatabaseBindingResponse(AbstractModel):
         self._DatabaseId = params.get("DatabaseId")
         self._ProjectId = params.get("ProjectId")
         self._Alias = params.get("Alias")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEnvironmentRequest(AbstractModel):
+    r"""ModifyEnvironment request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID</p>
+        :type ProjectId: str
+        :param _Slug: <p>Identifier of the environment to modify (case-insensitive). Built-in environments: Production and Preview</p>
+        :type Slug: str
+        :param _Name: <p>Environment name, 2 to 32 characters. Built-in environments cannot be modified</p>
+        :type Name: str
+        :param _Branches: <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project</p>
+        :type Branches: list of str
+        :param _AutoDeploy: <p>Indicates whether to deploy automatically when associated branches are pushed. This parameter does not take effect for the Production environment</p>
+        :type AutoDeploy: bool
+        :param _EnvVars: <p>Environment-specific environment variables. If this parameter is not passed, the variables remain unchanged. If it is passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added</p>
+        :type EnvVars: list of EnvironmentVariableInput
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Slug = None
+        self._Name = None
+        self._Branches = None
+        self._AutoDeploy = None
+        self._EnvVars = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>Project ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Slug(self):
+        r"""<p>Identifier of the environment to modify (case-insensitive). Built-in environments: Production and Preview</p>
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+    @property
+    def Name(self):
+        r"""<p>Environment name, 2 to 32 characters. Built-in environments cannot be modified</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Branches(self):
+        r"""<p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project</p>
+        :rtype: list of str
+        """
+        return self._Branches
+
+    @Branches.setter
+    def Branches(self, Branches):
+        self._Branches = Branches
+
+    @property
+    def AutoDeploy(self):
+        r"""<p>Indicates whether to deploy automatically when associated branches are pushed. This parameter does not take effect for the Production environment</p>
+        :rtype: bool
+        """
+        return self._AutoDeploy
+
+    @AutoDeploy.setter
+    def AutoDeploy(self, AutoDeploy):
+        self._AutoDeploy = AutoDeploy
+
+    @property
+    def EnvVars(self):
+        r"""<p>Environment-specific environment variables. If this parameter is not passed, the variables remain unchanged. If it is passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added</p>
+        :rtype: list of EnvironmentVariableInput
+        """
+        return self._EnvVars
+
+    @EnvVars.setter
+    def EnvVars(self, EnvVars):
+        self._EnvVars = EnvVars
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._Slug = params.get("Slug")
+        self._Name = params.get("Name")
+        self._Branches = params.get("Branches")
+        self._AutoDeploy = params.get("AutoDeploy")
+        if params.get("EnvVars") is not None:
+            self._EnvVars = []
+            for item in params.get("EnvVars"):
+                obj = EnvironmentVariableInput()
+                obj._deserialize(item)
+                self._EnvVars.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEnvironmentResponse(AbstractModel):
+    r"""ModifyEnvironment response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEventSubscriptionsRequest(AbstractModel):
+    r"""ModifyEventSubscriptions request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID</p>
+        :type ZoneId: str
+        :param _SubscriptionId: <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions</p>
+        :type SubscriptionId: str
+        :param _ProjectIds: <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the entire list is replaced. If not specified, the existing list remains unchanged</p>
+        :type ProjectIds: list of str
+        :param _EventTypes: <p>List of subscribed event types. If specified, at least 1 event type is required and the entire list is replaced. If not specified, the existing list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued)</p>
+        :type EventTypes: list of str
+        :param _TargetUrl: <p>Webhook push URL, up to 500 characters in length. If not specified, the existing URL remains unchanged</p>
+        :type TargetUrl: str
+        :param _WebhookToken: <p>Webhook authentication token, 8 to 128 characters in length. If not specified, the existing token remains unchanged</p>
+        :type WebhookToken: str
+        :param _IsActive: <p>Whether to enable the subscription. If not specified, the existing setting remains unchanged</p>
+        :type IsActive: bool
+        """
+        self._ZoneId = None
+        self._SubscriptionId = None
+        self._ProjectIds = None
+        self._EventTypes = None
+        self._TargetUrl = None
+        self._WebhookToken = None
+        self._IsActive = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions</p>
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def ProjectIds(self):
+        r"""<p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the entire list is replaced. If not specified, the existing list remains unchanged</p>
+        :rtype: list of str
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
+    @property
+    def EventTypes(self):
+        r"""<p>List of subscribed event types. If specified, at least 1 event type is required and the entire list is replaced. If not specified, the existing list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued)</p>
+        :rtype: list of str
+        """
+        return self._EventTypes
+
+    @EventTypes.setter
+    def EventTypes(self, EventTypes):
+        self._EventTypes = EventTypes
+
+    @property
+    def TargetUrl(self):
+        r"""<p>Webhook push URL, up to 500 characters in length. If not specified, the existing URL remains unchanged</p>
+        :rtype: str
+        """
+        return self._TargetUrl
+
+    @TargetUrl.setter
+    def TargetUrl(self, TargetUrl):
+        self._TargetUrl = TargetUrl
+
+    @property
+    def WebhookToken(self):
+        r"""<p>Webhook authentication token, 8 to 128 characters in length. If not specified, the existing token remains unchanged</p>
+        :rtype: str
+        """
+        return self._WebhookToken
+
+    @WebhookToken.setter
+    def WebhookToken(self, WebhookToken):
+        self._WebhookToken = WebhookToken
+
+    @property
+    def IsActive(self):
+        r"""<p>Whether to enable the subscription. If not specified, the existing setting remains unchanged</p>
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._SubscriptionId = params.get("SubscriptionId")
+        self._ProjectIds = params.get("ProjectIds")
+        self._EventTypes = params.get("EventTypes")
+        self._TargetUrl = params.get("TargetUrl")
+        self._WebhookToken = params.get("WebhookToken")
+        self._IsActive = params.get("IsActive")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEventSubscriptionsResponse(AbstractModel):
+    r"""ModifyEventSubscriptions response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubscriptionId: <p>ID of the modified subscription</p>
+        :type SubscriptionId: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._SubscriptionId = None
+        self._RequestId = None
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>ID of the modified subscription</p>
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SubscriptionId = params.get("SubscriptionId")
         self._RequestId = params.get("RequestId")
 
 

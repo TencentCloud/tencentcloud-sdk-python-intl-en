@@ -59014,48 +59014,27 @@ class OriginInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OriginType: Origin server type. Valid values:
-<li>IP_DOMAIN: IPV4, IPV6, or DOMAIN name type origin server;</li>
-<li>COS: Tencent Cloud COS origin server;</li>
-<li>AWS_S3: AWS S3 COS origin server;</li>
-<li>ORIGIN_GROUP: origin server group type origin server;</li>
-<li>VOD: Video on Demand;</li>
-<li>SPACE: origin server uninstallation. Currently only available to the allowlist;</li>
-<li>LB: load balancing. Currently only available to the allowlist. </li>
+        :param _OriginType: <p>Origin server type. Valid values:</p><li>IP_DOMAIN: IPV4, IPV6, or domain name origin server;</li><li>COS: Tencent Cloud COS object storage origin server;</li><li>AWS_S3: AWS S3 object storage origin server;</li><li>ORIGIN_GROUP: Origin server group type origin server;</li><li>VOD: Video on Demand;</li><li>SPACE: Origin server offload, currently available only to allowlisted users;</li><li>LB: Load balancer, currently available only to allowlisted users.</li>
         :type OriginType: str
-        :param _Origin: Origin server address, which varies according to the value of OriginType:
-<li>When OriginType = IP_DOMAIN, this parameter should be an IPv4 address, an IPv6 address, or a domain name;</li>
-<li>When OriginType = COS, this parameter is the access domain name of the COS bucket;</li>
-<li>When OriginType = AWS_S3, this parameter should be the access domain name of the S3 bucket;</li>
-<li>When OriginType = ORIGIN_GROUP, this parameter should be the origin server group ID. If you reference an origin server group from another site, use the format {origin server group ID}@{ZoneID}. For example: og-testorigin@zone-38moq1z10wwwy;</li>
-<li>When OriginType = VOD, this parameter is the VOD application ID;</li>
-<li>When OriginType = LB, this parameter is the Cloud Load Balancer instance ID. This feature is currently only available to the allowlist. If a load balancer from another site is referenced, the format is {load balancer ID}@{ZoneID}. For example: lb-2rxpamcyqfzg@zone-38moq1z10wwwy;</li>
-<li>When OriginType = SPACE, this parameter is the origin server uninstallation space ID. This feature is currently only available to the allowlist.</li>
+        :param _Origin: <p>Origin server address. The value varies depending on the value of OriginType:</p><li>When OriginType = IP_DOMAIN, this parameter is an IPv4, IPv6 address, or domain name;</li><li>When OriginType = COS, this parameter is the access domain name of the COS bucket;</li><li>When OriginType = AWS_S3, this parameter is the access domain name of the S3 bucket;</li><li>When OriginType = ORIGIN_GROUP, this parameter is the origin server group ID; Cross-site referencing of origin server group IDs from other sites is supported;</li><li>When OriginType = VOD, this parameter is the Video on Demand application ID;</li><li>When OriginType = LB, this parameter is the load balancer instance ID, and this feature is currently available only to allowlisted users; Cross-site referencing of load balancer instance IDs from other sites is supported;</li><li>When OriginType = SPACE, this parameter is the origin server offload space ID, and this feature is currently available only to allowlisted users.</li>
         :type Origin: str
-        :param _BackupOrigin: Secondary origin group ID. This parameter is valid only when OriginType = ORIGIN_GROUP. This field indicates the old version capability. After calling, you cannot modify the configuration in the console. If needed, submit a ticket for consultation.
+        :param _BackupOrigin: <p>Backup origin server group ID. This parameter takes effect only when OriginType = ORIGIN_GROUP. This field is a legacy feature. After it is called, configuration cannot be modified in the console. To use this feature, submit a ticket for consultation.</p>
         :type BackupOrigin: str
-        :param _PrivateAccess: Whether access to the private object storage origin server is allowed. This parameter is valid only when the origin server type OriginType is COS or AWS_S3. Valid values:
-<li>on: Enable private authentication;</li>
-<li>off: Disable private authentication. </li>If left empty, the default value is off.
+        :param _PrivateAccess: <p>Specifies whether access to private object storage origin servers is allowed. This parameter takes effect only when OriginType = COS or AWS_S3. Valid values:</p><li>on: Use private authentication;</li><li>off: Do not use private authentication.</li>If this field is not specified, the default value 'off' will be used.
         :type PrivateAccess: str
-        :param _PrivateParameters: Private authentication parameter. This parameter is valid only when the origin server type is PrivateAccess = on.
+        :param _PrivateParameters: <p>Private authentication parameter. This parameter takes effect only when PrivateAccess = on.</p>
         :type PrivateParameters: list of PrivateParameter
-        :param _HostHeader: Custom origin server HOST header. This parameter is valid only when OriginType is IP_DOMAIN. For other origin server types, this parameter is not required, otherwise an error will be reported.
-When OriginType is COS or AWS_S3, the origin-pull HOST header remains the same as the origin server domain name.
-When OriginType = ORIGIN_GROUP, the origin-pull HOST header follows the configuration in the origin group. If there is no configuration, it defaults to the acceleration domain name.
-When OriginType is VOD or SPACE, no configuration is required for this header. It takes effect based on the corresponding origin server domain name.
+        :param _HostHeader: <p>Custom origin-pull HOST header. This parameter takes effect only when OriginType = IP_DOMAIN. When OriginType is another origin server type, this parameter is not required and will cause an error if passed.<br>When OriginType = COS or AWS_S3, the origin-pull HOST header will be the same as the origin server domain name.<br>When OriginType = ORIGIN_GROUP, the origin-pull HOST header follows the configuration within the origin server group. If not configured, it defaults to the acceleration domain name.<br>When OriginType = VOD or SPACE, this header does not need to be configured and takes effect based on the corresponding origin-pull domain name.</p>
         :type HostHeader: str
-        :param _VodeoSubAppId: VODEO sub-application ID. This parameter is required when OriginType is VODEO.
+        :param _VodeoSubAppId: <p>VODEO sub-application ID. This parameter is required when OriginType = VODEO.</p>
         :type VodeoSubAppId: int
-        :param _VodeoDistributionRange: VOD on EO distribution range. This parameter is required when OriginType = VODEO. Valid values: 
-<li>All: all buckets under the current application;</li> 
-<li>Bucket: a specified bucket.</li>
+        :param _VodeoDistributionRange: <p>VODEO distribution scope. This parameter is required when OriginType = VODEO. Valid values:</p><li>All: All buckets under the current application;</li> <li>Bucket: A specified bucket.</li>
         :type VodeoDistributionRange: str
-        :param _VodeoBucketId: VODEO storage bucket ID. This parameter is required when OriginType is VODEO and VodeoDistributionRange is Bucket.
+        :param _VodeoBucketId: <p>VODEO bucket ID. This parameter is required when OriginType = VODEO and VodeoDistributionRange = Bucket.</p>
         :type VodeoBucketId: str
-        :param _VodOriginScope: VOD origin-pull scope. This parameter is valid only when OriginType = VOD. Valid values: <li>all: all files in the VOD application corresponding to the current origin server;</li><li>bucket: files in a specified bucket under the VOD application corresponding to the current origin server. Specify the bucket with the VodBucketId parameter.</li>If left empty, the default value is all.
+        :param _VodOriginScope: <p>Video on Demand origin-pull scope. This parameter takes effect when OriginType = VOD. Valid values:<li>all: All files within the Video on Demand application corresponding to the current origin server;</li><li>bucket: Files within a specified bucket under the Video on Demand application corresponding to the current origin server. The bucket is specified by the parameter VodBucketId.</li>If this field is not specified, the default value 'all' will be used.</p>
         :type VodOriginScope: str
-        :param _VodBucketId: VOD bucket ID. This parameter is required when OriginType = VOD and VodOriginScope = bucket. Data source: storage ID of a bucket under a VOD professional application.
+        :param _VodBucketId: <p>VOD bucket ID. This parameter is required when OriginType = VOD and VodOriginScope = bucket. Data source: storage ID of the bucket under the Video on Demand professional edition application.</p>
         :type VodBucketId: str
         """
         self._OriginType = None
@@ -59072,14 +59051,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def OriginType(self):
-        r"""Origin server type. Valid values:
-<li>IP_DOMAIN: IPV4, IPV6, or DOMAIN name type origin server;</li>
-<li>COS: Tencent Cloud COS origin server;</li>
-<li>AWS_S3: AWS S3 COS origin server;</li>
-<li>ORIGIN_GROUP: origin server group type origin server;</li>
-<li>VOD: Video on Demand;</li>
-<li>SPACE: origin server uninstallation. Currently only available to the allowlist;</li>
-<li>LB: load balancing. Currently only available to the allowlist. </li>
+        r"""<p>Origin server type. Valid values:</p><li>IP_DOMAIN: IPV4, IPV6, or domain name origin server;</li><li>COS: Tencent Cloud COS object storage origin server;</li><li>AWS_S3: AWS S3 object storage origin server;</li><li>ORIGIN_GROUP: Origin server group type origin server;</li><li>VOD: Video on Demand;</li><li>SPACE: Origin server offload, currently available only to allowlisted users;</li><li>LB: Load balancer, currently available only to allowlisted users.</li>
         :rtype: str
         """
         return self._OriginType
@@ -59090,14 +59062,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def Origin(self):
-        r"""Origin server address, which varies according to the value of OriginType:
-<li>When OriginType = IP_DOMAIN, this parameter should be an IPv4 address, an IPv6 address, or a domain name;</li>
-<li>When OriginType = COS, this parameter is the access domain name of the COS bucket;</li>
-<li>When OriginType = AWS_S3, this parameter should be the access domain name of the S3 bucket;</li>
-<li>When OriginType = ORIGIN_GROUP, this parameter should be the origin server group ID. If you reference an origin server group from another site, use the format {origin server group ID}@{ZoneID}. For example: og-testorigin@zone-38moq1z10wwwy;</li>
-<li>When OriginType = VOD, this parameter is the VOD application ID;</li>
-<li>When OriginType = LB, this parameter is the Cloud Load Balancer instance ID. This feature is currently only available to the allowlist. If a load balancer from another site is referenced, the format is {load balancer ID}@{ZoneID}. For example: lb-2rxpamcyqfzg@zone-38moq1z10wwwy;</li>
-<li>When OriginType = SPACE, this parameter is the origin server uninstallation space ID. This feature is currently only available to the allowlist.</li>
+        r"""<p>Origin server address. The value varies depending on the value of OriginType:</p><li>When OriginType = IP_DOMAIN, this parameter is an IPv4, IPv6 address, or domain name;</li><li>When OriginType = COS, this parameter is the access domain name of the COS bucket;</li><li>When OriginType = AWS_S3, this parameter is the access domain name of the S3 bucket;</li><li>When OriginType = ORIGIN_GROUP, this parameter is the origin server group ID; Cross-site referencing of origin server group IDs from other sites is supported;</li><li>When OriginType = VOD, this parameter is the Video on Demand application ID;</li><li>When OriginType = LB, this parameter is the load balancer instance ID, and this feature is currently available only to allowlisted users; Cross-site referencing of load balancer instance IDs from other sites is supported;</li><li>When OriginType = SPACE, this parameter is the origin server offload space ID, and this feature is currently available only to allowlisted users.</li>
         :rtype: str
         """
         return self._Origin
@@ -59108,7 +59073,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def BackupOrigin(self):
-        r"""Secondary origin group ID. This parameter is valid only when OriginType = ORIGIN_GROUP. This field indicates the old version capability. After calling, you cannot modify the configuration in the console. If needed, submit a ticket for consultation.
+        r"""<p>Backup origin server group ID. This parameter takes effect only when OriginType = ORIGIN_GROUP. This field is a legacy feature. After it is called, configuration cannot be modified in the console. To use this feature, submit a ticket for consultation.</p>
         :rtype: str
         """
         return self._BackupOrigin
@@ -59119,9 +59084,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def PrivateAccess(self):
-        r"""Whether access to the private object storage origin server is allowed. This parameter is valid only when the origin server type OriginType is COS or AWS_S3. Valid values:
-<li>on: Enable private authentication;</li>
-<li>off: Disable private authentication. </li>If left empty, the default value is off.
+        r"""<p>Specifies whether access to private object storage origin servers is allowed. This parameter takes effect only when OriginType = COS or AWS_S3. Valid values:</p><li>on: Use private authentication;</li><li>off: Do not use private authentication.</li>If this field is not specified, the default value 'off' will be used.
         :rtype: str
         """
         return self._PrivateAccess
@@ -59132,7 +59095,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def PrivateParameters(self):
-        r"""Private authentication parameter. This parameter is valid only when the origin server type is PrivateAccess = on.
+        r"""<p>Private authentication parameter. This parameter takes effect only when PrivateAccess = on.</p>
         :rtype: list of PrivateParameter
         """
         return self._PrivateParameters
@@ -59143,10 +59106,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def HostHeader(self):
-        r"""Custom origin server HOST header. This parameter is valid only when OriginType is IP_DOMAIN. For other origin server types, this parameter is not required, otherwise an error will be reported.
-When OriginType is COS or AWS_S3, the origin-pull HOST header remains the same as the origin server domain name.
-When OriginType = ORIGIN_GROUP, the origin-pull HOST header follows the configuration in the origin group. If there is no configuration, it defaults to the acceleration domain name.
-When OriginType is VOD or SPACE, no configuration is required for this header. It takes effect based on the corresponding origin server domain name.
+        r"""<p>Custom origin-pull HOST header. This parameter takes effect only when OriginType = IP_DOMAIN. When OriginType is another origin server type, this parameter is not required and will cause an error if passed.<br>When OriginType = COS or AWS_S3, the origin-pull HOST header will be the same as the origin server domain name.<br>When OriginType = ORIGIN_GROUP, the origin-pull HOST header follows the configuration within the origin server group. If not configured, it defaults to the acceleration domain name.<br>When OriginType = VOD or SPACE, this header does not need to be configured and takes effect based on the corresponding origin-pull domain name.</p>
         :rtype: str
         """
         return self._HostHeader
@@ -59159,7 +59119,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
     def VodeoSubAppId(self):
         warnings.warn("parameter `VodeoSubAppId` is deprecated", DeprecationWarning) 
 
-        r"""VODEO sub-application ID. This parameter is required when OriginType is VODEO.
+        r"""<p>VODEO sub-application ID. This parameter is required when OriginType = VODEO.</p>
         :rtype: int
         """
         return self._VodeoSubAppId
@@ -59174,9 +59134,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
     def VodeoDistributionRange(self):
         warnings.warn("parameter `VodeoDistributionRange` is deprecated", DeprecationWarning) 
 
-        r"""VOD on EO distribution range. This parameter is required when OriginType = VODEO. Valid values: 
-<li>All: all buckets under the current application;</li> 
-<li>Bucket: a specified bucket.</li>
+        r"""<p>VODEO distribution scope. This parameter is required when OriginType = VODEO. Valid values:</p><li>All: All buckets under the current application;</li> <li>Bucket: A specified bucket.</li>
         :rtype: str
         """
         return self._VodeoDistributionRange
@@ -59191,7 +59149,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
     def VodeoBucketId(self):
         warnings.warn("parameter `VodeoBucketId` is deprecated", DeprecationWarning) 
 
-        r"""VODEO storage bucket ID. This parameter is required when OriginType is VODEO and VodeoDistributionRange is Bucket.
+        r"""<p>VODEO bucket ID. This parameter is required when OriginType = VODEO and VodeoDistributionRange = Bucket.</p>
         :rtype: str
         """
         return self._VodeoBucketId
@@ -59204,7 +59162,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def VodOriginScope(self):
-        r"""VOD origin-pull scope. This parameter is valid only when OriginType = VOD. Valid values: <li>all: all files in the VOD application corresponding to the current origin server;</li><li>bucket: files in a specified bucket under the VOD application corresponding to the current origin server. Specify the bucket with the VodBucketId parameter.</li>If left empty, the default value is all.
+        r"""<p>Video on Demand origin-pull scope. This parameter takes effect when OriginType = VOD. Valid values:<li>all: All files within the Video on Demand application corresponding to the current origin server;</li><li>bucket: Files within a specified bucket under the Video on Demand application corresponding to the current origin server. The bucket is specified by the parameter VodBucketId.</li>If this field is not specified, the default value 'all' will be used.</p>
         :rtype: str
         """
         return self._VodOriginScope
@@ -59215,7 +59173,7 @@ When OriginType is VOD or SPACE, no configuration is required for this header. I
 
     @property
     def VodBucketId(self):
-        r"""VOD bucket ID. This parameter is required when OriginType = VOD and VodOriginScope = bucket. Data source: storage ID of a bucket under a VOD professional application.
+        r"""<p>VOD bucket ID. This parameter is required when OriginType = VOD and VodOriginScope = bucket. Data source: storage ID of the bucket under the Video on Demand professional edition application.</p>
         :rtype: str
         """
         return self._VodBucketId

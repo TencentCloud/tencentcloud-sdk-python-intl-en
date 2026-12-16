@@ -115,6 +115,42 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateEnvironment(
+            self,
+            request: models.CreateEnvironmentRequest,
+            opts: Dict = None,
+    ) -> models.CreateEnvironmentResponse:
+        """
+        This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEnvironment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEnvironmentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEventSubscriptions(
+            self,
+            request: models.CreateEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.CreateEventSubscriptionsResponse:
+        """
+        This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateProject(
             self,
             request: models.CreateProjectRequest,
@@ -182,6 +218,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DeleteDatabase"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEnvironment(
+            self,
+            request: models.DeleteEnvironmentRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEnvironmentResponse:
+        """
+        This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEnvironment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEnvironmentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEventSubscriptions(
+            self,
+            request: models.DeleteEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEventSubscriptionsResponse:
+        """
+        This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEventSubscriptionsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -493,6 +565,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeEventSubscriptions(
+            self,
+            request: models.DescribeEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEventSubscriptionsResponse:
+        """
+        This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectDatabases(
             self,
             request: models.DescribeProjectDatabasesRequest,
@@ -668,6 +758,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "ModifyDatabaseBinding"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyDatabaseBindingResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyEnvironment(
+            self,
+            request: models.ModifyEnvironmentRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEnvironmentResponse:
+        """
+        This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEnvironment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEnvironmentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyEventSubscriptions(
+            self,
+            request: models.ModifyEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEventSubscriptionsResponse:
+        """
+        This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEventSubscriptionsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

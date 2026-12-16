@@ -1400,7 +1400,7 @@ class CamClient(AbstractClient):
             opts: Dict = None,
     ) -> models.UpdateOIDCConfigResponse:
         """
-        This API is used to modify role OIDC configurations.
+        This API is used to modify the OIDC configuration of a role.
         """
         
         kwargs = {}

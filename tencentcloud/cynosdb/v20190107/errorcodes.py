@@ -350,8 +350,14 @@ OPERATIONDENIED_INSUFFICIENTBALANCEERROR = 'OperationDenied.InsufficientBalanceE
 # Invalid region input
 OPERATIONDENIED_INVALIDREGIONFORROLLBACKNEWCLUSTER = 'OperationDenied.InvalidRegionForRollbackNewCluster'
 
+# The cluster has instances being created or restored, so it cannot be converted to serverless for now.
+OPERATIONDENIED_INVALIDSTATUSINSTANCENOTSWITCHSLSERROR = 'OperationDenied.InvalidStatusInstanceNotSwitchSlsError'
+
 # Not the rollback cluster of {{1}}
 OPERATIONDENIED_ISNOTROLLBACKCLUSTERERROR = 'OperationDenied.IsNotRollbackClusterError'
+
+# The cluster has instances being isolated or already isolated, so it cannot be converted to serverless for now. Take the isolated instances offline first.
+OPERATIONDENIED_ISOLATEDINSTANCENOTSWITCHSLSERROR = 'OperationDenied.IsolatedInstanceNotSwitchSlsError'
 
 # size exceeds limit: {{1}}. Reduce the number of queries.
 OPERATIONDENIED_LENGTHOVERLIMIT = 'OperationDenied.LengthOverLimit'
@@ -368,11 +374,17 @@ OPERATIONDENIED_NEWSTORAGEONLYSUPPORT80ERROR = 'OperationDenied.NewStorageOnlySu
 # No available resources.
 OPERATIONDENIED_NOAVALIABLERESOUCEERROR = 'OperationDenied.NoAvaliableResouceError'
 
+# The cluster cannot be converted to serverless for now because the {{1}} feature is enabled. To convert it to serverless, disable the related service feature first.
+OPERATIONDENIED_NOTSWITCHSLSERROR = 'OperationDenied.NotSwitchSlsError'
+
 # Only storage architecture 2.0 supports the storage compression feature.
 OPERATIONDENIED_ONLYNEWSTORAGESUPPORTSTORAGECOMPRESSIONERROR = 'OperationDenied.OnlyNewStorageSupportStorageCompressionError'
 
 # You do not have permission to operate the resource (carry out this operation).
 OPERATIONDENIED_OPERATIONDENIEDERROR = 'OperationDenied.OperationDeniedError'
+
+# The inventory of specification {{1}} is sold out.
+OPERATIONDENIED_OUTOFSTOCKERROR = 'OperationDenied.OutOfStockError'
 
 # serverless in paused state is not allowed to be modified for multi-AZ.
 OPERATIONDENIED_PAUSEDSLSNOTALLOWMODIFYSLAVE = 'OperationDenied.PausedSlsNotAllowModifySlave'
@@ -409,6 +421,15 @@ OPERATIONDENIED_SERVERLESSCLUSTERSTATUSDENIED = 'OperationDenied.ServerlessClust
 
 # Operation not allowed in the current status of the serverless instance.
 OPERATIONDENIED_SERVERLESSINSTANCESTATUSDENIED = 'OperationDenied.ServerlessInstanceStatusDenied'
+
+# The secondary AZ does not support serverless.
+OPERATIONDENIED_SLAVENOTSUPPORTSERVERLESSERROR = 'OperationDenied.SlaveNotSupportServerlessError'
+
+# Failed to obtain inventory.
+OPERATIONDENIED_SPECSTOCKCHECKERROR = 'OperationDenied.SpecStockCheckError'
+
+# Insufficient inventory for specification {{1}}. Actual inventory: {{2}}. Expected inventory: {{3}}.
+OPERATIONDENIED_STOCKOUTSERROR = 'OperationDenied.StockoutsError'
 
 # Task conflict check failed.
 OPERATIONDENIED_TASKCONFLICTERROR = 'OperationDenied.TaskConflictError'

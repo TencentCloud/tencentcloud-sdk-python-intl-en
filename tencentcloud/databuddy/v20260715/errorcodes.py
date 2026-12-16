@@ -236,6 +236,9 @@ INVALIDPARAMETERVALUE_PARAMILLEGALERROR = 'InvalidParameterValue.ParamIllegalErr
 # Parameter <parameter> cannot be null.
 INVALIDPARAMETERVALUE_PARAMNULLERROR = 'InvalidParameterValue.ParamNullError'
 
+# 
+INVALIDPARAMETERVALUE_SCHEDULEDTIMECONFIGPREVIEWOVERFLOW = 'InvalidParameterValue.ScheduledTimeConfigPreviewOverflow'
+
 # The specified tag does not exist.
 INVALIDPARAMETERVALUE_TAGNOTEXIST = 'InvalidParameterValue.TagNotExist'
 
@@ -328,6 +331,9 @@ REGIONERROR = 'RegionError'
 
 # The data catalog already exists.
 RESOURCEINUSE_CATALOGALREADYEXISTS = 'ResourceInUse.CatalogAlreadyExists'
+
+# The storage location already exists.
+RESOURCEINUSE_LOCATIONALREADYEXISTS = 'ResourceInUse.LocationAlreadyExists'
 
 # The model already exists.
 RESOURCEINUSE_MODELALREADYEXISTS = 'ResourceInUse.ModelAlreadyExists'

@@ -31,7 +31,7 @@ class DatabuddyClient(AbstractClient):
             opts: Dict = None,
     ) -> models.AddConsoleUsersResponse:
         """
-        This API is used to add a console user. This is a console-level API and can only be called in the central region: for the China site, pass in `ap-guangzhou`; for the international site, pass in `ap-singapore`. Calling this API in other regions will return `UnsupportedRegion`.
+        This API is used to add a console user. It is a console-level API and can only be called in the central region: pass in ap-guangzhou for the China site and ap-singapore for the international site. If it is called in other regions, UnsupportedRegion will be returned.
         """
         
         kwargs = {}
@@ -207,6 +207,25 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "CreateFolder"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateFolderResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocation(
+            self,
+            request: models.CreateLocationRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocationResponse:
+        """
+        This API is used to create a storage location.
+        Use case: This API is used to create a new storage location in a data lake warehouse.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocationResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1200,6 +1219,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ListAnalysisSpaces(
+            self,
+            request: models.ListAnalysisSpacesRequest,
+            opts: Dict = None,
+    ) -> models.ListAnalysisSpacesResponse:
+        """
+        This API is used to query the list of analysis spaces with page-based pagination. Enterprise sharing: visible to all members in the same workspace of the enterprise. The list is sorted by creation time in descending order.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListAnalysisSpaces"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListAnalysisSpacesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ListCatalogNames(
             self,
             request: models.ListCatalogNamesRequest,
@@ -2172,6 +2209,27 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "UpdateFolder"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UpdateFolderResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateLocation(
+            self,
+            request: models.UpdateLocationRequest,
+            opts: Dict = None,
+    ) -> models.UpdateLocationResponse:
+        """
+        Modify the storage location
+        Use case: Modify the name, description, or attribute information of a storage location
+        Prerequisite: The storage location name must exist
+        Error code: MetaLakeNotFound - The storage location does not exist.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateLocation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateLocationResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

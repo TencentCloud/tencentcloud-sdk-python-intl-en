@@ -141,6 +141,52 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateEnvironment(self, request):
+        r"""This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+
+        :param request: Request instance for CreateEnvironment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateEnvironmentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateEnvironmentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEnvironment", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEnvironmentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEventSubscriptions(self, request):
+        r"""This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+
+        :param request: Request instance for CreateEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateProject(self, request):
         r"""This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.
 
@@ -224,6 +270,52 @@ class MakersClient(AbstractClient):
             body = self.call("DeleteDatabase", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteDatabaseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEnvironment(self, request):
+        r"""This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+
+        :param request: Request instance for DeleteEnvironment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteEnvironmentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteEnvironmentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEnvironment", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEnvironmentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEventSubscriptions(self, request):
+        r"""This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+
+        :param request: Request instance for DeleteEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEventSubscriptionsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -624,6 +716,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeEventSubscriptions(self, request):
+        r"""This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+
+        :param request: Request instance for DescribeEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProjectDatabases(self, request):
         r"""This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
 
@@ -845,6 +960,52 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyDatabaseBinding", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyDatabaseBindingResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyEnvironment(self, request):
+        r"""This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+
+        :param request: Request instance for ModifyEnvironment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyEnvironmentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyEnvironmentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEnvironment", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEnvironmentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyEventSubscriptions(self, request):
+        r"""This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+
+        :param request: Request instance for ModifyEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEventSubscriptionsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

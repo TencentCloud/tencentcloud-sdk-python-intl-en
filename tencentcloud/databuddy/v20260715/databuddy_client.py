@@ -27,7 +27,7 @@ class DatabuddyClient(AbstractClient):
 
 
     def AddConsoleUsers(self, request):
-        r"""This API is used to add a console user. This is a console-level API and can only be called in the central region: for the China site, pass in `ap-guangzhou`; for the international site, pass in `ap-singapore`. Calling this API in other regions will return `UnsupportedRegion`.
+        r"""This API is used to add a console user. It is a console-level API and can only be called in the central region: pass in ap-guangzhou for the China site and ap-singapore for the international site. If it is called in other regions, UnsupportedRegion will be returned.
 
         :param request: Request instance for AddConsoleUsers.
         :type request: :class:`tencentcloud.databuddy.v20260715.models.AddConsoleUsersRequest`
@@ -254,6 +254,30 @@ class DatabuddyClient(AbstractClient):
             body = self.call("CreateFolder", params, headers=headers)
             response = json.loads(body)
             model = models.CreateFolderResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocation(self, request):
+        r"""This API is used to create a storage location.
+        Use case: This API is used to create a new storage location in a data lake warehouse.
+
+        :param request: Request instance for CreateLocation.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateLocationRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateLocationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocation", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocationResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1516,6 +1540,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ListAnalysisSpaces(self, request):
+        r"""This API is used to query the list of analysis spaces with page-based pagination. Enterprise sharing: visible to all members in the same workspace of the enterprise. The list is sorted by creation time in descending order.
+
+        :param request: Request instance for ListAnalysisSpaces.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListAnalysisSpacesRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListAnalysisSpacesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListAnalysisSpaces", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListAnalysisSpacesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ListCatalogNames(self, request):
         r"""This API is used to query the data catalog name list by page.
 
@@ -2749,6 +2796,32 @@ class DatabuddyClient(AbstractClient):
             body = self.call("UpdateFolder", params, headers=headers)
             response = json.loads(body)
             model = models.UpdateFolderResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateLocation(self, request):
+        r"""Modify the storage location
+        Use case: Modify the name, description, or attribute information of a storage location
+        Prerequisite: The storage location name must exist
+        Error code: MetaLakeNotFound - The storage location does not exist.
+
+        :param request: Request instance for UpdateLocation.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateLocationRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateLocationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateLocation", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateLocationResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

@@ -418,7 +418,7 @@ class CynosdbClient(AbstractClient):
 
 
     def CloseSSL(self, request):
-        r"""Disable SSL encryption
+        r"""This API is used to disable SSL encryption.
 
         :param request: Request instance for CloseSSL.
         :type request: :class:`tencentcloud.cynosdb.v20190107.models.CloseSSLRequest`
@@ -776,6 +776,29 @@ class CynosdbClient(AbstractClient):
             body = self.call("CreateProxyEndPoint", params, headers=headers)
             response = json.loads(body)
             model = models.CreateProxyEndPointResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateProxyEndPoints(self, request):
+        r"""This API is used to create database proxy connection points in batches.
+
+        :param request: Request instance for CreateProxyEndPoints.
+        :type request: :class:`tencentcloud.cynosdb.v20190107.models.CreateProxyEndPointsRequest`
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.CreateProxyEndPointsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateProxyEndPoints", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateProxyEndPointsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1935,6 +1958,29 @@ class CynosdbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeInstanceServerlessQuota(self, request):
+        r"""This API is used to query the serverless elastic configuration of a cluster.
+
+        :param request: Request instance for DescribeInstanceServerlessQuota.
+        :type request: :class:`tencentcloud.cynosdb.v20190107.models.DescribeInstanceServerlessQuotaRequest`
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.DescribeInstanceServerlessQuotaResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeInstanceServerlessQuota", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeInstanceServerlessQuotaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeInstanceSlowQueries(self, request):
         r"""This API is used to query the slow log details of an instance. Subject to platform return size limits, return results may be truncated if they are too large.
 
@@ -2754,6 +2800,29 @@ class CynosdbClient(AbstractClient):
             body = self.call("DescribeSQLExecutionPlan", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeSQLExecutionPlanResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSSLStatus(self, request):
+        r"""This API is used to query the SSL status of an instance.
+
+        :param request: Request instance for DescribeSSLStatus.
+        :type request: :class:`tencentcloud.cynosdb.v20190107.models.DescribeSSLStatusRequest`
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.DescribeSSLStatusResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSSLStatus", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSSLStatusResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -4189,6 +4258,29 @@ class CynosdbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifySSL(self, request):
+        r"""This API is used to replace an SSL certificate.
+
+        :param request: Request instance for ModifySSL.
+        :type request: :class:`tencentcloud.cynosdb.v20190107.models.ModifySSLRequest`
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.ModifySSLResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySSL", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySSLResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyServerlessStrategy(self, request):
         r"""Modify a serverless policy
 
@@ -4502,6 +4594,29 @@ class CynosdbClient(AbstractClient):
             body = self.call("OpenReadOnlyInstanceExclusiveAccess", params, headers=headers)
             response = json.loads(body)
             model = models.OpenReadOnlyInstanceExclusiveAccessResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def OpenSSL(self, request):
+        r"""This API is used to enable SSL encryption.
+
+        :param request: Request instance for OpenSSL.
+        :type request: :class:`tencentcloud.cynosdb.v20190107.models.OpenSSLRequest`
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.OpenSSLResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("OpenSSL", params, headers=headers)
+            response = json.loads(body)
+            model = models.OpenSSLResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -4893,6 +5008,29 @@ class CynosdbClient(AbstractClient):
             body = self.call("SearchClusterTables", params, headers=headers)
             response = json.loads(body)
             model = models.SearchClusterTablesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def SetInstanceServerlessQuota(self, request):
+        r"""This API is used to convert a standard cluster into a Serverless cluster.
+
+        :param request: Request instance for SetInstanceServerlessQuota.
+        :type request: :class:`tencentcloud.cynosdb.v20190107.models.SetInstanceServerlessQuotaRequest`
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.SetInstanceServerlessQuotaResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SetInstanceServerlessQuota", params, headers=headers)
+            response = json.loads(body)
+            model = models.SetInstanceServerlessQuotaResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

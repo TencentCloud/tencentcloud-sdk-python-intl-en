@@ -11292,26 +11292,29 @@ class UpdateOIDCConfigRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _IdentityUrl: IdP URL.
+        :param _IdentityUrl: <p>Identity provider URL</p>
         :type IdentityUrl: str
-        :param _IdentityKey: Public key for signature, which must be Base64-encoded.
-        :type IdentityKey: str
-        :param _ClientId: Client ID.
+        :param _ClientId: <p>Client ID</p>
         :type ClientId: list of str
-        :param _Name: Name.
+        :param _Name: <p>Name.</p>
         :type Name: str
-        :param _Description: Description.
+        :param _IdentityKey: <p>Signature public key, base64 required</p>
+        :type IdentityKey: str
+        :param _Description: <p>Description.</p>
         :type Description: str
+        :param _AutoRotateKey: <p>OIDC public key automatic rotation switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul><p>Default value: 0</p>
+        :type AutoRotateKey: int
         """
         self._IdentityUrl = None
-        self._IdentityKey = None
         self._ClientId = None
         self._Name = None
+        self._IdentityKey = None
         self._Description = None
+        self._AutoRotateKey = None
 
     @property
     def IdentityUrl(self):
-        r"""IdP URL.
+        r"""<p>Identity provider URL</p>
         :rtype: str
         """
         return self._IdentityUrl
@@ -11321,19 +11324,8 @@ class UpdateOIDCConfigRequest(AbstractModel):
         self._IdentityUrl = IdentityUrl
 
     @property
-    def IdentityKey(self):
-        r"""Public key for signature, which must be Base64-encoded.
-        :rtype: str
-        """
-        return self._IdentityKey
-
-    @IdentityKey.setter
-    def IdentityKey(self, IdentityKey):
-        self._IdentityKey = IdentityKey
-
-    @property
     def ClientId(self):
-        r"""Client ID.
+        r"""<p>Client ID</p>
         :rtype: list of str
         """
         return self._ClientId
@@ -11344,7 +11336,7 @@ class UpdateOIDCConfigRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""Name.
+        r"""<p>Name.</p>
         :rtype: str
         """
         return self._Name
@@ -11354,8 +11346,19 @@ class UpdateOIDCConfigRequest(AbstractModel):
         self._Name = Name
 
     @property
+    def IdentityKey(self):
+        r"""<p>Signature public key, base64 required</p>
+        :rtype: str
+        """
+        return self._IdentityKey
+
+    @IdentityKey.setter
+    def IdentityKey(self, IdentityKey):
+        self._IdentityKey = IdentityKey
+
+    @property
     def Description(self):
-        r"""Description.
+        r"""<p>Description.</p>
         :rtype: str
         """
         return self._Description
@@ -11364,13 +11367,25 @@ class UpdateOIDCConfigRequest(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def AutoRotateKey(self):
+        r"""<p>OIDC public key automatic rotation switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul><p>Default value: 0</p>
+        :rtype: int
+        """
+        return self._AutoRotateKey
+
+    @AutoRotateKey.setter
+    def AutoRotateKey(self, AutoRotateKey):
+        self._AutoRotateKey = AutoRotateKey
+
 
     def _deserialize(self, params):
         self._IdentityUrl = params.get("IdentityUrl")
-        self._IdentityKey = params.get("IdentityKey")
         self._ClientId = params.get("ClientId")
         self._Name = params.get("Name")
+        self._IdentityKey = params.get("IdentityKey")
         self._Description = params.get("Description")
+        self._AutoRotateKey = params.get("AutoRotateKey")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

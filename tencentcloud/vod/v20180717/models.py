@@ -3144,36 +3144,36 @@ class AiContentReviewResult(AbstractModel):
     def __init__(self):
         r"""
         :param _Type: Task type. Valid values:
-<li>Porn: whether image recognition involves offensive content</li>
-<li>Terrorism: image recognition for unsafe information</li>
-<li>Political: Whether image recognition involves inappropriate information</li>
-<li>Porn.Asr: ASR text (text in audio) authentication for whether it involves offensive content</li>
-<li>Porn.Ocr: whether Ocr text identification involves offensive content</li>
-<li>Political.Asr: ASR text (text in audio) authentication whether it involves inappropriate information</li>
-<li>Political.Ocr: whether Ocr text identification involves inappropriate information</li>
-<li>Terrorism.Ocr: whether Ocr text identification involves unsafe information</li>
-<li>Prohibited.Asr: Prohibited information recognition for ASR text (text in audio)</li>
-<li>Prohibited.Ocr: OCR text prohibited information recognition</li>
+<li>Porn: Detects whether the image contains offensive information.</li>
+<li>Terrorism: Detects whether the image contains unsafe information.</li>
+<li>Political: Detects whether the image contains inappropriate information.</li>
+<li>Porn.Asr: Detects whether the Asr text (text in the audio) contains offensive information.</li>
+<li>Porn.Ocr: Detects whether the Ocr text contains offensive information.</li>
+<li>Political.Asr: Detects whether the Asr text (text in the audio) contains inappropriate information.</li>
+<li>Political.Ocr: Detects whether the Ocr text contains inappropriate information.</li>
+<li>Terrorism.Ocr: Detects whether the Ocr text contains unsafe information.</li>
+<li>Prohibited.Asr: Detects prohibited content in the Asr text (text in the audio).</li>
+<li>Prohibited.Ocr: Detects prohibited content in the Ocr text.</li>
         :type Type: str
-        :param _PornTask: Query result of a video audio/video moderation task (visual contains offensive content). Valid when the task type is Porn.
+        :param _PornTask: Query result of the video and audio moderation task (frames containing offensive information). This parameter is valid only when the task type is Porn.
         :type PornTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPornResult`
-        :param _TerrorismTask: Query result of a video audio/video moderation task (frames involving unsafe information). Valid when the task type is Terrorism.
+        :param _TerrorismTask: Query result of the video and audio moderation task (frames containing unsafe information). This parameter is valid only when the task type is Terrorism.
         :type TerrorismTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskTerrorismResult`
-        :param _PoliticalTask: Query result of the video audio/video moderation task (visuals involving inappropriate information). Valid when the task type is Political.
+        :param _PoliticalTask: Query result of the video and audio moderation task (frames containing inappropriate information). This parameter is valid only when the task type is Political.
         :type PoliticalTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPoliticalResult`
-        :param _PornAsrTask: Query result of a video audio/video moderation task (ASR text involves offensive content). Valid when the task type is Porn.Asr.
+        :param _PornAsrTask: Query result of the video and audio moderation task (Asr text containing offensive information). This parameter is valid only when the task type is Porn.Asr.
         :type PornAsrTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPornAsrResult`
-        :param _PornOcrTask: Query result of a video audio/video moderation task (OCR text contains offensive content). Valid when the task type is Porn.Ocr.
+        :param _PornOcrTask: Query result of the video and audio moderation task (Ocr text containing offensive information). This parameter is valid only when the task type is Porn.Ocr.
         :type PornOcrTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPornOcrResult`
-        :param _PoliticalAsrTask: Query result of the video audio/video moderation task (ASR text involving inappropriate information). Valid when the task type is Political.Asr.
+        :param _PoliticalAsrTask: Query result of the video and audio moderation task (Asr text containing inappropriate information). This parameter is valid only when the task type is Political.Asr.
         :type PoliticalAsrTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPoliticalAsrResult`
-        :param _PoliticalOcrTask: Query result of a video/audio moderation task (OCR text involving inappropriate information). Valid when the task type is Political.Ocr.
+        :param _PoliticalOcrTask: Query result of the video and audio moderation task (Ocr text containing inappropriate information). This parameter is valid only when the task type is Political.Ocr.
         :type PoliticalOcrTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPoliticalOcrResult`
-        :param _TerrorismOcrTask: Query result of a video/audio moderation task (OCR text involving unsafe information). Valid when the task type is Terrorism.Ocr.
+        :param _TerrorismOcrTask: Query result of the video and audio moderation task (Ocr text containing unsafe information). This parameter is valid only when the task type is Terrorism.Ocr.
         :type TerrorismOcrTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskTerrorismOcrResult`
-        :param _ProhibitedOcrTask: Query result of a video audio/video moderation OCR text prohibited task. Valid when the task type is Prohibited.Ocr.
+        :param _ProhibitedOcrTask: Query result of the video and audio moderation task for detecting prohibited content in Ocr text. This parameter is valid only when the task type is Prohibited.Ocr.
         :type ProhibitedOcrTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskProhibitedOcrResult`
-        :param _ProhibitedAsrTask: Query result of the ASR text prohibited task in video moderation. Valid when the task type is Prohibited.Asr.
+        :param _ProhibitedAsrTask: Query result of the video and audio moderation task for detecting prohibited content in Asr text. This parameter is valid only when the task type is Prohibited.Asr.
         :type ProhibitedAsrTask: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskProhibitedAsrResult`
         """
         self._Type = None
@@ -3191,16 +3191,16 @@ class AiContentReviewResult(AbstractModel):
     @property
     def Type(self):
         r"""Task type. Valid values:
-<li>Porn: whether image recognition involves offensive content</li>
-<li>Terrorism: image recognition for unsafe information</li>
-<li>Political: Whether image recognition involves inappropriate information</li>
-<li>Porn.Asr: ASR text (text in audio) authentication for whether it involves offensive content</li>
-<li>Porn.Ocr: whether Ocr text identification involves offensive content</li>
-<li>Political.Asr: ASR text (text in audio) authentication whether it involves inappropriate information</li>
-<li>Political.Ocr: whether Ocr text identification involves inappropriate information</li>
-<li>Terrorism.Ocr: whether Ocr text identification involves unsafe information</li>
-<li>Prohibited.Asr: Prohibited information recognition for ASR text (text in audio)</li>
-<li>Prohibited.Ocr: OCR text prohibited information recognition</li>
+<li>Porn: Detects whether the image contains offensive information.</li>
+<li>Terrorism: Detects whether the image contains unsafe information.</li>
+<li>Political: Detects whether the image contains inappropriate information.</li>
+<li>Porn.Asr: Detects whether the Asr text (text in the audio) contains offensive information.</li>
+<li>Porn.Ocr: Detects whether the Ocr text contains offensive information.</li>
+<li>Political.Asr: Detects whether the Asr text (text in the audio) contains inappropriate information.</li>
+<li>Political.Ocr: Detects whether the Ocr text contains inappropriate information.</li>
+<li>Terrorism.Ocr: Detects whether the Ocr text contains unsafe information.</li>
+<li>Prohibited.Asr: Detects prohibited content in the Asr text (text in the audio).</li>
+<li>Prohibited.Ocr: Detects prohibited content in the Ocr text.</li>
         :rtype: str
         """
         return self._Type
@@ -3211,7 +3211,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def PornTask(self):
-        r"""Query result of a video audio/video moderation task (visual contains offensive content). Valid when the task type is Porn.
+        r"""Query result of the video and audio moderation task (frames containing offensive information). This parameter is valid only when the task type is Porn.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPornResult`
         """
         return self._PornTask
@@ -3222,7 +3222,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def TerrorismTask(self):
-        r"""Query result of a video audio/video moderation task (frames involving unsafe information). Valid when the task type is Terrorism.
+        r"""Query result of the video and audio moderation task (frames containing unsafe information). This parameter is valid only when the task type is Terrorism.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskTerrorismResult`
         """
         return self._TerrorismTask
@@ -3233,7 +3233,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def PoliticalTask(self):
-        r"""Query result of the video audio/video moderation task (visuals involving inappropriate information). Valid when the task type is Political.
+        r"""Query result of the video and audio moderation task (frames containing inappropriate information). This parameter is valid only when the task type is Political.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPoliticalResult`
         """
         return self._PoliticalTask
@@ -3244,7 +3244,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def PornAsrTask(self):
-        r"""Query result of a video audio/video moderation task (ASR text involves offensive content). Valid when the task type is Porn.Asr.
+        r"""Query result of the video and audio moderation task (Asr text containing offensive information). This parameter is valid only when the task type is Porn.Asr.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPornAsrResult`
         """
         return self._PornAsrTask
@@ -3255,7 +3255,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def PornOcrTask(self):
-        r"""Query result of a video audio/video moderation task (OCR text contains offensive content). Valid when the task type is Porn.Ocr.
+        r"""Query result of the video and audio moderation task (Ocr text containing offensive information). This parameter is valid only when the task type is Porn.Ocr.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPornOcrResult`
         """
         return self._PornOcrTask
@@ -3266,7 +3266,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def PoliticalAsrTask(self):
-        r"""Query result of the video audio/video moderation task (ASR text involving inappropriate information). Valid when the task type is Political.Asr.
+        r"""Query result of the video and audio moderation task (Asr text containing inappropriate information). This parameter is valid only when the task type is Political.Asr.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPoliticalAsrResult`
         """
         return self._PoliticalAsrTask
@@ -3277,7 +3277,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def PoliticalOcrTask(self):
-        r"""Query result of a video/audio moderation task (OCR text involving inappropriate information). Valid when the task type is Political.Ocr.
+        r"""Query result of the video and audio moderation task (Ocr text containing inappropriate information). This parameter is valid only when the task type is Political.Ocr.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskPoliticalOcrResult`
         """
         return self._PoliticalOcrTask
@@ -3288,7 +3288,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def TerrorismOcrTask(self):
-        r"""Query result of a video/audio moderation task (OCR text involving unsafe information). Valid when the task type is Terrorism.Ocr.
+        r"""Query result of the video and audio moderation task (Ocr text containing unsafe information). This parameter is valid only when the task type is Terrorism.Ocr.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskTerrorismOcrResult`
         """
         return self._TerrorismOcrTask
@@ -3299,7 +3299,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def ProhibitedOcrTask(self):
-        r"""Query result of a video audio/video moderation OCR text prohibited task. Valid when the task type is Prohibited.Ocr.
+        r"""Query result of the video and audio moderation task for detecting prohibited content in Ocr text. This parameter is valid only when the task type is Prohibited.Ocr.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskProhibitedOcrResult`
         """
         return self._ProhibitedOcrTask
@@ -3310,7 +3310,7 @@ class AiContentReviewResult(AbstractModel):
 
     @property
     def ProhibitedAsrTask(self):
-        r"""Query result of the ASR text prohibited task in video moderation. Valid when the task type is Prohibited.Asr.
+        r"""Query result of the video and audio moderation task for detecting prohibited content in Asr text. This parameter is valid only when the task type is Prohibited.Asr.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiReviewTaskProhibitedAsrResult`
         """
         return self._ProhibitedAsrTask
@@ -3482,47 +3482,47 @@ class AiCutOutConfig(AbstractModel):
 
 
 class AiRecognitionResult(AbstractModel):
-    r"""Intelligent identification result.
+    r"""Intelligent recognition result.
 
     """
 
     def __init__(self):
         r"""
         :param _Type: Task type. Valid values:
-<li>FaceRecognition: face recognition.</li>
-<li>AsrWordsRecognition: speech keyword recognition.</li>
-<li>OcrWordsRecognition: text keyword recognition.</li>
-<li>AsrFullTextRecognition: full speech recognition.</li>
-<li>AsrTranslateRecognition: voice translation recognition,</li>
-<li>OcrFullTextRecognition: full text recognition,</li>
-<li>HeadTailRecognition: video start and end recognition,</li>
+<li>FaceRecognition: face recognition,</li>
+<li>AsrWordsRecognition: ASR keyword recognition,</li>
+<li>OcrWordsRecognition: text keyword recognition,</li>
+<li>AsrFullTextRecognition: ASR full-text recognition,</li>
+<li>AsrTranslateRecognition: ASR translation recognition,</li>
+<li>OcrFullTextRecognition: text full-text recognition,</li>
+<li>HeadTailRecognition: video opening and ending recognition,</li>
 <li>ObjectRecognition: object recognition.</li>
         :type Type: str
-        :param _HeadTailTask: Video start and end recognition result when Type is
-Valid when HeadTailRecognition is used.
+        :param _HeadTailTask: Video opening and ending recognition result, when Type is
+ Valid when Type is HeadTailRecognition.
         :type HeadTailTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskHeadTailResult`
-        :param _SegmentTask: Video splitting recognition result, which is valid when Type is
-Valid when set to SegmentRecognition.
+        :param _SegmentTask: Video splitting recognition result, when Type is
+ Valid when Type is SegmentRecognition.
         :type SegmentTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskSegmentResult`
-        :param _FaceTask: Face recognition result, which is valid when Type is 
-Valid for FaceRecognition.
+        :param _FaceTask: Face recognition result, when Type is 
+ Valid when Type is FaceRecognition.
         :type FaceTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskFaceResult`
-        :param _AsrWordsTask: Speech keyword recognition result. When Type is
-Valid when set to AsrWordsRecognition.
+        :param _AsrWordsTask: Speech keyword recognition result, when Type is
+ Valid when Type is AsrWordsRecognition.
         :type AsrWordsTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskAsrWordsResult`
-        :param _AsrFullTextTask: Full speech recognition result. When Type is
-Valid when set to AsrFullTextRecognition.
+        :param _AsrFullTextTask: Full speech recognition result, when Type is
+ Valid when Type is AsrFullTextRecognition.
         :type AsrFullTextTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskAsrFullTextResult`
-        :param _AsrTranslateTask: Voice translation result. Valid when Type is AsrTranslateRecognition.
+        :param _AsrTranslateTask: Speech translation result, valid when Type is AsrTranslateRecognition.
         :type AsrTranslateTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskAsrTranslateResult`
-        :param _OcrWordsTask: Text keyword recognition result. When Type is
-Valid when set to OcrWordsRecognition.
+        :param _OcrWordsTask: Text keyword recognition result, when Type is
+ Valid when Type is OcrWordsRecognition.
         :type OcrWordsTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskOcrWordsResult`
-        :param _OcrFullTextTask: Full text recognition result. When Type is
-Valid when set to OcrFullTextRecognition.
+        :param _OcrFullTextTask: Full text recognition result, when Type is
+ Valid when Type is OcrFullTextRecognition.
         :type OcrFullTextTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskOcrFullTextResult`
-        :param _ObjectTask: Object recognition result, which is valid when Type is
-Valid when set to ObjectRecognition.
+        :param _ObjectTask: Object recognition result, when Type is
+ Valid when Type is ObjectRecognition.
         :type ObjectTask: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskObjectResult`
         """
         self._Type = None
@@ -3539,13 +3539,13 @@ Valid when set to ObjectRecognition.
     @property
     def Type(self):
         r"""Task type. Valid values:
-<li>FaceRecognition: face recognition.</li>
-<li>AsrWordsRecognition: speech keyword recognition.</li>
-<li>OcrWordsRecognition: text keyword recognition.</li>
-<li>AsrFullTextRecognition: full speech recognition.</li>
-<li>AsrTranslateRecognition: voice translation recognition,</li>
-<li>OcrFullTextRecognition: full text recognition,</li>
-<li>HeadTailRecognition: video start and end recognition,</li>
+<li>FaceRecognition: face recognition,</li>
+<li>AsrWordsRecognition: ASR keyword recognition,</li>
+<li>OcrWordsRecognition: text keyword recognition,</li>
+<li>AsrFullTextRecognition: ASR full-text recognition,</li>
+<li>AsrTranslateRecognition: ASR translation recognition,</li>
+<li>OcrFullTextRecognition: text full-text recognition,</li>
+<li>HeadTailRecognition: video opening and ending recognition,</li>
 <li>ObjectRecognition: object recognition.</li>
         :rtype: str
         """
@@ -3557,8 +3557,8 @@ Valid when set to ObjectRecognition.
 
     @property
     def HeadTailTask(self):
-        r"""Video start and end recognition result when Type is
-Valid when HeadTailRecognition is used.
+        r"""Video opening and ending recognition result, when Type is
+ Valid when Type is HeadTailRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskHeadTailResult`
         """
         return self._HeadTailTask
@@ -3569,8 +3569,8 @@ Valid when HeadTailRecognition is used.
 
     @property
     def SegmentTask(self):
-        r"""Video splitting recognition result, which is valid when Type is
-Valid when set to SegmentRecognition.
+        r"""Video splitting recognition result, when Type is
+ Valid when Type is SegmentRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskSegmentResult`
         """
         return self._SegmentTask
@@ -3581,8 +3581,8 @@ Valid when set to SegmentRecognition.
 
     @property
     def FaceTask(self):
-        r"""Face recognition result, which is valid when Type is 
-Valid for FaceRecognition.
+        r"""Face recognition result, when Type is 
+ Valid when Type is FaceRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskFaceResult`
         """
         return self._FaceTask
@@ -3593,8 +3593,8 @@ Valid for FaceRecognition.
 
     @property
     def AsrWordsTask(self):
-        r"""Speech keyword recognition result. When Type is
-Valid when set to AsrWordsRecognition.
+        r"""Speech keyword recognition result, when Type is
+ Valid when Type is AsrWordsRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskAsrWordsResult`
         """
         return self._AsrWordsTask
@@ -3605,8 +3605,8 @@ Valid when set to AsrWordsRecognition.
 
     @property
     def AsrFullTextTask(self):
-        r"""Full speech recognition result. When Type is
-Valid when set to AsrFullTextRecognition.
+        r"""Full speech recognition result, when Type is
+ Valid when Type is AsrFullTextRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskAsrFullTextResult`
         """
         return self._AsrFullTextTask
@@ -3617,7 +3617,7 @@ Valid when set to AsrFullTextRecognition.
 
     @property
     def AsrTranslateTask(self):
-        r"""Voice translation result. Valid when Type is AsrTranslateRecognition.
+        r"""Speech translation result, valid when Type is AsrTranslateRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskAsrTranslateResult`
         """
         return self._AsrTranslateTask
@@ -3628,8 +3628,8 @@ Valid when set to AsrFullTextRecognition.
 
     @property
     def OcrWordsTask(self):
-        r"""Text keyword recognition result. When Type is
-Valid when set to OcrWordsRecognition.
+        r"""Text keyword recognition result, when Type is
+ Valid when Type is OcrWordsRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskOcrWordsResult`
         """
         return self._OcrWordsTask
@@ -3640,8 +3640,8 @@ Valid when set to OcrWordsRecognition.
 
     @property
     def OcrFullTextTask(self):
-        r"""Full text recognition result. When Type is
-Valid when set to OcrFullTextRecognition.
+        r"""Full text recognition result, when Type is
+ Valid when Type is OcrFullTextRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskOcrFullTextResult`
         """
         return self._OcrFullTextTask
@@ -3652,8 +3652,8 @@ Valid when set to OcrFullTextRecognition.
 
     @property
     def ObjectTask(self):
-        r"""Object recognition result, which is valid when Type is
-Valid when set to ObjectRecognition.
+        r"""Object recognition result, when Type is
+ Valid when Type is ObjectRecognition.
         :rtype: :class:`tencentcloud.vod.v20180717.models.AiRecognitionTaskObjectResult`
         """
         return self._ObjectTask
@@ -4013,17 +4013,17 @@ class AiRecognitionTaskAsrFullTextResultOutputSubtitleItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: Media asset subtitle ID, used for media asset subtitle management. Valid only when Format is vtt.
-<font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+        :param _Id: Media asset subtitle ID, used for media asset subtitle management. It is valid only when Format is vtt.
+<font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
         :type Id: str
-        :param _Name: Media asset subtitle name for player display. Valid only when Format is vtt.
-<font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+        :param _Name: Media asset subtitle name, used for player display. It is valid only when Format is vtt.
+<font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
         :type Name: str
         :param _Language: Subtitle language.
         :type Language: str
         :param _Format: Subtitle file format. Valid values:
 <li>vtt: WebVTT subtitle file;</li>
-<li>srt: SRT Subtitle File.</li>
+<li>srt: SRT subtitle file.</li>
         :type Format: str
         :param _Url: Subtitle file Url.
         :type Url: str
@@ -4036,8 +4036,8 @@ class AiRecognitionTaskAsrFullTextResultOutputSubtitleItem(AbstractModel):
 
     @property
     def Id(self):
-        r"""Media asset subtitle ID, used for media asset subtitle management. Valid only when Format is vtt.
-<font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+        r"""Media asset subtitle ID, used for media asset subtitle management. It is valid only when Format is vtt.
+<font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
         :rtype: str
         """
         return self._Id
@@ -4048,8 +4048,8 @@ class AiRecognitionTaskAsrFullTextResultOutputSubtitleItem(AbstractModel):
 
     @property
     def Name(self):
-        r"""Media asset subtitle name for player display. Valid only when Format is vtt.
-<font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+        r"""Media asset subtitle name, used for player display. It is valid only when Format is vtt.
+<font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
         :rtype: str
         """
         return self._Name
@@ -4073,7 +4073,7 @@ class AiRecognitionTaskAsrFullTextResultOutputSubtitleItem(AbstractModel):
     def Format(self):
         r"""Subtitle file format. Valid values:
 <li>vtt: WebVTT subtitle file;</li>
-<li>srt: SRT Subtitle File.</li>
+<li>srt: SRT subtitle file.</li>
         :rtype: str
         """
         return self._Format
@@ -5170,15 +5170,15 @@ class AiRecognitionTaskFaceResultItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: Unique identification ID of a person.
+        :param _Id: Unique ID of the person.
         :type Id: str
-        :param _Type: Library type, which indicates the figure library that the recognized figure comes from:
-<li>Default: default figure library;</li>
+        :param _Type: Type of the person library, indicating which person library the recognized person comes from:
+<li>Default: default person library;</li>
 <li>UserDefine: user-defined character library.</li>
         :type Type: str
-        :param _Name: Figure name.
+        :param _Name: Character name.
         :type Name: str
-        :param _SegmentSet: Result set of segments where the person appears.
+        :param _SegmentSet: Result set of segments where the character appears.
         :type SegmentSet: list of AiRecognitionTaskFaceSegmentItem
         """
         self._Id = None
@@ -5188,7 +5188,7 @@ class AiRecognitionTaskFaceResultItem(AbstractModel):
 
     @property
     def Id(self):
-        r"""Unique identification ID of a person.
+        r"""Unique ID of the person.
         :rtype: str
         """
         return self._Id
@@ -5199,8 +5199,8 @@ class AiRecognitionTaskFaceResultItem(AbstractModel):
 
     @property
     def Type(self):
-        r"""Library type, which indicates the figure library that the recognized figure comes from:
-<li>Default: default figure library;</li>
+        r"""Type of the person library, indicating which person library the recognized person comes from:
+<li>Default: default person library;</li>
 <li>UserDefine: user-defined character library.</li>
         :rtype: str
         """
@@ -5212,7 +5212,7 @@ class AiRecognitionTaskFaceResultItem(AbstractModel):
 
     @property
     def Name(self):
-        r"""Figure name.
+        r"""Character name.
         :rtype: str
         """
         return self._Name
@@ -5223,7 +5223,7 @@ class AiRecognitionTaskFaceResultItem(AbstractModel):
 
     @property
     def SegmentSet(self):
-        r"""Result set of segments where the person appears.
+        r"""Result set of segments where the character appears.
         :rtype: list of AiRecognitionTaskFaceSegmentItem
         """
         return self._SegmentSet
@@ -5261,11 +5261,11 @@ class AiRecognitionTaskFaceResultOutput(AbstractModel):
     def __init__(self):
         r"""
         :param _ResultSet: Intelligent face recognition result set.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+<font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to ResultSetFileUrl.
         :type ResultSet: list of AiRecognitionTaskFaceResultItem
-        :param _ResultSetFileUrl: URL of the intelligent face recognition result set file. The content of the file is in JSON format, and its data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+        :param _ResultSetFileUrl: URL of the intelligent face recognition result set file. The file content is in JSON format, and its data structure is the same as that of the ResultSet field. (The file is not stored permanently and will be deleted after the time specified by ResultSetFileUrlExpireTime.)
         :type ResultSetFileUrl: str
-        :param _ResultSetFileUrlExpireTime: Expiration time of the intelligent face recognition result set file URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _ResultSetFileUrlExpireTime: Expiration time of the intelligent face recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type ResultSetFileUrlExpireTime: str
         """
         self._ResultSet = None
@@ -5275,7 +5275,7 @@ class AiRecognitionTaskFaceResultOutput(AbstractModel):
     @property
     def ResultSet(self):
         r"""Intelligent face recognition result set.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+<font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to ResultSetFileUrl.
         :rtype: list of AiRecognitionTaskFaceResultItem
         """
         return self._ResultSet
@@ -5286,7 +5286,7 @@ class AiRecognitionTaskFaceResultOutput(AbstractModel):
 
     @property
     def ResultSetFileUrl(self):
-        r"""URL of the intelligent face recognition result set file. The content of the file is in JSON format, and its data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+        r"""URL of the intelligent face recognition result set file. The file content is in JSON format, and its data structure is the same as that of the ResultSet field. (The file is not stored permanently and will be deleted after the time specified by ResultSetFileUrlExpireTime.)
         :rtype: str
         """
         return self._ResultSetFileUrl
@@ -5297,7 +5297,7 @@ class AiRecognitionTaskFaceResultOutput(AbstractModel):
 
     @property
     def ResultSetFileUrlExpireTime(self):
-        r"""Expiration time of the intelligent face recognition result set file URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the intelligent face recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._ResultSetFileUrlExpireTime
@@ -6003,12 +6003,12 @@ class AiRecognitionTaskObjectResultOutput(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResultSet: Intelligent object recognition result set.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+        :param _ResultSet: Result set of intelligent object recognition.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to ResultSetFileUrl.
         :type ResultSet: list of AiRecognitionTaskObjectResultItem
-        :param _ResultSetFileUrl: Intelligent object recognition result set file URL. The content of the file is in JSON format, and the data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+        :param _ResultSetFileUrl: URL of the result set file for intelligent object recognition. The file content is in JSON format, and its data structure is consistent with the ResultSet field. (The file is not stored permanently and will be deleted after the ResultSetFileUrlExpireTime is reached.)
         :type ResultSetFileUrl: str
-        :param _ResultSetFileUrlExpireTime: Expiration time of the intelligent object recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _ResultSetFileUrlExpireTime: Expiration time of the URL of the result set file for intelligent object recognition, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type ResultSetFileUrlExpireTime: str
         """
         self._ResultSet = None
@@ -6017,8 +6017,8 @@ class AiRecognitionTaskObjectResultOutput(AbstractModel):
 
     @property
     def ResultSet(self):
-        r"""Intelligent object recognition result set.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+        r"""Result set of intelligent object recognition.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to ResultSetFileUrl.
         :rtype: list of AiRecognitionTaskObjectResultItem
         """
         return self._ResultSet
@@ -6029,7 +6029,7 @@ class AiRecognitionTaskObjectResultOutput(AbstractModel):
 
     @property
     def ResultSetFileUrl(self):
-        r"""Intelligent object recognition result set file URL. The content of the file is in JSON format, and the data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+        r"""URL of the result set file for intelligent object recognition. The file content is in JSON format, and its data structure is consistent with the ResultSet field. (The file is not stored permanently and will be deleted after the ResultSetFileUrlExpireTime is reached.)
         :rtype: str
         """
         return self._ResultSetFileUrl
@@ -6040,7 +6040,7 @@ class AiRecognitionTaskObjectResultOutput(AbstractModel):
 
     @property
     def ResultSetFileUrlExpireTime(self):
-        r"""Expiration time of the intelligent object recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the URL of the result set file for intelligent object recognition, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._ResultSetFileUrlExpireTime
@@ -7475,25 +7475,25 @@ class AiReviewPoliticalAsrTaskInput(AbstractModel):
 
 
 class AiReviewPoliticalAsrTaskOutput(AbstractModel):
-    r"""Asr text involving inappropriate information
+    r"""Asr text containing inappropriate information
 
     """
 
     def __init__(self):
         r"""
-        :param _Confidence: Asr text involves inappropriate information and rule violation score. The score ranges from 0 to 100.
+        :param _Confidence: Asr text containing inappropriate information, violation score. The score ranges from 0 to 100.
         :type Confidence: float
-        :param _Suggestion: Asr text involves inappropriate information and rule violation result suggestions, with a permissible range of:
+        :param _Suggestion: Asr text containing inappropriate information, violation result suggestion. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
         :type Suggestion: str
-        :param _SegmentSet: List of video segments where the Asr text involves inappropriate information or suspected rule violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        :param _SegmentSet: List of video segments suspected of containing Asr text with inappropriate information or violations.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :type SegmentSet: list of MediaContentReviewAsrTextSegmentItem
-        :param _SegmentSetFileUrl: URL of the Segment List File for videos where the Asr text involves suspected inappropriate information or rule violations. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after reaching the SegmentSetFileUrlExpireTime time point.)
+        :param _SegmentSetFileUrl: URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :type SegmentSetFileUrl: str
-        :param _SegmentSetFileUrlExpireTime: Expiration time of the file URL for the video segment list where the Asr text involves inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _SegmentSetFileUrlExpireTime: Expiration time of the URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type SegmentSetFileUrlExpireTime: str
         """
         self._Confidence = None
@@ -7504,7 +7504,7 @@ class AiReviewPoliticalAsrTaskOutput(AbstractModel):
 
     @property
     def Confidence(self):
-        r"""Asr text involves inappropriate information and rule violation score. The score ranges from 0 to 100.
+        r"""Asr text containing inappropriate information, violation score. The score ranges from 0 to 100.
         :rtype: float
         """
         return self._Confidence
@@ -7515,7 +7515,7 @@ class AiReviewPoliticalAsrTaskOutput(AbstractModel):
 
     @property
     def Suggestion(self):
-        r"""Asr text involves inappropriate information and rule violation result suggestions, with a permissible range of:
+        r"""Asr text containing inappropriate information, violation result suggestion. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -7529,8 +7529,8 @@ class AiReviewPoliticalAsrTaskOutput(AbstractModel):
 
     @property
     def SegmentSet(self):
-        r"""List of video segments where the Asr text involves inappropriate information or suspected rule violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        r"""List of video segments suspected of containing Asr text with inappropriate information or violations.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :rtype: list of MediaContentReviewAsrTextSegmentItem
         """
         return self._SegmentSet
@@ -7541,7 +7541,7 @@ class AiReviewPoliticalAsrTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrl(self):
-        r"""URL of the Segment List File for videos where the Asr text involves suspected inappropriate information or rule violations. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after reaching the SegmentSetFileUrlExpireTime time point.)
+        r"""URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :rtype: str
         """
         return self._SegmentSetFileUrl
@@ -7552,7 +7552,7 @@ class AiReviewPoliticalAsrTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrlExpireTime(self):
-        r"""Expiration time of the file URL for the video segment list where the Asr text involves inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._SegmentSetFileUrlExpireTime
@@ -7620,25 +7620,25 @@ class AiReviewPoliticalOcrTaskInput(AbstractModel):
 
 
 class AiReviewPoliticalOcrTaskOutput(AbstractModel):
-    r"""Ocr text involves inappropriate information
+    r"""Ocr text contains inappropriate information.
 
     """
 
     def __init__(self):
         r"""
-        :param _Confidence: Ocr text involving inappropriate information and rule violation score. The score ranges from 0 to 100.
+        :param _Confidence: Ocr text contains inappropriate information. Violation score, ranging from 0 to 100.
         :type Confidence: float
-        :param _Suggestion: Ocr text involving inappropriate information and violation result recommendations. Value ranges from...to...
+        :param _Suggestion: Ocr text contains inappropriate information. Recommended violation handling result. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
         :type Suggestion: str
-        :param _SegmentSet: List of video segments whose Ocr text involves inappropriate information or is suspected of rule violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        :param _SegmentSet: List of video segments suspected of containing inappropriate information in Ocr text.
+<font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :type SegmentSet: list of MediaContentReviewOcrTextSegmentItem
-        :param _SegmentSetFileUrl: URL of the segment list file for videos where the Ocr text involves inappropriate information or suspected rule violations. The content of the file is in JSON format, and the data structure is consistent with the fields of SegmentSet. (The file will not be retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+        :param _SegmentSetFileUrl: URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :type SegmentSetFileUrl: str
-        :param _SegmentSetFileUrlExpireTime: Expiration time of the Segment List File URL for video segments with Ocr text involving inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _SegmentSetFileUrlExpireTime: Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type SegmentSetFileUrlExpireTime: str
         """
         self._Confidence = None
@@ -7649,7 +7649,7 @@ class AiReviewPoliticalOcrTaskOutput(AbstractModel):
 
     @property
     def Confidence(self):
-        r"""Ocr text involving inappropriate information and rule violation score. The score ranges from 0 to 100.
+        r"""Ocr text contains inappropriate information. Violation score, ranging from 0 to 100.
         :rtype: float
         """
         return self._Confidence
@@ -7660,7 +7660,7 @@ class AiReviewPoliticalOcrTaskOutput(AbstractModel):
 
     @property
     def Suggestion(self):
-        r"""Ocr text involving inappropriate information and violation result recommendations. Value ranges from...to...
+        r"""Ocr text contains inappropriate information. Recommended violation handling result. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -7674,8 +7674,8 @@ class AiReviewPoliticalOcrTaskOutput(AbstractModel):
 
     @property
     def SegmentSet(self):
-        r"""List of video segments whose Ocr text involves inappropriate information or is suspected of rule violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        r"""List of video segments suspected of containing inappropriate information in Ocr text.
+<font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :rtype: list of MediaContentReviewOcrTextSegmentItem
         """
         return self._SegmentSet
@@ -7686,7 +7686,7 @@ class AiReviewPoliticalOcrTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrl(self):
-        r"""URL of the segment list file for videos where the Ocr text involves inappropriate information or suspected rule violations. The content of the file is in JSON format, and the data structure is consistent with the fields of SegmentSet. (The file will not be retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+        r"""URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :rtype: str
         """
         return self._SegmentSetFileUrl
@@ -7697,7 +7697,7 @@ class AiReviewPoliticalOcrTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrlExpireTime(self):
-        r"""Expiration time of the Segment List File URL for video segments with Ocr text involving inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._SegmentSetFileUrlExpireTime
@@ -7765,31 +7765,31 @@ class AiReviewPoliticalTaskInput(AbstractModel):
 
 
 class AiReviewPoliticalTaskOutput(AbstractModel):
-    r"""Involves inappropriate information.
+    r"""Involves inappropriate information
 
     """
 
     def __init__(self):
         r"""
-        :param _Confidence: Score of inappropriate information in the video. Value range: 0-100.
+        :param _Confidence: Score for videos involving inappropriate information. The score ranges from 0 to 100.
         :type Confidence: float
-        :param _Suggestion: Result suggestions involving inappropriate information. Value range:
+        :param _Suggestion: Suggestion for results involving inappropriate information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
         :type Suggestion: str
-        :param _Label: Result tag for videos involving inappropriate information. Mapping between the LabelSet parameter in the screen image authentication task control parameter (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) of the audio/video moderation template and the value range of this parameter:
+        :param _Label: Result label for videos involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [political image moderation task control parameters](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 violation_photo:
 <li>violation_photo: Violation icon.</li>
-Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
-<li>politician: relevant people.</li>
+Others (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
+<li>politician: Related person.</li>
         :type Label: str
         :param _SegmentSet: List of video segments suspected of involving inappropriate information.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :type SegmentSet: list of MediaContentReviewPoliticalSegmentItem
-        :param _SegmentSetFileUrl: URL of the segment list file that may contain inappropriate information. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file will not be retained permanently. It will be deleted after the SegmentSetFileUrlExpireTime is reached.)
+        :param _SegmentSetFileUrl: URL of the file containing the list of video segments suspected of involving inappropriate information. The file content is in JSON format, and its data structure is the same as the SegmentSet field. (The file will not be stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :type SegmentSetFileUrl: str
-        :param _SegmentSetFileUrlExpireTime: Expiration time of the URL of the Segment List File of the video suspected of involving inappropriate information in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _SegmentSetFileUrlExpireTime: Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type SegmentSetFileUrlExpireTime: str
         """
         self._Confidence = None
@@ -7801,7 +7801,7 @@ Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
 
     @property
     def Confidence(self):
-        r"""Score of inappropriate information in the video. Value range: 0-100.
+        r"""Score for videos involving inappropriate information. The score ranges from 0 to 100.
         :rtype: float
         """
         return self._Confidence
@@ -7812,7 +7812,7 @@ Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
 
     @property
     def Suggestion(self):
-        r"""Result suggestions involving inappropriate information. Value range:
+        r"""Suggestion for results involving inappropriate information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -7826,11 +7826,11 @@ Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
 
     @property
     def Label(self):
-        r"""Result tag for videos involving inappropriate information. Mapping between the LabelSet parameter in the screen image authentication task control parameter (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) of the audio/video moderation template and the value range of this parameter:
+        r"""Result label for videos involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [political image moderation task control parameters](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 violation_photo:
 <li>violation_photo: Violation icon.</li>
-Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
-<li>politician: relevant people.</li>
+Others (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
+<li>politician: Related person.</li>
         :rtype: str
         """
         return self._Label
@@ -7842,7 +7842,7 @@ Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
     @property
     def SegmentSet(self):
         r"""List of video segments suspected of involving inappropriate information.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :rtype: list of MediaContentReviewPoliticalSegmentItem
         """
         return self._SegmentSet
@@ -7853,7 +7853,7 @@ Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
 
     @property
     def SegmentSetFileUrl(self):
-        r"""URL of the segment list file that may contain inappropriate information. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file will not be retained permanently. It will be deleted after the SegmentSetFileUrlExpireTime is reached.)
+        r"""URL of the file containing the list of video segments suspected of involving inappropriate information. The file content is in JSON format, and its data structure is the same as the SegmentSet field. (The file will not be stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :rtype: str
         """
         return self._SegmentSetFileUrl
@@ -7864,7 +7864,7 @@ Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
 
     @property
     def SegmentSetFileUrlExpireTime(self):
-        r"""Expiration time of the URL of the Segment List File of the video suspected of involving inappropriate information in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._SegmentSetFileUrlExpireTime
@@ -8223,31 +8223,31 @@ class AiReviewPornTaskInput(AbstractModel):
 
 
 class AiReviewPornTaskOutput(AbstractModel):
-    r"""Authentication result info involving offensive content
+    r"""Result information of identifying objectionable information.
 
     """
 
     def __init__(self):
         r"""
-        :param _Confidence: Video identification involves scoring offensive content, with a score from 0 to 100.
+        :param _Confidence: Score of the video identified as involving objectionable information. The score ranges from 0 to 100.
         :type Confidence: float
-        :param _Suggestion: Result suggestions for authentication involving offensive content. Value range:
+        :param _Suggestion: Suggestion for the result of identifying objectionable information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
         :type Suggestion: str
-        :param _Label: Result tag of video identification involving offensive content. Value range:
-<li>porn: Pornography.</li>
+        :param _Label: Result label of the video identified as involving objectionable information. Valid values:
+<li>porn: Pornographic.</li>
 <li>sexy: Sexy.</li>
 <li>vulgar: Vulgar.</li>
-<li>intimacy: intimate behavior.</li>
+<li>intimacy: Intimate behavior.</li>
         :type Label: str
-        :param _SegmentSet: List of video segments suspected of involving offensive content.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        :param _SegmentSet: List of video segments suspected of involving objectionable information.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :type SegmentSet: list of MediaContentReviewSegmentItem
-        :param _SegmentSetFileUrl: URL of the Segment List File that may involve offensive content. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after the time point specified by SegmentSetFileUrlExpireTime is reached.)
+        :param _SegmentSetFileUrl: URL of the file that contains the list of video segments suspected of involving objectionable information. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :type SegmentSetFileUrl: str
-        :param _SegmentSetFileUrlExpireTime: Expiration time of the file URL for the video segment list where the video involves suspected offensive content, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _SegmentSetFileUrlExpireTime: Expiration time of the URL of the file that contains the list of video segments suspected of involving objectionable information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type SegmentSetFileUrlExpireTime: str
         """
         self._Confidence = None
@@ -8259,7 +8259,7 @@ class AiReviewPornTaskOutput(AbstractModel):
 
     @property
     def Confidence(self):
-        r"""Video identification involves scoring offensive content, with a score from 0 to 100.
+        r"""Score of the video identified as involving objectionable information. The score ranges from 0 to 100.
         :rtype: float
         """
         return self._Confidence
@@ -8270,7 +8270,7 @@ class AiReviewPornTaskOutput(AbstractModel):
 
     @property
     def Suggestion(self):
-        r"""Result suggestions for authentication involving offensive content. Value range:
+        r"""Suggestion for the result of identifying objectionable information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -8284,11 +8284,11 @@ class AiReviewPornTaskOutput(AbstractModel):
 
     @property
     def Label(self):
-        r"""Result tag of video identification involving offensive content. Value range:
-<li>porn: Pornography.</li>
+        r"""Result label of the video identified as involving objectionable information. Valid values:
+<li>porn: Pornographic.</li>
 <li>sexy: Sexy.</li>
 <li>vulgar: Vulgar.</li>
-<li>intimacy: intimate behavior.</li>
+<li>intimacy: Intimate behavior.</li>
         :rtype: str
         """
         return self._Label
@@ -8299,8 +8299,8 @@ class AiReviewPornTaskOutput(AbstractModel):
 
     @property
     def SegmentSet(self):
-        r"""List of video segments suspected of involving offensive content.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        r"""List of video segments suspected of involving objectionable information.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
         :rtype: list of MediaContentReviewSegmentItem
         """
         return self._SegmentSet
@@ -8311,7 +8311,7 @@ class AiReviewPornTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrl(self):
-        r"""URL of the Segment List File that may involve offensive content. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after the time point specified by SegmentSetFileUrlExpireTime is reached.)
+        r"""URL of the file that contains the list of video segments suspected of involving objectionable information. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
         :rtype: str
         """
         return self._SegmentSetFileUrl
@@ -8322,7 +8322,7 @@ class AiReviewPornTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrlExpireTime(self):
-        r"""Expiration time of the file URL for the video segment list where the video involves suspected offensive content, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the URL of the file that contains the list of video segments suspected of involving objectionable information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._SegmentSetFileUrlExpireTime
@@ -8397,19 +8397,19 @@ class AiReviewProhibitedAsrTaskOutput(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Confidence: Asr text violation score. Value range: 0-100.
+        :param _Confidence: Score of Asr text involving prohibited information. The score ranges from 0 to 100.
         :type Confidence: float
-        :param _Suggestion: Asr text violation result suggestion. Value range:
+        :param _Suggestion: Suggestion for Asr text involving prohibited information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
         :type Suggestion: str
-        :param _SegmentSet: List of video segments whose Asr text is suspected of prohibition violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        :param _SegmentSet: List of video segments suspected of containing prohibited Asr text.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to SegmentSetFileUrl.
         :type SegmentSet: list of MediaContentReviewAsrTextSegmentItem
-        :param _SegmentSetFileUrl: URL of the video segment list file where the Asr text is suspected of prohibition violations. The content of the file is in JSON, and the data structure is consistent with the SegmentSet fields. (The file is not retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+        :param _SegmentSetFileUrl: URL of the file containing the list of video segments suspected of having prohibited Asr text. The file content is in JSON format, and its data structure is consistent with the SegmentSet field. (The file is not stored permanently and will be deleted after the SegmentSetFileUrlExpireTime is reached.)
         :type SegmentSetFileUrl: str
-        :param _SegmentSetFileUrlExpireTime: Expiration time of the file URL for the video segment list where the Asr text is suspected of prohibition violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _SegmentSetFileUrlExpireTime: Expiration time of the URL of the file containing the list of video segments suspected of having prohibited Asr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type SegmentSetFileUrlExpireTime: str
         """
         self._Confidence = None
@@ -8420,7 +8420,7 @@ class AiReviewProhibitedAsrTaskOutput(AbstractModel):
 
     @property
     def Confidence(self):
-        r"""Asr text violation score. Value range: 0-100.
+        r"""Score of Asr text involving prohibited information. The score ranges from 0 to 100.
         :rtype: float
         """
         return self._Confidence
@@ -8431,7 +8431,7 @@ class AiReviewProhibitedAsrTaskOutput(AbstractModel):
 
     @property
     def Suggestion(self):
-        r"""Asr text violation result suggestion. Value range:
+        r"""Suggestion for Asr text involving prohibited information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -8445,8 +8445,8 @@ class AiReviewProhibitedAsrTaskOutput(AbstractModel):
 
     @property
     def SegmentSet(self):
-        r"""List of video segments whose Asr text is suspected of prohibition violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+        r"""List of video segments suspected of containing prohibited Asr text.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to SegmentSetFileUrl.
         :rtype: list of MediaContentReviewAsrTextSegmentItem
         """
         return self._SegmentSet
@@ -8457,7 +8457,7 @@ class AiReviewProhibitedAsrTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrl(self):
-        r"""URL of the video segment list file where the Asr text is suspected of prohibition violations. The content of the file is in JSON, and the data structure is consistent with the SegmentSet fields. (The file is not retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+        r"""URL of the file containing the list of video segments suspected of having prohibited Asr text. The file content is in JSON format, and its data structure is consistent with the SegmentSet field. (The file is not stored permanently and will be deleted after the SegmentSetFileUrlExpireTime is reached.)
         :rtype: str
         """
         return self._SegmentSetFileUrl
@@ -8468,7 +8468,7 @@ class AiReviewProhibitedAsrTaskOutput(AbstractModel):
 
     @property
     def SegmentSetFileUrlExpireTime(self):
-        r"""Expiration time of the file URL for the video segment list where the Asr text is suspected of prohibition violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the URL of the file containing the list of video segments suspected of having prohibited Asr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._SegmentSetFileUrlExpireTime
@@ -11664,29 +11664,29 @@ class AigcAudioTaskOutput(AbstractModel):
 
 
 class AigcAudioTaskOutputFileInfo(AbstractModel):
-    r"""Output file information of AIGC sound effect tasks.
+    r"""Output file information of the AIGC sound effect generation task.
 
     """
 
     def __init__(self):
         r"""
-        :param _StorageMode: <p>Storage mode. Valid values: <li>Permanent: permanent storage;</li> <li>Temporary: temporary storage;</li><br>Default value: Temporary</p>
+        :param _StorageMode: <p>Storage mode. Valid values: <li>Permanent: Permanent storage;</li> <li>Temporary: Temporary storage;</li><br>Default value: Temporary</p>
         :type StorageMode: str
-        :param _MediaName: <p>Output filename, up to 64 characters. By default, the system specifies the generated filename. Valid when StorageMode is Permanent.</p>
+        :param _MediaName: <p>Output file name, up to 64 characters. If not specified, the system generates a file name. This parameter is valid only when StorageMode is Permanent.</p>
         :type MediaName: str
-        :param _ClassId: <p>Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. Valid when StorageMode is Permanent.</p>
+        :param _ClassId: <p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. This parameter is valid only when StorageMode is Permanent.</p>
         :type ClassId: int
-        :param _ExpireTime: <p>Expiry date of the output file. The file will be deleted after this time. It is permanent with no expiration by default. The format is based on ISO 8601. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+        :param _ExpireTime: <p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
         :type ExpireTime: str
-        :param _FileType: <p>File type, for example, mp4 and flv.</p>
+        :param _FileType: <p>File type, such as mp4 and flv.</p>
         :type FileType: str
-        :param _FileUrl: <p>Media file playback address.</p>
+        :param _FileUrl: <p>Playback URL of the media file.</p>
         :type FileUrl: str
-        :param _FileId: <p>Media file ID. Valid when StorageMode is Permanent.</p>
+        :param _FileId: <p>Media file ID. This parameter is valid only when StorageMode is Permanent.</p>
         :type FileId: str
-        :param _MetaData: <p>Meta-information of the output audio.</p>
+        :param _MetaData: <p>Metadata of the output audio.</p>
         :type MetaData: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
-        :param _Duration: <p>Duration</p><p>Unit: second</p>
+        :param _Duration: <p>Duration</p><p>Unit: Seconds</p>
         :type Duration: float
         """
         self._StorageMode = None
@@ -11701,7 +11701,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def StorageMode(self):
-        r"""<p>Storage mode. Valid values: <li>Permanent: permanent storage;</li> <li>Temporary: temporary storage;</li><br>Default value: Temporary</p>
+        r"""<p>Storage mode. Valid values: <li>Permanent: Permanent storage;</li> <li>Temporary: Temporary storage;</li><br>Default value: Temporary</p>
         :rtype: str
         """
         return self._StorageMode
@@ -11712,7 +11712,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def MediaName(self):
-        r"""<p>Output filename, up to 64 characters. By default, the system specifies the generated filename. Valid when StorageMode is Permanent.</p>
+        r"""<p>Output file name, up to 64 characters. If not specified, the system generates a file name. This parameter is valid only when StorageMode is Permanent.</p>
         :rtype: str
         """
         return self._MediaName
@@ -11723,7 +11723,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def ClassId(self):
-        r"""<p>Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. Valid when StorageMode is Permanent.</p>
+        r"""<p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. This parameter is valid only when StorageMode is Permanent.</p>
         :rtype: int
         """
         return self._ClassId
@@ -11734,7 +11734,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""<p>Expiry date of the output file. The file will be deleted after this time. It is permanent with no expiration by default. The format is based on ISO 8601. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+        r"""<p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -11745,7 +11745,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def FileType(self):
-        r"""<p>File type, for example, mp4 and flv.</p>
+        r"""<p>File type, such as mp4 and flv.</p>
         :rtype: str
         """
         return self._FileType
@@ -11756,7 +11756,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""<p>Media file playback address.</p>
+        r"""<p>Playback URL of the media file.</p>
         :rtype: str
         """
         return self._FileUrl
@@ -11767,7 +11767,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def FileId(self):
-        r"""<p>Media file ID. Valid when StorageMode is Permanent.</p>
+        r"""<p>Media file ID. This parameter is valid only when StorageMode is Permanent.</p>
         :rtype: str
         """
         return self._FileId
@@ -11778,7 +11778,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def MetaData(self):
-        r"""<p>Meta-information of the output audio.</p>
+        r"""<p>Metadata of the output audio.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
         """
         return self._MetaData
@@ -11789,7 +11789,7 @@ class AigcAudioTaskOutputFileInfo(AbstractModel):
 
     @property
     def Duration(self):
-        r"""<p>Duration</p><p>Unit: second</p>
+        r"""<p>Duration</p><p>Unit: Seconds</p>
         :rtype: float
         """
         return self._Duration
@@ -13460,24 +13460,26 @@ class AigcImageTaskInput(AbstractModel):
 
 
 class AigcImageTaskInputFileInfo(AbstractModel):
-    r"""AIGC image generation task input file information
+    r"""Input file information of the AIGC image generation task
 
     """
 
     def __init__(self):
         r"""
-        :param _Type: <p>Input file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li> <li>Base64: Base64 string of an image or video for transcoding;</li></p>
+        :param _Type: <p>Type of the input file. Valid values: <li>File: VOD media file.</li> <li>Url: Accessible Url.</li> <li>Base64: Base64 string converted from an image or video.</li></p>
         :type Type: str
-        :param _FileId: <p>Media file ID of the image file, which is the globally unique identifier of the file on VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File.<br>Description:</p><ol><li>Images less than 7M are recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+        :param _FileId: <p>Media file ID of the image file, which is the globally unique identifier of the file in VOD and is assigned by the VOD backend after successful upload. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid only when Type is File.<br>Note:</p><ol><li>Images smaller than 7 MB are recommended.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li></ol>
         :type FileId: str
-        :param _Url: <p>Accessible file URL. This parameter is valid when Type is Url.<br>Description:</p><ol><li>An image less than 7M is recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+        :param _Url: <p>Accessible file URL. This parameter is valid only when Type is Url. Note: 1. Images smaller than 7 MB are recommended. 2. Valid image formats: jpeg, jpg, png, and webp.</p>
         :type Url: str
-        :param _Base64: <p>Accessible file Base64. This parameter is valid when Type is Base64. Details:</p><ol><li>The total size of all files must not exceed 7 MB to avoid exceeding the 10 MB upper limit of message size for cloud APIs after conversion to Base64;</li><li>Image format should be: jpeg, jpg, png, webp;</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
+        :param _Base64: <p>Accessible file Base64. This parameter is valid only when Type is Base64. Note:</p><ol><li>The total size of all files cannot exceed 7 MB to avoid exceeding the 10 MB packet size limit of cloud APIs after conversion to Base64.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
         :type Base64: str
-        :param _Text: <p>Description of the input image, used to help the model understand the image. Only valid for GEM 2.5 and GEM 3.0.</p>
+        :param _Text: <p>Description of the input image, which helps the model understand the image. This parameter is valid only for GEM 2.5 and GEM 3.0.</p>
         :type Text: str
-        :param _ReferenceType: <p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Enumeration values:</p><ul><li>mask: Image mask.</li></ul>
+        :param _ReferenceType: <p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Valid values:</p><ul><li>mask: Image mask.</li></ul>
         :type ReferenceType: str
+        :param _Id: <p>Custom Id, generally used to reference a reference image in the Prompt.</p>
+        :type Id: str
         """
         self._Type = None
         self._FileId = None
@@ -13485,10 +13487,11 @@ class AigcImageTaskInputFileInfo(AbstractModel):
         self._Base64 = None
         self._Text = None
         self._ReferenceType = None
+        self._Id = None
 
     @property
     def Type(self):
-        r"""<p>Input file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li> <li>Base64: Base64 string of an image or video for transcoding;</li></p>
+        r"""<p>Type of the input file. Valid values: <li>File: VOD media file.</li> <li>Url: Accessible Url.</li> <li>Base64: Base64 string converted from an image or video.</li></p>
         :rtype: str
         """
         return self._Type
@@ -13499,7 +13502,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
 
     @property
     def FileId(self):
-        r"""<p>Media file ID of the image file, which is the globally unique identifier of the file on VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File.<br>Description:</p><ol><li>Images less than 7M are recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+        r"""<p>Media file ID of the image file, which is the globally unique identifier of the file in VOD and is assigned by the VOD backend after successful upload. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid only when Type is File.<br>Note:</p><ol><li>Images smaller than 7 MB are recommended.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li></ol>
         :rtype: str
         """
         return self._FileId
@@ -13510,7 +13513,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
 
     @property
     def Url(self):
-        r"""<p>Accessible file URL. This parameter is valid when Type is Url.<br>Description:</p><ol><li>An image less than 7M is recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+        r"""<p>Accessible file URL. This parameter is valid only when Type is Url. Note: 1. Images smaller than 7 MB are recommended. 2. Valid image formats: jpeg, jpg, png, and webp.</p>
         :rtype: str
         """
         return self._Url
@@ -13521,7 +13524,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
 
     @property
     def Base64(self):
-        r"""<p>Accessible file Base64. This parameter is valid when Type is Base64. Details:</p><ol><li>The total size of all files must not exceed 7 MB to avoid exceeding the 10 MB upper limit of message size for cloud APIs after conversion to Base64;</li><li>Image format should be: jpeg, jpg, png, webp;</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
+        r"""<p>Accessible file Base64. This parameter is valid only when Type is Base64. Note:</p><ol><li>The total size of all files cannot exceed 7 MB to avoid exceeding the 10 MB packet size limit of cloud APIs after conversion to Base64.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
         :rtype: str
         """
         return self._Base64
@@ -13532,7 +13535,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
 
     @property
     def Text(self):
-        r"""<p>Description of the input image, used to help the model understand the image. Only valid for GEM 2.5 and GEM 3.0.</p>
+        r"""<p>Description of the input image, which helps the model understand the image. This parameter is valid only for GEM 2.5 and GEM 3.0.</p>
         :rtype: str
         """
         return self._Text
@@ -13543,7 +13546,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
 
     @property
     def ReferenceType(self):
-        r"""<p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Enumeration values:</p><ul><li>mask: Image mask.</li></ul>
+        r"""<p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Valid values:</p><ul><li>mask: Image mask.</li></ul>
         :rtype: str
         """
         return self._ReferenceType
@@ -13551,6 +13554,17 @@ class AigcImageTaskInputFileInfo(AbstractModel):
     @ReferenceType.setter
     def ReferenceType(self, ReferenceType):
         self._ReferenceType = ReferenceType
+
+    @property
+    def Id(self):
+        r"""<p>Custom Id, generally used to reference a reference image in the Prompt.</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
 
 
     def _deserialize(self, params):
@@ -13560,6 +13574,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
         self._Base64 = params.get("Base64")
         self._Text = params.get("Text")
         self._ReferenceType = params.get("ReferenceType")
+        self._Id = params.get("Id")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13951,7 +13966,7 @@ class AigcImageTaskUsage(AbstractModel):
 
 
 class AigcModelQuota(AbstractModel):
-    r"""AIGC single-quota model.
+    r"""AIGC single quota model.
 
     """
 
@@ -13959,7 +13974,7 @@ class AigcModelQuota(AbstractModel):
         r"""
         :param _ModelName: <p>Model name.</p>
         :type ModelName: str
-        :param _QuotaLimit: <p>Quota quantity of tasks.</p><p>Unit: frames/second.</p><ul><li>When QuotaType is Image, the unit is frames;</li><li>When QuotaType is Video, the unit is seconds;</li></ul>
+        :param _QuotaLimit: <p>Quota of the task.</p><p>The unit varies by QuotaType:</p><ul><li>If QuotaType is Image, the unit is image.</li><li>If QuotaType is Video, the unit is second.</li></ul>
         :type QuotaLimit: int
         :param _ModelVersion: <p>Model version.</p>
         :type ModelVersion: str
@@ -13981,7 +13996,7 @@ class AigcModelQuota(AbstractModel):
 
     @property
     def QuotaLimit(self):
-        r"""<p>Quota quantity of tasks.</p><p>Unit: frames/second.</p><ul><li>When QuotaType is Image, the unit is frames;</li><li>When QuotaType is Video, the unit is seconds;</li></ul>
+        r"""<p>Quota of the task.</p><p>The unit varies by QuotaType:</p><ul><li>If QuotaType is Image, the unit is image.</li><li>If QuotaType is Video, the unit is second.</li></ul>
         :rtype: int
         """
         return self._QuotaLimit
@@ -14016,52 +14031,52 @@ class AigcModelQuota(AbstractModel):
         
 
 
-class AigcQuotaItem(AbstractModel):
-    r"""AIGC quota
+class AigcModelQuotaWithUsage(AbstractModel):
+    r"""
 
     """
 
     def __init__(self):
         r"""
-        :param _QuotaType: <p>Quota type</p><p>Enumeration values:</p><ul><li>Image: AIGC image task</li><li>Video: AIGC video task</li><li>Text: AIGC text task</li></ul>
-        :type QuotaType: str
-        :param _ApiToken: <p>Valid only when QuotaLimit is Text. It is used to select the ApiToken that needs a quota limit.</p>
-        :type ApiToken: str
-        :param _QuotaLimit: <p>Number of task quotas</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        :param _ModelName: 
+        :type ModelName: str
+        :param _ModelVersion: 
+        :type ModelVersion: str
+        :param _QuotaLimit: 
         :type QuotaLimit: int
-        :param _Usage: <p>Already used amount</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        :param _Usage: 
         :type Usage: int
         """
-        self._QuotaType = None
-        self._ApiToken = None
+        self._ModelName = None
+        self._ModelVersion = None
         self._QuotaLimit = None
         self._Usage = None
 
     @property
-    def QuotaType(self):
-        r"""<p>Quota type</p><p>Enumeration values:</p><ul><li>Image: AIGC image task</li><li>Video: AIGC video task</li><li>Text: AIGC text task</li></ul>
+    def ModelName(self):
+        r"""
         :rtype: str
         """
-        return self._QuotaType
+        return self._ModelName
 
-    @QuotaType.setter
-    def QuotaType(self, QuotaType):
-        self._QuotaType = QuotaType
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
 
     @property
-    def ApiToken(self):
-        r"""<p>Valid only when QuotaLimit is Text. It is used to select the ApiToken that needs a quota limit.</p>
+    def ModelVersion(self):
+        r"""
         :rtype: str
         """
-        return self._ApiToken
+        return self._ModelVersion
 
-    @ApiToken.setter
-    def ApiToken(self, ApiToken):
-        self._ApiToken = ApiToken
+    @ModelVersion.setter
+    def ModelVersion(self, ModelVersion):
+        self._ModelVersion = ModelVersion
 
     @property
     def QuotaLimit(self):
-        r"""<p>Number of task quotas</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        r"""
         :rtype: int
         """
         return self._QuotaLimit
@@ -14072,7 +14087,7 @@ class AigcQuotaItem(AbstractModel):
 
     @property
     def Usage(self):
-        r"""<p>Already used amount</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        r"""
         :rtype: int
         """
         return self._Usage
@@ -14083,10 +14098,156 @@ class AigcQuotaItem(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._ModelName = params.get("ModelName")
+        self._ModelVersion = params.get("ModelVersion")
+        self._QuotaLimit = params.get("QuotaLimit")
+        self._Usage = params.get("Usage")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AigcQuotaItem(AbstractModel):
+    r"""AIGC quota
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QuotaType: <p>Quota type</p><p>Valid values:</p><ul><li>Image: AIGC image generation task</li><li>Video: AIGC video generation task</li><li>Text: AIGC text generation task</li></ul>
+        :type QuotaType: str
+        :param _ApiToken: <p>This parameter is valid only when QuotaLimit=Text. It is used to select the ApiToken for quota limiting.</p>
+        :type ApiToken: str
+        :param _QuotaLimit: <p>Task quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        :type QuotaLimit: int
+        :param _Usage: <p>Used quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        :type Usage: int
+        :param _QuotaPeriod: <p>Quota reset cycle.</p><p>Valid values:</p><ul><li>Day: Reset daily.</li><li>Month: Reset on a specified day each month.</li><li>Total: Never reset. The QuotaLimit parameter is the total quota.</li></ul>
+        :type QuotaPeriod: str
+        :param _ResetDay: <p>Reset date of the monthly quota. This parameter is valid only when QuotaPeriod=Month.</p><p>If the selected date does not exist in the current month, the quota is reset at 00:00 on the 1st day of the next month.</p>
+        :type ResetDay: int
+        :param _ModelQuotaSwitch: <p>Whether to enable quota setting by model</p><p>Valid values:</p><ul><li>ON: Enable</li><li>OFF: Disable</li></ul><p>Default value: OFF</p>
+        :type ModelQuotaSwitch: str
+        :param _ModelQuotas: <p>Quota set by model. This parameter is valid only when ModelQuotaSwitch=ON.</p>
+        :type ModelQuotas: list of AigcModelQuotaWithUsage
+        """
+        self._QuotaType = None
+        self._ApiToken = None
+        self._QuotaLimit = None
+        self._Usage = None
+        self._QuotaPeriod = None
+        self._ResetDay = None
+        self._ModelQuotaSwitch = None
+        self._ModelQuotas = None
+
+    @property
+    def QuotaType(self):
+        r"""<p>Quota type</p><p>Valid values:</p><ul><li>Image: AIGC image generation task</li><li>Video: AIGC video generation task</li><li>Text: AIGC text generation task</li></ul>
+        :rtype: str
+        """
+        return self._QuotaType
+
+    @QuotaType.setter
+    def QuotaType(self, QuotaType):
+        self._QuotaType = QuotaType
+
+    @property
+    def ApiToken(self):
+        r"""<p>This parameter is valid only when QuotaLimit=Text. It is used to select the ApiToken for quota limiting.</p>
+        :rtype: str
+        """
+        return self._ApiToken
+
+    @ApiToken.setter
+    def ApiToken(self, ApiToken):
+        self._ApiToken = ApiToken
+
+    @property
+    def QuotaLimit(self):
+        r"""<p>Task quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        :rtype: int
+        """
+        return self._QuotaLimit
+
+    @QuotaLimit.setter
+    def QuotaLimit(self, QuotaLimit):
+        self._QuotaLimit = QuotaLimit
+
+    @property
+    def Usage(self):
+        r"""<p>Used quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+        :rtype: int
+        """
+        return self._Usage
+
+    @Usage.setter
+    def Usage(self, Usage):
+        self._Usage = Usage
+
+    @property
+    def QuotaPeriod(self):
+        r"""<p>Quota reset cycle.</p><p>Valid values:</p><ul><li>Day: Reset daily.</li><li>Month: Reset on a specified day each month.</li><li>Total: Never reset. The QuotaLimit parameter is the total quota.</li></ul>
+        :rtype: str
+        """
+        return self._QuotaPeriod
+
+    @QuotaPeriod.setter
+    def QuotaPeriod(self, QuotaPeriod):
+        self._QuotaPeriod = QuotaPeriod
+
+    @property
+    def ResetDay(self):
+        r"""<p>Reset date of the monthly quota. This parameter is valid only when QuotaPeriod=Month.</p><p>If the selected date does not exist in the current month, the quota is reset at 00:00 on the 1st day of the next month.</p>
+        :rtype: int
+        """
+        return self._ResetDay
+
+    @ResetDay.setter
+    def ResetDay(self, ResetDay):
+        self._ResetDay = ResetDay
+
+    @property
+    def ModelQuotaSwitch(self):
+        r"""<p>Whether to enable quota setting by model</p><p>Valid values:</p><ul><li>ON: Enable</li><li>OFF: Disable</li></ul><p>Default value: OFF</p>
+        :rtype: str
+        """
+        return self._ModelQuotaSwitch
+
+    @ModelQuotaSwitch.setter
+    def ModelQuotaSwitch(self, ModelQuotaSwitch):
+        self._ModelQuotaSwitch = ModelQuotaSwitch
+
+    @property
+    def ModelQuotas(self):
+        r"""<p>Quota set by model. This parameter is valid only when ModelQuotaSwitch=ON.</p>
+        :rtype: list of AigcModelQuotaWithUsage
+        """
+        return self._ModelQuotas
+
+    @ModelQuotas.setter
+    def ModelQuotas(self, ModelQuotas):
+        self._ModelQuotas = ModelQuotas
+
+
+    def _deserialize(self, params):
         self._QuotaType = params.get("QuotaType")
         self._ApiToken = params.get("ApiToken")
         self._QuotaLimit = params.get("QuotaLimit")
         self._Usage = params.get("Usage")
+        self._QuotaPeriod = params.get("QuotaPeriod")
+        self._ResetDay = params.get("ResetDay")
+        self._ModelQuotaSwitch = params.get("ModelQuotaSwitch")
+        if params.get("ModelQuotas") is not None:
+            self._ModelQuotas = []
+            for item in params.get("ModelQuotas"):
+                obj = AigcModelQuotaWithUsage()
+                obj._deserialize(item)
+                self._ModelQuotas.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14747,19 +14908,19 @@ class AigcVideoOutputConfig(AbstractModel):
 
 
 class AigcVideoRedrawOutputConfig(AbstractModel):
-    r"""Output media file configuration for an AIGC video conversion task.
+    r"""Output media file configuration of the AIGC video stylization task.
 
     """
 
     def __init__(self):
         r"""
-        :param _StorageMode: <p>Storage mode. Valid values: <li>Permanent: The generated video file will be stored in VOD, and the FileId can be obtained in the event notification;</li> <li>Temporary: The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
+        :param _StorageMode: <p>Storage mode. Valid values: <li>Permanent: Permanent storage. The generated video file will be stored in VOD, and FileId can be obtained in the event notification;</li> <li>Temporary: Temporary storage. The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
         :type StorageMode: str
-        :param _MediaName: <p>Output media file name, up to 64 characters. By default, the system specifies the generated file name.</p>
+        :param _MediaName: <p>Output media file name, up to 64 characters. If not specified, the system generates a file name.</p>
         :type MediaName: str
-        :param _ClassId: <p>Category ID, used to categorize and manage media. You can call the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to create a category and obtain the category ID.<li>Default value: 0, indicating other categories.</li></p>
+        :param _ClassId: <p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.<li>Default value: 0, indicating other categories.</li></p>
         :type ClassId: int
-        :param _ExpireTime: <p>Expiry date of the output file. Files will be deleted after this time. By default, files never expire. Format according to the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z.</p>
+        :param _ExpireTime: <p>Expiration time of the output file. The file will be deleted after this time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z</p>
         :type ExpireTime: str
         """
         self._StorageMode = None
@@ -14769,7 +14930,7 @@ class AigcVideoRedrawOutputConfig(AbstractModel):
 
     @property
     def StorageMode(self):
-        r"""<p>Storage mode. Valid values: <li>Permanent: The generated video file will be stored in VOD, and the FileId can be obtained in the event notification;</li> <li>Temporary: The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
+        r"""<p>Storage mode. Valid values: <li>Permanent: Permanent storage. The generated video file will be stored in VOD, and FileId can be obtained in the event notification;</li> <li>Temporary: Temporary storage. The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
         :rtype: str
         """
         return self._StorageMode
@@ -14780,7 +14941,7 @@ class AigcVideoRedrawOutputConfig(AbstractModel):
 
     @property
     def MediaName(self):
-        r"""<p>Output media file name, up to 64 characters. By default, the system specifies the generated file name.</p>
+        r"""<p>Output media file name, up to 64 characters. If not specified, the system generates a file name.</p>
         :rtype: str
         """
         return self._MediaName
@@ -14791,7 +14952,7 @@ class AigcVideoRedrawOutputConfig(AbstractModel):
 
     @property
     def ClassId(self):
-        r"""<p>Category ID, used to categorize and manage media. You can call the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to create a category and obtain the category ID.<li>Default value: 0, indicating other categories.</li></p>
+        r"""<p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.<li>Default value: 0, indicating other categories.</li></p>
         :rtype: int
         """
         return self._ClassId
@@ -14802,7 +14963,7 @@ class AigcVideoRedrawOutputConfig(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""<p>Expiry date of the output file. Files will be deleted after this time. By default, files never expire. Format according to the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z.</p>
+        r"""<p>Expiration time of the output file. The file will be deleted after this time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -15146,20 +15307,20 @@ class AigcVideoRedrawTask(AbstractModel):
 
 
 class AigcVideoRedrawTaskInfo(AbstractModel):
-    r"""AIGC video conversion figure parameter information.
+    r"""Character parameter information of the AIGC video stylization task.
 
     """
 
     def __init__(self):
         r"""
-        :param _Style: <p>For description of the style. Limited to 50 characters.</p>
+        :param _Style: <p>Used to describe the stylization style. Maximum length: 50 characters.</p>
         :type Style: str
         """
         self._Style = None
 
     @property
     def Style(self):
-        r"""<p>For description of the style. Limited to 50 characters.</p>
+        r"""<p>Used to describe the stylization style. Maximum length: 50 characters.</p>
         :rtype: str
         """
         return self._Style
@@ -15254,17 +15415,17 @@ class AigcVideoRedrawTaskInput(AbstractModel):
 
 
 class AigcVideoRedrawTaskInputFileInfo(AbstractModel):
-    r"""Input file information for the AIGC video conversion task.
+    r"""Input file information of the AIGC video stylization task.
 
     """
 
     def __init__(self):
         r"""
-        :param _Type: <p>Input video file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li></p>
+        :param _Type: <p>Type of the input video file. Valid values: <li>File: VOD media file;</li> <li>Url: Accessible Url;</li></p>
         :type Type: str
-        :param _FileId: <p>Media file ID, the globally unique identifier of the file in VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File. Notes: 1. Images less than 10M are recommended. 2. Image format values: jpeg, jpg, png.</p>
+        :param _FileId: <p>Media file ID, which is the globally unique identifier of the file in VOD. It is assigned by the VOD backend after the upload succeeds. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">Video Upload Completion Event Notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD Console</a>. This parameter is valid when Type is File. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
         :type FileId: str
-        :param _Url: <p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images less than 10 MB are recommended; 2. Supported image formats: jpeg, jpg, png.</p>
+        :param _Url: <p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
         :type Url: str
         """
         self._Type = None
@@ -15273,7 +15434,7 @@ class AigcVideoRedrawTaskInputFileInfo(AbstractModel):
 
     @property
     def Type(self):
-        r"""<p>Input video file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li></p>
+        r"""<p>Type of the input video file. Valid values: <li>File: VOD media file;</li> <li>Url: Accessible Url;</li></p>
         :rtype: str
         """
         return self._Type
@@ -15284,7 +15445,7 @@ class AigcVideoRedrawTaskInputFileInfo(AbstractModel):
 
     @property
     def FileId(self):
-        r"""<p>Media file ID, the globally unique identifier of the file in VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File. Notes: 1. Images less than 10M are recommended. 2. Image format values: jpeg, jpg, png.</p>
+        r"""<p>Media file ID, which is the globally unique identifier of the file in VOD. It is assigned by the VOD backend after the upload succeeds. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">Video Upload Completion Event Notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD Console</a>. This parameter is valid when Type is File. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
         :rtype: str
         """
         return self._FileId
@@ -15295,7 +15456,7 @@ class AigcVideoRedrawTaskInputFileInfo(AbstractModel):
 
     @property
     def Url(self):
-        r"""<p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images less than 10 MB are recommended; 2. Supported image formats: jpeg, jpg, png.</p>
+        r"""<p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
         :rtype: str
         """
         return self._Url
@@ -15364,18 +15525,21 @@ class AigcVideoSceneInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: AI video generation scenario type. Optional values:
+        :param _Type: AI video generation scenario type. Valid values:
 - product_showcase: 360-degree product showcase.
         :type Type: str
-        :param _ProductShowcaseConfig: Product display parameters
+        :param _ProductShowcaseConfig: Product showcase parameters.
         :type ProductShowcaseConfig: :class:`tencentcloud.vod.v20180717.models.ProductShowcaseConfig`
+        :param _CharacterSceneConfig: <p>Character scenario parameter configuration.</p>
+        :type CharacterSceneConfig: :class:`tencentcloud.vod.v20180717.models.CharacterSceneConfig`
         """
         self._Type = None
         self._ProductShowcaseConfig = None
+        self._CharacterSceneConfig = None
 
     @property
     def Type(self):
-        r"""AI video generation scenario type. Optional values:
+        r"""AI video generation scenario type. Valid values:
 - product_showcase: 360-degree product showcase.
         :rtype: str
         """
@@ -15387,7 +15551,7 @@ class AigcVideoSceneInfo(AbstractModel):
 
     @property
     def ProductShowcaseConfig(self):
-        r"""Product display parameters
+        r"""Product showcase parameters.
         :rtype: :class:`tencentcloud.vod.v20180717.models.ProductShowcaseConfig`
         """
         return self._ProductShowcaseConfig
@@ -15396,12 +15560,26 @@ class AigcVideoSceneInfo(AbstractModel):
     def ProductShowcaseConfig(self, ProductShowcaseConfig):
         self._ProductShowcaseConfig = ProductShowcaseConfig
 
+    @property
+    def CharacterSceneConfig(self):
+        r"""<p>Character scenario parameter configuration.</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CharacterSceneConfig`
+        """
+        return self._CharacterSceneConfig
+
+    @CharacterSceneConfig.setter
+    def CharacterSceneConfig(self, CharacterSceneConfig):
+        self._CharacterSceneConfig = CharacterSceneConfig
+
 
     def _deserialize(self, params):
         self._Type = params.get("Type")
         if params.get("ProductShowcaseConfig") is not None:
             self._ProductShowcaseConfig = ProductShowcaseConfig()
             self._ProductShowcaseConfig._deserialize(params.get("ProductShowcaseConfig"))
+        if params.get("CharacterSceneConfig") is not None:
+            self._CharacterSceneConfig = CharacterSceneConfig()
+            self._CharacterSceneConfig._deserialize(params.get("CharacterSceneConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16128,7 +16306,7 @@ class AigcVideoTaskInputSubjectInfo(AbstractModel):
 
 
 class AigcVideoTaskOutput(AbstractModel):
-    r"""Output information of the AIGC video task.
+    r"""Output information of the AIGC video generation task.
 
     """
 
@@ -16136,11 +16314,11 @@ class AigcVideoTaskOutput(AbstractModel):
         r"""
         :param _FileInfos: <p>Output file information of the AIGC video generation task.</p>
         :type FileInfos: list of AigcVideoTaskOutputFileInfo
-        :param _ProcedureTaskIds: <p>Task ID of the task whose task type is Procedure. If a task flow template (Procedure) is specified when initiating an <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">AIGC video generation task</a>, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
+        :param _ProcedureTaskIds: <p>Task ID of the task whose type is Procedure. This task is initiated if a task flow template (Procedure) is specified when initiating <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">Create AIGC Video Generation Task</a>, and the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
         :type ProcedureTaskIds: list of str
-        :param _TotalInputVideoDuration: <p>Input video duration.</p>
+        :param _TotalInputVideoDuration: <p>Duration of the input video, in seconds.</p>
         :type TotalInputVideoDuration: int
-        :param _Usage: <p>Usage information of AIGC video tasks.</p>
+        :param _Usage: <p>Usage information of the AIGC video generation task.</p>
         :type Usage: :class:`tencentcloud.vod.v20180717.models.AigcVideoTaskUsage`
         """
         self._FileInfos = None
@@ -16161,7 +16339,7 @@ class AigcVideoTaskOutput(AbstractModel):
 
     @property
     def ProcedureTaskIds(self):
-        r"""<p>Task ID of the task whose task type is Procedure. If a task flow template (Procedure) is specified when initiating an <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">AIGC video generation task</a>, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
+        r"""<p>Task ID of the task whose type is Procedure. This task is initiated if a task flow template (Procedure) is specified when initiating <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">Create AIGC Video Generation Task</a>, and the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
         :rtype: list of str
         """
         return self._ProcedureTaskIds
@@ -16172,7 +16350,7 @@ class AigcVideoTaskOutput(AbstractModel):
 
     @property
     def TotalInputVideoDuration(self):
-        r"""<p>Input video duration.</p>
+        r"""<p>Duration of the input video, in seconds.</p>
         :rtype: int
         """
         return self._TotalInputVideoDuration
@@ -16183,7 +16361,7 @@ class AigcVideoTaskOutput(AbstractModel):
 
     @property
     def Usage(self):
-        r"""<p>Usage information of AIGC video tasks.</p>
+        r"""<p>Usage information of the AIGC video generation task.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.AigcVideoTaskUsage`
         """
         return self._Usage
@@ -16389,23 +16567,23 @@ class AigcVideoTaskOutputFileInfo(AbstractModel):
 
 
 class AigcVideoTaskUsage(AbstractModel):
-    r"""Amount of AIGC video tasks.
+    r"""Usage of AIGC video generation tasks.
 
     """
 
     def __init__(self):
         r"""
-        :param _InputTokens: <p>Input the number of tokens.</p><p>Valid only when using the omni version of GV.</p>
+        :param _InputTokens: <p>Number of input tokens.</p><p>This value is valid only when the omni version of GV is used.</p>
         :type InputTokens: int
-        :param _ThoughtTokens: <p>Number of tokens generated by thinking.</p><p>Valid only when using the omni version of GV.</p>
+        :param _ThoughtTokens: <p>Number of tokens generated during thinking.</p><p>This value is valid only when the omni version of GV is used.</p>
         :type ThoughtTokens: int
-        :param _InputImageCount: <p>Number of input images.</p><p>Valid only when using the H3 version of Hailuo.</p>
+        :param _InputImageCount: <p>Number of input images.</p><p>This value is valid only when Hailuo (H3/H3-Max) or wand-vega-video (1.0-lite) is used.</p>
         :type InputImageCount: int
-        :param _InputSeconds: <p>Duration of the input video.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+        :param _InputSeconds: <p>Duration of the input video.</p><p>Unit: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
         :type InputSeconds: int
-        :param _OutputSeconds: <p>Output video duration.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+        :param _OutputSeconds: <p>Duration of the output video.</p><p>Unit: seconds.</p><p>This value is valid for all model versions.</p>
         :type OutputSeconds: int
-        :param _TotalSeconds: <p>Total input and output duration.</p><p>Default value: seconds.</p><p>Valid only when using Hailuo H3 version.</p>
+        :param _TotalSeconds: <p>Total duration of input and output, in seconds.</p><p>Default value: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
         :type TotalSeconds: int
         """
         self._InputTokens = None
@@ -16417,7 +16595,7 @@ class AigcVideoTaskUsage(AbstractModel):
 
     @property
     def InputTokens(self):
-        r"""<p>Input the number of tokens.</p><p>Valid only when using the omni version of GV.</p>
+        r"""<p>Number of input tokens.</p><p>This value is valid only when the omni version of GV is used.</p>
         :rtype: int
         """
         return self._InputTokens
@@ -16428,7 +16606,7 @@ class AigcVideoTaskUsage(AbstractModel):
 
     @property
     def ThoughtTokens(self):
-        r"""<p>Number of tokens generated by thinking.</p><p>Valid only when using the omni version of GV.</p>
+        r"""<p>Number of tokens generated during thinking.</p><p>This value is valid only when the omni version of GV is used.</p>
         :rtype: int
         """
         return self._ThoughtTokens
@@ -16439,7 +16617,7 @@ class AigcVideoTaskUsage(AbstractModel):
 
     @property
     def InputImageCount(self):
-        r"""<p>Number of input images.</p><p>Valid only when using the H3 version of Hailuo.</p>
+        r"""<p>Number of input images.</p><p>This value is valid only when Hailuo (H3/H3-Max) or wand-vega-video (1.0-lite) is used.</p>
         :rtype: int
         """
         return self._InputImageCount
@@ -16450,7 +16628,7 @@ class AigcVideoTaskUsage(AbstractModel):
 
     @property
     def InputSeconds(self):
-        r"""<p>Duration of the input video.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+        r"""<p>Duration of the input video.</p><p>Unit: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
         :rtype: int
         """
         return self._InputSeconds
@@ -16461,7 +16639,7 @@ class AigcVideoTaskUsage(AbstractModel):
 
     @property
     def OutputSeconds(self):
-        r"""<p>Output video duration.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+        r"""<p>Duration of the output video.</p><p>Unit: seconds.</p><p>This value is valid for all model versions.</p>
         :rtype: int
         """
         return self._OutputSeconds
@@ -16472,7 +16650,7 @@ class AigcVideoTaskUsage(AbstractModel):
 
     @property
     def TotalSeconds(self):
-        r"""<p>Total input and output duration.</p><p>Default value: seconds.</p><p>Valid only when using Hailuo H3 version.</p>
+        r"""<p>Total duration of input and output, in seconds.</p><p>Default value: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
         :rtype: int
         """
         return self._TotalSeconds
@@ -18482,12 +18660,12 @@ class AudioDenoiseInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Switch: Audio noise reduction control switch. Available values:
-<li>ON: turn on audio noise reduction;</li>
-<li>OFF: disable audio noise reduction.</li>
+        :param _Switch: Switch for audio noise reduction control. Valid values:
+<li>ON: Enables audio noise reduction.</li>
+<li>OFF: Disables audio noise reduction.</li>
         :type Switch: str
-        :param _Type: Audio noise reduction type. It is valid only when the audio noise reduction control switch is ON. Available values:
-<li>normal: Normal audio noise reduction;</li>
+        :param _Type: Audio noise reduction type. This parameter is valid only when the audio noise reduction control switch is set to ON. Valid values:
+<li>normal: Normal audio noise reduction.</li>
 Default value: normal.
         :type Type: str
         """
@@ -18496,9 +18674,9 @@ Default value: normal.
 
     @property
     def Switch(self):
-        r"""Audio noise reduction control switch. Available values:
-<li>ON: turn on audio noise reduction;</li>
-<li>OFF: disable audio noise reduction.</li>
+        r"""Switch for audio noise reduction control. Valid values:
+<li>ON: Enables audio noise reduction.</li>
+<li>OFF: Disables audio noise reduction.</li>
         :rtype: str
         """
         return self._Switch
@@ -18509,8 +18687,8 @@ Default value: normal.
 
     @property
     def Type(self):
-        r"""Audio noise reduction type. It is valid only when the audio noise reduction control switch is ON. Available values:
-<li>normal: Normal audio noise reduction;</li>
+        r"""Audio noise reduction type. This parameter is valid only when the audio noise reduction control switch is set to ON. Valid values:
+<li>normal: Normal audio noise reduction.</li>
 Default value: normal.
         :rtype: str
         """
@@ -19170,21 +19348,21 @@ Default value: loudNorm.
 
 
 class AudioVolumeParam(AbstractModel):
-    r"""Audio gain adjustment parameter
+    r"""Audio gain adjustment parameters.
 
     """
 
     def __init__(self):
         r"""
-        :param _Mute: Whether to mute. Value range: 0 or 1.
-<li>0 means unmuted.</li>
-<li>1 means mute.</li>
+        :param _Mute: Whether to mute. Valid values: 0 and 1.
+<li>0: Not muted.</li>
+<li>1: Muted.</li>
 Default value: 0.
         :type Mute: int
-        :param _Gain: Audio gain. Value range: 0-10.
-<li>A value greater than 1 means volume increase.</li>
-<li>Less than 1 means low volume.</li>
-<li>0 and 1: means do not change.</li>
+        :param _Gain: Audio gain. Valid range: 0–10.
+<li>Greater than 1: Increase the volume.</li>
+<li>Less than 1: Decrease the volume.</li>
+<li>0 and 1: No change.</li>
 Default value: 0.
         :type Gain: float
         """
@@ -19193,9 +19371,9 @@ Default value: 0.
 
     @property
     def Mute(self):
-        r"""Whether to mute. Value range: 0 or 1.
-<li>0 means unmuted.</li>
-<li>1 means mute.</li>
+        r"""Whether to mute. Valid values: 0 and 1.
+<li>0: Not muted.</li>
+<li>1: Muted.</li>
 Default value: 0.
         :rtype: int
         """
@@ -19207,10 +19385,10 @@ Default value: 0.
 
     @property
     def Gain(self):
-        r"""Audio gain. Value range: 0-10.
-<li>A value greater than 1 means volume increase.</li>
-<li>Less than 1 means low volume.</li>
-<li>0 and 1: means do not change.</li>
+        r"""Audio gain. Valid range: 0–10.
+<li>Greater than 1: Increase the volume.</li>
+<li>Less than 1: Decrease the volume.</li>
+<li>0 and 1: No change.</li>
 Default value: 0.
         :rtype: float
         """
@@ -21943,6 +22121,57 @@ class ChangeClothesConfig(AbstractModel):
         
 
 
+class CharacterSceneConfig(AbstractModel):
+    r"""
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 
+        :type Model: str
+        :param _PromptMode: 
+        :type PromptMode: str
+        """
+        self._Model = None
+        self._PromptMode = None
+
+    @property
+    def Model(self):
+        r"""
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def PromptMode(self):
+        r"""
+        :rtype: str
+        """
+        return self._PromptMode
+
+    @PromptMode.setter
+    def PromptMode(self, PromptMode):
+        self._PromptMode = PromptMode
+
+
+    def _deserialize(self, params):
+        self._Model = params.get("Model")
+        self._PromptMode = params.get("PromptMode")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ClassificationConfigureInfo(AbstractModel):
     r"""Intelligent Classification Task Control Parameters
 
@@ -22130,11 +22359,11 @@ class ClipTask2017(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: Video clipping task ID.
+        :param _TaskId: Video editing task ID.
         :type TaskId: str
-        :param _SrcFileId: Video editing task source file ID.
+        :param _SrcFileId: Source file ID of the video editing task.
         :type SrcFileId: str
-        :param _FileInfo: Video editing output file information.
+        :param _FileInfo: File information of the video editing output.
         :type FileInfo: :class:`tencentcloud.vod.v20180717.models.ClipFileInfo2017`
         """
         self._TaskId = None
@@ -22143,7 +22372,7 @@ class ClipTask2017(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""Video clipping task ID.
+        r"""Video editing task ID.
         :rtype: str
         """
         return self._TaskId
@@ -22154,7 +22383,7 @@ class ClipTask2017(AbstractModel):
 
     @property
     def SrcFileId(self):
-        r"""Video editing task source file ID.
+        r"""Source file ID of the video editing task.
         :rtype: str
         """
         return self._SrcFileId
@@ -22165,7 +22394,7 @@ class ClipTask2017(AbstractModel):
 
     @property
     def FileInfo(self):
-        r"""Video editing output file information.
+        r"""File information of the video editing output.
         :rtype: :class:`tencentcloud.vod.v20180717.models.ClipFileInfo2017`
         """
         return self._FileInfo
@@ -22441,6 +22670,8 @@ class CloneVoiceAsyncRequest(AbstractModel):
         r"""
         :param _SubAppId: <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
         :type SubAppId: str
+        :param _ModelName: <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+        :type ModelName: str
         :param _AudioData: <p>Base64-encoded audio for cloning.</p>
         :type AudioData: str
         :param _AudioUrl: <p>Cloning audio URL. Valid when AudioData is empty.</p>
@@ -22457,6 +22688,7 @@ class CloneVoiceAsyncRequest(AbstractModel):
         :type SessionId: str
         """
         self._SubAppId = None
+        self._ModelName = None
         self._AudioData = None
         self._AudioUrl = None
         self._AudioFileId = None
@@ -22475,6 +22707,17 @@ class CloneVoiceAsyncRequest(AbstractModel):
     @SubAppId.setter
     def SubAppId(self, SubAppId):
         self._SubAppId = SubAppId
+
+    @property
+    def ModelName(self):
+        r"""<p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
 
     @property
     def AudioData(self):
@@ -22556,6 +22799,7 @@ class CloneVoiceAsyncRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._SubAppId = params.get("SubAppId")
+        self._ModelName = params.get("ModelName")
         self._AudioData = params.get("AudioData")
         self._AudioUrl = params.get("AudioUrl")
         self._AudioFileId = params.get("AudioFileId")
@@ -22800,6 +23044,8 @@ class CloneVoiceSyncRequest(AbstractModel):
         r"""
         :param _SubAppId: <p>VOD app ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
         :type SubAppId: str
+        :param _ModelName: <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+        :type ModelName: str
         :param _AudioData: <p>Base64-encoded audio for cloning.</p>
         :type AudioData: str
         :param _AudioUrl: <p>Cloning audio URL. Valid when AudioData is empty.</p>
@@ -22812,6 +23058,7 @@ class CloneVoiceSyncRequest(AbstractModel):
         :type ExtParam: str
         """
         self._SubAppId = None
+        self._ModelName = None
         self._AudioData = None
         self._AudioUrl = None
         self._AudioFileId = None
@@ -22828,6 +23075,17 @@ class CloneVoiceSyncRequest(AbstractModel):
     @SubAppId.setter
     def SubAppId(self, SubAppId):
         self._SubAppId = SubAppId
+
+    @property
+    def ModelName(self):
+        r"""<p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
 
     @property
     def AudioData(self):
@@ -22887,6 +23145,7 @@ class CloneVoiceSyncRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._SubAppId = params.get("SubAppId")
+        self._ModelName = params.get("ModelName")
         self._AudioData = params.get("AudioData")
         self._AudioUrl = params.get("AudioUrl")
         self._AudioFileId = params.get("AudioFileId")
@@ -23667,34 +23926,34 @@ class ComplexAdaptiveDynamicStreamingTaskSubtitleInput(AbstractModel):
 
 
 class ComposeMediaOutput(AbstractModel):
-    r"""Output media file information.
+    r"""Information about the output media file.
 
     """
 
     def __init__(self):
         r"""
-        :param _FileName: Filename, up to 64 characters.
+        :param _FileName: File name, up to 64 characters.
         :type FileName: str
-        :param _Description: Description. The maximum length is 128 characters.
+        :param _Description: Description, up to 128 characters.
         :type Description: str
-        :param _ClassId: Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        :param _ClassId: Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :type ClassId: int
-        :param _ExpireTime: Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _ExpireTime: Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in the ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type ExpireTime: str
-        :param _Container: Muxing format. Available values: mp4 and mp3. Among them, mp3 is for audio-only files.
+        :param _Container: Container format. Valid values: mp4 and mp3. mp3 is a pure audio file.
         :type Container: str
-        :param _VideoStream: Output video information.
+        :param _VideoStream: Information about the output video.
         :type VideoStream: :class:`tencentcloud.vod.v20180717.models.OutputVideoStream`
-        :param _AudioStream: Output audio content.
+        :param _AudioStream: Information about the output audio.
         :type AudioStream: :class:`tencentcloud.vod.v20180717.models.OutputAudioStream`
-        :param _RemoveVideo: Indicates whether to remove video data. Available values:
-<li>`0`: reserved</li>
+        :param _RemoveVideo: Indicates whether to remove video data. Valid values:
+<li>0: Keep</li>
 <li>1: Remove</li>
 Default value: 0.
         :type RemoveVideo: int
-        :param _RemoveAudio: Indicates whether to remove audio data. Available values:
-<li>`0`: reserved</li>
+        :param _RemoveAudio: Indicates whether to remove audio data. Valid values:
+<li>0: Keep</li>
 <li>1: Remove</li>
 Default value: 0.
         :type RemoveAudio: int
@@ -23711,7 +23970,7 @@ Default value: 0.
 
     @property
     def FileName(self):
-        r"""Filename, up to 64 characters.
+        r"""File name, up to 64 characters.
         :rtype: str
         """
         return self._FileName
@@ -23722,7 +23981,7 @@ Default value: 0.
 
     @property
     def Description(self):
-        r"""Description. The maximum length is 128 characters.
+        r"""Description, up to 128 characters.
         :rtype: str
         """
         return self._Description
@@ -23733,8 +23992,8 @@ Default value: 0.
 
     @property
     def ClassId(self):
-        r"""Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        r"""Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :rtype: int
         """
         return self._ClassId
@@ -23745,7 +24004,7 @@ Default value: 0.
 
     @property
     def ExpireTime(self):
-        r"""Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in the ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._ExpireTime
@@ -23756,7 +24015,7 @@ Default value: 0.
 
     @property
     def Container(self):
-        r"""Muxing format. Available values: mp4 and mp3. Among them, mp3 is for audio-only files.
+        r"""Container format. Valid values: mp4 and mp3. mp3 is a pure audio file.
         :rtype: str
         """
         return self._Container
@@ -23767,7 +24026,7 @@ Default value: 0.
 
     @property
     def VideoStream(self):
-        r"""Output video information.
+        r"""Information about the output video.
         :rtype: :class:`tencentcloud.vod.v20180717.models.OutputVideoStream`
         """
         return self._VideoStream
@@ -23778,7 +24037,7 @@ Default value: 0.
 
     @property
     def AudioStream(self):
-        r"""Output audio content.
+        r"""Information about the output audio.
         :rtype: :class:`tencentcloud.vod.v20180717.models.OutputAudioStream`
         """
         return self._AudioStream
@@ -23789,8 +24048,8 @@ Default value: 0.
 
     @property
     def RemoveVideo(self):
-        r"""Indicates whether to remove video data. Available values:
-<li>`0`: reserved</li>
+        r"""Indicates whether to remove video data. Valid values:
+<li>0: Keep</li>
 <li>1: Remove</li>
 Default value: 0.
         :rtype: int
@@ -23803,8 +24062,8 @@ Default value: 0.
 
     @property
     def RemoveAudio(self):
-        r"""Indicates whether to remove audio data. Available values:
-<li>`0`: reserved</li>
+        r"""Indicates whether to remove audio data. Valid values:
+<li>0: Keep</li>
 <li>1: Remove</li>
 Default value: 0.
         :rtype: int
@@ -24264,24 +24523,24 @@ class ComposeMediaTaskInput(AbstractModel):
 
 
 class ComposeMediaTaskOutput(AbstractModel):
-    r"""Output of the media file creation task.
+    r"""Output of a media file processing task.
 
     """
 
     def __init__(self):
         r"""
-        :param _FileType: File type, for example, mp4 and mp3.
+        :param _FileType: File type, such as mp4 and mp3.
         :type FileType: str
         :param _FileId: Media file ID.
         :type FileId: str
-        :param _FileUrl: Media file playback address.
+        :param _FileUrl: Playback URL of the media file.
         :type FileUrl: str
         :param _MediaName: File name, up to 64 characters.
         :type MediaName: str
-        :param _ClassId: Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        :param _ClassId: Category ID for media category management. You can create a category and get the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :type ClassId: int
-        :param _ExpireTime: Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format is based on the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _ExpireTime: Expiration time of the output file. The file will be deleted after the specified time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type ExpireTime: str
         """
         self._FileType = None
@@ -24293,7 +24552,7 @@ class ComposeMediaTaskOutput(AbstractModel):
 
     @property
     def FileType(self):
-        r"""File type, for example, mp4 and mp3.
+        r"""File type, such as mp4 and mp3.
         :rtype: str
         """
         return self._FileType
@@ -24315,7 +24574,7 @@ class ComposeMediaTaskOutput(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""Media file playback address.
+        r"""Playback URL of the media file.
         :rtype: str
         """
         return self._FileUrl
@@ -24337,8 +24596,8 @@ class ComposeMediaTaskOutput(AbstractModel):
 
     @property
     def ClassId(self):
-        r"""Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        r"""Category ID for media category management. You can create a category and get the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :rtype: int
         """
         return self._ClassId
@@ -24349,7 +24608,7 @@ class ComposeMediaTaskOutput(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format is based on the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the output file. The file will be deleted after the specified time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._ExpireTime
@@ -24477,7 +24736,7 @@ class ConcatFileInfo2017(AbstractModel):
 
 
 class ConcatTask2017(AbstractModel):
-    r"""Video splicing task information. This structure is only used for tasks initiated via the 2017 video splicing API.
+    r"""Video splicing task information. This structure is only used for tasks initiated by the 2017 version of the video splicing API.
 
     """
 
@@ -24485,7 +24744,7 @@ class ConcatTask2017(AbstractModel):
         r"""
         :param _TaskId: Video splicing task ID.
         :type TaskId: str
-        :param _FileInfoSet: Source file information for video splicing.
+        :param _FileInfoSet: Video splicing source file information.
         :type FileInfoSet: list of ConcatFileInfo2017
         """
         self._TaskId = None
@@ -24504,7 +24763,7 @@ class ConcatTask2017(AbstractModel):
 
     @property
     def FileInfoSet(self):
-        r"""Source file information for video splicing.
+        r"""Video splicing source file information.
         :rtype: list of ConcatFileInfo2017
         """
         return self._FileInfoSet
@@ -26310,9 +26569,9 @@ class CreateAigcAdvancedCustomElementRequest(AbstractModel):
         :type ReferenceType: str
         :param _ElementVoiceId: <p>Entity timbre, bindable to existing timbres in the timbre library.</p><ul><li>If the current parameter is empty, the current entity is not bound to a timbre.</li><li>Only entities customized for video support binding timbres.</li></ul>
         :type ElementVoiceId: str
-        :param _ElementVideoList: <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre>● video format supports only MP4/MOV<br>● Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br>● Up to 1 video can be uploaded, with a video size no more than 200MB<br>● The video_url parameter value cannot be empty</li></ul>
+        :param _ElementVideoList: <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre> video format supports only MP4/MOV<br> Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br> Up to 1 video can be uploaded, with a video size no more than 200MB<br> The video_url parameter value cannot be empty</li></ul>
         :type ElementVideoList: str
-        :param _ElementImageList: <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1–3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
+        :param _ElementImageList: <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1-3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
         :type ElementImageList: str
         :param _TagList: <p>Configure tags for a principal. A principal can be configured with multiple tags.</p><ul><li>Use key:value to carry them. Details are given below:</li></ul><p><pre><code>[  {        &quot;tag_id&quot;: &quot;o_101&quot;  }, {        &quot;tag_id&quot;: &quot;o_102&quot;    }]</code></pre></p>
         :type TagList: str
@@ -26395,7 +26654,7 @@ class CreateAigcAdvancedCustomElementRequest(AbstractModel):
 
     @property
     def ElementVideoList(self):
-        r"""<p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre>● video format supports only MP4/MOV<br>● Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br>● Up to 1 video can be uploaded, with a video size no more than 200MB<br>● The video_url parameter value cannot be empty</li></ul>
+        r"""<p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre> video format supports only MP4/MOV<br> Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br> Up to 1 video can be uploaded, with a video size no more than 200MB<br> The video_url parameter value cannot be empty</li></ul>
         :rtype: str
         """
         return self._ElementVideoList
@@ -26406,7 +26665,7 @@ class CreateAigcAdvancedCustomElementRequest(AbstractModel):
 
     @property
     def ElementImageList(self):
-        r"""<p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1–3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
+        r"""<p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1-3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
         :rtype: str
         """
         return self._ElementImageList
@@ -29515,21 +29774,21 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SubAppId: <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, this field must be filled in as the app ID when accessing resources in on-demand applications (whether default or newly created).</b></p>
+        :param _SubAppId: <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
         :type SubAppId: int
-        :param _FileInfo: <p>File information of the input video for the AIGC video conversion task. The input video duration must be less than 90 seconds, and the size must be within 2 GB.</p>
+        :param _FileInfo: <p>Input video file information of the AIGC video stylization task. The input video must be shorter than 90 seconds and smaller than 2 GB.</p>
         :type FileInfo: :class:`tencentcloud.vod.v20180717.models.AigcVideoRedrawTaskInputFileInfo`
-        :param _TaskInfo: <p>AIGC video redrawing task parameter information.</p>
+        :param _TaskInfo: <p>Parameter information of the AIGC video stylization task.</p>
         :type TaskInfo: :class:`tencentcloud.vod.v20180717.models.AigcVideoRedrawTaskInfo`
-        :param _OutputConfig: <p>Configuration of the output media file for an AIGC video conversion task.</p>
+        :param _OutputConfig: <p>Output media file configuration of the AIGC video stylization task.</p>
         :type OutputConfig: :class:`tencentcloud.vod.v20180717.models.AigcVideoRedrawOutputConfig`
         :param _SessionId: <p>Identifier for deduplication. If a request with the same identifier has been sent within the past three days, an error is returned for the current request. The maximum length is 50 characters. If this is not specified or left empty, deduplication is not performed.</p>
         :type SessionId: str
-        :param _SessionContext: <p>Source context. This is used to pass user request information. The audio and video quality revival complete callback returns the value of this field. The maximum length is 1000 characters.</p>
+        :param _SessionContext: <p>Source context, used to pass through user request information. The value of this field will be returned in the audio/video remastering completion callback. Maximum length: 1,000 characters.</p>
         :type SessionContext: str
-        :param _TasksPriority: <p>Task priority. The higher the value, the higher the priority. The value range is from -10 to 10. If this is not specified, the default value is 0.</p>
+        :param _TasksPriority: <p>Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.</p>
         :type TasksPriority: int
-        :param _ExtInfo: <p>Reserved field, used for special purpose.</p>
+        :param _ExtInfo: <p>Reserved field for special use.</p>
         :type ExtInfo: str
         """
         self._SubAppId = None
@@ -29543,7 +29802,7 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     @property
     def SubAppId(self):
-        r"""<p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, this field must be filled in as the app ID when accessing resources in on-demand applications (whether default or newly created).</b></p>
+        r"""<p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
         :rtype: int
         """
         return self._SubAppId
@@ -29554,7 +29813,7 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     @property
     def FileInfo(self):
-        r"""<p>File information of the input video for the AIGC video conversion task. The input video duration must be less than 90 seconds, and the size must be within 2 GB.</p>
+        r"""<p>Input video file information of the AIGC video stylization task. The input video must be shorter than 90 seconds and smaller than 2 GB.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.AigcVideoRedrawTaskInputFileInfo`
         """
         return self._FileInfo
@@ -29565,7 +29824,7 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     @property
     def TaskInfo(self):
-        r"""<p>AIGC video redrawing task parameter information.</p>
+        r"""<p>Parameter information of the AIGC video stylization task.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.AigcVideoRedrawTaskInfo`
         """
         return self._TaskInfo
@@ -29576,7 +29835,7 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     @property
     def OutputConfig(self):
-        r"""<p>Configuration of the output media file for an AIGC video conversion task.</p>
+        r"""<p>Output media file configuration of the AIGC video stylization task.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.AigcVideoRedrawOutputConfig`
         """
         return self._OutputConfig
@@ -29598,7 +29857,7 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     @property
     def SessionContext(self):
-        r"""<p>Source context. This is used to pass user request information. The audio and video quality revival complete callback returns the value of this field. The maximum length is 1000 characters.</p>
+        r"""<p>Source context, used to pass through user request information. The value of this field will be returned in the audio/video remastering completion callback. Maximum length: 1,000 characters.</p>
         :rtype: str
         """
         return self._SessionContext
@@ -29609,7 +29868,7 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     @property
     def TasksPriority(self):
-        r"""<p>Task priority. The higher the value, the higher the priority. The value range is from -10 to 10. If this is not specified, the default value is 0.</p>
+        r"""<p>Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.</p>
         :rtype: int
         """
         return self._TasksPriority
@@ -29620,7 +29879,7 @@ class CreateAigcVideoRedrawTaskRequest(AbstractModel):
 
     @property
     def ExtInfo(self):
-        r"""<p>Reserved field, used for special purpose.</p>
+        r"""<p>Reserved field for special use.</p>
         :rtype: str
         """
         return self._ExtInfo
@@ -31865,27 +32124,27 @@ class CreateImageProcessingTemplateResponse(AbstractModel):
 
 
 class CreateImageSpriteTask2017(AbstractModel):
-    r"""Video image sprite task. This structure is only used for tasks initiated by the 2017 capture CSS sprites API.
+    r"""Video sprite capture task. This structure is only used for tasks initiated by the 2017 version of the sprite capture API.
 
     """
 
     def __init__(self):
         r"""
-        :param _TaskId: <p>Screenshot image sprite task ID.</p>
+        :param _TaskId: <p>Sprite capture task ID.</p>
         :type TaskId: str
-        :param _ErrCode: <p>Error code</p><li>0: Successful;</li><li>Other values: Failed.</li>
+        :param _ErrCode: <p>Error code</p><li>0: Success;</li><li>Other values: Failure.</li>
         :type ErrCode: int
         :param _Message: <p>Error message.</p>
         :type Message: str
-        :param _FileId: <p>Capture the file ID of CSS sprites.</p>
+        :param _FileId: <p>Sprite capture file ID.</p>
         :type FileId: str
-        :param _Definition: <p>Image sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">image sprite screenshot template</a>.</p>
+        :param _Definition: <p>Sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">sprite capture template</a>.</p>
         :type Definition: int
-        :param _TotalCount: <p>Total number of small images in the sprite sheet.</p>
+        :param _TotalCount: <p>Total number of sprite sub-images.</p>
         :type TotalCount: int
-        :param _ImageSpriteUrlSet: <p>Capture the domain names or IP addresses output by CSS sprites.</p>
+        :param _ImageSpriteUrlSet: <p>Address of the sprite capture output.</p>
         :type ImageSpriteUrlSet: list of str
-        :param _WebVttUrl: <p>Sprite sheet sub-image position and temporal relationship WebVtt file address.</p>
+        :param _WebVttUrl: <p>Address of the WebVtt file that describes the relationship between sprite sub-image positions and time.</p>
         :type WebVttUrl: str
         """
         self._TaskId = None
@@ -31899,7 +32158,7 @@ class CreateImageSpriteTask2017(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""<p>Screenshot image sprite task ID.</p>
+        r"""<p>Sprite capture task ID.</p>
         :rtype: str
         """
         return self._TaskId
@@ -31910,7 +32169,7 @@ class CreateImageSpriteTask2017(AbstractModel):
 
     @property
     def ErrCode(self):
-        r"""<p>Error code</p><li>0: Successful;</li><li>Other values: Failed.</li>
+        r"""<p>Error code</p><li>0: Success;</li><li>Other values: Failure.</li>
         :rtype: int
         """
         return self._ErrCode
@@ -31932,7 +32191,7 @@ class CreateImageSpriteTask2017(AbstractModel):
 
     @property
     def FileId(self):
-        r"""<p>Capture the file ID of CSS sprites.</p>
+        r"""<p>Sprite capture file ID.</p>
         :rtype: str
         """
         return self._FileId
@@ -31943,7 +32202,7 @@ class CreateImageSpriteTask2017(AbstractModel):
 
     @property
     def Definition(self):
-        r"""<p>Image sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">image sprite screenshot template</a>.</p>
+        r"""<p>Sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">sprite capture template</a>.</p>
         :rtype: int
         """
         return self._Definition
@@ -31954,7 +32213,7 @@ class CreateImageSpriteTask2017(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of small images in the sprite sheet.</p>
+        r"""<p>Total number of sprite sub-images.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -31965,7 +32224,7 @@ class CreateImageSpriteTask2017(AbstractModel):
 
     @property
     def ImageSpriteUrlSet(self):
-        r"""<p>Capture the domain names or IP addresses output by CSS sprites.</p>
+        r"""<p>Address of the sprite capture output.</p>
         :rtype: list of str
         """
         return self._ImageSpriteUrlSet
@@ -31976,7 +32235,7 @@ class CreateImageSpriteTask2017(AbstractModel):
 
     @property
     def WebVttUrl(self):
-        r"""<p>Sprite sheet sub-image position and temporal relationship WebVtt file address.</p>
+        r"""<p>Address of the WebVtt file that describes the relationship between sprite sub-image positions and time.</p>
         :rtype: str
         """
         return self._WebVttUrl
@@ -32410,20 +32669,26 @@ class CreateKnowledgeBaseRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SubAppId: <p>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD services from December 25, 2023, this field must be filled in with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
+        :param _SubAppId: <p>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</p>
         :type SubAppId: int
         :param _Name: <p>Knowledge base name. Length limit: 1-64 characters.</p>
         :type Name: str
         :param _Description: <p>Knowledge base description. Length limit: up to 256 characters.</p>
         :type Description: str
+        :param _IndexType: <p>Index type of the knowledge base.</p><p>Valid values:</p><ul><li>Semantic: Semantic index</li><li>DNA: DNA index</li></ul><p>Default value: Semantic</p>
+        :type IndexType: str
+        :param _MediaType: <p>Media types allowed for ingestion.</p><p>Valid values:</p><ul><li>Video: Video</li><li>Image: Image</li></ul><p>Default value: Video</p>
+        :type MediaType: str
         """
         self._SubAppId = None
         self._Name = None
         self._Description = None
+        self._IndexType = None
+        self._MediaType = None
 
     @property
     def SubAppId(self):
-        r"""<p>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD services from December 25, 2023, this field must be filled in with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
+        r"""<p>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</p>
         :rtype: int
         """
         return self._SubAppId
@@ -32454,11 +32719,35 @@ class CreateKnowledgeBaseRequest(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def IndexType(self):
+        r"""<p>Index type of the knowledge base.</p><p>Valid values:</p><ul><li>Semantic: Semantic index</li><li>DNA: DNA index</li></ul><p>Default value: Semantic</p>
+        :rtype: str
+        """
+        return self._IndexType
+
+    @IndexType.setter
+    def IndexType(self, IndexType):
+        self._IndexType = IndexType
+
+    @property
+    def MediaType(self):
+        r"""<p>Media types allowed for ingestion.</p><p>Valid values:</p><ul><li>Video: Video</li><li>Image: Image</li></ul><p>Default value: Video</p>
+        :rtype: str
+        """
+        return self._MediaType
+
+    @MediaType.setter
+    def MediaType(self, MediaType):
+        self._MediaType = MediaType
+
 
     def _deserialize(self, params):
         self._SubAppId = params.get("SubAppId")
         self._Name = params.get("Name")
         self._Description = params.get("Description")
+        self._IndexType = params.get("IndexType")
+        self._MediaType = params.get("MediaType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -32476,7 +32765,7 @@ class CreateKnowledgeBaseResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KnowledgeBaseId: <p>ID of the knowledge base after successful creation.</p>
+        :param _KnowledgeBaseId: <p>ID of the created knowledge base.</p>
         :type KnowledgeBaseId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -32486,7 +32775,7 @@ class CreateKnowledgeBaseResponse(AbstractModel):
 
     @property
     def KnowledgeBaseId(self):
-        r"""<p>ID of the knowledge base after successful creation.</p>
+        r"""<p>ID of the created knowledge base.</p>
         :rtype: str
         """
         return self._KnowledgeBaseId
@@ -39256,10 +39545,13 @@ class DeleteVoiceRequest(AbstractModel):
         r"""
         :param _VoiceId: <p>Voice ID.</p>
         :type VoiceId: str
+        :param _ModelName: <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :type ModelName: str
         :param _SubAppId: <p>VOD application ID. For customers who activate VOD services on or after December 25, 2023, when accessing resources in VOD applications (whether the default application or a newly created application), this field must be filled with the app ID.</p>
         :type SubAppId: str
         """
         self._VoiceId = None
+        self._ModelName = None
         self._SubAppId = None
 
     @property
@@ -39272,6 +39564,17 @@ class DeleteVoiceRequest(AbstractModel):
     @VoiceId.setter
     def VoiceId(self, VoiceId):
         self._VoiceId = VoiceId
+
+    @property
+    def ModelName(self):
+        r"""<p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
 
     @property
     def SubAppId(self):
@@ -39287,6 +39590,7 @@ class DeleteVoiceRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._VoiceId = params.get("VoiceId")
+        self._ModelName = params.get("ModelName")
         self._SubAppId = params.get("SubAppId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -50254,6 +50558,8 @@ class DescribeVoicesRequest(AbstractModel):
         r"""
         :param _SubAppId: <p>VOD application ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID to access resources in on-demand applications (whether the default application or a newly created application).</p>
         :type SubAppId: str
+        :param _ModelName: <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :type ModelName: str
         :param _VoiceId: <p>Voice ID.</p>
         :type VoiceId: str
         :param _VoiceType: <p>Voice type.</p><p>Enumeration values:</p><ul><li>system: system audio.</li><li>clone: cloned audio.</li><li>design: designed audio.</li><li>all: All voices (default).</li></ul>
@@ -50277,6 +50583,7 @@ voiceName (String): Voice name, fuzzy matching. labels (Array of String): Tags. 
         :type ExtParam: str
         """
         self._SubAppId = None
+        self._ModelName = None
         self._VoiceId = None
         self._VoiceType = None
         self._VoiceName = None
@@ -50298,6 +50605,17 @@ voiceName (String): Voice name, fuzzy matching. labels (Array of String): Tags. 
     @SubAppId.setter
     def SubAppId(self, SubAppId):
         self._SubAppId = SubAppId
+
+    @property
+    def ModelName(self):
+        r"""<p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
 
     @property
     def VoiceId(self):
@@ -50413,6 +50731,7 @@ voiceName (String): Voice name, fuzzy matching. labels (Array of String): Tags. 
 
     def _deserialize(self, params):
         self._SubAppId = params.get("SubAppId")
+        self._ModelName = params.get("ModelName")
         self._VoiceId = params.get("VoiceId")
         self._VoiceType = params.get("VoiceType")
         self._VoiceName = params.get("VoiceName")
@@ -50444,11 +50763,14 @@ class DescribeVoicesResponse(AbstractModel):
         :type Voices: list of VoiceInfo
         :param _TotalCount: <p>Total number of available voices</p>
         :type TotalCount: int
+        :param _VoiceSlot: <p>Available voice slot information</p>
+        :type VoiceSlot: :class:`tencentcloud.vod.v20180717.models.VoiceSlotInfo`
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._Voices = None
         self._TotalCount = None
+        self._VoiceSlot = None
         self._RequestId = None
 
     @property
@@ -50474,6 +50796,17 @@ class DescribeVoicesResponse(AbstractModel):
         self._TotalCount = TotalCount
 
     @property
+    def VoiceSlot(self):
+        r"""<p>Available voice slot information</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.VoiceSlotInfo`
+        """
+        return self._VoiceSlot
+
+    @VoiceSlot.setter
+    def VoiceSlot(self, VoiceSlot):
+        self._VoiceSlot = VoiceSlot
+
+    @property
     def RequestId(self):
         r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :rtype: str
@@ -50493,6 +50826,9 @@ class DescribeVoicesResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Voices.append(obj)
         self._TotalCount = params.get("TotalCount")
+        if params.get("VoiceSlot") is not None:
+            self._VoiceSlot = VoiceSlotInfo()
+            self._VoiceSlot._deserialize(params.get("VoiceSlot"))
         self._RequestId = params.get("RequestId")
 
 
@@ -51000,6 +51336,8 @@ class DesignVoiceAsyncRequest(AbstractModel):
         :type Prompt: str
         :param _SubAppId: <p>VOD app ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
         :type SubAppId: str
+        :param _ModelName: <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :type ModelName: str
         :param _VoiceSettings: <p>Voice settings</p>
         :type VoiceSettings: :class:`tencentcloud.vod.v20180717.models.VoiceSettings`
         :param _PreviewText: <p>Audition synthetic text, up to 500 characters</p>
@@ -51013,6 +51351,7 @@ class DesignVoiceAsyncRequest(AbstractModel):
         """
         self._Prompt = None
         self._SubAppId = None
+        self._ModelName = None
         self._VoiceSettings = None
         self._PreviewText = None
         self._ExtParam = None
@@ -51040,6 +51379,17 @@ class DesignVoiceAsyncRequest(AbstractModel):
     @SubAppId.setter
     def SubAppId(self, SubAppId):
         self._SubAppId = SubAppId
+
+    @property
+    def ModelName(self):
+        r"""<p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
 
     @property
     def VoiceSettings(self):
@@ -51100,6 +51450,7 @@ class DesignVoiceAsyncRequest(AbstractModel):
     def _deserialize(self, params):
         self._Prompt = params.get("Prompt")
         self._SubAppId = params.get("SubAppId")
+        self._ModelName = params.get("ModelName")
         if params.get("VoiceSettings") is not None:
             self._VoiceSettings = VoiceSettings()
             self._VoiceSettings._deserialize(params.get("VoiceSettings"))
@@ -52476,7 +52827,7 @@ Leave it empty or set it to 0 to let VOD automatically set the bitrate cap.
 
 
 class EditMediaTask(AbstractModel):
-    r"""Edit video task information.
+    r"""Video editing task information
 
     """
 
@@ -52485,31 +52836,31 @@ class EditMediaTask(AbstractModel):
         :param _TaskId: Task ID.
         :type TaskId: str
         :param _Status: Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: in progress;</li>
 <li>FINISH: completed</li>
         :type Status: str
-        :param _ErrCode: Error code. 0 indicates success. Other values indicate failure:
-<li>40000: invalid parameters. Check the input parameters;</li>
-<li>60000: Source file error (for example, video data corruption). Confirm whether the source file is normal;</li>
-<li>70000: internal service error. Retry is recommended.</li>
+        :param _ErrCode: Error code. 0 indicates success, and other values indicate failure:
+<li>40000: Invalid input parameter. Check the input parameter;</li>
+<li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal;</li>
+<li>70000: Internal service error. Retry is recommended.</li>
         :type ErrCode: int
-        :param _ErrCodeExt: Error code. An empty string indicates that the task is successful, and other values indicate that the task has failed. For specific values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+        :param _ErrCodeExt: Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
         :type ErrCodeExt: str
         :param _Message: Error message.
         :type Message: str
-        :param _Progress: Video editing task progress, in the range of [0,100].
+        :param _Progress: Editing video task progress. Value range: [0-100].
         :type Progress: int
-        :param _Input: Input for a video editing task.
+        :param _Input: Input of the video editing task.
         :type Input: :class:`tencentcloud.vod.v20180717.models.EditMediaTaskInput`
         :param _Output: Output of the video editing task.
         :type Output: :class:`tencentcloud.vod.v20180717.models.EditMediaTaskOutput`
         :param _MetaData: Metadata of the output video.
         :type MetaData: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
-        :param _ProcedureTaskId: Task ID of the task type Procedure. If a task flow template (ProcedureName) is specified when initiating a video editing (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.
+        :param _ProcedureTaskId: Task ID of a task whose task type is `Procedure`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies one or more of `MediaProcessTask`, `AiAnalysisTask`, and `AiRecognitionTask`.
         :type ProcedureTaskId: str
-        :param _ReviewAudioVideoTaskId: Task ID of the `ReviewAudioVideo` task type. If a task flow template (`ProcedureName`) is specified when initiating a video editing task (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1), the task is initiated when the task flow template specifies `ReviewAudioVideoTask`.
+        :param _ReviewAudioVideoTaskId: Task ID of a task whose task type is `ReviewAudioVideo`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies `ReviewAudioVideoTask`.
         :type ReviewAudioVideoTaskId: str
-        :param _SessionId: An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        :param _SessionId: Deduplication identifier. If a request with the same identifier was made within the last seven days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
         :type SessionId: str
         :param _SessionContext: Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
         :type SessionContext: str
@@ -52542,7 +52893,7 @@ class EditMediaTask(AbstractModel):
     @property
     def Status(self):
         r"""Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: in progress;</li>
 <li>FINISH: completed</li>
         :rtype: str
         """
@@ -52554,10 +52905,10 @@ class EditMediaTask(AbstractModel):
 
     @property
     def ErrCode(self):
-        r"""Error code. 0 indicates success. Other values indicate failure:
-<li>40000: invalid parameters. Check the input parameters;</li>
-<li>60000: Source file error (for example, video data corruption). Confirm whether the source file is normal;</li>
-<li>70000: internal service error. Retry is recommended.</li>
+        r"""Error code. 0 indicates success, and other values indicate failure:
+<li>40000: Invalid input parameter. Check the input parameter;</li>
+<li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal;</li>
+<li>70000: Internal service error. Retry is recommended.</li>
         :rtype: int
         """
         return self._ErrCode
@@ -52568,7 +52919,7 @@ class EditMediaTask(AbstractModel):
 
     @property
     def ErrCodeExt(self):
-        r"""Error code. An empty string indicates that the task is successful, and other values indicate that the task has failed. For specific values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+        r"""Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
         :rtype: str
         """
         return self._ErrCodeExt
@@ -52590,7 +52941,7 @@ class EditMediaTask(AbstractModel):
 
     @property
     def Progress(self):
-        r"""Video editing task progress, in the range of [0,100].
+        r"""Editing video task progress. Value range: [0-100].
         :rtype: int
         """
         return self._Progress
@@ -52601,7 +52952,7 @@ class EditMediaTask(AbstractModel):
 
     @property
     def Input(self):
-        r"""Input for a video editing task.
+        r"""Input of the video editing task.
         :rtype: :class:`tencentcloud.vod.v20180717.models.EditMediaTaskInput`
         """
         return self._Input
@@ -52634,7 +52985,7 @@ class EditMediaTask(AbstractModel):
 
     @property
     def ProcedureTaskId(self):
-        r"""Task ID of the task type Procedure. If a task flow template (ProcedureName) is specified when initiating a video editing (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.
+        r"""Task ID of a task whose task type is `Procedure`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies one or more of `MediaProcessTask`, `AiAnalysisTask`, and `AiRecognitionTask`.
         :rtype: str
         """
         return self._ProcedureTaskId
@@ -52645,7 +52996,7 @@ class EditMediaTask(AbstractModel):
 
     @property
     def ReviewAudioVideoTaskId(self):
-        r"""Task ID of the `ReviewAudioVideo` task type. If a task flow template (`ProcedureName`) is specified when initiating a video editing task (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1), the task is initiated when the task flow template specifies `ReviewAudioVideoTask`.
+        r"""Task ID of a task whose task type is `ReviewAudioVideo`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies `ReviewAudioVideoTask`.
         :rtype: str
         """
         return self._ReviewAudioVideoTaskId
@@ -52656,7 +53007,7 @@ class EditMediaTask(AbstractModel):
 
     @property
     def SessionId(self):
-        r"""An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        r"""Deduplication identifier. If a request with the same identifier was made within the last seven days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
         :rtype: str
         """
         return self._SessionId
@@ -52784,7 +53135,7 @@ class EditMediaTaskInput(AbstractModel):
 
 
 class EditMediaTaskOutput(AbstractModel):
-    r"""Output of video editing tasks.
+    r"""Output of the video editing task.
 
     """
 
@@ -52792,16 +53143,16 @@ class EditMediaTaskOutput(AbstractModel):
         r"""
         :param _FileType: File type, for example, mp4 and flv.
         :type FileType: str
-        :param _FileUrl: Media file playback address.
+        :param _FileUrl: Playback URL of the media file.
         :type FileUrl: str
         :param _FileId: Media file ID.
         :type FileId: str
-        :param _MediaName: Output filename, up to 64 characters. By default, the system generates a filename.
+        :param _MediaName: Output file name, up to 64 characters. By default, the system generates a file name.
         :type MediaName: str
-        :param _ClassId: Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        :param _ClassId: Category ID, used to manage media by category. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :type ClassId: int
-        :param _ExpireTime: Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _ExpireTime: Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type ExpireTime: str
         """
         self._FileType = None
@@ -52824,7 +53175,7 @@ class EditMediaTaskOutput(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""Media file playback address.
+        r"""Playback URL of the media file.
         :rtype: str
         """
         return self._FileUrl
@@ -52846,7 +53197,7 @@ class EditMediaTaskOutput(AbstractModel):
 
     @property
     def MediaName(self):
-        r"""Output filename, up to 64 characters. By default, the system generates a filename.
+        r"""Output file name, up to 64 characters. By default, the system generates a file name.
         :rtype: str
         """
         return self._MediaName
@@ -52857,8 +53208,8 @@ class EditMediaTaskOutput(AbstractModel):
 
     @property
     def ClassId(self):
-        r"""Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        r"""Category ID, used to manage media by category. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :rtype: int
         """
         return self._ClassId
@@ -52869,7 +53220,7 @@ class EditMediaTaskOutput(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._ExpireTime
@@ -57451,23 +57802,23 @@ class FrameTagConfigureInfoForUpdate(AbstractModel):
 
 
 class HDRInfo(AbstractModel):
-    r"""High dynamic range type control parameter.
+    r"""Control parameters for the HDR type.
 
     """
 
     def __init__(self):
         r"""
-        :param _Switch: HDR type control switch. Available values:
-<li>ON: enable high dynamic range type conversion;</li>
-<li>OFF: Disable high dynamic range type switch.</li>
+        :param _Switch: HDR type control switch. Valid values:
+<li>ON: enables HDR type conversion;</li>
+<li>OFF: disables HDR type conversion.</li>
         :type Switch: str
-        :param _Type: High dynamic range type. Valid values:
-<li>hdr10: refers to the hdr10 standard;</li>
-<li>hlg: refers to the hlg standard.</li>
+        :param _Type: HDR type. Valid values:
+<li>hdr10: hdr10 standard;</li>
+<li>hlg: hlg standard.</li>
 
 Note:
-<li> Valid only when the high dynamic range type control switch is ON;</li>
-<li>Valid when the video stream encoding format Codec of the video output parameter is specified as libx264 or libx265 in the target parameter.</li>
+<li> Valid only when the HDR type control switch is ON;</li>
+<li>Valid only when the video stream encoding format Codec in the target parameter is set to libx264 or libx265.</li>
         :type Type: str
         """
         self._Switch = None
@@ -57475,9 +57826,9 @@ Note:
 
     @property
     def Switch(self):
-        r"""HDR type control switch. Available values:
-<li>ON: enable high dynamic range type conversion;</li>
-<li>OFF: Disable high dynamic range type switch.</li>
+        r"""HDR type control switch. Valid values:
+<li>ON: enables HDR type conversion;</li>
+<li>OFF: disables HDR type conversion.</li>
         :rtype: str
         """
         return self._Switch
@@ -57488,13 +57839,13 @@ Note:
 
     @property
     def Type(self):
-        r"""High dynamic range type. Valid values:
-<li>hdr10: refers to the hdr10 standard;</li>
-<li>hlg: refers to the hlg standard.</li>
+        r"""HDR type. Valid values:
+<li>hdr10: hdr10 standard;</li>
+<li>hlg: hlg standard.</li>
 
 Note:
-<li> Valid only when the high dynamic range type control switch is ON;</li>
-<li>Valid when the video stream encoding format Codec of the video output parameter is specified as libx264 or libx265 in the target parameter.</li>
+<li> Valid only when the HDR type control switch is ON;</li>
+<li>Valid only when the video stream encoding format Codec in the target parameter is set to libx264 or libx265.</li>
         :rtype: str
         """
         return self._Type
@@ -59046,6 +59397,87 @@ class ImageEnhanceConfig(AbstractModel):
         
 
 
+class ImageMaskInfo(AbstractModel):
+    r"""
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: 
+        :type Type: str
+        :param _FileId: 
+        :type FileId: str
+        :param _Url: 
+        :type Url: str
+        :param _Base64: 
+        :type Base64: str
+        """
+        self._Type = None
+        self._FileId = None
+        self._Url = None
+        self._Base64 = None
+
+    @property
+    def Type(self):
+        r"""
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def FileId(self):
+        r"""
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
+
+    @property
+    def Url(self):
+        r"""
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+    @property
+    def Base64(self):
+        r"""
+        :rtype: str
+        """
+        return self._Base64
+
+    @Base64.setter
+    def Base64(self, Base64):
+        self._Base64 = Base64
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._FileId = params.get("FileId")
+        self._Url = params.get("Url")
+        self._Base64 = params.get("Base64")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ImageOperation(AbstractModel):
     r"""One image processing operation.
 
@@ -59851,7 +60283,7 @@ Default value: black.
 
 
 class ImageTransform(AbstractModel):
-    r"""Image rotation, flipping, and other operations.
+    r"""Image rotation, flipping, and other operations
 
     """
 
@@ -59861,12 +60293,12 @@ class ImageTransform(AbstractModel):
 <li> Rotate: image rotation.</li>
 <li> Flip: image flipping.</li>
         :type Type: str
-        :param _RotateAngle: Angle to rotate the image around the center point. Value range: 0-360. Valid when Type is Rotate.
+        :param _RotateAngle: Angle by which the image is rotated around its center point. Value range: 0–360. This parameter is valid only when Type = Rotate.
         :type RotateAngle: float
         :param _Flip: Image flipping action. Valid values:
-<li>Horizental: Flip horizontally, i.e., left and right mirroring.</li>
-<li>Vertical: Flip vertically, that is, vertically mirrored.</li>
-Valid when Type is set to Flip.
+<li>Horizental: horizontal flipping, that is, left-right mirroring.</li>
+<li>Vertical: vertical flipping, that is, top-bottom mirroring.</li>
+This parameter is valid only when Type = Flip.
         :type Flip: str
         """
         self._Type = None
@@ -59888,7 +60320,7 @@ Valid when Type is set to Flip.
 
     @property
     def RotateAngle(self):
-        r"""Angle to rotate the image around the center point. Value range: 0-360. Valid when Type is Rotate.
+        r"""Angle by which the image is rotated around its center point. Value range: 0–360. This parameter is valid only when Type = Rotate.
         :rtype: float
         """
         return self._RotateAngle
@@ -59900,9 +60332,9 @@ Valid when Type is set to Flip.
     @property
     def Flip(self):
         r"""Image flipping action. Valid values:
-<li>Horizental: Flip horizontally, i.e., left and right mirroring.</li>
-<li>Vertical: Flip vertically, that is, vertically mirrored.</li>
-Valid when Type is set to Flip.
+<li>Horizental: horizontal flipping, that is, left-right mirroring.</li>
+<li>Vertical: vertical flipping, that is, top-bottom mirroring.</li>
+This parameter is valid only when Type = Flip.
         :rtype: str
         """
         return self._Flip
@@ -62824,7 +63256,7 @@ class LiveRealTimeClipResponse(AbstractModel):
 
 
 class LiveRealTimeClipStreamInfo(AbstractModel):
-    r"""Live streaming Instant Editing stream info
+    r"""Live stream real-time editing stream information
 
     """
 
@@ -62834,8 +63266,8 @@ class LiveRealTimeClipStreamInfo(AbstractModel):
 <li>Original (original stream, <b>default value</b>).</li>
 <li>Transcoding (transcoding stream).</li>
         :type Type: str
-        :param _TemplateId: Live streaming transcoding template ID.
-<b>Required when Type is "Transcoding".</b>
+        :param _TemplateId: Live transcoding template ID.
+<b>Required when `Type` is `Transcoding`.</b>
         :type TemplateId: int
         """
         self._Type = None
@@ -62856,8 +63288,8 @@ class LiveRealTimeClipStreamInfo(AbstractModel):
 
     @property
     def TemplateId(self):
-        r"""Live streaming transcoding template ID.
-<b>Required when Type is "Transcoding".</b>
+        r"""Live transcoding template ID.
+<b>Required when `Type` is `Transcoding`.</b>
         :rtype: int
         """
         return self._TemplateId
@@ -64042,29 +64474,23 @@ class MPSEraseTimeArea(AbstractModel):
 
 
 class MPSOutputFile(AbstractModel):
-    r"""For description of the returned file result in an MPS video processing task.
+    r"""Describes the returned file result of an MPS video processing task.
 
     """
 
     def __init__(self):
         r"""
-        :param _FileType: File type. Used to identify the specific return file in the execution results of MPS video processing tasks.
-Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure in an intelligent erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: subtitle file extracted from video in an intelligent erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: translation file of the subtitle extracted from video in an intelligent erasure task.</li><li>MediaProcess.Transcode.Video: enhanced audio/video file in an audio and video enhancement task, stored as a transcoded file type by default.</li>
-<li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in a horizontal to vertical task. It is stored as an intelligent media type by default.</li>
-<li>AiAnalysis.VideoRemakeTaskk.Video: Video file generated in the intelligent deduplication task, stored as an intelligent media type by default.</li>
-<li>AiAnalysis.SegmentTask.Video: Video file generated in the intelligent splitting task, stored as an intelligent media type by default.</li>
-<li>SmartErase.Video: Video file generated in the intelligent erasure task, stored as an intelligent media type by default.</li>
-
+        :param _FileType: <p>File type, used to identify the specific returned file in the MPS video processing task execution result.<br>Valid values:<li>AiAnalysis.DeLogo.Video: Video file generated in the smart erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: Subtitle file extracted from frames in the smart erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: Translated subtitle file extracted from frames in the smart erasure task.</li><li>MediaProcess.Transcode.Video: Enhanced audio/video file in the audio/video enhancement task, stored in the transcoded file type by default.</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in the horizontal-to-vertical task, stored in the smart media file type by default.</li><li>AiAnalysis.VideoRemakeTask.Video: Video file generated in the smart deduplication task, stored in the smart media file type by default.</li><li>AiAnalysis.SegmentTask.Video: Video file generated in the smart segmentation task, stored in the smart media file type by default.</li><li>SmartErase.Video: Video file generated in the smart erasure task, stored in the smart media file type by default.</li>
         :type FileType: str
-        :param _StorageMode: Storage format. Used to represent the storage format of the result file. Valid values: <li> Permanent: retained permanently;</li><li> Temporary: temporary storage.</li>
+        :param _StorageMode: Storage type, indicating the storage type of the result file. Valid values:<li>Permanent: Permanent storage;</li><li>Temporary: Temporary storage.</li>
         :type StorageMode: str
-        :param _FileId: Media file ID. Valid when `Type` is `Permanent`. It indicates that the result file is stored as a media asset on the VOD platform, and the field value is the `FileId` of the media asset.
+        :param _FileId: Media file ID, valid when Type is Permanent, indicating that the result file is stored as a video asset in the VOD platform. The field value is the FileId of the video asset.
         :type FileId: str
         :param _Url: Downloadable Url of the result file.
         :type Url: str
-        :param _Definition: Transcoding specification ID. Valid when FileType is equal to MediaProcess.Transcode.Video. A value of 0 represents the original file.
+        :param _Definition: Transcoding specification ID, valid when FileType is MediaProcess.Transcode.Video. A value of 0 indicates the original file. 
         :type Definition: str
-        :param _ExpiredTime: Expiration time. Valid when StorageMode is Temporary. It indicates the expiration time of the Url in seconds.
+        :param _ExpiredTime: Expiration time, valid when StorageMode is Temporary, indicating the expiration time of the Url, in seconds.
         :type ExpiredTime: int
         """
         self._FileType = None
@@ -64076,13 +64502,7 @@ Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure
 
     @property
     def FileType(self):
-        r"""File type. Used to identify the specific return file in the execution results of MPS video processing tasks.
-Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure in an intelligent erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: subtitle file extracted from video in an intelligent erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: translation file of the subtitle extracted from video in an intelligent erasure task.</li><li>MediaProcess.Transcode.Video: enhanced audio/video file in an audio and video enhancement task, stored as a transcoded file type by default.</li>
-<li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in a horizontal to vertical task. It is stored as an intelligent media type by default.</li>
-<li>AiAnalysis.VideoRemakeTaskk.Video: Video file generated in the intelligent deduplication task, stored as an intelligent media type by default.</li>
-<li>AiAnalysis.SegmentTask.Video: Video file generated in the intelligent splitting task, stored as an intelligent media type by default.</li>
-<li>SmartErase.Video: Video file generated in the intelligent erasure task, stored as an intelligent media type by default.</li>
-
+        r"""<p>File type, used to identify the specific returned file in the MPS video processing task execution result.<br>Valid values:<li>AiAnalysis.DeLogo.Video: Video file generated in the smart erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: Subtitle file extracted from frames in the smart erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: Translated subtitle file extracted from frames in the smart erasure task.</li><li>MediaProcess.Transcode.Video: Enhanced audio/video file in the audio/video enhancement task, stored in the transcoded file type by default.</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in the horizontal-to-vertical task, stored in the smart media file type by default.</li><li>AiAnalysis.VideoRemakeTask.Video: Video file generated in the smart deduplication task, stored in the smart media file type by default.</li><li>AiAnalysis.SegmentTask.Video: Video file generated in the smart segmentation task, stored in the smart media file type by default.</li><li>SmartErase.Video: Video file generated in the smart erasure task, stored in the smart media file type by default.</li>
         :rtype: str
         """
         return self._FileType
@@ -64093,7 +64513,7 @@ Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure
 
     @property
     def StorageMode(self):
-        r"""Storage format. Used to represent the storage format of the result file. Valid values: <li> Permanent: retained permanently;</li><li> Temporary: temporary storage.</li>
+        r"""Storage type, indicating the storage type of the result file. Valid values:<li>Permanent: Permanent storage;</li><li>Temporary: Temporary storage.</li>
         :rtype: str
         """
         return self._StorageMode
@@ -64104,7 +64524,7 @@ Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure
 
     @property
     def FileId(self):
-        r"""Media file ID. Valid when `Type` is `Permanent`. It indicates that the result file is stored as a media asset on the VOD platform, and the field value is the `FileId` of the media asset.
+        r"""Media file ID, valid when Type is Permanent, indicating that the result file is stored as a video asset in the VOD platform. The field value is the FileId of the video asset.
         :rtype: str
         """
         return self._FileId
@@ -64126,7 +64546,7 @@ Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure
 
     @property
     def Definition(self):
-        r"""Transcoding specification ID. Valid when FileType is equal to MediaProcess.Transcode.Video. A value of 0 represents the original file.
+        r"""Transcoding specification ID, valid when FileType is MediaProcess.Transcode.Video. A value of 0 indicates the original file. 
         :rtype: str
         """
         return self._Definition
@@ -64137,7 +64557,7 @@ Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure
 
     @property
     def ExpiredTime(self):
-        r"""Expiration time. Valid when StorageMode is Temporary. It indicates the expiration time of the Url in seconds.
+        r"""Expiration time, valid when StorageMode is Temporary, indicating the expiration time of the Url, in seconds.
         :rtype: int
         """
         return self._ExpiredTime
@@ -67601,18 +68021,18 @@ class MediaAiAnalysisCoverItem(AbstractModel):
 
 
 class MediaAiAnalysisFrameTagItem(AbstractModel):
-    r"""Intelligent frame-specific tagging result information.
+    r"""Information about intelligent frame-by-frame labeling results.
 
     """
 
     def __init__(self):
         r"""
-        :param _Tag: By frame tag name.
+        :param _Tag: Frame-by-frame label name.
         :type Tag: str
-        :param _CategorySet: Classification list by frame tag name. CategorySet.N indicates the (N+1)-th level category.
-For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scenario" and CategorySet.1 is "building", indicating the frame tag is "tower", with "scenario" as the level-1 category and "building" as the level-2 category.
+        :param _CategorySet: List of categories for the frame-by-frame label name. CategorySet.N represents the (N+1)th level category.
+For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scene", and CategorySet.1 is "building", indicating that the frame-by-frame label is "tower", with the level-1 category being "scene" and the level-2 category being "building".
         :type CategorySet: list of str
-        :param _Confidence: Confidence of the frame tagging, with a value range from 0 to 100.
+        :param _Confidence: Confidence score of the frame-by-frame label. Valid values: 0–100.
         :type Confidence: float
         """
         self._Tag = None
@@ -67621,7 +68041,7 @@ For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0
 
     @property
     def Tag(self):
-        r"""By frame tag name.
+        r"""Frame-by-frame label name.
         :rtype: str
         """
         return self._Tag
@@ -67632,8 +68052,8 @@ For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0
 
     @property
     def CategorySet(self):
-        r"""Classification list by frame tag name. CategorySet.N indicates the (N+1)-th level category.
-For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scenario" and CategorySet.1 is "building", indicating the frame tag is "tower", with "scenario" as the level-1 category and "building" as the level-2 category.
+        r"""List of categories for the frame-by-frame label name. CategorySet.N represents the (N+1)th level category.
+For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scene", and CategorySet.1 is "building", indicating that the frame-by-frame label is "tower", with the level-1 category being "scene" and the level-2 category being "building".
         :rtype: list of str
         """
         return self._CategorySet
@@ -67644,7 +68064,7 @@ For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0
 
     @property
     def Confidence(self):
-        r"""Confidence of the frame tagging, with a value range from 0 to 100.
+        r"""Confidence score of the frame-by-frame label. Valid values: 0–100.
         :rtype: float
         """
         return self._Confidence
@@ -68913,58 +69333,58 @@ Images will be deleted after the PicUrlExpireTime time point).
 
 
 class MediaContentReviewPoliticalSegmentItem(AbstractModel):
-    r"""Suspected segments involving inappropriate information in video moderation
+    r"""Suspect segments involving inappropriate information in audio/video moderation
 
     """
 
     def __init__(self):
         r"""
-        :param _StartTimeOffset: Time offset of the start of the suspected segment. Unit: second.
+        :param _StartTimeOffset: Offset time of the start of the suspect segment, in seconds.
         :type StartTimeOffset: float
-        :param _EndTimeOffset: End time offset of the suspected segment, in seconds.
+        :param _EndTimeOffset: Offset time of the end of the suspect segment, in seconds.
         :type EndTimeOffset: float
-        :param _Confidence: Suspected segment score.
+        :param _Confidence: Score of the suspect segment.
         :type Confidence: float
-        :param _Suggestion: Result suggestions for suspected segments involving inappropriate information. Value range:
+        :param _Suggestion: Suggested result for the suspect segment involving inappropriate information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
         :type Suggestion: str
-        :param _Name: Involves inappropriate information and violative icon names.
+        :param _Name: Name of the icon involving inappropriate information or violations.
         :type Name: str
-        :param _Label: Result tag for suspected segments involving inappropriate information. Mapping between the LabelSet parameter in the task control parameter for frames involving inappropriate information in the audio/video moderation template (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the value range of this parameter:
+        :param _Label: Result label for the suspect segment involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [task control parameters for frames involving inappropriate information](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 violation_photo:
-<li>violation_photo: Violation icon.</li>
+<li>violation_photo: Violating icon.</li>
 politician:
-<li>nation_politician: State leaders;</li>
-<li>province_politician: provincial and ministerial leaders;</li>
-<li>bureau_politician: bureau-level official;</li>
-<li>county_politician: county-level official;</li>
-<li>rural_politician: township-level official;</li>
-<li>sensitive_politician: relevant people involved in rule violations;</li>
-<li>foreign_politician: state leaders of other countries.</li>
+<li>nation_politician: National leader.</li>
+<li>province_politician: Provincial or ministerial leader.</li>
+<li>bureau_politician: Bureau-level leader.</li>
+<li>county_politician: County-level leader.</li>
+<li>rural_politician: Township-level leader.</li>
+<li>sensitive_politician: Person related to violations.</li>
+<li>foreign_politician: Foreign leader.</li>
 entertainment:
-<li>sensitive_entertainment: banned people in the entertainment industry.</li>
+<li>sensitive_entertainment: Entertainment celebrity related to violations.</li>
 sport:
-<li>sensitive_sport: sports celebrity involved in rule violations.</li>
+<li>sensitive_sport: Sports figure related to violations.</li>
 entrepreneur:
-<li>sensitive_entrepreneur: commercial figure involved in rule violation.</li>
+<li>sensitive_entrepreneur: Business figure related to violations.</li>
 scholar:
-<li>sensitive_scholar: Educational scholar with rule violation.</li>
+<li>sensitive_scholar: Education scholar related to violations.</li>
 celebrity:
-<li>sensitive_celebrity: rule-violating celebrity;</li>
-<li>historical_celebrity: historic celebrity.</li>
+<li>sensitive_celebrity: Celebrity related to violations.</li>
+<li>historical_celebrity: Historical celebrity.</li>
 military:
-<li>sensitive_military: relevant people involved in rule violation.</li>
+<li>sensitive_military: Person related to violations.</li>
         :type Label: str
-        :param _Url: Suspected image URL (images are not retained permanently and will reach
-Images will be deleted after the PicUrlExpireTime time point).
+        :param _Url: URL of the suspicious image. (Images are not stored permanently.
+ The image will be deleted after PicUrlExpireTime.)
         :type Url: str
-        :param _AreaCoordSet: Coordinates of the area where inappropriate information or violation icons appear (pixel-level), [x1, y1, x2, y2], i.e., coordinates of the top-left corner and bottom-right corner.
+        :param _AreaCoordSet: Coordinates of the area where inappropriate information or violation icons appear, in pixels. [x1, y1, x2, y2] represents the coordinates of the upper-left corner and lower-right corner.
         :type AreaCoordSet: list of int
-        :param _PicUrlExpireTimeStamp: Deprecated. Please use PicUrlExpireTime.
+        :param _PicUrlExpireTimeStamp: This field is deprecated. Use PicUrlExpireTime instead.
         :type PicUrlExpireTimeStamp: int
-        :param _PicUrlExpireTime: Expiration time of the suspected image URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _PicUrlExpireTime: Expiration time of the suspicious image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type PicUrlExpireTime: str
         """
         self._StartTimeOffset = None
@@ -68980,7 +69400,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def StartTimeOffset(self):
-        r"""Time offset of the start of the suspected segment. Unit: second.
+        r"""Offset time of the start of the suspect segment, in seconds.
         :rtype: float
         """
         return self._StartTimeOffset
@@ -68991,7 +69411,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def EndTimeOffset(self):
-        r"""End time offset of the suspected segment, in seconds.
+        r"""Offset time of the end of the suspect segment, in seconds.
         :rtype: float
         """
         return self._EndTimeOffset
@@ -69002,7 +69422,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Confidence(self):
-        r"""Suspected segment score.
+        r"""Score of the suspect segment.
         :rtype: float
         """
         return self._Confidence
@@ -69013,7 +69433,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Suggestion(self):
-        r"""Result suggestions for suspected segments involving inappropriate information. Value range:
+        r"""Suggested result for the suspect segment involving inappropriate information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -69027,7 +69447,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Name(self):
-        r"""Involves inappropriate information and violative icon names.
+        r"""Name of the icon involving inappropriate information or violations.
         :rtype: str
         """
         return self._Name
@@ -69038,30 +69458,30 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Label(self):
-        r"""Result tag for suspected segments involving inappropriate information. Mapping between the LabelSet parameter in the task control parameter for frames involving inappropriate information in the audio/video moderation template (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the value range of this parameter:
+        r"""Result label for the suspect segment involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [task control parameters for frames involving inappropriate information](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 violation_photo:
-<li>violation_photo: Violation icon.</li>
+<li>violation_photo: Violating icon.</li>
 politician:
-<li>nation_politician: State leaders;</li>
-<li>province_politician: provincial and ministerial leaders;</li>
-<li>bureau_politician: bureau-level official;</li>
-<li>county_politician: county-level official;</li>
-<li>rural_politician: township-level official;</li>
-<li>sensitive_politician: relevant people involved in rule violations;</li>
-<li>foreign_politician: state leaders of other countries.</li>
+<li>nation_politician: National leader.</li>
+<li>province_politician: Provincial or ministerial leader.</li>
+<li>bureau_politician: Bureau-level leader.</li>
+<li>county_politician: County-level leader.</li>
+<li>rural_politician: Township-level leader.</li>
+<li>sensitive_politician: Person related to violations.</li>
+<li>foreign_politician: Foreign leader.</li>
 entertainment:
-<li>sensitive_entertainment: banned people in the entertainment industry.</li>
+<li>sensitive_entertainment: Entertainment celebrity related to violations.</li>
 sport:
-<li>sensitive_sport: sports celebrity involved in rule violations.</li>
+<li>sensitive_sport: Sports figure related to violations.</li>
 entrepreneur:
-<li>sensitive_entrepreneur: commercial figure involved in rule violation.</li>
+<li>sensitive_entrepreneur: Business figure related to violations.</li>
 scholar:
-<li>sensitive_scholar: Educational scholar with rule violation.</li>
+<li>sensitive_scholar: Education scholar related to violations.</li>
 celebrity:
-<li>sensitive_celebrity: rule-violating celebrity;</li>
-<li>historical_celebrity: historic celebrity.</li>
+<li>sensitive_celebrity: Celebrity related to violations.</li>
+<li>historical_celebrity: Historical celebrity.</li>
 military:
-<li>sensitive_military: relevant people involved in rule violation.</li>
+<li>sensitive_military: Person related to violations.</li>
         :rtype: str
         """
         return self._Label
@@ -69072,8 +69492,8 @@ military:
 
     @property
     def Url(self):
-        r"""Suspected image URL (images are not retained permanently and will reach
-Images will be deleted after the PicUrlExpireTime time point).
+        r"""URL of the suspicious image. (Images are not stored permanently.
+ The image will be deleted after PicUrlExpireTime.)
         :rtype: str
         """
         return self._Url
@@ -69084,7 +69504,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def AreaCoordSet(self):
-        r"""Coordinates of the area where inappropriate information or violation icons appear (pixel-level), [x1, y1, x2, y2], i.e., coordinates of the top-left corner and bottom-right corner.
+        r"""Coordinates of the area where inappropriate information or violation icons appear, in pixels. [x1, y1, x2, y2] represents the coordinates of the upper-left corner and lower-right corner.
         :rtype: list of int
         """
         return self._AreaCoordSet
@@ -69097,7 +69517,7 @@ Images will be deleted after the PicUrlExpireTime time point).
     def PicUrlExpireTimeStamp(self):
         warnings.warn("parameter `PicUrlExpireTimeStamp` is deprecated", DeprecationWarning) 
 
-        r"""Deprecated. Please use PicUrlExpireTime.
+        r"""This field is deprecated. Use PicUrlExpireTime instead.
         :rtype: int
         """
         return self._PicUrlExpireTimeStamp
@@ -69110,7 +69530,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def PicUrlExpireTime(self):
-        r"""Expiration time of the suspected image URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the suspicious image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._PicUrlExpireTime
@@ -69142,31 +69562,31 @@ Images will be deleted after the PicUrlExpireTime time point).
 
 
 class MediaContentReviewSegmentItem(AbstractModel):
-    r"""Moderated segments involving offensive or unsafe content.
+    r"""Suspected segments involving objectionable or unsafe information in audio/video moderation.
 
     """
 
     def __init__(self):
         r"""
-        :param _StartTimeOffset: Start time offset of a suspected segment, in seconds.
+        :param _StartTimeOffset: Offset time of the start of the suspected segment, in seconds.
         :type StartTimeOffset: float
-        :param _EndTimeOffset: End time offset of a suspected segment, in seconds.
+        :param _EndTimeOffset: Offset time of the end of the suspected segment, in seconds.
         :type EndTimeOffset: float
-        :param _Confidence: Score of offensive information involved in suspected clips.
+        :param _Confidence: Score of the suspected segment involving objectionable information.
         :type Confidence: float
-        :param _Label: Tag of the result that the suspected segment involves offensive content.
+        :param _Label: Result label of the suspected segment involving objectionable information.
         :type Label: str
-        :param _Suggestion: Result suggestions for identifying offensive content in suspected segments. Value range:
+        :param _Suggestion: Suggestion for the suspected segment identified as involving objectionable information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
         :type Suggestion: str
-        :param _Url: Suspected image URL (images are not retained permanently and will reach
-Images will be deleted after the PicUrlExpireTime time point).
+        :param _Url: URL of the suspected image (the image will not be stored permanently. It will be deleted at
+ The image will be deleted after PicUrlExpireTime).
         :type Url: str
-        :param _PicUrlExpireTimeStamp: Deprecated. Please use PicUrlExpireTime.
+        :param _PicUrlExpireTimeStamp: This field is deprecated. Use PicUrlExpireTime instead.
         :type PicUrlExpireTimeStamp: int
-        :param _PicUrlExpireTime: Expiration time of the suspected image URL in ISO date format (https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _PicUrlExpireTime: Expiration time of the suspected image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type PicUrlExpireTime: str
         """
         self._StartTimeOffset = None
@@ -69180,7 +69600,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def StartTimeOffset(self):
-        r"""Start time offset of a suspected segment, in seconds.
+        r"""Offset time of the start of the suspected segment, in seconds.
         :rtype: float
         """
         return self._StartTimeOffset
@@ -69191,7 +69611,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def EndTimeOffset(self):
-        r"""End time offset of a suspected segment, in seconds.
+        r"""Offset time of the end of the suspected segment, in seconds.
         :rtype: float
         """
         return self._EndTimeOffset
@@ -69202,7 +69622,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Confidence(self):
-        r"""Score of offensive information involved in suspected clips.
+        r"""Score of the suspected segment involving objectionable information.
         :rtype: float
         """
         return self._Confidence
@@ -69213,7 +69633,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Label(self):
-        r"""Tag of the result that the suspected segment involves offensive content.
+        r"""Result label of the suspected segment involving objectionable information.
         :rtype: str
         """
         return self._Label
@@ -69224,7 +69644,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Suggestion(self):
-        r"""Result suggestions for identifying offensive content in suspected segments. Value range:
+        r"""Suggestion for the suspected segment identified as involving objectionable information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -69238,8 +69658,8 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def Url(self):
-        r"""Suspected image URL (images are not retained permanently and will reach
-Images will be deleted after the PicUrlExpireTime time point).
+        r"""URL of the suspected image (the image will not be stored permanently. It will be deleted at
+ The image will be deleted after PicUrlExpireTime).
         :rtype: str
         """
         return self._Url
@@ -69252,7 +69672,7 @@ Images will be deleted after the PicUrlExpireTime time point).
     def PicUrlExpireTimeStamp(self):
         warnings.warn("parameter `PicUrlExpireTimeStamp` is deprecated", DeprecationWarning) 
 
-        r"""Deprecated. Please use PicUrlExpireTime.
+        r"""This field is deprecated. Use PicUrlExpireTime instead.
         :rtype: int
         """
         return self._PicUrlExpireTimeStamp
@@ -69265,7 +69685,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
     @property
     def PicUrlExpireTime(self):
-        r"""Expiration time of the suspected image URL in ISO date format (https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the suspected image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._PicUrlExpireTime
@@ -69964,36 +70384,36 @@ class MediaKeyFrameDescItem(AbstractModel):
 
 
 class MediaMetaData(AbstractModel):
-    r"""Meta-information of on-demand media files
+    r"""VOD media file metadata
 
     """
 
     def __init__(self):
         r"""
-        :param _Size: Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), unit: byte.
+        :param _Size: Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), in bytes.
         :type Size: int
-        :param _Container: Container type, such as m4a, mp4.
+        :param _Container: Container type, such as m4a and mp4.
         :type Container: str
-        :param _Bitrate: Sum of the average video stream bitrate and average audio stream bitrate, in bps.
+        :param _Bitrate: Sum of the average video bitrate and average audio bitrate, in bps.
         :type Bitrate: int
-        :param _Height: Maximum value of the video stream height in px.
+        :param _Height: Maximum video height, in px.
         :type Height: int
-        :param _Width: Maximum value of the video stream width in px.
+        :param _Width: Maximum video width, in px.
         :type Width: int
-        :param _Duration: Video duration, unit: seconds.
+        :param _Duration: Video duration, in seconds.
         :type Duration: float
-        :param _Rotate: Selection angle during video shooting. Unit: degree.
+        :param _Rotate: Angle selected when shooting the video, in degrees.
         :type Rotate: int
         :param _VideoStreamSet: Video stream information.
         :type VideoStreamSet: list of MediaVideoStreamItem
         :param _AudioStreamSet: Audio stream information.
         :type AudioStreamSet: list of MediaAudioStreamItem
-        :param _VideoDuration: Video duration, unit: seconds.
+        :param _VideoDuration: Video duration, in seconds.
         :type VideoDuration: float
         :param _AudioDuration: Audio duration, in seconds.
         :type AudioDuration: float
         :param _Md5: Md5 value of the media file.
-<li><font color=red>Note</font>: To get the Md5 of a media file, call the DescribeFileAttributes API and get it after the task is completed.</li>
+<li><font color=red>Note</font>: To get the Md5 value of a media file, call the DescribeFileAttributes API after the task is completed.</li>
         :type Md5: str
         """
         self._Size = None
@@ -70011,7 +70431,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def Size(self):
-        r"""Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), unit: byte.
+        r"""Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), in bytes.
         :rtype: int
         """
         return self._Size
@@ -70022,7 +70442,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def Container(self):
-        r"""Container type, such as m4a, mp4.
+        r"""Container type, such as m4a and mp4.
         :rtype: str
         """
         return self._Container
@@ -70033,7 +70453,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def Bitrate(self):
-        r"""Sum of the average video stream bitrate and average audio stream bitrate, in bps.
+        r"""Sum of the average video bitrate and average audio bitrate, in bps.
         :rtype: int
         """
         return self._Bitrate
@@ -70044,7 +70464,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def Height(self):
-        r"""Maximum value of the video stream height in px.
+        r"""Maximum video height, in px.
         :rtype: int
         """
         return self._Height
@@ -70055,7 +70475,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def Width(self):
-        r"""Maximum value of the video stream width in px.
+        r"""Maximum video width, in px.
         :rtype: int
         """
         return self._Width
@@ -70066,7 +70486,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def Duration(self):
-        r"""Video duration, unit: seconds.
+        r"""Video duration, in seconds.
         :rtype: float
         """
         return self._Duration
@@ -70077,7 +70497,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def Rotate(self):
-        r"""Selection angle during video shooting. Unit: degree.
+        r"""Angle selected when shooting the video, in degrees.
         :rtype: int
         """
         return self._Rotate
@@ -70110,7 +70530,7 @@ class MediaMetaData(AbstractModel):
 
     @property
     def VideoDuration(self):
-        r"""Video duration, unit: seconds.
+        r"""Video duration, in seconds.
         :rtype: float
         """
         return self._VideoDuration
@@ -70133,7 +70553,7 @@ class MediaMetaData(AbstractModel):
     @property
     def Md5(self):
         r"""Md5 value of the media file.
-<li><font color=red>Note</font>: To get the Md5 of a media file, call the DescribeFileAttributes API and get it after the task is completed.</li>
+<li><font color=red>Note</font>: To get the Md5 value of a media file, call the DescribeFileAttributes API after the task is completed.</li>
         :rtype: str
         """
         return self._Md5
@@ -71278,34 +71698,34 @@ class MediaProcessTaskInput(AbstractModel):
 
 
 class MediaProcessTaskResult(AbstractModel):
-    r"""Task query result type.
+    r"""Task query result type
 
     """
 
     def __init__(self):
         r"""
         :param _Type: Task type. Valid values:
-<li>Transcode: transcode</li>
+<li>Transcode: transcoding</li>
 <li>AnimatedGraphics: animated image</li>
-<li>SnapshotByTimeOffset: time point screenshot.</li>
-<li>SampleSnapshot: sampled screenshot.</li>
-<li>ImageSprites: sprite sheet</li>
-<li>CoverBySnapshot: screencapturing for cover image</li>
+<li>SnapshotByTimeOffset: time point screenshot</li>
+<li>SampleSnapshot: sampled screenshot</li>
+<li>ImageSprites: image sprite</li>
+<li>CoverBySnapshot: cover by screenshot</li>
 <li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
         :type Type: str
-        :param _TranscodeTask: Query result of a video transcoding task. Valid when the task type is Transcode.
+        :param _TranscodeTask: Query result of a video transcoding task. This parameter is valid only when the task type is `Transcode`.
         :type TranscodeTask: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskTranscodeResult`
-        :param _AnimatedGraphicTask: Query result of a video-to-GIF task. Valid when the task type is AnimatedGraphics.
+        :param _AnimatedGraphicTask: Query result of an animated image task. This parameter is valid only when the task type is `AnimatedGraphics`.
         :type AnimatedGraphicTask: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskAnimatedGraphicResult`
-        :param _SnapshotByTimeOffsetTask: Query result of a video time point screenshot task. Valid when the task type is `SnapshotByTimeOffset`.
+        :param _SnapshotByTimeOffsetTask: Query result of a time point screenshot task. This parameter is valid only when the task type is `SnapshotByTimeOffset`.
         :type SnapshotByTimeOffsetTask: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskSnapshotByTimeOffsetResult`
-        :param _SampleSnapshotTask: Query result of the video sampling screenshot task. Valid when the task type is `SampleSnapshot`.
+        :param _SampleSnapshotTask: Query result of a sampled screenshot task. This parameter is valid only when the task type is `SampleSnapshot`.
         :type SampleSnapshotTask: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskSampleSnapshotResult`
-        :param _ImageSpriteTask: Query result of the image sprite task for a video. Valid when the task type is `ImageSprite`.
+        :param _ImageSpriteTask: Query result of an image sprite task. This parameter is valid only when the task type is `ImageSprite`.
         :type ImageSpriteTask: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskImageSpriteResult`
-        :param _CoverBySnapshotTask: Query result of the video screencapturing for cover image task. Valid when the task type is `CoverBySnapshot`.
+        :param _CoverBySnapshotTask: Query result of a cover by snapshot task. This parameter is valid only when the task type is `CoverBySnapshot`.
         :type CoverBySnapshotTask: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskCoverBySnapshotResult`
-        :param _AdaptiveDynamicStreamingTask: Query result of the video to adaptive streaming task. Valid when the task type is AdaptiveDynamicStreaming.
+        :param _AdaptiveDynamicStreamingTask: Query result of an adaptive bitrate streaming task. This parameter is valid only when the task type is `AdaptiveDynamicStreaming`.
         :type AdaptiveDynamicStreamingTask: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskAdaptiveDynamicStreamingResult`
         """
         self._Type = None
@@ -71320,12 +71740,12 @@ class MediaProcessTaskResult(AbstractModel):
     @property
     def Type(self):
         r"""Task type. Valid values:
-<li>Transcode: transcode</li>
+<li>Transcode: transcoding</li>
 <li>AnimatedGraphics: animated image</li>
-<li>SnapshotByTimeOffset: time point screenshot.</li>
-<li>SampleSnapshot: sampled screenshot.</li>
-<li>ImageSprites: sprite sheet</li>
-<li>CoverBySnapshot: screencapturing for cover image</li>
+<li>SnapshotByTimeOffset: time point screenshot</li>
+<li>SampleSnapshot: sampled screenshot</li>
+<li>ImageSprites: image sprite</li>
+<li>CoverBySnapshot: cover by screenshot</li>
 <li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
         :rtype: str
         """
@@ -71337,7 +71757,7 @@ class MediaProcessTaskResult(AbstractModel):
 
     @property
     def TranscodeTask(self):
-        r"""Query result of a video transcoding task. Valid when the task type is Transcode.
+        r"""Query result of a video transcoding task. This parameter is valid only when the task type is `Transcode`.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskTranscodeResult`
         """
         return self._TranscodeTask
@@ -71348,7 +71768,7 @@ class MediaProcessTaskResult(AbstractModel):
 
     @property
     def AnimatedGraphicTask(self):
-        r"""Query result of a video-to-GIF task. Valid when the task type is AnimatedGraphics.
+        r"""Query result of an animated image task. This parameter is valid only when the task type is `AnimatedGraphics`.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskAnimatedGraphicResult`
         """
         return self._AnimatedGraphicTask
@@ -71359,7 +71779,7 @@ class MediaProcessTaskResult(AbstractModel):
 
     @property
     def SnapshotByTimeOffsetTask(self):
-        r"""Query result of a video time point screenshot task. Valid when the task type is `SnapshotByTimeOffset`.
+        r"""Query result of a time point screenshot task. This parameter is valid only when the task type is `SnapshotByTimeOffset`.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskSnapshotByTimeOffsetResult`
         """
         return self._SnapshotByTimeOffsetTask
@@ -71370,7 +71790,7 @@ class MediaProcessTaskResult(AbstractModel):
 
     @property
     def SampleSnapshotTask(self):
-        r"""Query result of the video sampling screenshot task. Valid when the task type is `SampleSnapshot`.
+        r"""Query result of a sampled screenshot task. This parameter is valid only when the task type is `SampleSnapshot`.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskSampleSnapshotResult`
         """
         return self._SampleSnapshotTask
@@ -71381,7 +71801,7 @@ class MediaProcessTaskResult(AbstractModel):
 
     @property
     def ImageSpriteTask(self):
-        r"""Query result of the image sprite task for a video. Valid when the task type is `ImageSprite`.
+        r"""Query result of an image sprite task. This parameter is valid only when the task type is `ImageSprite`.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskImageSpriteResult`
         """
         return self._ImageSpriteTask
@@ -71392,7 +71812,7 @@ class MediaProcessTaskResult(AbstractModel):
 
     @property
     def CoverBySnapshotTask(self):
-        r"""Query result of the video screencapturing for cover image task. Valid when the task type is `CoverBySnapshot`.
+        r"""Query result of a cover by snapshot task. This parameter is valid only when the task type is `CoverBySnapshot`.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskCoverBySnapshotResult`
         """
         return self._CoverBySnapshotTask
@@ -71403,7 +71823,7 @@ class MediaProcessTaskResult(AbstractModel):
 
     @property
     def AdaptiveDynamicStreamingTask(self):
-        r"""Query result of the video to adaptive streaming task. Valid when the task type is AdaptiveDynamicStreaming.
+        r"""Query result of an adaptive bitrate streaming task. This parameter is valid only when the task type is `AdaptiveDynamicStreaming`.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaProcessTaskAdaptiveDynamicStreamingResult`
         """
         return self._AdaptiveDynamicStreamingTask
@@ -72241,21 +72661,21 @@ class MediaSourceData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SourceType: Media file source category:
-<li>Record: comes from recording, for example, live recording and live streaming time shift recording.</li>
-<li>Upload: comes from upload, such as pull upload, server-side upload, and client UGC upload.</li>
-<li>VideoProcessing: comes from video processing, such as video splicing and video editing.</li>
-<li>TrtcRecord: comes from TRTC simultaneous recording.</li>
-<li>WebPageRecord: comes from panoramic recording.</li>
+        :param _SourceType: Source type of the media file:
+<li>Record: From recording, such as live recording and live time-shift recording.</li>
+<li>Upload: From upload, such as pull-based upload, server-side upload, and client UGC upload.</li>
+<li>VideoProcessing: From video processing, such as video concatenation and video clipping.</li>
+<li>TrtcRecord: From TRTC companion recording.</li>
+<li>WebPageRecord: From panoramic recording.</li>
 <li>Unknown: Unknown source.</li>
         :type SourceType: str
-        :param _SourceContext: Field passed through when the user creates a file.
+        :param _SourceContext: Field passed through when the user creates the file.
         :type SourceContext: str
-        :param _LiveRecordInfo: Live recording information is valid when the file source is Record.
+        :param _LiveRecordInfo: Live recording information. This parameter is valid only when the file source is Record.
         :type LiveRecordInfo: :class:`tencentcloud.vod.v20180717.models.LiveRecordInfo`
-        :param _TrtcRecordInfo: TRTC Companion Recording Information. Valid when the file source is TrtcRecord.
+        :param _TrtcRecordInfo: TRTC companion recording information. This parameter is valid only when the file source is TrtcRecord.
         :type TrtcRecordInfo: :class:`tencentcloud.vod.v20180717.models.TrtcRecordInfo`
-        :param _WebPageRecordInfo: Panoramic recording information. Valid when the file source is WebPageRecord.
+        :param _WebPageRecordInfo: Panoramic recording information. This parameter is valid only when the file source is WebPageRecord.
         :type WebPageRecordInfo: :class:`tencentcloud.vod.v20180717.models.WebPageRecordInfo`
         """
         self._SourceType = None
@@ -72266,12 +72686,12 @@ class MediaSourceData(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""Media file source category:
-<li>Record: comes from recording, for example, live recording and live streaming time shift recording.</li>
-<li>Upload: comes from upload, such as pull upload, server-side upload, and client UGC upload.</li>
-<li>VideoProcessing: comes from video processing, such as video splicing and video editing.</li>
-<li>TrtcRecord: comes from TRTC simultaneous recording.</li>
-<li>WebPageRecord: comes from panoramic recording.</li>
+        r"""Source type of the media file:
+<li>Record: From recording, such as live recording and live time-shift recording.</li>
+<li>Upload: From upload, such as pull-based upload, server-side upload, and client UGC upload.</li>
+<li>VideoProcessing: From video processing, such as video concatenation and video clipping.</li>
+<li>TrtcRecord: From TRTC companion recording.</li>
+<li>WebPageRecord: From panoramic recording.</li>
 <li>Unknown: Unknown source.</li>
         :rtype: str
         """
@@ -72283,7 +72703,7 @@ class MediaSourceData(AbstractModel):
 
     @property
     def SourceContext(self):
-        r"""Field passed through when the user creates a file.
+        r"""Field passed through when the user creates the file.
         :rtype: str
         """
         return self._SourceContext
@@ -72294,7 +72714,7 @@ class MediaSourceData(AbstractModel):
 
     @property
     def LiveRecordInfo(self):
-        r"""Live recording information is valid when the file source is Record.
+        r"""Live recording information. This parameter is valid only when the file source is Record.
         :rtype: :class:`tencentcloud.vod.v20180717.models.LiveRecordInfo`
         """
         return self._LiveRecordInfo
@@ -72305,7 +72725,7 @@ class MediaSourceData(AbstractModel):
 
     @property
     def TrtcRecordInfo(self):
-        r"""TRTC Companion Recording Information. Valid when the file source is TrtcRecord.
+        r"""TRTC companion recording information. This parameter is valid only when the file source is TrtcRecord.
         :rtype: :class:`tencentcloud.vod.v20180717.models.TrtcRecordInfo`
         """
         return self._TrtcRecordInfo
@@ -72316,7 +72736,7 @@ class MediaSourceData(AbstractModel):
 
     @property
     def WebPageRecordInfo(self):
-        r"""Panoramic recording information. Valid when the file source is WebPageRecord.
+        r"""Panoramic recording information. This parameter is valid only when the file source is WebPageRecord.
         :rtype: :class:`tencentcloud.vod.v20180717.models.WebPageRecordInfo`
         """
         return self._WebPageRecordInfo
@@ -72748,7 +73168,7 @@ For other values, see [RFC5646](https://tools.ietf.org/html/rfc5646).
 
 
 class MediaTrack(AbstractModel):
-    r"""Track information
+    r"""Track information.
 
     """
 
@@ -72756,12 +73176,12 @@ class MediaTrack(AbstractModel):
         r"""
         :param _Type: Track type. Valid values:
 <ul>
-<li>Video: video track. A video track consists of the following items: <ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
-<li>Audio: Audio track. An audio track consists of the following items: <ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
-<li>Sticker: Texture track. The texture track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
+<li>Video: video track. A video track consists of the following items:<ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
+<li>Audio: audio track. An audio track consists of the following items:<ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
+<li>Sticker: sticker track. A sticker track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
 </ul>
         :type Type: str
-        :param _TrackItems: List of media segments on track.
+        :param _TrackItems: List of media segments on the track.
         :type TrackItems: list of MediaTrackItem
         """
         self._Type = None
@@ -72771,9 +73191,9 @@ class MediaTrack(AbstractModel):
     def Type(self):
         r"""Track type. Valid values:
 <ul>
-<li>Video: video track. A video track consists of the following items: <ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
-<li>Audio: Audio track. An audio track consists of the following items: <ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
-<li>Sticker: Texture track. The texture track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
+<li>Video: video track. A video track consists of the following items:<ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
+<li>Audio: audio track. An audio track consists of the following items:<ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
+<li>Sticker: sticker track. A sticker track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
 </ul>
         :rtype: str
         """
@@ -72785,7 +73205,7 @@ class MediaTrack(AbstractModel):
 
     @property
     def TrackItems(self):
-        r"""List of media segments on track.
+        r"""List of media segments on the track.
         :rtype: list of MediaTrackItem
         """
         return self._TrackItems
@@ -83404,60 +83824,60 @@ If this parameter is not specified or is set to an empty array, Media is used fo
 
 
 class ProcedureTask(AbstractModel):
-    r"""Audio/Video processing task information
+    r"""Audio/video processing task information
 
     """
 
     def __init__(self):
         r"""
-        :param _TaskId: Media processing task ID.
+        :param _TaskId: Audio/video processing task ID.
         :type TaskId: str
         :param _Status: Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing;</li>
 <li>FINISH: completed</li>
         :type Status: str
-        :param _ErrCode: Deprecated. Please use the ErrCode of each specific task.
+        :param _ErrCode: Deprecated. Use ErrCode of each specific task instead.
         :type ErrCode: int
-        :param _Message: Deprecated. Please use the Message of each specific task.
+        :param _Message: Deprecated. Use Message of each specific task instead.
         :type Message: str
         :param _FileId: Media file ID
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
         :type FileId: str
         :param _FileName: Media file name
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
         :type FileName: str
-        :param _FileUrl: Media file address
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+        :param _FileUrl: Media file URL
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
         :type FileUrl: str
         :param _MetaData: Metadata of the original audio/video.
         :type MetaData: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
-        :param _MediaProcessResultSet: Execution status and results of the audio/video processing task.
+        :param _MediaProcessResultSet: Execution status and result of the audio/video processing task.
         :type MediaProcessResultSet: list of MediaProcessTaskResult
-        :param _AiContentReviewResultSet: Execution status and results of a video moderation task.
+        :param _AiContentReviewResultSet: Execution status and result of the audio/video moderation task.
         :type AiContentReviewResultSet: list of AiContentReviewResult
-        :param _AiAnalysisResultSet: Execution status and results of an audio/video content analysis task.
+        :param _AiAnalysisResultSet: Execution status and result of the audio/video content analysis task.
         :type AiAnalysisResultSet: list of AiAnalysisResult
-        :param _AiRecognitionResultSet: Execution status and results of an audio/video content recognition task.
+        :param _AiRecognitionResultSet: Execution status and result of the audio/video content recognition task.
         :type AiRecognitionResultSet: list of AiRecognitionResult
         :param _TasksPriority: Priority of the task flow, with a value range of [-10, 10].
         :type TasksPriority: int
-        :param _TasksNotifyMode: Task flow status change notification mode.
-<li>Finish: Initiate an event notification only when all task flows are completed;</li>
-<li>Change: As long as the state of each subtask in the task flow changes, an event notification will be sent;</li>
-<li>None: non-acceptance of the task flow callback.</li>
+        :param _TasksNotifyMode: Notification mode for task flow status changes.
+<li>Finish: An event notification is sent only when the entire task flow is completed;</li>
+<li>Change: An event notification is sent whenever the status of any subtask in the task flow changes;</li>
+<li>None: Do not accept callbacks for this task flow.</li>
         :type TasksNotifyMode: str
         :param _SessionContext: Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
         :type SessionContext: str
-        :param _SessionId: An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        :param _SessionId: Deduplication identifier. If a request with the same identifier was made within the last seven days, this request will return an error. The maximum length is 50 characters. An empty or null value indicates that no deduplication is performed.
         :type SessionId: str
-        :param _Operator: Operator. Value range:
-<li>System: indicates a system trigger.</li>
+        :param _Operator: Operator. Valid values:
+<li>System: Indicates that the task is triggered by the system.</li>
         :type Operator: str
         :param _OperationType: Operation type. Valid values:
-<li>TSC: indicates usage of top speed Codec for smart bitrate reduction.</li>
+<li>TSC: Indicates that the top speed codec is used for intelligent bitrate reduction.</li>
         :type OperationType: str
         """
         self._TaskId = None
@@ -83481,7 +83901,7 @@ class ProcedureTask(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""Media processing task ID.
+        r"""Audio/video processing task ID.
         :rtype: str
         """
         return self._TaskId
@@ -83493,7 +83913,7 @@ class ProcedureTask(AbstractModel):
     @property
     def Status(self):
         r"""Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing;</li>
 <li>FINISH: completed</li>
         :rtype: str
         """
@@ -83507,7 +83927,7 @@ class ProcedureTask(AbstractModel):
     def ErrCode(self):
         warnings.warn("parameter `ErrCode` is deprecated", DeprecationWarning) 
 
-        r"""Deprecated. Please use the ErrCode of each specific task.
+        r"""Deprecated. Use ErrCode of each specific task instead.
         :rtype: int
         """
         return self._ErrCode
@@ -83522,7 +83942,7 @@ class ProcedureTask(AbstractModel):
     def Message(self):
         warnings.warn("parameter `Message` is deprecated", DeprecationWarning) 
 
-        r"""Deprecated. Please use the Message of each specific task.
+        r"""Deprecated. Use Message of each specific task instead.
         :rtype: str
         """
         return self._Message
@@ -83536,8 +83956,8 @@ class ProcedureTask(AbstractModel):
     @property
     def FileId(self):
         r"""Media file ID
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
         :rtype: str
         """
         return self._FileId
@@ -83549,8 +83969,8 @@ class ProcedureTask(AbstractModel):
     @property
     def FileName(self):
         r"""Media file name
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
         :rtype: str
         """
         return self._FileName
@@ -83561,9 +83981,9 @@ class ProcedureTask(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""Media file address
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+        r"""Media file URL
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
         :rtype: str
         """
         return self._FileUrl
@@ -83585,7 +84005,7 @@ class ProcedureTask(AbstractModel):
 
     @property
     def MediaProcessResultSet(self):
-        r"""Execution status and results of the audio/video processing task.
+        r"""Execution status and result of the audio/video processing task.
         :rtype: list of MediaProcessTaskResult
         """
         return self._MediaProcessResultSet
@@ -83596,7 +84016,7 @@ class ProcedureTask(AbstractModel):
 
     @property
     def AiContentReviewResultSet(self):
-        r"""Execution status and results of a video moderation task.
+        r"""Execution status and result of the audio/video moderation task.
         :rtype: list of AiContentReviewResult
         """
         return self._AiContentReviewResultSet
@@ -83607,7 +84027,7 @@ class ProcedureTask(AbstractModel):
 
     @property
     def AiAnalysisResultSet(self):
-        r"""Execution status and results of an audio/video content analysis task.
+        r"""Execution status and result of the audio/video content analysis task.
         :rtype: list of AiAnalysisResult
         """
         return self._AiAnalysisResultSet
@@ -83618,7 +84038,7 @@ class ProcedureTask(AbstractModel):
 
     @property
     def AiRecognitionResultSet(self):
-        r"""Execution status and results of an audio/video content recognition task.
+        r"""Execution status and result of the audio/video content recognition task.
         :rtype: list of AiRecognitionResult
         """
         return self._AiRecognitionResultSet
@@ -83640,10 +84060,10 @@ class ProcedureTask(AbstractModel):
 
     @property
     def TasksNotifyMode(self):
-        r"""Task flow status change notification mode.
-<li>Finish: Initiate an event notification only when all task flows are completed;</li>
-<li>Change: As long as the state of each subtask in the task flow changes, an event notification will be sent;</li>
-<li>None: non-acceptance of the task flow callback.</li>
+        r"""Notification mode for task flow status changes.
+<li>Finish: An event notification is sent only when the entire task flow is completed;</li>
+<li>Change: An event notification is sent whenever the status of any subtask in the task flow changes;</li>
+<li>None: Do not accept callbacks for this task flow.</li>
         :rtype: str
         """
         return self._TasksNotifyMode
@@ -83665,7 +84085,7 @@ class ProcedureTask(AbstractModel):
 
     @property
     def SessionId(self):
-        r"""An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        r"""Deduplication identifier. If a request with the same identifier was made within the last seven days, this request will return an error. The maximum length is 50 characters. An empty or null value indicates that no deduplication is performed.
         :rtype: str
         """
         return self._SessionId
@@ -83676,8 +84096,8 @@ class ProcedureTask(AbstractModel):
 
     @property
     def Operator(self):
-        r"""Operator. Value range:
-<li>System: indicates a system trigger.</li>
+        r"""Operator. Valid values:
+<li>System: Indicates that the task is triggered by the system.</li>
         :rtype: str
         """
         return self._Operator
@@ -83689,7 +84109,7 @@ class ProcedureTask(AbstractModel):
     @property
     def OperationType(self):
         r"""Operation type. Valid values:
-<li>TSC: indicates usage of top speed Codec for smart bitrate reduction.</li>
+<li>TSC: Indicates that the top speed codec is used for intelligent bitrate reduction.</li>
         :rtype: str
         """
         return self._OperationType
@@ -84238,20 +84658,23 @@ class ProcessImageAsyncInput(AbstractModel):
 
 
 class ProcessImageAsyncInputExtendedParameter(AbstractModel):
-    r"""Additional parameters for image asynchronous processing.
+    r"""Extended parameters for asynchronous image processing.
 
     """
 
     def __init__(self):
         r"""
-        :param _Prompts: Prompt input to the model.
+        :param _Prompts: <p>Prompt for the input model.</p>
         :type Prompts: list of str
+        :param _MaskInfo: <p>Erase mask. White areas are erased, and black areas are retained.<br>Valid only in the general object and person erasure template.</p>
+        :type MaskInfo: :class:`tencentcloud.vod.v20180717.models.ImageMaskInfo`
         """
         self._Prompts = None
+        self._MaskInfo = None
 
     @property
     def Prompts(self):
-        r"""Prompt input to the model.
+        r"""<p>Prompt for the input model.</p>
         :rtype: list of str
         """
         return self._Prompts
@@ -84260,9 +84683,23 @@ class ProcessImageAsyncInputExtendedParameter(AbstractModel):
     def Prompts(self, Prompts):
         self._Prompts = Prompts
 
+    @property
+    def MaskInfo(self):
+        r"""<p>Erase mask. White areas are erased, and black areas are retained.<br>Valid only in the general object and person erasure template.</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.ImageMaskInfo`
+        """
+        return self._MaskInfo
+
+    @MaskInfo.setter
+    def MaskInfo(self, MaskInfo):
+        self._MaskInfo = MaskInfo
+
 
     def _deserialize(self, params):
         self._Prompts = params.get("Prompts")
+        if params.get("MaskInfo") is not None:
+            self._MaskInfo = ImageMaskInfo()
+            self._MaskInfo._deserialize(params.get("MaskInfo"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -84838,9 +85275,9 @@ class ProcessImageAsyncTaskInput(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Definition: Image async processing template ID.
+        :param _Definition: <p>ID of the asynchronous image processing template.</p>
         :type Definition: int
-        :param _ExtendedParameter: Extended parameters for asynchronous image processing.
+        :param _ExtendedParameter: <p>Extended parameters for asynchronous image processing.</p>
         :type ExtendedParameter: :class:`tencentcloud.vod.v20180717.models.ProcessImageAsyncInputExtendedParameter`
         """
         self._Definition = None
@@ -84848,7 +85285,7 @@ class ProcessImageAsyncTaskInput(AbstractModel):
 
     @property
     def Definition(self):
-        r"""Image async processing template ID.
+        r"""<p>ID of the asynchronous image processing template.</p>
         :rtype: int
         """
         return self._Definition
@@ -84859,7 +85296,7 @@ class ProcessImageAsyncTaskInput(AbstractModel):
 
     @property
     def ExtendedParameter(self):
-        r"""Extended parameters for asynchronous image processing.
+        r"""<p>Extended parameters for asynchronous image processing.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.ProcessImageAsyncInputExtendedParameter`
         """
         return self._ExtendedParameter
@@ -86683,6 +87120,8 @@ class PullUploadRequest(AbstractModel):
         :type SourceContext: str
         :param _MediaStoragePath: <p>Media storage path, starting with /.<br>Only sub-apps in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> can specify a storage path.</p>
         :type MediaStoragePath: str
+        :param _Tags: <p>Tag.</p>
+        :type Tags: list of str
         """
         self._MediaUrl = None
         self._MediaType = None
@@ -86699,6 +87138,7 @@ class PullUploadRequest(AbstractModel):
         self._ExtInfo = None
         self._SourceContext = None
         self._MediaStoragePath = None
+        self._Tags = None
 
     @property
     def MediaUrl(self):
@@ -86865,6 +87305,17 @@ class PullUploadRequest(AbstractModel):
     def MediaStoragePath(self, MediaStoragePath):
         self._MediaStoragePath = MediaStoragePath
 
+    @property
+    def Tags(self):
+        r"""<p>Tag.</p>
+        :rtype: list of str
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
 
     def _deserialize(self, params):
         self._MediaUrl = params.get("MediaUrl")
@@ -86882,6 +87333,7 @@ class PullUploadRequest(AbstractModel):
         self._ExtInfo = params.get("ExtInfo")
         self._SourceContext = params.get("SourceContext")
         self._MediaStoragePath = params.get("MediaStoragePath")
+        self._Tags = params.get("Tags")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -90578,7 +91030,7 @@ If this parameter is 0 or left blank, the system will automatically set the GOP 
 
 
 class RebuildMediaTask(AbstractModel):
-    r"""Audio and video quality regeneration task
+    r"""Audio/video quality remastering task
 
     """
 
@@ -90587,27 +91039,27 @@ class RebuildMediaTask(AbstractModel):
         :param _TaskId: Task ID.
         :type TaskId: str
         :param _Status: Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing</li>
 <li>FINISH: completed</li>
         :type Status: str
-        :param _ErrCode: Error code. 0 indicates success, and additional values indicate failure:
-<li>40000: Invalid input parameter. Check the input parameter;</li>
-<li>60000: Source file error (for example, video data damage). Confirm whether the source file is normal;</li>
-<li>70000: internal service error. Retry is recommended.</li>
+        :param _ErrCode: Error code. 0 indicates success, and other values indicate failure:
+<li>40000: Invalid input parameter. Check the input parameter.</li>
+<li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal.</li>
+<li>70000: Internal service error. Retry is recommended.</li>
         :type ErrCode: int
         :param _Message: Error message.
         :type Message: str
-        :param _ErrCodeExt: Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+        :param _ErrCodeExt: Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
         :type ErrCodeExt: str
-        :param _Progress: Progress of the audio and video quality regeneration task, in the range of [0,100].
+        :param _Progress: Progress of the audio/video remastering task. Value range: [0-100].
         :type Progress: int
-        :param _Input: Input of the audio and video quality regeneration task.
+        :param _Input: Input of the audio/video remastering task.
         :type Input: :class:`tencentcloud.vod.v20180717.models.RebuildMediaTaskInput`
-        :param _Output: Output of the audio and video quality regeneration task.
+        :param _Output: Output of the audio/video remastering task.
         :type Output: :class:`tencentcloud.vod.v20180717.models.RebuildMediaTaskOutput`
-        :param _MetaData: Meta-information of the output video after audio and video quality revival.
+        :param _MetaData: Metadata of the output video of audio/video remastering.
         :type MetaData: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
-        :param _SessionId: An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        :param _SessionId: Deduplication identifier. If a request with the same identifier was made within the last 7 days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates that deduplication is not performed.
         :type SessionId: str
         :param _SessionContext: Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
         :type SessionContext: str
@@ -90638,7 +91090,7 @@ class RebuildMediaTask(AbstractModel):
     @property
     def Status(self):
         r"""Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing</li>
 <li>FINISH: completed</li>
         :rtype: str
         """
@@ -90650,10 +91102,10 @@ class RebuildMediaTask(AbstractModel):
 
     @property
     def ErrCode(self):
-        r"""Error code. 0 indicates success, and additional values indicate failure:
-<li>40000: Invalid input parameter. Check the input parameter;</li>
-<li>60000: Source file error (for example, video data damage). Confirm whether the source file is normal;</li>
-<li>70000: internal service error. Retry is recommended.</li>
+        r"""Error code. 0 indicates success, and other values indicate failure:
+<li>40000: Invalid input parameter. Check the input parameter.</li>
+<li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal.</li>
+<li>70000: Internal service error. Retry is recommended.</li>
         :rtype: int
         """
         return self._ErrCode
@@ -90675,7 +91127,7 @@ class RebuildMediaTask(AbstractModel):
 
     @property
     def ErrCodeExt(self):
-        r"""Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+        r"""Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
         :rtype: str
         """
         return self._ErrCodeExt
@@ -90686,7 +91138,7 @@ class RebuildMediaTask(AbstractModel):
 
     @property
     def Progress(self):
-        r"""Progress of the audio and video quality regeneration task, in the range of [0,100].
+        r"""Progress of the audio/video remastering task. Value range: [0-100].
         :rtype: int
         """
         return self._Progress
@@ -90697,7 +91149,7 @@ class RebuildMediaTask(AbstractModel):
 
     @property
     def Input(self):
-        r"""Input of the audio and video quality regeneration task.
+        r"""Input of the audio/video remastering task.
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildMediaTaskInput`
         """
         return self._Input
@@ -90708,7 +91160,7 @@ class RebuildMediaTask(AbstractModel):
 
     @property
     def Output(self):
-        r"""Output of the audio and video quality regeneration task.
+        r"""Output of the audio/video remastering task.
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildMediaTaskOutput`
         """
         return self._Output
@@ -90719,7 +91171,7 @@ class RebuildMediaTask(AbstractModel):
 
     @property
     def MetaData(self):
-        r"""Meta-information of the output video after audio and video quality revival.
+        r"""Metadata of the output video of audio/video remastering.
         :rtype: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
         """
         return self._MetaData
@@ -90730,7 +91182,7 @@ class RebuildMediaTask(AbstractModel):
 
     @property
     def SessionId(self):
-        r"""An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        r"""Deduplication identifier. If a request with the same identifier was made within the last 7 days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates that deduplication is not performed.
         :rtype: str
         """
         return self._SessionId
@@ -91082,7 +91534,7 @@ class RebuildMediaTaskInput(AbstractModel):
 
 
 class RebuildMediaTaskOutput(AbstractModel):
-    r"""Output of the audio and video quality regeneration task
+    r"""Output of the audio/video quality remastering task
 
     """
 
@@ -91090,16 +91542,16 @@ class RebuildMediaTaskOutput(AbstractModel):
         r"""
         :param _FileType: File type, for example, mp4 and flv.
         :type FileType: str
-        :param _FileUrl: Media file playback address.
+        :param _FileUrl: Playback URL of the media file.
         :type FileUrl: str
         :param _FileId: Media file ID.
         :type FileId: str
-        :param _MediaName: Output filename, up to 64 characters. By default, the system assigns a generated filename.
+        :param _MediaName: Output file name, up to 64 characters. By default, the system generates a file name.
         :type MediaName: str
-        :param _ClassId: Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        :param _ClassId: Category ID, used for media category management. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :type ClassId: int
-        :param _ExpireTime: Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _ExpireTime: Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type ExpireTime: str
         """
         self._FileType = None
@@ -91122,7 +91574,7 @@ class RebuildMediaTaskOutput(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""Media file playback address.
+        r"""Playback URL of the media file.
         :rtype: str
         """
         return self._FileUrl
@@ -91144,7 +91596,7 @@ class RebuildMediaTaskOutput(AbstractModel):
 
     @property
     def MediaName(self):
-        r"""Output filename, up to 64 characters. By default, the system assigns a generated filename.
+        r"""Output file name, up to 64 characters. By default, the system generates a file name.
         :rtype: str
         """
         return self._MediaName
@@ -91155,8 +91607,8 @@ class RebuildMediaTaskOutput(AbstractModel):
 
     @property
     def ClassId(self):
-        r"""Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+        r"""Category ID, used for media category management. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
         :rtype: int
         """
         return self._ClassId
@@ -91167,7 +91619,7 @@ class RebuildMediaTaskOutput(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._ExpireTime
@@ -91435,7 +91887,7 @@ Default value: 0.
 
 
 class RebuildVideoInfo(AbstractModel):
-    r"""Audio-visual quality revival video control information.
+    r"""Audio and video remastering control information.
 
     """
 
@@ -91445,11 +91897,11 @@ class RebuildVideoInfo(AbstractModel):
         :type RepairInfo: :class:`tencentcloud.vod.v20180717.models.RepairInfo`
         :param _VideoFrameInterpolationInfo: Intelligent frame interpolation control parameters.
         :type VideoFrameInterpolationInfo: :class:`tencentcloud.vod.v20180717.models.VideoFrameInterpolationInfo`
-        :param _SuperResolutionInfo: Image super-resolution control parameters.
+        :param _SuperResolutionInfo: Frame super-resolution control parameters.
         :type SuperResolutionInfo: :class:`tencentcloud.vod.v20180717.models.SuperResolutionInfo`
-        :param _HDRInfo: High dynamic range type control parameter.
+        :param _HDRInfo: HDR type control parameters.
         :type HDRInfo: :class:`tencentcloud.vod.v20180717.models.HDRInfo`
-        :param _VideoDenoiseInfo: Video noise reduction control parameters.
+        :param _VideoDenoiseInfo: Video denoising control parameters.
         :type VideoDenoiseInfo: :class:`tencentcloud.vod.v20180717.models.VideoDenoiseInfo`
         :param _ColorInfo: Color enhancement control parameters.
         :type ColorInfo: :class:`tencentcloud.vod.v20180717.models.ColorEnhanceInfo`
@@ -91457,11 +91909,11 @@ class RebuildVideoInfo(AbstractModel):
         :type SharpInfo: :class:`tencentcloud.vod.v20180717.models.SharpEnhanceInfo`
         :param _FaceInfo: Face enhancement control parameters.
         :type FaceInfo: :class:`tencentcloud.vod.v20180717.models.FaceEnhanceInfo`
-        :param _LowLightInfo: Low-light control parameters.
+        :param _LowLightInfo: Low-light enhancement control parameters.
         :type LowLightInfo: :class:`tencentcloud.vod.v20180717.models.LowLightEnhanceInfo`
-        :param _ScratchRepairInfo: Scratch removal control parameter.
+        :param _ScratchRepairInfo: Scratch removal control parameters.
         :type ScratchRepairInfo: :class:`tencentcloud.vod.v20180717.models.ScratchRepairInfo`
-        :param _ArtifactRepairInfo: Artifact removal control parameter.
+        :param _ArtifactRepairInfo: Artifact removal control parameters.
         :type ArtifactRepairInfo: :class:`tencentcloud.vod.v20180717.models.ArtifactRepairInfo`
         """
         self._RepairInfo = None
@@ -91500,7 +91952,7 @@ class RebuildVideoInfo(AbstractModel):
 
     @property
     def SuperResolutionInfo(self):
-        r"""Image super-resolution control parameters.
+        r"""Frame super-resolution control parameters.
         :rtype: :class:`tencentcloud.vod.v20180717.models.SuperResolutionInfo`
         """
         return self._SuperResolutionInfo
@@ -91511,7 +91963,7 @@ class RebuildVideoInfo(AbstractModel):
 
     @property
     def HDRInfo(self):
-        r"""High dynamic range type control parameter.
+        r"""HDR type control parameters.
         :rtype: :class:`tencentcloud.vod.v20180717.models.HDRInfo`
         """
         return self._HDRInfo
@@ -91522,7 +91974,7 @@ class RebuildVideoInfo(AbstractModel):
 
     @property
     def VideoDenoiseInfo(self):
-        r"""Video noise reduction control parameters.
+        r"""Video denoising control parameters.
         :rtype: :class:`tencentcloud.vod.v20180717.models.VideoDenoiseInfo`
         """
         return self._VideoDenoiseInfo
@@ -91566,7 +92018,7 @@ class RebuildVideoInfo(AbstractModel):
 
     @property
     def LowLightInfo(self):
-        r"""Low-light control parameters.
+        r"""Low-light enhancement control parameters.
         :rtype: :class:`tencentcloud.vod.v20180717.models.LowLightEnhanceInfo`
         """
         return self._LowLightInfo
@@ -91577,7 +92029,7 @@ class RebuildVideoInfo(AbstractModel):
 
     @property
     def ScratchRepairInfo(self):
-        r"""Scratch removal control parameter.
+        r"""Scratch removal control parameters.
         :rtype: :class:`tencentcloud.vod.v20180717.models.ScratchRepairInfo`
         """
         return self._ScratchRepairInfo
@@ -91588,7 +92040,7 @@ class RebuildVideoInfo(AbstractModel):
 
     @property
     def ArtifactRepairInfo(self):
-        r"""Artifact removal control parameter.
+        r"""Artifact removal control parameters.
         :rtype: :class:`tencentcloud.vod.v20180717.models.ArtifactRepairInfo`
         """
         return self._ArtifactRepairInfo
@@ -91743,19 +92195,19 @@ class ReduceMediaBitrateAdaptiveDynamicStreamingResult(AbstractModel):
 
 
 class ReduceMediaBitrateMediaProcessTaskResult(AbstractModel):
-    r"""Bitrate reduction task result
+    r"""Result of the bitrate reduction task
 
     """
 
     def __init__(self):
         r"""
         :param _Type: Task type. Valid values:
-<li>Transcode: transcode</li>
-<li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
+<li>Transcode: Transcoding</li>
+<li>AdaptiveDynamicStreaming: Adaptive bitrate streaming</li>
         :type Type: str
-        :param _TranscodeTask: Query result of the video transcoding task in the bitrate reduction task. Valid when the task type is `Transcode`.
+        :param _TranscodeTask: Query result of the video transcoding task in the bitrate reduction task. This parameter is valid only when the task type is Transcode.
         :type TranscodeTask: :class:`tencentcloud.vod.v20180717.models.ReduceMediaBitrateTranscodeResult`
-        :param _AdaptiveDynamicStreamingTask: Query result of the video to adaptive streaming task in a bitrate reduction task. Valid when the task type is `AdaptiveDynamicStreaming`.
+        :param _AdaptiveDynamicStreamingTask: Query result of the adaptive bitrate streaming task in the bitrate reduction task. This parameter is valid only when the task type is AdaptiveDynamicStreaming.
         :type AdaptiveDynamicStreamingTask: :class:`tencentcloud.vod.v20180717.models.ReduceMediaBitrateAdaptiveDynamicStreamingResult`
         """
         self._Type = None
@@ -91765,8 +92217,8 @@ class ReduceMediaBitrateMediaProcessTaskResult(AbstractModel):
     @property
     def Type(self):
         r"""Task type. Valid values:
-<li>Transcode: transcode</li>
-<li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
+<li>Transcode: Transcoding</li>
+<li>AdaptiveDynamicStreaming: Adaptive bitrate streaming</li>
         :rtype: str
         """
         return self._Type
@@ -91777,7 +92229,7 @@ class ReduceMediaBitrateMediaProcessTaskResult(AbstractModel):
 
     @property
     def TranscodeTask(self):
-        r"""Query result of the video transcoding task in the bitrate reduction task. Valid when the task type is `Transcode`.
+        r"""Query result of the video transcoding task in the bitrate reduction task. This parameter is valid only when the task type is Transcode.
         :rtype: :class:`tencentcloud.vod.v20180717.models.ReduceMediaBitrateTranscodeResult`
         """
         return self._TranscodeTask
@@ -91788,7 +92240,7 @@ class ReduceMediaBitrateMediaProcessTaskResult(AbstractModel):
 
     @property
     def AdaptiveDynamicStreamingTask(self):
-        r"""Query result of the video to adaptive streaming task in a bitrate reduction task. Valid when the task type is `AdaptiveDynamicStreaming`.
+        r"""Query result of the adaptive bitrate streaming task in the bitrate reduction task. This parameter is valid only when the task type is AdaptiveDynamicStreaming.
         :rtype: :class:`tencentcloud.vod.v20180717.models.ReduceMediaBitrateAdaptiveDynamicStreamingResult`
         """
         return self._AdaptiveDynamicStreamingTask
@@ -94190,7 +94642,7 @@ Images will be deleted after the PicUrlExpireTime time point).
 
 
 class ReviewAudioVideoTask(AbstractModel):
-    r"""Information of an audio/video moderation task.
+    r"""Information about the audio/video moderation task.
 
     """
 
@@ -94199,20 +94651,20 @@ class ReviewAudioVideoTask(AbstractModel):
         :param _TaskId: Task ID.
         :type TaskId: str
         :param _Status: Task status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing</li>
 <li>FINISH: completed</li>
         :type Status: str
-        :param _ErrCodeExt: Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+        :param _ErrCodeExt: Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
         :type ErrCodeExt: str
         :param _Message: Error message.
         :type Message: str
-        :param _Input: Input of an audio/video moderation task.
+        :param _Input: Input of the audio/video moderation task.
         :type Input: :class:`tencentcloud.vod.v20180717.models.ReviewAudioVideoTaskInput`
         :param _Output: Output of the audio/video moderation task.
         :type Output: :class:`tencentcloud.vod.v20180717.models.ReviewAudioVideoTaskOutput`
-        :param _SessionId: An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        :param _SessionId: Deduplication identifier. If a request with the same identifier was made within the last 7 days, an error is returned for this request. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
         :type SessionId: str
-        :param _SessionContext: Source context, used to pass through user request information. The audio/video moderation completed callback will return the value of this field. Maximum length: 1000 characters.
+        :param _SessionContext: Source context, used to pass through user request information. The audio/video moderation completion callback returns the value of this field. The maximum length is 1,000 characters.
         :type SessionContext: str
         """
         self._TaskId = None
@@ -94238,7 +94690,7 @@ class ReviewAudioVideoTask(AbstractModel):
     @property
     def Status(self):
         r"""Task status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing</li>
 <li>FINISH: completed</li>
         :rtype: str
         """
@@ -94250,7 +94702,7 @@ class ReviewAudioVideoTask(AbstractModel):
 
     @property
     def ErrCodeExt(self):
-        r"""Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+        r"""Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
         :rtype: str
         """
         return self._ErrCodeExt
@@ -94272,7 +94724,7 @@ class ReviewAudioVideoTask(AbstractModel):
 
     @property
     def Input(self):
-        r"""Input of an audio/video moderation task.
+        r"""Input of the audio/video moderation task.
         :rtype: :class:`tencentcloud.vod.v20180717.models.ReviewAudioVideoTaskInput`
         """
         return self._Input
@@ -94294,7 +94746,7 @@ class ReviewAudioVideoTask(AbstractModel):
 
     @property
     def SessionId(self):
-        r"""An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+        r"""Deduplication identifier. If a request with the same identifier was made within the last 7 days, an error is returned for this request. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
         :rtype: str
         """
         return self._SessionId
@@ -94305,7 +94757,7 @@ class ReviewAudioVideoTask(AbstractModel):
 
     @property
     def SessionContext(self):
-        r"""Source context, used to pass through user request information. The audio/video moderation completed callback will return the value of this field. Maximum length: 1000 characters.
+        r"""Source context, used to pass through user request information. The audio/video moderation completion callback returns the value of this field. The maximum length is 1,000 characters.
         :rtype: str
         """
         return self._SessionContext
@@ -96323,29 +96775,29 @@ Default value: black.
 
 
 class SceneAigcImageOutputConfig(AbstractModel):
-    r"""Configuration of the output media file for a scenario-based AIGC image generation task.
+    r"""Output media file configuration for AIGC scenario-based image generation tasks.
 
     """
 
     def __init__(self):
         r"""
-        :param _StorageMode: <p>Storage mode</p><p>Enumeration values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. You can obtain a temporary access URL in the event notification, with a valid period of 7 days.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. You can obtain the FileId in the event notification.</li></ul><p>Default value: Temporary</p>
+        :param _StorageMode: <p>Storage mode</p><p>Valid values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. A temporary access URL valid for 7 days can be obtained in the event notification.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. The FileId can be obtained in the event notification.</li></ul><p>Default value: Temporary</p>
         :type StorageMode: str
-        :param _MediaName: <p>Output filename, up to 64 characters. By default, the system specifies the generated filename.</p>
+        :param _MediaName: <p>Output file name, up to 64 characters. If not specified, the system will generate a file name.</p>
         :type MediaName: str
-        :param _ClassId: <p>Category ID, used to categorize and manage media. You can create a category via the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to obtain the category ID.</p><li>Default value: 0, indicating other categories.</li>
+        :param _ClassId: <p>Category ID for media category management. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.</p><li>Default value: 0, which indicates Other.</li>
         :type ClassId: int
-        :param _ExpireTime: <p>Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+        :param _ExpireTime: <p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
         :type ExpireTime: str
-        :param _AspectRatio: <p>Specify the aspect ratio of the generated image. Input format: W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, 21:9</li><li>AI image expansion scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9. It can be used in conjunction with ImageWidth and ImageHeight. The rules are as follows: <ol><li>When only AspectRatio is specified, it adaptively adjusts based on the original image.</li><li>When AspectRatio and ImageWidth are specified, ImageHeight is calculated from both, and vice versa.</li><li>When AspectRatio, ImageWidth, and ImageHeight are specified simultaneously, ImageWidth and ImageHeight are prioritized.</li></ol></li></ul>
+        :param _AspectRatio: <p>Specifies the aspect ratio of the generated image. The input format is W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, and 21:9.</li><li>AI image expansion. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, and 21:9. This parameter can be used together with ImageWidth and ImageHeight. The rules are as follows: <ol><li>If only AspectRatio is specified, adaptive adjustment is performed based on the input image.</li><li>If AspectRatio and ImageWidth are specified, ImageHeight is calculated from the two, and vice versa.</li><li>If AspectRatio, ImageWidth, and ImageHeight are all specified, ImageWidth and ImageHeight take precedence.</li></ol></li></ul>
         :type AspectRatio: str
-        :param _EncodeConfig: <p>Output image encoding format parameters.</p>
+        :param _EncodeConfig: <p>Output image encoding format parameter.</p>
         :type EncodeConfig: :class:`tencentcloud.vod.v20180717.models.ImageSceneAigcEncodeConfig`
-        :param _ImageWidth: <p>Output image width. <strong>Only valid for AI image expansion scenarios</strong>.</p>
+        :param _ImageWidth: <p>Output image width. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
         :type ImageWidth: int
-        :param _ImageHeight: <p>Output image height. <strong>Only valid in AI image expansion scenarios</strong>.</p>
+        :param _ImageHeight: <p>Output image height. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
         :type ImageHeight: int
-        :param _Resolution: <p>Output resolution. Only valid for the <code>ai_try_on</code> scenario. Available values: 1K, 2K, 4K.</p>
+        :param _Resolution: <p>Output resolution. This field is valid only for the <code>ai_try_on</code> scenario. Valid values: 1K, 2K, and 4K.</p>
         :type Resolution: str
         """
         self._StorageMode = None
@@ -96360,7 +96812,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def StorageMode(self):
-        r"""<p>Storage mode</p><p>Enumeration values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. You can obtain a temporary access URL in the event notification, with a valid period of 7 days.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. You can obtain the FileId in the event notification.</li></ul><p>Default value: Temporary</p>
+        r"""<p>Storage mode</p><p>Valid values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. A temporary access URL valid for 7 days can be obtained in the event notification.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. The FileId can be obtained in the event notification.</li></ul><p>Default value: Temporary</p>
         :rtype: str
         """
         return self._StorageMode
@@ -96371,7 +96823,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def MediaName(self):
-        r"""<p>Output filename, up to 64 characters. By default, the system specifies the generated filename.</p>
+        r"""<p>Output file name, up to 64 characters. If not specified, the system will generate a file name.</p>
         :rtype: str
         """
         return self._MediaName
@@ -96382,7 +96834,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def ClassId(self):
-        r"""<p>Category ID, used to categorize and manage media. You can create a category via the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to obtain the category ID.</p><li>Default value: 0, indicating other categories.</li>
+        r"""<p>Category ID for media category management. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.</p><li>Default value: 0, which indicates Other.</li>
         :rtype: int
         """
         return self._ClassId
@@ -96393,7 +96845,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""<p>Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+        r"""<p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -96404,7 +96856,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def AspectRatio(self):
-        r"""<p>Specify the aspect ratio of the generated image. Input format: W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, 21:9</li><li>AI image expansion scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9. It can be used in conjunction with ImageWidth and ImageHeight. The rules are as follows: <ol><li>When only AspectRatio is specified, it adaptively adjusts based on the original image.</li><li>When AspectRatio and ImageWidth are specified, ImageHeight is calculated from both, and vice versa.</li><li>When AspectRatio, ImageWidth, and ImageHeight are specified simultaneously, ImageWidth and ImageHeight are prioritized.</li></ol></li></ul>
+        r"""<p>Specifies the aspect ratio of the generated image. The input format is W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, and 21:9.</li><li>AI image expansion. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, and 21:9. This parameter can be used together with ImageWidth and ImageHeight. The rules are as follows: <ol><li>If only AspectRatio is specified, adaptive adjustment is performed based on the input image.</li><li>If AspectRatio and ImageWidth are specified, ImageHeight is calculated from the two, and vice versa.</li><li>If AspectRatio, ImageWidth, and ImageHeight are all specified, ImageWidth and ImageHeight take precedence.</li></ol></li></ul>
         :rtype: str
         """
         return self._AspectRatio
@@ -96415,7 +96867,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def EncodeConfig(self):
-        r"""<p>Output image encoding format parameters.</p>
+        r"""<p>Output image encoding format parameter.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.ImageSceneAigcEncodeConfig`
         """
         return self._EncodeConfig
@@ -96426,7 +96878,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def ImageWidth(self):
-        r"""<p>Output image width. <strong>Only valid for AI image expansion scenarios</strong>.</p>
+        r"""<p>Output image width. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
         :rtype: int
         """
         return self._ImageWidth
@@ -96437,7 +96889,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def ImageHeight(self):
-        r"""<p>Output image height. <strong>Only valid in AI image expansion scenarios</strong>.</p>
+        r"""<p>Output image height. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
         :rtype: int
         """
         return self._ImageHeight
@@ -96448,7 +96900,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def Resolution(self):
-        r"""<p>Output resolution. Only valid for the <code>ai_try_on</code> scenario. Available values: 1K, 2K, 4K.</p>
+        r"""<p>Output resolution. This field is valid only for the <code>ai_try_on</code> scenario. Valid values: 1K, 2K, and 4K.</p>
         :rtype: str
         """
         return self._Resolution
@@ -96982,26 +97434,28 @@ class SceneAigcImageTaskOutputFileInfo(AbstractModel):
 
 
 class SceneAigcVideoOutputConfig(AbstractModel):
-    r"""Output media file configuration for scenario-based AIGC video tasks.
+    r"""Output media file configuration for AIGC scenario-based video generation tasks.
 
     """
 
     def __init__(self):
         r"""
-        :param _StorageMode: Storage mode. Valid values: <li>Permanent: retained permanently. The generated image file will be stored in VOD, and the FileId can be obtained from the event notification;</li> <li>Temporary: temporary storage. The generated image file will not be stored in VOD, and a temporary access URL can be obtained from the event notification;</li>
+        :param _StorageMode: Storage mode. Valid values: <li>Permanent: Permanent storage. The generated image files will be stored in VOD, and the FileId can be obtained in the event notification.</li> <li>Temporary: Temporary storage. The generated image files will not be stored in VOD, and the temporary access URL can be obtained in the event notification.</li>
 Default value: Temporary
         :type StorageMode: str
-        :param _MediaName: Output filename. It can contain up to 64 characters. By default, the system specifies the filename.
+        :param _MediaName: Output file name, up to 64 characters. By default, the system generates the file name.
         :type MediaName: str
-        :param _ClassId: Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
-<li>Default value: 0, indicate other categories.</li>
+        :param _ClassId: Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, which indicates other categories.</li>
         :type ClassId: int
-        :param _ExpireTime: Expiry date of the output file. The file will be deleted after this time. The default is permanent with no expiration. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        :param _ExpireTime: Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :type ExpireTime: str
-        :param _AspectRatio: Aspect ratio of the generated video. Input format: W:H. Only valid for product image scenarios. Options: 16:9, 9:16.
+        :param _AspectRatio: Specifies the aspect ratio of the generated video. The input format is W:H. This parameter is only valid for the product image generation scenario. Valid values: 16:9 and 9:16.
         :type AspectRatio: str
-        :param _Duration: Duration of the generated video. Available values: 4, 6, 8 seconds.
+        :param _Duration: Duration of the generated video. Valid values: 4, 6, and 8 seconds.
         :type Duration: float
+        :param _Resolution: <p>Resolution. This parameter is only valid for character scenarios. Valid values:</p><ul><li>When Model is character_scene_standard, 480P, 720P, 1080P, and 4K are supported.</li><li>When Model is character_scene_mini, 480P and 720P are supported.</li><li>When Model is character_scene_fast, 720P is supported.</li></ul>
+        :type Resolution: str
         """
         self._StorageMode = None
         self._MediaName = None
@@ -97009,10 +97463,11 @@ Default value: Temporary
         self._ExpireTime = None
         self._AspectRatio = None
         self._Duration = None
+        self._Resolution = None
 
     @property
     def StorageMode(self):
-        r"""Storage mode. Valid values: <li>Permanent: retained permanently. The generated image file will be stored in VOD, and the FileId can be obtained from the event notification;</li> <li>Temporary: temporary storage. The generated image file will not be stored in VOD, and a temporary access URL can be obtained from the event notification;</li>
+        r"""Storage mode. Valid values: <li>Permanent: Permanent storage. The generated image files will be stored in VOD, and the FileId can be obtained in the event notification.</li> <li>Temporary: Temporary storage. The generated image files will not be stored in VOD, and the temporary access URL can be obtained in the event notification.</li>
 Default value: Temporary
         :rtype: str
         """
@@ -97024,7 +97479,7 @@ Default value: Temporary
 
     @property
     def MediaName(self):
-        r"""Output filename. It can contain up to 64 characters. By default, the system specifies the filename.
+        r"""Output file name, up to 64 characters. By default, the system generates the file name.
         :rtype: str
         """
         return self._MediaName
@@ -97035,8 +97490,8 @@ Default value: Temporary
 
     @property
     def ClassId(self):
-        r"""Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
-<li>Default value: 0, indicate other categories.</li>
+        r"""Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, which indicates other categories.</li>
         :rtype: int
         """
         return self._ClassId
@@ -97047,7 +97502,7 @@ Default value: Temporary
 
     @property
     def ExpireTime(self):
-        r"""Expiry date of the output file. The file will be deleted after this time. The default is permanent with no expiration. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+        r"""Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
         :rtype: str
         """
         return self._ExpireTime
@@ -97058,7 +97513,7 @@ Default value: Temporary
 
     @property
     def AspectRatio(self):
-        r"""Aspect ratio of the generated video. Input format: W:H. Only valid for product image scenarios. Options: 16:9, 9:16.
+        r"""Specifies the aspect ratio of the generated video. The input format is W:H. This parameter is only valid for the product image generation scenario. Valid values: 16:9 and 9:16.
         :rtype: str
         """
         return self._AspectRatio
@@ -97069,7 +97524,7 @@ Default value: Temporary
 
     @property
     def Duration(self):
-        r"""Duration of the generated video. Available values: 4, 6, 8 seconds.
+        r"""Duration of the generated video. Valid values: 4, 6, and 8 seconds.
         :rtype: float
         """
         return self._Duration
@@ -97077,6 +97532,17 @@ Default value: Temporary
     @Duration.setter
     def Duration(self, Duration):
         self._Duration = Duration
+
+    @property
+    def Resolution(self):
+        r"""<p>Resolution. This parameter is only valid for character scenarios. Valid values:</p><ul><li>When Model is character_scene_standard, 480P, 720P, 1080P, and 4K are supported.</li><li>When Model is character_scene_mini, 480P and 720P are supported.</li><li>When Model is character_scene_fast, 720P is supported.</li></ul>
+        :rtype: str
+        """
+        return self._Resolution
+
+    @Resolution.setter
+    def Resolution(self, Resolution):
+        self._Resolution = Resolution
 
 
     def _deserialize(self, params):
@@ -97086,6 +97552,7 @@ Default value: Temporary
         self._ExpireTime = params.get("ExpireTime")
         self._AspectRatio = params.get("AspectRatio")
         self._Duration = params.get("Duration")
+        self._Resolution = params.get("Resolution")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -99342,11 +99809,11 @@ class SnapshotByTimeOffset2017(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ErrCode: Error code.
-<li>0: success;</li>
-<li>Other value: failure.</li>
+        :param _ErrCode: Error code
+<li>0: Success;</li>
+<li>Other values: Failure.</li>
         :type ErrCode: int
-        :param _TimeOffset: Screenshot time, in ms.
+        :param _TimeOffset: The specific time point of the screenshot, in milliseconds.
         :type TimeOffset: int
         :param _Url: Screenshot output file address.
         :type Url: str
@@ -99357,9 +99824,9 @@ class SnapshotByTimeOffset2017(AbstractModel):
 
     @property
     def ErrCode(self):
-        r"""Error code.
-<li>0: success;</li>
-<li>Other value: failure.</li>
+        r"""Error code
+<li>0: Success;</li>
+<li>Other values: Failure.</li>
         :rtype: int
         """
         return self._ErrCode
@@ -99370,7 +99837,7 @@ class SnapshotByTimeOffset2017(AbstractModel):
 
     @property
     def TimeOffset(self):
-        r"""Screenshot time, in ms.
+        r"""The specific time point of the screenshot, in milliseconds.
         :rtype: int
         """
         return self._TimeOffset
@@ -99406,19 +99873,19 @@ class SnapshotByTimeOffset2017(AbstractModel):
 
 
 class SnapshotByTimeOffsetTask2017(AbstractModel):
-    r"""Video screenshot at specified time task information. This structure is only used for tasks initiated by the 2017 SnapshotByTimeOffset API.
+    r"""Information about the video screenshot task at a specified time point. This structure is only used for tasks initiated by the 2017 version of the screenshot at a specified time point API.
 
     """
 
     def __init__(self):
         r"""
-        :param _TaskId: Screenshot job ID.
+        :param _TaskId: Screenshot task ID.
         :type TaskId: str
         :param _FileId: Screenshot file ID.
         :type FileId: str
-        :param _Definition: Screenshot specification. See [SnapshotByTimeOffset parameter template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
+        :param _Definition: Screenshot specifications. See [Screenshot at a specified time point template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
         :type Definition: int
-        :param _SnapshotInfoSet: Screenshot result info.
+        :param _SnapshotInfoSet: Screenshot result information.
         :type SnapshotInfoSet: list of SnapshotByTimeOffset2017
         """
         self._TaskId = None
@@ -99428,7 +99895,7 @@ class SnapshotByTimeOffsetTask2017(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""Screenshot job ID.
+        r"""Screenshot task ID.
         :rtype: str
         """
         return self._TaskId
@@ -99450,7 +99917,7 @@ class SnapshotByTimeOffsetTask2017(AbstractModel):
 
     @property
     def Definition(self):
-        r"""Screenshot specification. See [SnapshotByTimeOffset parameter template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
+        r"""Screenshot specifications. See [Screenshot at a specified time point template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
         :rtype: int
         """
         return self._Definition
@@ -99461,7 +99928,7 @@ class SnapshotByTimeOffsetTask2017(AbstractModel):
 
     @property
     def SnapshotInfoSet(self):
-        r"""Screenshot result info.
+        r"""Screenshot result information.
         :rtype: list of SnapshotByTimeOffset2017
         """
         return self._SnapshotInfoSet
@@ -100421,19 +100888,19 @@ class SplitMediaTaskInput(AbstractModel):
         r"""
         :param _FileId: Video ID.
         :type FileId: str
-        :param _StartTimeOffset: Start time offset of video splitting, in seconds.
-<li>Leave it empty or set it to 0, indicating that the transcoded video starts from the start position of the original video;</li>
+        :param _StartTimeOffset: Offset time of the start of video splitting, in seconds.
+<li>If not specified or set to 0, the transcoded video starts from the beginning of the original video;</li>
 <li>When the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li>
-<li>When the value is less than 0 (assuming -n), the transcoded video starts n seconds before the end of the original video.</li>
+<li>When the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>
         :type StartTimeOffset: float
-        :param _EndTimeOffset: End time offset of video splitting, in seconds.
-<li>If not set or set to 0, the transcoded video will last until the end of the original video.</li>
-<li>When the value is greater than 0 (assuming n), the transcoded video lasts until the nth second of the original video.</li>
-<li>When the value is less than 0 (assuming -n), it means the transcoded video lasts until n seconds before the original video ends.</li>
+        :param _EndTimeOffset: Offset time of the end of video splitting, in seconds.
+<li>If not specified or set to 0, the transcoded video continues to the end of the original video;</li>
+<li>When the value is greater than 0 (assuming n), the transcoded video ends at the nth second of the original video;</li>
+<li>When the value is less than 0 (assuming -n), the transcoded video ends n seconds before the end of the original video.</li>
         :type EndTimeOffset: float
-        :param _ProcedureName: [Task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81) name. Fill in if you want to execute a task flow on the generated new video.
+        :param _ProcedureName: Name of the [task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81), which is required if you want to execute a task flow on the generated new video.
         :type ProcedureName: str
-        :param _OutputConfig: Output information of video splitting.
+        :param _OutputConfig: Video splitting output information.
         :type OutputConfig: :class:`tencentcloud.vod.v20180717.models.SplitMediaOutputConfig`
         """
         self._FileId = None
@@ -100455,10 +100922,10 @@ class SplitMediaTaskInput(AbstractModel):
 
     @property
     def StartTimeOffset(self):
-        r"""Start time offset of video splitting, in seconds.
-<li>Leave it empty or set it to 0, indicating that the transcoded video starts from the start position of the original video;</li>
+        r"""Offset time of the start of video splitting, in seconds.
+<li>If not specified or set to 0, the transcoded video starts from the beginning of the original video;</li>
 <li>When the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li>
-<li>When the value is less than 0 (assuming -n), the transcoded video starts n seconds before the end of the original video.</li>
+<li>When the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>
         :rtype: float
         """
         return self._StartTimeOffset
@@ -100469,10 +100936,10 @@ class SplitMediaTaskInput(AbstractModel):
 
     @property
     def EndTimeOffset(self):
-        r"""End time offset of video splitting, in seconds.
-<li>If not set or set to 0, the transcoded video will last until the end of the original video.</li>
-<li>When the value is greater than 0 (assuming n), the transcoded video lasts until the nth second of the original video.</li>
-<li>When the value is less than 0 (assuming -n), it means the transcoded video lasts until n seconds before the original video ends.</li>
+        r"""Offset time of the end of video splitting, in seconds.
+<li>If not specified or set to 0, the transcoded video continues to the end of the original video;</li>
+<li>When the value is greater than 0 (assuming n), the transcoded video ends at the nth second of the original video;</li>
+<li>When the value is less than 0 (assuming -n), the transcoded video ends n seconds before the end of the original video.</li>
         :rtype: float
         """
         return self._EndTimeOffset
@@ -100483,7 +100950,7 @@ class SplitMediaTaskInput(AbstractModel):
 
     @property
     def ProcedureName(self):
-        r"""[Task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81) name. Fill in if you want to execute a task flow on the generated new video.
+        r"""Name of the [task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81), which is required if you want to execute a task flow on the generated new video.
         :rtype: str
         """
         return self._ProcedureName
@@ -100494,7 +100961,7 @@ class SplitMediaTaskInput(AbstractModel):
 
     @property
     def OutputConfig(self):
-        r"""Output information of video splitting.
+        r"""Video splitting output information.
         :rtype: :class:`tencentcloud.vod.v20180717.models.SplitMediaOutputConfig`
         """
         return self._OutputConfig
@@ -102086,7 +102553,7 @@ class TEHDConfigForUpdate(AbstractModel):
         r"""
         :param _Type: Top speed Codec type. Available values: <li>TEHD-100 means top speed Codec-100;</li> <li>OFF means disabling top speed Codec.</li> If not specified, no modification is made.
         :type Type: str
-        :param _MaxVideoBitrate: Maximum video bitrate. If this parameter is not specified, no modification is made.
+        :param _MaxVideoBitrate: <p>Maximum video bitrate, in kbps. If not specified, no modification is made.</p>
         :type MaxVideoBitrate: int
         """
         self._Type = None
@@ -102105,7 +102572,7 @@ class TEHDConfigForUpdate(AbstractModel):
 
     @property
     def MaxVideoBitrate(self):
-        r"""Maximum video bitrate. If this parameter is not specified, no modification is made.
+        r"""<p>Maximum video bitrate, in kbps. If not specified, no modification is made.</p>
         :rtype: int
         """
         return self._MaxVideoBitrate
@@ -103487,20 +103954,20 @@ class TextToSpeechAsyncOutput(AbstractModel):
 
 
 class TextToSpeechAsyncOutputOption(AbstractModel):
-    r"""Output parameter settings for asynchronous dubbing.
+    r"""Asynchronous dubbing output parameter settings
 
     """
 
     def __init__(self):
         r"""
-        :param _Type: <p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>fileId: Generate a new VOD file ID, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+        :param _Type: <p>Output type of the composite result</p><p>Valid values:</p><ul><li>fileId: Generate a new VOD fileId</li><li>url: Audio url, valid for 24 hours</li></ul>
         :type Type: str
         """
         self._Type = None
 
     @property
     def Type(self):
-        r"""<p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>fileId: Generate a new VOD file ID, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+        r"""<p>Output type of the composite result</p><p>Valid values:</p><ul><li>fileId: Generate a new VOD fileId</li><li>url: Audio url, valid for 24 hours</li></ul>
         :rtype: str
         """
         return self._Type
@@ -103533,6 +104000,10 @@ class TextToSpeechAsyncRequest(AbstractModel):
         :type Text: str
         :param _VoiceId: <p>Voice ID.</p>
         :type VoiceId: str
+        :param _ModelName: <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :type ModelName: str
+        :param _ModelVersion: <p>Model version. If not specified, the default version of the model series is used.</p><p>Supported versions for each model:</p><ul><li><p>MiniMax: minimax-speech-2.8-hd (default), minimax-speech-2.8-turbo, minimax-speech-2.6-hd, minimax-speech-2.6-turbo, minimax-speech-02-hd, minimax-speech-02-turbo</p></li></ul>
+        :type ModelVersion: str
         :param _SubAppId: <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
         :type SubAppId: str
         :param _LanguageBoost: <p>Language enhancement, such as "zh" "en" "auto", default "auto"</p>
@@ -103548,6 +104019,8 @@ class TextToSpeechAsyncRequest(AbstractModel):
         """
         self._Text = None
         self._VoiceId = None
+        self._ModelName = None
+        self._ModelVersion = None
         self._SubAppId = None
         self._LanguageBoost = None
         self._ExtParam = None
@@ -103576,6 +104049,28 @@ class TextToSpeechAsyncRequest(AbstractModel):
     @VoiceId.setter
     def VoiceId(self, VoiceId):
         self._VoiceId = VoiceId
+
+    @property
+    def ModelName(self):
+        r"""<p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def ModelVersion(self):
+        r"""<p>Model version. If not specified, the default version of the model series is used.</p><p>Supported versions for each model:</p><ul><li><p>MiniMax: minimax-speech-2.8-hd (default), minimax-speech-2.8-turbo, minimax-speech-2.6-hd, minimax-speech-2.6-turbo, minimax-speech-02-hd, minimax-speech-02-turbo</p></li></ul>
+        :rtype: str
+        """
+        return self._ModelVersion
+
+    @ModelVersion.setter
+    def ModelVersion(self, ModelVersion):
+        self._ModelVersion = ModelVersion
 
     @property
     def SubAppId(self):
@@ -103647,6 +104142,8 @@ class TextToSpeechAsyncRequest(AbstractModel):
     def _deserialize(self, params):
         self._Text = params.get("Text")
         self._VoiceId = params.get("VoiceId")
+        self._ModelName = params.get("ModelName")
+        self._ModelVersion = params.get("ModelVersion")
         self._SubAppId = params.get("SubAppId")
         self._LanguageBoost = params.get("LanguageBoost")
         self._ExtParam = params.get("ExtParam")
@@ -103884,20 +104381,20 @@ class TextToSpeechAsyncTask(AbstractModel):
 
 
 class TextToSpeechSyncOutputOption(AbstractModel):
-    r"""Synchronous text to speech output parameter settings
+    r"""Sync speech synthesis output parameter settings
 
     """
 
     def __init__(self):
         r"""
-        :param _Type: <p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>hex: Audio base64 encoding, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+        :param _Type: <p>Output type of the synthesis result</p><p>Valid values:</p><ul><li>hex: Base64-encoded audio</li><li>url: Audio url, valid for 24 hours</li></ul>
         :type Type: str
         """
         self._Type = None
 
     @property
     def Type(self):
-        r"""<p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>hex: Audio base64 encoding, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+        r"""<p>Output type of the synthesis result</p><p>Valid values:</p><ul><li>hex: Base64-encoded audio</li><li>url: Audio url, valid for 24 hours</li></ul>
         :rtype: str
         """
         return self._Type
@@ -104549,7 +105046,7 @@ class TranscodePlayInfo2017(AbstractModel):
 
 
 class TranscodeTask2017(AbstractModel):
-    r"""Video transcoding task information. This structure is only used for tasks initiated via the 2017 video transcoding API.
+    r"""Video transcoding task information. This structure is only used for tasks initiated by the 2017 API version.
 
     """
 
@@ -104557,19 +105054,19 @@ class TranscodeTask2017(AbstractModel):
         r"""
         :param _TaskId: Transcoding task ID.
         :type TaskId: str
-        :param _ErrCode: Error code.
-<li>0: success;</li>
-<li>Other value: failure.</li>
+        :param _ErrCode: Error code
+<li>0: Success;</li>
+<li>Other values: Failure.</li>
         :type ErrCode: int
         :param _Message: Error message.
         :type Message: str
-        :param _FileId: Transcoded file ID.
+        :param _FileId: ID of the transcoded file.
         :type FileId: str
         :param _FileName: Name of the transcoded file.
         :type FileName: str
         :param _Duration: Video duration, in seconds.
         :type Duration: int
-        :param _CoverUrl: Address of a cover.
+        :param _CoverUrl: Cover URL.
         :type CoverUrl: str
         :param _PlayInfoSet: Playback information generated after video transcoding.
         :type PlayInfoSet: list of TranscodePlayInfo2017
@@ -104596,9 +105093,9 @@ class TranscodeTask2017(AbstractModel):
 
     @property
     def ErrCode(self):
-        r"""Error code.
-<li>0: success;</li>
-<li>Other value: failure.</li>
+        r"""Error code
+<li>0: Success;</li>
+<li>Other values: Failure.</li>
         :rtype: int
         """
         return self._ErrCode
@@ -104620,7 +105117,7 @@ class TranscodeTask2017(AbstractModel):
 
     @property
     def FileId(self):
-        r"""Transcoded file ID.
+        r"""ID of the transcoded file.
         :rtype: str
         """
         return self._FileId
@@ -104653,7 +105150,7 @@ class TranscodeTask2017(AbstractModel):
 
     @property
     def CoverUrl(self):
-        r"""Address of a cover.
+        r"""Cover URL.
         :rtype: str
         """
         return self._CoverUrl
@@ -105207,48 +105704,48 @@ class TransitionOperation(AbstractModel):
         r"""
         :param _Type: Transition type. Valid values:
 <ul>
-<li>Image transition operation, used for transition processing between two video clip images:</li>
+<li>Image transition operation, used for transition processing between images of two video clips:
 <ul>
-<li>ImageFadeInFadeOut: image fade-in and fade-out. </li>
-<li>BowTieHorizontal: horizontal bow. </li>
-<li>BowTieVertical: vertical bow. </li>
-<li>ButterflyWaveScrawler: shake. </li>
+<li>ImageFadeInFadeOut: images fade in and fade out. </li>
+<li>BowTieHorizontal: horizontal bow tie. </li>
+<li>BowTieVertical: vertical bow tie. </li>
+<li>ButterflyWaveScrawler: wave. </li>
 <li>Cannabisleaf: maple leaf. </li>
-<li>Circle: retract and release in an arc. </li>
-<li>CircleCrop: Ring gather. </li>
+<li>Circle: arc shrink and expand. </li>
+<li>CircleCrop: circle gather. </li>
 <li>Circleopen: ellipse gather. </li>
-<li>Crosswarp: horizontal warping. </li>
+<li>Crosswarp: horizontal warp. </li>
 <li>Cube: cube. </li>
 <li>DoomScreenTransition: curtain. </li>
-<li>Doorway: Porch. </li>
+<li>Doorway: doorway. </li>
 <li>Dreamy: wave. </li>
-<li>DreamyZoom: horizontal gathering. </li>
-<li>FilmBurn: Burning clouds. </li>
-<li>GlitchMemories: Jitter. </li>
-<li>Heart: heart shape. </li>
-<li>InvertedPageCurl: Page turning. </li>
-<li>Luma: Corrode. </li>
-<li>Mosaic: nine-grid. </li>
-<li>Pinwheel: windmill. </li>
-<li>PolarFunction: elliptic diffusion. </li>
-<li>PolkaDotsCurtain: Arc diffusion. </li>
-<li>Radial: radar scanning</li>
-<li>RotateScaleFade: up-down retraction. </li>
-<li>Squeeze: vertical gathering. </li>
-<li>Swap: enlarge and switch.</li>
-<li>Swirl: spiral. </li>
-<li>UndulatingBurnOutSwirl: Water flow spread. </li>
-<li>Windowblinds: window blind. </li>
-<li>WipeDown: collapse downward. </li>
-<li>WipeLeft: Collapse to the left. </li>
-<li>WipeRight: collapse rightward. </li>
-<li>WipeUp: collapse upward. </li>
-<li>ZoomInCircles: water ripple. </li>
+<li>DreamyZoom: horizontal gather. </li>
+<li>FilmBurn: fire burn. </li>
+<li>GlitchMemories: shake. </li>
+<li>Heart: heart. </li>
+<li>InvertedPageCurl: page curl. </li>
+<li>Luma: erosion. </li>
+<li>Mosaic: mosaic. </li>
+<li>Pinwheel: pinwheel. </li>
+<li>PolarFunction: elliptical diffusion. </li>
+<li>PolkaDotsCurtain: arc diffusion. </li>
+<li>Radial: radar scan </li>
+<li>RotateScaleFade: rotate scale fade. </li>
+<li>Squeeze: squeeze. </li>
+<li>Swap: swap. </li>
+<li>Swirl: swirl. </li>
+<li>UndulatingBurnOutSwirl: undulating burn out swirl. </li>
+<li>Windowblinds: window blinds. </li>
+<li>WipeDown: wipe down. </li>
+<li>WipeLeft: wipe left. </li>
+<li>WipeRight: wipe right. </li>
+<li>WipeUp: wipe up. </li>
+<li>ZoomInCircles: zoom in circles. </li>
 </ul>
 </li>
-<li>Audio transition operation, used for transition processing between two audio clips:
+<li>Audio transition operations, used for transition processing between two audio clips:
 <ul>
-<li>AudioFadeInFadeOut: sound fade-in and fade-out.</li>
+<li>AudioFadeInFadeOut: audio fade in and fade out. </li>
 </ul>
 </li>
 </ul>
@@ -105260,48 +105757,48 @@ class TransitionOperation(AbstractModel):
     def Type(self):
         r"""Transition type. Valid values:
 <ul>
-<li>Image transition operation, used for transition processing between two video clip images:</li>
+<li>Image transition operation, used for transition processing between images of two video clips:
 <ul>
-<li>ImageFadeInFadeOut: image fade-in and fade-out. </li>
-<li>BowTieHorizontal: horizontal bow. </li>
-<li>BowTieVertical: vertical bow. </li>
-<li>ButterflyWaveScrawler: shake. </li>
+<li>ImageFadeInFadeOut: images fade in and fade out. </li>
+<li>BowTieHorizontal: horizontal bow tie. </li>
+<li>BowTieVertical: vertical bow tie. </li>
+<li>ButterflyWaveScrawler: wave. </li>
 <li>Cannabisleaf: maple leaf. </li>
-<li>Circle: retract and release in an arc. </li>
-<li>CircleCrop: Ring gather. </li>
+<li>Circle: arc shrink and expand. </li>
+<li>CircleCrop: circle gather. </li>
 <li>Circleopen: ellipse gather. </li>
-<li>Crosswarp: horizontal warping. </li>
+<li>Crosswarp: horizontal warp. </li>
 <li>Cube: cube. </li>
 <li>DoomScreenTransition: curtain. </li>
-<li>Doorway: Porch. </li>
+<li>Doorway: doorway. </li>
 <li>Dreamy: wave. </li>
-<li>DreamyZoom: horizontal gathering. </li>
-<li>FilmBurn: Burning clouds. </li>
-<li>GlitchMemories: Jitter. </li>
-<li>Heart: heart shape. </li>
-<li>InvertedPageCurl: Page turning. </li>
-<li>Luma: Corrode. </li>
-<li>Mosaic: nine-grid. </li>
-<li>Pinwheel: windmill. </li>
-<li>PolarFunction: elliptic diffusion. </li>
-<li>PolkaDotsCurtain: Arc diffusion. </li>
-<li>Radial: radar scanning</li>
-<li>RotateScaleFade: up-down retraction. </li>
-<li>Squeeze: vertical gathering. </li>
-<li>Swap: enlarge and switch.</li>
-<li>Swirl: spiral. </li>
-<li>UndulatingBurnOutSwirl: Water flow spread. </li>
-<li>Windowblinds: window blind. </li>
-<li>WipeDown: collapse downward. </li>
-<li>WipeLeft: Collapse to the left. </li>
-<li>WipeRight: collapse rightward. </li>
-<li>WipeUp: collapse upward. </li>
-<li>ZoomInCircles: water ripple. </li>
+<li>DreamyZoom: horizontal gather. </li>
+<li>FilmBurn: fire burn. </li>
+<li>GlitchMemories: shake. </li>
+<li>Heart: heart. </li>
+<li>InvertedPageCurl: page curl. </li>
+<li>Luma: erosion. </li>
+<li>Mosaic: mosaic. </li>
+<li>Pinwheel: pinwheel. </li>
+<li>PolarFunction: elliptical diffusion. </li>
+<li>PolkaDotsCurtain: arc diffusion. </li>
+<li>Radial: radar scan </li>
+<li>RotateScaleFade: rotate scale fade. </li>
+<li>Squeeze: squeeze. </li>
+<li>Swap: swap. </li>
+<li>Swirl: swirl. </li>
+<li>UndulatingBurnOutSwirl: undulating burn out swirl. </li>
+<li>Windowblinds: window blinds. </li>
+<li>WipeDown: wipe down. </li>
+<li>WipeLeft: wipe left. </li>
+<li>WipeRight: wipe right. </li>
+<li>WipeUp: wipe up. </li>
+<li>ZoomInCircles: zoom in circles. </li>
 </ul>
 </li>
-<li>Audio transition operation, used for transition processing between two audio clips:
+<li>Audio transition operations, used for transition processing between two audio clips:
 <ul>
-<li>AudioFadeInFadeOut: sound fade-in and fade-out.</li>
+<li>AudioFadeInFadeOut: audio fade in and fade out. </li>
 </ul>
 </li>
 </ul>
@@ -105563,6 +106060,8 @@ class UpdateVoiceRequest(AbstractModel):
         :type VoiceId: str
         :param _VoiceFields: <p>Fields of the updated voice.</p>
         :type VoiceFields: :class:`tencentcloud.vod.v20180717.models.VoiceUpdateFields`
+        :param _ModelName: <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :type ModelName: str
         :param _SubAppId: <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID to access resources in on-demand applications, whether in the default application or a newly created application.</p>
         :type SubAppId: str
         :param _ExtParam: <p>Extended parameters in the format of a JSON string.</p>
@@ -105570,6 +106069,7 @@ class UpdateVoiceRequest(AbstractModel):
         """
         self._VoiceId = None
         self._VoiceFields = None
+        self._ModelName = None
         self._SubAppId = None
         self._ExtParam = None
 
@@ -105594,6 +106094,17 @@ class UpdateVoiceRequest(AbstractModel):
     @VoiceFields.setter
     def VoiceFields(self, VoiceFields):
         self._VoiceFields = VoiceFields
+
+    @property
+    def ModelName(self):
+        r"""<p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
 
     @property
     def SubAppId(self):
@@ -105623,6 +106134,7 @@ class UpdateVoiceRequest(AbstractModel):
         if params.get("VoiceFields") is not None:
             self._VoiceFields = VoiceUpdateFields()
             self._VoiceFields._deserialize(params.get("VoiceFields"))
+        self._ModelName = params.get("ModelName")
         self._SubAppId = params.get("SubAppId")
         self._ExtParam = params.get("ExtParam")
         memeber_set = set(params.keys())
@@ -106908,19 +107420,19 @@ When the value is 0, VOD automatically sets the bitrate.
 
 
 class VideoDenoiseInfo(AbstractModel):
-    r"""Video noise reduction control parameters
+    r"""Video denoising control parameters
 
     """
 
     def __init__(self):
         r"""
-        :param _Switch: Video noise reduction control switch. Available values:
-<li>ON: enable video noise reduction;</li>
-<li>OFF: disable video noise reduction.</li>
+        :param _Switch: Video denoising control switch. Valid values:
+<li>ON: enable video denoising;</li>
+<li>OFF: disable video denoising.</li>
         :type Switch: str
-        :param _Type: Video noise reduction type. Valid only when the video noise reduction control switch is ON. Available values:
-<li>weak: light video noise reduction;</li>
-<li>strong: strong video noise reduction.</li>
+        :param _Type: Video denoising type. This parameter is valid only when the video denoising control switch is set to ON. Valid values:
+<li>weak: light video denoising;</li>
+<li>strong: strong video denoising.</li>
 Default value: weak.
         :type Type: str
         """
@@ -106929,9 +107441,9 @@ Default value: weak.
 
     @property
     def Switch(self):
-        r"""Video noise reduction control switch. Available values:
-<li>ON: enable video noise reduction;</li>
-<li>OFF: disable video noise reduction.</li>
+        r"""Video denoising control switch. Valid values:
+<li>ON: enable video denoising;</li>
+<li>OFF: disable video denoising.</li>
         :rtype: str
         """
         return self._Switch
@@ -106942,9 +107454,9 @@ Default value: weak.
 
     @property
     def Type(self):
-        r"""Video noise reduction type. Valid only when the video noise reduction control switch is ON. Available values:
-<li>weak: light video noise reduction;</li>
-<li>strong: strong video noise reduction.</li>
+        r"""Video denoising type. This parameter is valid only when the video denoising control switch is set to ON. Valid values:
+<li>weak: light video denoising;</li>
+<li>strong: strong video denoising.</li>
 Default value: weak.
         :rtype: str
         """
@@ -108357,49 +108869,49 @@ class VideoTrackItem(AbstractModel):
     def __init__(self):
         r"""
         :param _SourceMedia: Media material source of the video clip, which can be:
-<li>Media file ID of on-demand video;</li>
+<li>VOD media file ID.</li>
 <li>Download URL of other media files.</li>
-Note: When using the download URL of another media file as the material source, and access control (such as anti-hotlinking) is enabled, the URL needs to carry access control parameters (such as a hotlink protection signature).
+Note: When you use the download URL of other media files as the material source and access control (such as hotlink protection) is enabled, you need to include access control parameters (such as the hotlink protection signature) in the URL.
         :type SourceMedia: str
         :param _SourceMediaStartTime: Start time of the video clip in the material file, in seconds. Default value: 0.
         :type SourceMediaStartTime: float
-        :param _Duration: Video segment duration in seconds. The default value is the length of the video material itself, which means the entire material is captured. If the source file is an image, Duration must be greater than 0.
+        :param _Duration: Duration of the video clip, in seconds. By default, the length of the video material itself is used, indicating that the entire material is captured. If the source file is an image, Duration must be greater than 0.
         :type Duration: float
         :param _TargetDuration: Target duration of the video clip, in seconds.
-<li>If TargetDuration is not specified or set to 0, it means the target duration is the same as Duration;</li>
-<li>When TargetDuration is set to a value more than 0, the video clip will be fast-forwarded or slowed down so that the duration of the output segment equals TargetDuration.</li>
+<li>When TargetDuration is not specified or is set to 0, the target duration is the same as Duration.</li>
+<li>When TargetDuration is set to a value greater than 0, the video clip will be sped up or slowed down so that the duration of the output clip equals TargetDuration.</li>
         :type TargetDuration: float
         :param _CoordinateOrigin: Video origin position. Valid values:
-<li>Center: The coordinate origin is the central position, such as the center of the canvas.</li>
+<li>Center: The coordinate origin is the center position, such as the center of the canvas.</li>
 Default value: Center.
         :type CoordinateOrigin: str
-        :param _XPos: Horizontal position of the origin point of a video clip relative to the origin of the canvas. Supports two formats: % and px.
-<li>When the string ends with %, it means the video clip XPos is at a position of the specified percentage of the canvas width. For example, 10% means XPos is at 10% of the canvas width.</li>
-<li>If a string ends with px, it means the unit of the video clip XPos is pixel. For example, 100px means XPos is 100 pixels.</li>
+        :param _XPos: Horizontal distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that XPos of the video clip is at the specified percentage of the canvas width. For example, 10% means XPos is 10% of the canvas width.</li>
+<li>When the string ends with px, it indicates that the unit of XPos of the video clip is pixel. For example, 100px means XPos is 100 pixels.</li>
 Default value: 0px.
         :type XPos: str
-        :param _YPos: Vertical position of the origin point of a video clip relative to the origin of the canvas. Supports % and px.
-<li>If a string ends with %, it indicates that the `YPos` of a video clip is at a specified percentage of the canvas height. For example, `10%` means that `YPos` is at 10% of the canvas height.</li>
-<li>If a string ends with px, it means the unit of the video clip YPos is pixel. For example, 100px means YPos is 100 pixels.</li>
+        :param _YPos: Vertical distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that YPos of the video clip is at the specified percentage of the canvas height. For example, 10% means YPos is 10% of the canvas height.</li>
+<li>When the string ends with px, it indicates that the unit of YPos of the video clip is pixel. For example, 100px means YPos is 100 pixels.</li>
 Default value: 0px.
         :type YPos: str
-        :param _Width: Width of a video clip, supporting two formats: % and px.
-<li>If a string ends with %, it indicates that the `Width` of a video clip is a percentage of the canvas width. For example, `10%` means that `Width` is 10% of the canvas width.</li>
-<li>If a string ends with px, it means the video clip Width unit is pixel. For example, 100px means the Width is 100 pixels.</li>
-<li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-<li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-<li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+        :param _Width: Width of the video clip. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that Width of the video clip is a percentage of the canvas width. For example, 10% means Width is 10% of the canvas width.</li>
+<li>When the string ends with px, it indicates that the unit of Width of the video clip is pixel. For example, 100px means Width is 100 pixels.</li>
+<li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+<li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+<li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
         :type Width: str
-        :param _Height: Height of a video clip, supporting two formats: % and px.
-<li>If a string ends with %, it indicates that the `Height` of a video clip is a percentage of the canvas height. For example, `10%` means that `Height` is 10% of the canvas height.</li>
-</li><li>If a string ends with px, it means the video clip Height unit is pixel. For example, 100px means the Height is 100 pixels.</li>
-<li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-<li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-<li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+        :param _Height: Height of the video clip. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that Height of the video clip is a percentage of the canvas height. For example, 10% means Height is 10% of the canvas height;
+</li><li>When the string ends with px, it indicates that the unit of Height of the video clip is pixel. For example, 100px means Height is 100 pixels.</li>
+<li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+<li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+<li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
         :type Height: str
-        :param _AudioOperations: Perform operations on audio, such as muting.
+        :param _AudioOperations: Performs operations on the audio, such as muting.
         :type AudioOperations: list of AudioTransform
-        :param _ImageOperations: Operation performed on the image, such as image rotation.
+        :param _ImageOperations: Performs operations on the image, such as image rotation.
         :type ImageOperations: list of ImageTransform
         """
         self._SourceMedia = None
@@ -108417,9 +108929,9 @@ Default value: 0px.
     @property
     def SourceMedia(self):
         r"""Media material source of the video clip, which can be:
-<li>Media file ID of on-demand video;</li>
+<li>VOD media file ID.</li>
 <li>Download URL of other media files.</li>
-Note: When using the download URL of another media file as the material source, and access control (such as anti-hotlinking) is enabled, the URL needs to carry access control parameters (such as a hotlink protection signature).
+Note: When you use the download URL of other media files as the material source and access control (such as hotlink protection) is enabled, you need to include access control parameters (such as the hotlink protection signature) in the URL.
         :rtype: str
         """
         return self._SourceMedia
@@ -108441,7 +108953,7 @@ Note: When using the download URL of another media file as the material source, 
 
     @property
     def Duration(self):
-        r"""Video segment duration in seconds. The default value is the length of the video material itself, which means the entire material is captured. If the source file is an image, Duration must be greater than 0.
+        r"""Duration of the video clip, in seconds. By default, the length of the video material itself is used, indicating that the entire material is captured. If the source file is an image, Duration must be greater than 0.
         :rtype: float
         """
         return self._Duration
@@ -108453,8 +108965,8 @@ Note: When using the download URL of another media file as the material source, 
     @property
     def TargetDuration(self):
         r"""Target duration of the video clip, in seconds.
-<li>If TargetDuration is not specified or set to 0, it means the target duration is the same as Duration;</li>
-<li>When TargetDuration is set to a value more than 0, the video clip will be fast-forwarded or slowed down so that the duration of the output segment equals TargetDuration.</li>
+<li>When TargetDuration is not specified or is set to 0, the target duration is the same as Duration.</li>
+<li>When TargetDuration is set to a value greater than 0, the video clip will be sped up or slowed down so that the duration of the output clip equals TargetDuration.</li>
         :rtype: float
         """
         return self._TargetDuration
@@ -108466,7 +108978,7 @@ Note: When using the download URL of another media file as the material source, 
     @property
     def CoordinateOrigin(self):
         r"""Video origin position. Valid values:
-<li>Center: The coordinate origin is the central position, such as the center of the canvas.</li>
+<li>Center: The coordinate origin is the center position, such as the center of the canvas.</li>
 Default value: Center.
         :rtype: str
         """
@@ -108478,9 +108990,9 @@ Default value: Center.
 
     @property
     def XPos(self):
-        r"""Horizontal position of the origin point of a video clip relative to the origin of the canvas. Supports two formats: % and px.
-<li>When the string ends with %, it means the video clip XPos is at a position of the specified percentage of the canvas width. For example, 10% means XPos is at 10% of the canvas width.</li>
-<li>If a string ends with px, it means the unit of the video clip XPos is pixel. For example, 100px means XPos is 100 pixels.</li>
+        r"""Horizontal distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that XPos of the video clip is at the specified percentage of the canvas width. For example, 10% means XPos is 10% of the canvas width.</li>
+<li>When the string ends with px, it indicates that the unit of XPos of the video clip is pixel. For example, 100px means XPos is 100 pixels.</li>
 Default value: 0px.
         :rtype: str
         """
@@ -108492,9 +109004,9 @@ Default value: 0px.
 
     @property
     def YPos(self):
-        r"""Vertical position of the origin point of a video clip relative to the origin of the canvas. Supports % and px.
-<li>If a string ends with %, it indicates that the `YPos` of a video clip is at a specified percentage of the canvas height. For example, `10%` means that `YPos` is at 10% of the canvas height.</li>
-<li>If a string ends with px, it means the unit of the video clip YPos is pixel. For example, 100px means YPos is 100 pixels.</li>
+        r"""Vertical distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that YPos of the video clip is at the specified percentage of the canvas height. For example, 10% means YPos is 10% of the canvas height.</li>
+<li>When the string ends with px, it indicates that the unit of YPos of the video clip is pixel. For example, 100px means YPos is 100 pixels.</li>
 Default value: 0px.
         :rtype: str
         """
@@ -108506,12 +109018,12 @@ Default value: 0px.
 
     @property
     def Width(self):
-        r"""Width of a video clip, supporting two formats: % and px.
-<li>If a string ends with %, it indicates that the `Width` of a video clip is a percentage of the canvas width. For example, `10%` means that `Width` is 10% of the canvas width.</li>
-<li>If a string ends with px, it means the video clip Width unit is pixel. For example, 100px means the Width is 100 pixels.</li>
-<li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-<li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-<li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+        r"""Width of the video clip. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that Width of the video clip is a percentage of the canvas width. For example, 10% means Width is 10% of the canvas width.</li>
+<li>When the string ends with px, it indicates that the unit of Width of the video clip is pixel. For example, 100px means Width is 100 pixels.</li>
+<li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+<li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+<li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
         :rtype: str
         """
         return self._Width
@@ -108522,12 +109034,12 @@ Default value: 0px.
 
     @property
     def Height(self):
-        r"""Height of a video clip, supporting two formats: % and px.
-<li>If a string ends with %, it indicates that the `Height` of a video clip is a percentage of the canvas height. For example, `10%` means that `Height` is 10% of the canvas height.</li>
-</li><li>If a string ends with px, it means the video clip Height unit is pixel. For example, 100px means the Height is 100 pixels.</li>
-<li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-<li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-<li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+        r"""Height of the video clip. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that Height of the video clip is a percentage of the canvas height. For example, 10% means Height is 10% of the canvas height;
+</li><li>When the string ends with px, it indicates that the unit of Height of the video clip is pixel. For example, 100px means Height is 100 pixels.</li>
+<li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+<li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+<li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
         :rtype: str
         """
         return self._Height
@@ -108538,7 +109050,7 @@ Default value: 0px.
 
     @property
     def AudioOperations(self):
-        r"""Perform operations on audio, such as muting.
+        r"""Performs operations on the audio, such as muting.
         :rtype: list of AudioTransform
         """
         return self._AudioOperations
@@ -108549,7 +109061,7 @@ Default value: 0px.
 
     @property
     def ImageOperations(self):
-        r"""Operation performed on the image, such as image rotation.
+        r"""Performs operations on the image, such as image rotation.
         :rtype: list of ImageTransform
         """
         return self._ImageOperations
@@ -108958,6 +109470,72 @@ class VoiceSettings(AbstractModel):
         self._Languages = params.get("Languages")
         self._Labels = params.get("Labels")
         self._Scenes = params.get("Scenes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VoiceSlotInfo(AbstractModel):
+    r"""
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Limit: 
+        :type Limit: int
+        :param _Remaining: 
+        :type Remaining: int
+        :param _Used: 
+        :type Used: int
+        """
+        self._Limit = None
+        self._Remaining = None
+        self._Used = None
+
+    @property
+    def Limit(self):
+        r"""
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Remaining(self):
+        r"""
+        :rtype: int
+        """
+        return self._Remaining
+
+    @Remaining.setter
+    def Remaining(self, Remaining):
+        self._Remaining = Remaining
+
+    @property
+    def Used(self):
+        r"""
+        :rtype: int
+        """
+        return self._Used
+
+    @Used.setter
+    def Used(self, Used):
+        self._Used = Used
+
+
+    def _deserialize(self, params):
+        self._Limit = params.get("Limit")
+        self._Remaining = params.get("Remaining")
+        self._Used = params.get("Used")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

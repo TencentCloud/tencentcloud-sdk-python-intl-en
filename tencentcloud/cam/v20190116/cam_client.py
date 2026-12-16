@@ -1776,7 +1776,7 @@ class CamClient(AbstractClient):
 
 
     def UpdateOIDCConfig(self, request):
-        r"""This API is used to modify role OIDC configurations.
+        r"""This API is used to modify the OIDC configuration of a role.
 
         :param request: Request instance for UpdateOIDCConfig.
         :type request: :class:`tencentcloud.cam.v20190116.models.UpdateOIDCConfigRequest`
