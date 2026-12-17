@@ -49,6 +49,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def BindKVNamespaceToProject(self, request):
+        r"""This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+
+        :param request: Request instance for BindKVNamespaceToProject.
+        :type request: :class:`tencentcloud.makers.v20261113.models.BindKVNamespaceToProjectRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.BindKVNamespaceToProjectResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BindKVNamespaceToProject", params, headers=headers)
+            response = json.loads(body)
+            model = models.BindKVNamespaceToProjectResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def BlockProject(self, request):
         r"""This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.
 
@@ -187,6 +210,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateKVNamespace(self, request):
+        r"""This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+
+        :param request: Request instance for CreateKVNamespace.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateKVNamespaceRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateKVNamespaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateKVNamespace", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateKVNamespaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateProject(self, request):
         r"""This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.
 
@@ -316,6 +362,52 @@ class MakersClient(AbstractClient):
             body = self.call("DeleteEventSubscriptions", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteKVNamespace(self, request):
+        r"""This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+
+        :param request: Request instance for DeleteKVNamespace.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteKVNamespaceRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteKVNamespaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteKVNamespace", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteKVNamespaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteKVRecord(self, request):
+        r"""This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+
+        :param request: Request instance for DeleteKVRecord.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteKVRecordRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteKVRecordResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteKVRecord", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteKVRecordResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -739,6 +831,98 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeKVBindings(self, request):
+        r"""This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+
+        :param request: Request instance for DescribeKVBindings.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVBindingsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVBindingsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVBindings", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVBindingsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeKVKeys(self, request):
+        r"""This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+
+        :param request: Request instance for DescribeKVKeys.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVKeysRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVKeysResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVKeys", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVKeysResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeKVNamespaces(self, request):
+        r"""This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+
+        :param request: Request instance for DescribeKVNamespaces.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVNamespacesRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVNamespacesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVNamespaces", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVNamespacesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeKVRecord(self, request):
+        r"""This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+
+        :param request: Request instance for DescribeKVRecord.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVRecordRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVRecordResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVRecord", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVRecordResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProjectDatabases(self, request):
         r"""This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
 
@@ -1084,6 +1268,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def PutKVRecord(self, request):
+        r"""This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+
+        :param request: Request instance for PutKVRecord.
+        :type request: :class:`tencentcloud.makers.v20261113.models.PutKVRecordRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.PutKVRecordResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("PutKVRecord", params, headers=headers)
+            response = json.loads(body)
+            model = models.PutKVRecordResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def RevealDatabaseCredential(self, request):
         r"""This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
 
@@ -1167,6 +1374,29 @@ class MakersClient(AbstractClient):
             body = self.call("UnbindDatabase", params, headers=headers)
             response = json.loads(body)
             model = models.UnbindDatabaseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UnbindKVNamespaceFromProject(self, request):
+        r"""This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+
+        :param request: Request instance for UnbindKVNamespaceFromProject.
+        :type request: :class:`tencentcloud.makers.v20261113.models.UnbindKVNamespaceFromProjectRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.UnbindKVNamespaceFromProjectResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UnbindKVNamespaceFromProject", params, headers=headers)
+            response = json.loads(body)
+            model = models.UnbindKVNamespaceFromProjectResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

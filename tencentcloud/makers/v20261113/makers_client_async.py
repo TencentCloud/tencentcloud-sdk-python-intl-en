@@ -43,6 +43,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def BindKVNamespaceToProject(
+            self,
+            request: models.BindKVNamespaceToProjectRequest,
+            opts: Dict = None,
+    ) -> models.BindKVNamespaceToProjectResponse:
+        """
+        This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BindKVNamespaceToProject"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BindKVNamespaceToProjectResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def BlockProject(
             self,
             request: models.BlockProjectRequest,
@@ -151,6 +169,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateKVNamespace(
+            self,
+            request: models.CreateKVNamespaceRequest,
+            opts: Dict = None,
+    ) -> models.CreateKVNamespaceResponse:
+        """
+        This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateKVNamespace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateKVNamespaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateProject(
             self,
             request: models.CreateProjectRequest,
@@ -254,6 +290,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DeleteEventSubscriptions"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteKVNamespace(
+            self,
+            request: models.DeleteKVNamespaceRequest,
+            opts: Dict = None,
+    ) -> models.DeleteKVNamespaceResponse:
+        """
+        This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteKVNamespace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteKVNamespaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteKVRecord(
+            self,
+            request: models.DeleteKVRecordRequest,
+            opts: Dict = None,
+    ) -> models.DeleteKVRecordResponse:
+        """
+        This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteKVRecord"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteKVRecordResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -583,6 +655,78 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeKVBindings(
+            self,
+            request: models.DescribeKVBindingsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVBindingsResponse:
+        """
+        This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVBindings"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVBindingsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeKVKeys(
+            self,
+            request: models.DescribeKVKeysRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVKeysResponse:
+        """
+        This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVKeys"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVKeysResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeKVNamespaces(
+            self,
+            request: models.DescribeKVNamespacesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVNamespacesResponse:
+        """
+        This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVNamespaces"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVNamespacesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeKVRecord(
+            self,
+            request: models.DescribeKVRecordRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVRecordResponse:
+        """
+        This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVRecord"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVRecordResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectDatabases(
             self,
             request: models.DescribeProjectDatabasesRequest,
@@ -853,6 +997,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def PutKVRecord(
+            self,
+            request: models.PutKVRecordRequest,
+            opts: Dict = None,
+    ) -> models.PutKVRecordResponse:
+        """
+        This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "PutKVRecord"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.PutKVRecordResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def RevealDatabaseCredential(
             self,
             request: models.RevealDatabaseCredentialRequest,
@@ -920,6 +1082,24 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "UnbindDatabase"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UnbindDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UnbindKVNamespaceFromProject(
+            self,
+            request: models.UnbindKVNamespaceFromProjectRequest,
+            opts: Dict = None,
+    ) -> models.UnbindKVNamespaceFromProjectResponse:
+        """
+        This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UnbindKVNamespaceFromProject"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UnbindKVNamespaceFromProjectResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

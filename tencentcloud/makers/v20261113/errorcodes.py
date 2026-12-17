@@ -41,11 +41,20 @@ INVALIDPARAMETER_SECURITY = 'InvalidParameter.Security'
 # The quota limit is exceeded.
 LIMITEXCEEDED = 'LimitExceeded'
 
-# The current plan does not support this operation, or the plan quota has been reached.
+# KV storage capacity has reached the upper limit. Writes are temporarily disabled.
+LIMITEXCEEDED_CREATEKVSTORAGEQUOTAEXCEEDED = 'LimitExceeded.CreateKvStorageQuotaExceeded'
+
+# The number of KV operations has reached the quota limit, or the operation is disabled.
+LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = 'LimitExceeded.KVOperationQuotaExceeded'
+
+# The current plan does not support this operation, or the plan quota limit has been reached.
 LIMITEXCEEDED_QUOTA = 'LimitExceeded.Quota'
 
 # OperationDenied.DatabaseAccessNotApproved
 OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = 'OperationDenied.DatabaseAccessNotApproved'
+
+# The number of requests exceeds the frequency limit.
+REQUESTLIMITEXCEEDED = 'RequestLimitExceeded'
 
 # ResourceInUse.Alias
 RESOURCEINUSE_ALIAS = 'ResourceInUse.Alias'
@@ -55,6 +64,9 @@ RESOURCEINUSE_BINDING = 'ResourceInUse.Binding'
 
 # ResourceInUse.DatabaseName
 RESOURCEINUSE_DATABASENAME = 'ResourceInUse.DatabaseName'
+
+# The KV namespace still has project bindings and cannot be deleted.
+RESOURCEINUSE_KVNAMESPACEBOUND = 'ResourceInUse.KVNamespaceBound'
 
 # Resources do not exist.
 RESOURCENOTFOUND = 'ResourceNotFound'
