@@ -65,13 +65,13 @@ FAILEDOPERATION_CONFIGUNSUPPORTEDACTION = 'FailedOperation.ConfigUnsupportedActi
 # Configuration file version not supported currently.
 FAILEDOPERATION_CONFIGUNSUPPORTEDFORMATVERSION = 'FailedOperation.ConfigUnsupportedFormatVersion'
 
-# Failed to create the log set. Check if the log set name already exists.
+# Failed to create the logset. Check whether the logset name already exists.
 FAILEDOPERATION_CREATECLSLOGSETFAILED = 'FailedOperation.CreateClsLogSetFailed'
 
 # Failed to create the log topic task. Check whether the log topic name or task name already exists.
 FAILEDOPERATION_CREATECLSLOGTOPICTASKFAILED = 'FailedOperation.CreateClsLogTopicTaskFailed'
 
-# Authentication failed while creating a custom push task. Check whether the push address is correct.
+# Failed to authenticate the custom push task. Check whether the push address is correct.
 FAILEDOPERATION_CREATELOGTOPICTASKAUTHFAILURE = 'FailedOperation.CreateLogTopicTaskAuthFailure'
 
 # Failed to create the preheated origin-pull rate limiting configuration. Try again later or submit a ticket.
@@ -110,7 +110,7 @@ FAILEDOPERATION_PRODUCTDISCONTINUED = 'FailedOperation.ProductDiscontinued'
 # No. Enable this product and try again.
 FAILEDOPERATION_PRODUCTNOTACTIVATED = 'FailedOperation.ProductNotActivated'
 
-# Real-time log authentication fail
+# Real-time log authentication failed.
 FAILEDOPERATION_REALTIMELOGAUTHFAILURE = 'FailedOperation.RealtimeLogAuthFailure'
 
 # Currently, creation of real-time log push tasks for EdgeOne log analytics is not supported.
@@ -773,19 +773,19 @@ INVALIDPARAMETER_PROXYNAMEDUPLICATING = 'InvalidParameter.ProxyNameDuplicating'
 # Instance name can contain 1-50 characters. Allowed characters are a-z, 0-9, and -. Hyphens cannot be registered alone or used continuously, and cannot be placed at the beginning or the end.
 INVALIDPARAMETER_PROXYNAMENOTMATCHED = 'InvalidParameter.ProxyNameNotMatched'
 
-# Instance push has been created.
+# The push instance is already created.
 INVALIDPARAMETER_REALTIMELOGENTITYALREADYCREATED = 'InvalidParameter.RealtimeLogEntityAlreadyCreated'
 
-# Log push region is invalid
+# Invalid log push region.
 INVALIDPARAMETER_REALTIMELOGINVALIDDELIVERYAREA = 'InvalidParameter.RealtimeLogInvalidDeliveryArea'
 
-# Invalid log push type
+# Invalid log push type.
 INVALIDPARAMETER_REALTIMELOGINVALIDLOGTYPE = 'InvalidParameter.RealtimeLogInvalidLogType'
 
-# Real-time log delivery type is invalid
+# Invalid real-time log data delivery type.
 INVALIDPARAMETER_REALTIMELOGINVALIDTASKTYPE = 'InvalidParameter.RealtimeLogInvalidTaskType'
 
-# Real-time log push task data exceeds the limit.
+# The real-time log push task data exceeds the limit.
 INVALIDPARAMETER_REALTIMELOGNUMSEXCEEDLIMIT = 'InvalidParameter.RealtimeLogNumsExceedLimit'
 
 # Namespace remark information is too long.
@@ -1526,7 +1526,7 @@ RESOURCEINUSE_ZONE = 'ResourceInUse.Zone'
 # Insufficient resources.
 RESOURCEINSUFFICIENT = 'ResourceInsufficient'
 
-# The resource does not exist.
+# Resources do not exist.
 RESOURCENOTFOUND = 'ResourceNotFound'
 
 # The domain name is not properly accessed via DNSPod. Please try again after DNSPod access.
@@ -1547,7 +1547,7 @@ RESOURCENOTFOUND_VERSIONNOTFOUND = 'ResourceNotFound.VersionNotFound'
 # The site does not exist.
 RESOURCENOTFOUND_ZONENOTFOUND = 'ResourceNotFound.ZoneNotFound'
 
-# Resources are unavailable.
+# The resource is unavailable.
 RESOURCEUNAVAILABLE = 'ResourceUnavailable'
 
 # The cert does not exist or is unauthorized.

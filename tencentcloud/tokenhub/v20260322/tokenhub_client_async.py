@@ -33,7 +33,7 @@ class TokenhubClient(AbstractClient):
         """
         Create an API key.
 
-        Create a new API key. Upon successful creation, return the API Key ID. Specify the platform kind, binding method, and initial state.
+        Create an API key. The API Key ID will be returned upon success. Specify the platform type, binding method, and initial status.
         """
         
         kwargs = {}
@@ -51,9 +51,9 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateGlossaryResponse:
         """
-        Create a Termbase.
+        This API is used to create a termbase. A single user can create up to 50 termbases by default.
 
-        Create a new Termbase in this application for custom definition source to target language terminology mapping. Return the Termbase ID upon success, which can be used to carry out other management operations on terminology entries.
+        Create a new translation termbase in this application to map terms from a custom source language to a target language. Return the termbase ID upon success. You can use this ID to carry out other management operations on terminology entries.
         """
         
         kwargs = {}
@@ -71,9 +71,10 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateGlossaryEntriesResponse:
         """
-        Create terminology entries in batches.
+        Batch create terminology entries.
 
-        Create terminology entries in batches under the designated Termbase. You can create up to 100 entries at a time.
+        Batch create terminology entries in a specified termbase. Up to 100 entries can be created at a time.
+        A termbase can contain up to 10,000 term pairs by default.
         """
         
         kwargs = {}
@@ -91,7 +92,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateTokenPlanApiKeysResponse:
         """
-        Batch create TokenPlan API Keys.
+        This API is used to create TokenPlan API keys in batches.
 
         Import a name prefix and quantity to automatically generate names in the `{Api Key Name}-{serial number}` format (for example, aaa-1, aaa-2). Duplicate names are allowed. Partial success is supported for up to 100 entries.
         """
@@ -111,7 +112,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateTokenPlanTeamOrderAndBuyResponse:
         """
-        Purchase a package (This API is also used to reactivate and renew expired packages. The teamId of the expired package is required. After the renewal is successful, the total cycle count of the package will include historical cycles. The actual effective cycle of the package is determined by the effective time and expiration time.)
+        Purchase a package (reactivating an expired package renewal is also implemented through this API, and the expired package teamId is required. Note: after the renewal is successful, the total cycle count (TotalCycles) of the package will include historical cycles. The actual effective cycle of the package is based on the effective time (StartTime) and expiration time (ExpireTime)).
 
         Initiate an order for a TokenPlan package and complete payment. Return the order ID and associated sub-orders and resource information upon success.
         """
@@ -131,13 +132,33 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteApiKeyResponse:
         """
-        This API is used to delete specified api keys and clean up associated model binding relationships.
+        Delete the specified API key and clean up associated model binding relationships.
         """
         
         kwargs = {}
         kwargs["action"] = "DeleteApiKey"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteApiKeyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEndpoint(
+            self,
+            request: models.DeleteEndpointRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEndpointResponse:
+        """
+        This API is used to delete an inference service.
+
+        This API is used to delete a specified reasoning server endpoint. This operation is irreversible. After calling the API, if the corresponding endpoint cannot be queried through the DescribeEndpoint API, it indicates successful deletion.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEndpoint"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEndpointResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -151,7 +172,7 @@ class TokenhubClient(AbstractClient):
         """
         Delete a termbase.
 
-        This API is used to delete specified Termbase and ALL terminology entries under it. The deletion is idempotent and returns a successful result for non-existing Termbase. After calling the API, if the corresponding Termbase cannot be found via DescribeGlossaries, it indicates successful deletion.
+        Deletes a specified Termbase and all its terminology entries. The deletion is idempotent and returns success for a non-existing Termbase. After calling the API, if the corresponding Termbase cannot be queried through the DescribeGlossaries API, it indicates successful deletion.
         """
         
         kwargs = {}
@@ -171,7 +192,7 @@ class TokenhubClient(AbstractClient):
         """
         Delete terminology entries in batches.
 
-        Delete terminology entries in batches under the specified Termbase. You can delete up to 200 entries at a time. If the Termbase is nonexistent or NOT_IN this application, it returns a ResourceNotFound error.
+        Delete terminology entries in batches under a specified termbase. Delete up to 200 entries at a time. If the termbase does not exist or is not within this application, a ResourceNotFound error is returned.
         """
         
         kwargs = {}
@@ -189,7 +210,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteTokenPlanApiKeyResponse:
         """
-        Delete the Token Plan API key.
+        Delete the TokenPlan API key.
 
         Simultaneously delete the limit center sub-limit package and notify the Notification Gateway to purge cache.
         """
@@ -209,7 +230,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeApiKeyResponse:
         """
-        This API is used to query API Key details based on API Key ID or key value, and return the plaintext key. At least one of ApiKeyId and ApiKey must be input, with priority given to ApiKeyId.
+        This API is used to query the details of an API key by API Key ID or key value and return the plaintext key. You need to import at least one of ApiKeyId and ApiKey, preferentially use ApiKeyId.
         """
         
         kwargs = {}
@@ -227,15 +248,35 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeApiKeyListResponse:
         """
-        Query API key list.
+        Query the API key list.
 
-        Query the API key list of the current user with key values in masking display. Support pagination, filtering, and sorting.
+        This API is used to check the current user's API key list with masking display of key values. Pagination, filtering, and sorting are supported.
         """
         
         kwargs = {}
         kwargs["action"] = "DescribeApiKeyList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeApiKeyListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEndpoint(
+            self,
+            request: models.DescribeEndpointRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEndpointResponse:
+        """
+        Query inference service details.
+
+        This API is used to query detailed information of an inference service by its ID, including billing information, free quota, and API call address.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEndpoint"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEndpointResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -249,7 +290,7 @@ class TokenhubClient(AbstractClient):
         """
         Query the terminology repository list.
 
-        Query the Termbase list under this application. Support paginate, filter, and sort.
+        Query the termbase list under this application. Pagination, filtering, and sorting are supported.
         """
         
         kwargs = {}
@@ -269,13 +310,91 @@ class TokenhubClient(AbstractClient):
         """
         Query the terminology entry list.
 
-        Query specified entries in a Termbase. Support pagination.
+        Query specified terminology entries in a termbase. Pagination is supported.
         """
         
         kwargs = {}
         kwargs["action"] = "DescribeGlossaryEntries"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeGlossaryEntriesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeModelCapabilityList(
+            self,
+            request: models.DescribeModelCapabilityListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeModelCapabilityListResponse:
+        """
+        Queries the model capability list.
+
+        This API is used to query the ability list of all models or a specified model with pagination.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeModelCapabilityList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeModelCapabilityListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeModelEndpointList(
+            self,
+            request: models.DescribeModelEndpointListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeModelEndpointListResponse:
+        """
+        This API is used to query the model access point list.
+
+        Display an overview of access points for all online text type models based on the model, support conditional filtering by status, billing mode, and Create Source, and use Offset/Limit for pagination.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeModelEndpointList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeModelEndpointListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeModelList(
+            self,
+            request: models.DescribeModelListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeModelListResponse:
+        """
+        Queries the model list.
+
+        Support filtering by model ID, model name, and other conditions, with pagination and sorting.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeModelList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeModelListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeModelQuota(
+            self,
+            request: models.DescribeModelQuotaRequest,
+            opts: Dict = None,
+    ) -> models.DescribeModelQuotaResponse:
+        """
+        Query the TPM and QPM quota upper limits of a specified model.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeModelQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeModelQuotaResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -367,7 +486,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeTokenPlanApiKeyUsageDetailResponse:
         """
-        Query the Token Plan APIKey call detail.
+        Query the API call details of TokenPlan APIKey.
 
         This API is used to query call details under a package from CLS log service, filter by team_id, and support cursor-based pagination.
         """
@@ -387,7 +506,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeTokenPlanListResponse:
         """
-        Query the list of Token Plan package options.
+        Query the list of TokenPlan package options.
 
         Supports pagination, filtering, and sorting. Root accounts can view all packages, while sub-accounts can only view packages created by themselves. Returned results include the main limit package details associated with each package in the limit center.
         """
@@ -401,6 +520,26 @@ class TokenhubClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeTokenPlanPersonalPackage(
+            self,
+            request: models.DescribeTokenPlanPersonalPackageRequest,
+            opts: Dict = None,
+    ) -> models.DescribeTokenPlanPersonalPackageResponse:
+        """
+        Query the details of a personal edition plan.
+
+        Queries the status, limit, and renewal information of the personal edition Token Plan package for a specified product type.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTokenPlanPersonalPackage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTokenPlanPersonalPackageResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeUsageRankList(
             self,
             request: models.DescribeUsageRankListRequest,
@@ -409,17 +548,19 @@ class TokenhubClient(AbstractClient):
         """
         Query the usage ranking list.
 
-        Metric family (MetricType)
+        Metric type
         - `tokens` (default): Token usage statistics. Supports Dimension = apikey / endpoint / model.
-        Metrics returned: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).
-        - `search`: [To be launched] Online search usage statistics. Supports Dimension = apikey / endpoint / model.
-        Returns metrics: SearchRequestCount (search request count)/SearchCount (search engine call count).
+        Returned metrics: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).
+        - `search`: Online search usage statistics. Supports Dimension = apikey / endpoint / model.
+        Returns metrics: SearchRequestCount (search request count) / SearchCount (search engine call count).
+        - `apikey_usage`: APIKey anchored usage statistics (unfolded by model or access point under an APIKey). Supports Dimension = endpoint / model.
+        Returned metrics: TotalToken (total tokens) / InputTotalToken (input tokens) / OutputTotalToken (output tokens) / CacheTotalToken (read cache) / RequestCount (request count) / SuccessCount (number of successes).
 
         content
-        -The MetricType field is used to switch metric families. The response echoes back MetricType and MetricKeys.
-        -TotalStats: The aggregated value of all objects over the entire time window.
-        -PageStats: The aggregated value of objects on the current page.
-        - TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value over the entire period and point-in-time curves.
+        -The MetricType field is used to switch metric families, and the response echoes back MetricType and MetricKeys.
+        -TotalStats: The aggregated value of all objects within the time window.
+        -PageStats: The aggregated value of the entire segment of objects on the current page.
+        - TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value for the entire period and the curve at each time point.
         """
         
         kwargs = {}
@@ -431,15 +572,35 @@ class TokenhubClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyApiKeyBindings(
+            self,
+            request: models.ModifyApiKeyBindingsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyApiKeyBindingsResponse:
+        """
+        Update API key binding.
+
+        Update the binding relationship and binding type of an API key. When BindType is all, Bindings must be empty. When BindType includes custom, Bindings is the bound list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyApiKeyBindings"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyApiKeyBindingsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyApiKeyInfo(
             self,
             request: models.ModifyApiKeyInfoRequest,
             opts: Dict = None,
     ) -> models.ModifyApiKeyInfoResponse:
         """
-        Refresh API key information.
+        Update API key information.
 
-        This API is used to update the remark information, IP allowlist and Token quota of an API key (recommended to use QuotaDesired parameter for quota modification). Passing no optional parameters means no modification.
+        This API is used to update the remark information, IP allowlist, and Token quota of an API key. To modify the quota, the QuotaDesired parameter is recommended. If all optional parameters are not passed, no modification is made.
         """
         
         kwargs = {}
@@ -457,7 +618,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyApiKeyStatusResponse:
         """
-        This API is used to enable or disable the status of an api key.
+        Update the enable or disable status of an API key.
         """
         
         kwargs = {}
@@ -477,7 +638,7 @@ class TokenhubClient(AbstractClient):
         """
         Batch modify terminology entries.
 
-        This API is used to batch modify terminology entries in a designated Termbase. You can modify up to 200 entries at a time.
+        Batch modify terminology entries in a specified termbase. Up to 200 entries can be modified at a time.
         """
         
         kwargs = {}
@@ -495,7 +656,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyTokenPlanApiKeyResponse:
         """
-        Modify the Token Plan APIKey configuration (field that the gateway focuses on).
+        Modify the TokenPlan APIKey configuration (gateway focus field).
 
         After modification, automatically notify the gateway to update the cache and sync the limit center.
         """
@@ -515,7 +676,7 @@ class TokenhubClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyTokenPlanApiKeySecretResponse:
         """
-        Reset the TokenPlan API Key.
+        Reset the TokenPlan APIKey.
 
         Regenerate the key value. The key version increments and the old key expires immediately. The API Key ID remains unchanged. After resetting, the new key can be queried through DescribeTokenPlanApiKeySecret.
         """

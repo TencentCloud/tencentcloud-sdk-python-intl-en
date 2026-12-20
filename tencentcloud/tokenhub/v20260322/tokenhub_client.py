@@ -29,7 +29,7 @@ class TokenhubClient(AbstractClient):
     def CreateApiKey(self, request):
         r"""Create an API key.
 
-        Create a new API key. Upon successful creation, return the API Key ID. Specify the platform kind, binding method, and initial state.
+        Create an API key. The API Key ID will be returned upon success. Specify the platform type, binding method, and initial status.
 
         :param request: Request instance for CreateApiKey.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.CreateApiKeyRequest`
@@ -52,9 +52,9 @@ class TokenhubClient(AbstractClient):
 
 
     def CreateGlossary(self, request):
-        r"""Create a Termbase.
+        r"""This API is used to create a termbase. A single user can create up to 50 termbases by default.
 
-        Create a new Termbase in this application for custom definition source to target language terminology mapping. Return the Termbase ID upon success, which can be used to carry out other management operations on terminology entries.
+        Create a new translation termbase in this application to map terms from a custom source language to a target language. Return the termbase ID upon success. You can use this ID to carry out other management operations on terminology entries.
 
         :param request: Request instance for CreateGlossary.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.CreateGlossaryRequest`
@@ -77,9 +77,10 @@ class TokenhubClient(AbstractClient):
 
 
     def CreateGlossaryEntries(self, request):
-        r"""Create terminology entries in batches.
+        r"""Batch create terminology entries.
 
-        Create terminology entries in batches under the designated Termbase. You can create up to 100 entries at a time.
+        Batch create terminology entries in a specified termbase. Up to 100 entries can be created at a time.
+        A termbase can contain up to 10,000 term pairs by default.
 
         :param request: Request instance for CreateGlossaryEntries.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.CreateGlossaryEntriesRequest`
@@ -102,7 +103,7 @@ class TokenhubClient(AbstractClient):
 
 
     def CreateTokenPlanApiKeys(self, request):
-        r"""Batch create TokenPlan API Keys.
+        r"""This API is used to create TokenPlan API keys in batches.
 
         Import a name prefix and quantity to automatically generate names in the `{Api Key Name}-{serial number}` format (for example, aaa-1, aaa-2). Duplicate names are allowed. Partial success is supported for up to 100 entries.
 
@@ -127,7 +128,7 @@ class TokenhubClient(AbstractClient):
 
 
     def CreateTokenPlanTeamOrderAndBuy(self, request):
-        r"""Purchase a package (This API is also used to reactivate and renew expired packages. The teamId of the expired package is required. After the renewal is successful, the total cycle count of the package will include historical cycles. The actual effective cycle of the package is determined by the effective time and expiration time.)
+        r"""Purchase a package (reactivating an expired package renewal is also implemented through this API, and the expired package teamId is required. Note: after the renewal is successful, the total cycle count (TotalCycles) of the package will include historical cycles. The actual effective cycle of the package is based on the effective time (StartTime) and expiration time (ExpireTime)).
 
         Initiate an order for a TokenPlan package and complete payment. Return the order ID and associated sub-orders and resource information upon success.
 
@@ -152,7 +153,7 @@ class TokenhubClient(AbstractClient):
 
 
     def DeleteApiKey(self, request):
-        r"""This API is used to delete specified api keys and clean up associated model binding relationships.
+        r"""Delete the specified API key and clean up associated model binding relationships.
 
         :param request: Request instance for DeleteApiKey.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DeleteApiKeyRequest`
@@ -174,10 +175,35 @@ class TokenhubClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteEndpoint(self, request):
+        r"""This API is used to delete an inference service.
+
+        This API is used to delete a specified reasoning server endpoint. This operation is irreversible. After calling the API, if the corresponding endpoint cannot be queried through the DescribeEndpoint API, it indicates successful deletion.
+
+        :param request: Request instance for DeleteEndpoint.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DeleteEndpointRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DeleteEndpointResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEndpoint", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEndpointResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteGlossary(self, request):
         r"""Delete a termbase.
 
-        This API is used to delete specified Termbase and ALL terminology entries under it. The deletion is idempotent and returns a successful result for non-existing Termbase. After calling the API, if the corresponding Termbase cannot be found via DescribeGlossaries, it indicates successful deletion.
+        Deletes a specified Termbase and all its terminology entries. The deletion is idempotent and returns success for a non-existing Termbase. After calling the API, if the corresponding Termbase cannot be queried through the DescribeGlossaries API, it indicates successful deletion.
 
         :param request: Request instance for DeleteGlossary.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DeleteGlossaryRequest`
@@ -202,7 +228,7 @@ class TokenhubClient(AbstractClient):
     def DeleteGlossaryEntries(self, request):
         r"""Delete terminology entries in batches.
 
-        Delete terminology entries in batches under the specified Termbase. You can delete up to 200 entries at a time. If the Termbase is nonexistent or NOT_IN this application, it returns a ResourceNotFound error.
+        Delete terminology entries in batches under a specified termbase. Delete up to 200 entries at a time. If the termbase does not exist or is not within this application, a ResourceNotFound error is returned.
 
         :param request: Request instance for DeleteGlossaryEntries.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DeleteGlossaryEntriesRequest`
@@ -225,7 +251,7 @@ class TokenhubClient(AbstractClient):
 
 
     def DeleteTokenPlanApiKey(self, request):
-        r"""Delete the Token Plan API key.
+        r"""Delete the TokenPlan API key.
 
         Simultaneously delete the limit center sub-limit package and notify the Notification Gateway to purge cache.
 
@@ -250,7 +276,7 @@ class TokenhubClient(AbstractClient):
 
 
     def DescribeApiKey(self, request):
-        r"""This API is used to query API Key details based on API Key ID or key value, and return the plaintext key. At least one of ApiKeyId and ApiKey must be input, with priority given to ApiKeyId.
+        r"""This API is used to query the details of an API key by API Key ID or key value and return the plaintext key. You need to import at least one of ApiKeyId and ApiKey, preferentially use ApiKeyId.
 
         :param request: Request instance for DescribeApiKey.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeApiKeyRequest`
@@ -273,9 +299,9 @@ class TokenhubClient(AbstractClient):
 
 
     def DescribeApiKeyList(self, request):
-        r"""Query API key list.
+        r"""Query the API key list.
 
-        Query the API key list of the current user with key values in masking display. Support pagination, filtering, and sorting.
+        This API is used to check the current user's API key list with masking display of key values. Pagination, filtering, and sorting are supported.
 
         :param request: Request instance for DescribeApiKeyList.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeApiKeyListRequest`
@@ -297,10 +323,35 @@ class TokenhubClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeEndpoint(self, request):
+        r"""Query inference service details.
+
+        This API is used to query detailed information of an inference service by its ID, including billing information, free quota, and API call address.
+
+        :param request: Request instance for DescribeEndpoint.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeEndpointRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DescribeEndpointResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEndpoint", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEndpointResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeGlossaries(self, request):
         r"""Query the terminology repository list.
 
-        Query the Termbase list under this application. Support paginate, filter, and sort.
+        Query the termbase list under this application. Pagination, filtering, and sorting are supported.
 
         :param request: Request instance for DescribeGlossaries.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeGlossariesRequest`
@@ -325,7 +376,7 @@ class TokenhubClient(AbstractClient):
     def DescribeGlossaryEntries(self, request):
         r"""Query the terminology entry list.
 
-        Query specified entries in a Termbase. Support pagination.
+        Query specified terminology entries in a termbase. Pagination is supported.
 
         :param request: Request instance for DescribeGlossaryEntries.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeGlossaryEntriesRequest`
@@ -338,6 +389,104 @@ class TokenhubClient(AbstractClient):
             body = self.call("DescribeGlossaryEntries", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeGlossaryEntriesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeModelCapabilityList(self, request):
+        r"""Queries the model capability list.
+
+        This API is used to query the ability list of all models or a specified model with pagination.
+
+        :param request: Request instance for DescribeModelCapabilityList.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelCapabilityListRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelCapabilityListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeModelCapabilityList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeModelCapabilityListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeModelEndpointList(self, request):
+        r"""This API is used to query the model access point list.
+
+        Display an overview of access points for all online text type models based on the model, support conditional filtering by status, billing mode, and Create Source, and use Offset/Limit for pagination.
+
+        :param request: Request instance for DescribeModelEndpointList.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelEndpointListRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelEndpointListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeModelEndpointList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeModelEndpointListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeModelList(self, request):
+        r"""Queries the model list.
+
+        Support filtering by model ID, model name, and other conditions, with pagination and sorting.
+
+        :param request: Request instance for DescribeModelList.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelListRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeModelList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeModelListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeModelQuota(self, request):
+        r"""Query the TPM and QPM quota upper limits of a specified model.
+
+        :param request: Request instance for DescribeModelQuota.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelQuotaRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelQuotaResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeModelQuota", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeModelQuotaResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -448,7 +597,7 @@ class TokenhubClient(AbstractClient):
 
 
     def DescribeTokenPlanApiKeyUsageDetail(self, request):
-        r"""Query the Token Plan APIKey call detail.
+        r"""Query the API call details of TokenPlan APIKey.
 
         This API is used to query call details under a package from CLS log service, filter by team_id, and support cursor-based pagination.
 
@@ -473,7 +622,7 @@ class TokenhubClient(AbstractClient):
 
 
     def DescribeTokenPlanList(self, request):
-        r"""Query the list of Token Plan package options.
+        r"""Query the list of TokenPlan package options.
 
         Supports pagination, filtering, and sorting. Root accounts can view all packages, while sub-accounts can only view packages created by themselves. Returned results include the main limit package details associated with each package in the limit center.
 
@@ -497,20 +646,47 @@ class TokenhubClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeTokenPlanPersonalPackage(self, request):
+        r"""Query the details of a personal edition plan.
+
+        Queries the status, limit, and renewal information of the personal edition Token Plan package for a specified product type.
+
+        :param request: Request instance for DescribeTokenPlanPersonalPackage.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeTokenPlanPersonalPackageRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DescribeTokenPlanPersonalPackageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeTokenPlanPersonalPackage", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeTokenPlanPersonalPackageResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeUsageRankList(self, request):
         r"""Query the usage ranking list.
 
-        Metric family (MetricType)
+        Metric type
         - `tokens` (default): Token usage statistics. Supports Dimension = apikey / endpoint / model.
-        Metrics returned: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).
-        - `search`: [To be launched] Online search usage statistics. Supports Dimension = apikey / endpoint / model.
-        Returns metrics: SearchRequestCount (search request count)/SearchCount (search engine call count).
+        Returned metrics: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).
+        - `search`: Online search usage statistics. Supports Dimension = apikey / endpoint / model.
+        Returns metrics: SearchRequestCount (search request count) / SearchCount (search engine call count).
+        - `apikey_usage`: APIKey anchored usage statistics (unfolded by model or access point under an APIKey). Supports Dimension = endpoint / model.
+        Returned metrics: TotalToken (total tokens) / InputTotalToken (input tokens) / OutputTotalToken (output tokens) / CacheTotalToken (read cache) / RequestCount (request count) / SuccessCount (number of successes).
 
         content
-        -The MetricType field is used to switch metric families. The response echoes back MetricType and MetricKeys.
-        -TotalStats: The aggregated value of all objects over the entire time window.
-        -PageStats: The aggregated value of objects on the current page.
-        - TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value over the entire period and point-in-time curves.
+        -The MetricType field is used to switch metric families, and the response echoes back MetricType and MetricKeys.
+        -TotalStats: The aggregated value of all objects within the time window.
+        -PageStats: The aggregated value of the entire segment of objects on the current page.
+        - TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value for the entire period and the curve at each time point.
 
         :param request: Request instance for DescribeUsageRankList.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeUsageRankListRequest`
@@ -532,10 +708,35 @@ class TokenhubClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
-    def ModifyApiKeyInfo(self, request):
-        r"""Refresh API key information.
+    def ModifyApiKeyBindings(self, request):
+        r"""Update API key binding.
 
-        This API is used to update the remark information, IP allowlist and Token quota of an API key (recommended to use QuotaDesired parameter for quota modification). Passing no optional parameters means no modification.
+        Update the binding relationship and binding type of an API key. When BindType is all, Bindings must be empty. When BindType includes custom, Bindings is the bound list.
+
+        :param request: Request instance for ModifyApiKeyBindings.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.ModifyApiKeyBindingsRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.ModifyApiKeyBindingsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyApiKeyBindings", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyApiKeyBindingsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyApiKeyInfo(self, request):
+        r"""Update API key information.
+
+        This API is used to update the remark information, IP allowlist, and Token quota of an API key. To modify the quota, the QuotaDesired parameter is recommended. If all optional parameters are not passed, no modification is made.
 
         :param request: Request instance for ModifyApiKeyInfo.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.ModifyApiKeyInfoRequest`
@@ -558,7 +759,7 @@ class TokenhubClient(AbstractClient):
 
 
     def ModifyApiKeyStatus(self, request):
-        r"""This API is used to enable or disable the status of an api key.
+        r"""Update the enable or disable status of an API key.
 
         :param request: Request instance for ModifyApiKeyStatus.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.ModifyApiKeyStatusRequest`
@@ -583,7 +784,7 @@ class TokenhubClient(AbstractClient):
     def ModifyGlossaryEntries(self, request):
         r"""Batch modify terminology entries.
 
-        This API is used to batch modify terminology entries in a designated Termbase. You can modify up to 200 entries at a time.
+        Batch modify terminology entries in a specified termbase. Up to 200 entries can be modified at a time.
 
         :param request: Request instance for ModifyGlossaryEntries.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.ModifyGlossaryEntriesRequest`
@@ -606,7 +807,7 @@ class TokenhubClient(AbstractClient):
 
 
     def ModifyTokenPlanApiKey(self, request):
-        r"""Modify the Token Plan APIKey configuration (field that the gateway focuses on).
+        r"""Modify the TokenPlan APIKey configuration (gateway focus field).
 
         After modification, automatically notify the gateway to update the cache and sync the limit center.
 
@@ -631,7 +832,7 @@ class TokenhubClient(AbstractClient):
 
 
     def ModifyTokenPlanApiKeySecret(self, request):
-        r"""Reset the TokenPlan API Key.
+        r"""Reset the TokenPlan APIKey.
 
         Regenerate the key value. The key version increments and the old key expires immediately. The API Key ID remains unchanged. After resetting, the new key can be queried through DescribeTokenPlanApiKeySecret.
 

@@ -609,6 +609,25 @@ class TeoClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateLogStore(
+            self,
+            request: models.CreateLogStoreRequest,
+            opts: Dict = None,
+    ) -> models.CreateLogStoreResponse:
+        """
+        This API is used to create an EdgeOne log store. When creating, you need to specify the site (`ZoneId`), data region (`Area`), log type (`LogType`), and log retention period (`RetentionDays`). If the creation succeeds, the log set ID (`LogStoreId`) is returned.
+        Only one log store can be created under the same `ZoneId` and the same `LogType` + `Area` combination.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLogStore"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLogStoreResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateMultiPathGateway(
             self,
             request: models.CreateMultiPathGatewayRequest,
@@ -764,22 +783,20 @@ class TeoClient(AbstractClient):
         """
         This API is used to create a real-time log delivery task.
 
-        **Restrictions**
+        **Limits**
 
-        An entity (a Layer 7 domain name, a Layer 4 proxy instance, or an Edge Function instance) under the same combination of `LogType` and `Area` can only have one task created for each `TaskType`. The mutual exclusion rules for different `LogType` values are as follows:
+        For the same entity (L7 domain name, layer-4 proxy instance, or edge function instance), only one task of each `TaskType` can be created under the same `LogType` + `Area` combination. The mutual exclusion rules for different `LogType` values are as follows:
 
-        | LogType | Conflicting TaskType |
-        |---|---|
-        | Layer 4 proxy logs, Edge Function execution logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
+        | LogType | Mutually exclusive TaskType |
+        | --- | --- |
+        | Layer-4 proxy logs, edge function runtime logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
 
-        When `TaskType` is `log_analysis`:
+        When `TaskType` is `log_analysis` or `edgeone_logstore`:
 
-        <ul>
-        <li>Only `LogType` = `l7-access-logs` or `web-attack` is supported.</li>
-        <li>Under the same combination of `ZoneId` and `Area`, only one task can be created for each `LogType`.</li>
-        </ul>
+        - Only `LogType` of `l7-access-logs` or `web-attack` is supported.
+        - Under the same `ZoneId` + `Area`, only one task can be created for each `LogType`, and `log_analysis` and `edgeone_logstore` are mutually exclusive.
 
-        **Recommendation**: Before creating a task, call the [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1145/59503) API to query existing tasks and avoid duplicate additions.
+        **Suggestion**: Before creating a task, call [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1552/104110?from_cn_redirect=1) to query existing tasks to avoid duplicate additions.
         """
         
         kwargs = {}
@@ -1277,6 +1294,26 @@ class TeoClient(AbstractClient):
         kwargs["action"] = "DeleteLoadBalancer"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteLoadBalancerResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLogStore(
+            self,
+            request: models.DeleteLogStoreRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLogStoreResponse:
+        """
+        This API is used to delete an EdgeOne log store. Specify `ZoneId + LogStoreId` to delete a log store.
+        When deleting a log store, the system checks whether data sources still exist in `LogStore.DataSources`. If so, the deletion is rejected and `ResourceInUse.LogStoreInUse` is returned.
+        If you need to delete a log store that has data sources, you must first clean up the data sources. Based on the information in `LogStore.DataSources`, you can use the `DescribeRealtimeLogDeliveryTasks` API to find the corresponding real-time log delivery tasks, and then delete the delivery tasks or modify the delivery task destinations.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLogStore"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLogStoreResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -2430,6 +2467,24 @@ class TeoClient(AbstractClient):
         kwargs["action"] = "DescribeLogAnalysisStatistics"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeLogAnalysisStatisticsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogStores(
+            self,
+            request: models.DescribeLogStoresRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogStoresResponse:
+        """
+        This API is used to query the EdgeOne log store list. You can filter data by multiple query conditions such as log store ID (`log-store-id`), log type (`log-type`), and data area (`area`). Pagination is supported for queries.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogStores"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogStoresResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -4044,6 +4099,26 @@ class TeoClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyLogStore(
+            self,
+            request: models.ModifyLogStoreRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogStoreResponse:
+        """
+        This API is used to modify a log repository.
+        This API is used to modify the configuration of a log repository by specifying the site ID (ZoneId) and log repository ID (LogStoreId). The ID of the log repository to be modified can be queried through the `DescribeLogStores` API.
+        Currently, the retention period of logs in a log repository (RetentionDays) can be modified.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogStore"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogStoreResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyMultiPathGateway(
             self,
             request: models.ModifyMultiPathGatewayRequest,
@@ -4199,13 +4274,7 @@ class TeoClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyRealtimeLogDeliveryTaskResponse:
         """
-        This API is used to modify the configuration of a real-time log delivery task. It has the following limits:
-        <ul>
-        <li>The destination type (`TaskType`) of a real-time log delivery task cannot be modified;</li>
-        <li>The data delivery type (`LogType`) cannot be modified;</li>
-        <li>The data delivery region (`Area`) cannot be modified;</li>
-        <li>When the destination of the original real-time log delivery task is Tencent Cloud CLS, the destination details such as the log set and log topic cannot be modified.</li>
-        </ul>
+        This API is used to modify the configuration of a real-time log shipping task. The following limits apply: <li>Modifying the destination type (TaskType) of a real-time log shipping task is not supported.</li><li>Modifying the data shipping type (LogType) is not supported.</li><li>Modifying the data shipping region (Area) is not supported.</li><li>When the destination of the original real-time log shipping task is Tencent Cloud CLS, modifying the detailed destination configuration, such as the logset or log topic, is not supported.</li>
         """
         
         kwargs = {}

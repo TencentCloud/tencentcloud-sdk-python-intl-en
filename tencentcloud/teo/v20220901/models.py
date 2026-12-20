@@ -263,21 +263,21 @@ class APIService(AbstractModel):
 
 
 class AWSS3(AbstractModel):
-    r"""Destination information of the AWS S3 bucket. EdgeOne is authorized to deliver real-time logs to your AWS S3 bucket through an IAM role and an external ID, with no need to provide a long-term access key. For details, see [Delivering Logs to AWS S3](https://www.tencentcloud.com/document/product/1145/56251).
+    r"""AWS S3 destination information. Authorize EdgeOne to ship real-time logs to your AWS S3 bucket through an IAM role + External ID, without providing long-term access keys. For details, see [Shipping to AWS S3](https://www.tencentcloud.com/document/product/1552/96007?from_cn_redirect=1).
 
     """
 
     def __init__(self):
         r"""
-        :param _Endpoint: Service endpoint domain name of the AWS S3 bucket. For valid values, see [AWS Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Example: `s3.us-west-2.amazonaws.com`.
+        :param _Endpoint: <p>Service endpoint domain name corresponding to the AWS S3 bucket. For valid values, see <a href="https://docs.aws.amazon.com/zh_cn/general/latest/gr/rande.html#regional-endpoints">AWS service endpoints</a>. For example: s3.us-west-2.amazonaws.com.</p>
         :type Endpoint: str
-        :param _BucketName: <p>Name of the AWS S3 bucket. You can view the bucket name in the Buckets list in the AWS S3 console.</p><p>It must be 3 to 63 characters in length, contain only lowercase letters, digits, periods (.), and hyphens (-), and start and end with a letter or a digit.</p>
+        :param _BucketName: <p>Name of the AWS S3 bucket. You can view the bucket name in the Buckets list in the AWS S3 console.<br>The name must be 3–63 characters in length, and can contain only lowercase letters, digits, periods (.), and hyphens (-). It must start and end with a letter or digit.</p>
         :type BucketName: str
-        :param _Path: <p>Directory path where log files are stored in the AWS S3 bucket. Multiple directory levels can be created by separating with `/`. It cannot contain relative path segments such as `./..`, and the total path length cannot exceed 1024 bytes.</p><p>If the directory path exists, it is used directly; if it does not exist, it is automatically created.</p><p>Directory names can only consist of letters, digits, and `!-_.*'()`.</p><p>Example: `eo-logs/l7-access-logs`.</p>
+        :param _Path: <p>Directory path in the AWS S3 bucket where log files are stored. Use <code>/</code> as the separator to create multi-level directories. Relative path segments such as <code>./..</code> are not allowed. The total path length cannot exceed 1024 bytes.<br>If the directory path exists, it will be used directly. If it does not exist, it will be created automatically.<br>Directory names can contain only letters, digits, and <code>!-_.*&#39;()</code>.<br>Example: <code>eo-logs/l7-access-logs</code>.</p>
         :type Path: str
-        :param _RoleARN: <p>ARN of the IAM role that authorizes EdgeOne to access the AWS S3 bucket.</p><p>You need to first create an IAM role in your AWS account that grants EdgeOne write permissions (for how to create it, see <a href="https://www.tencentcloud.com/document/product/1145/56251">Delivering Logs to AWS S3</a>). After creation, you can view and copy the ARN at the top of the role details page in the AWS IAM console.</p><p>Example: `arn:aws:iam::123456789012:role/eo-logs`.</p>
+        :param _RoleARN: <p>ARN of the IAM role that authorizes EdgeOne to access the AWS S3 bucket.<br>You need to first create an IAM role in your AWS account that grants EdgeOne write permissions (for creation details, see <a href="https://www.tencentcloud.com/document/product/1552/96007?from_cn_redirect=1">Shipping to AWS S3</a>). After creation, you can view and copy the ARN of the role at the top of the role details page in the AWS IAM console.<br>Example: <code>arn:aws:iam::123456789012:role/eo-logs</code>.</p>
         :type RoleARN: str
-        :param _CompressType: <p>Data compression type. Valid values:</p><ul><li>`gzip`: gzip compression.</li></ul>If left empty, compression is disabled.
+        :param _CompressType: <p>Data compression type. Valid values: <ul><li> gzip: gzip compression.</li></ul>If this parameter is not specified, compression is not enabled.</p>
         :type CompressType: str
         """
         self._Endpoint = None
@@ -288,7 +288,7 @@ class AWSS3(AbstractModel):
 
     @property
     def Endpoint(self):
-        r"""Service endpoint domain name of the AWS S3 bucket. For valid values, see [AWS Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Example: `s3.us-west-2.amazonaws.com`.
+        r"""<p>Service endpoint domain name corresponding to the AWS S3 bucket. For valid values, see <a href="https://docs.aws.amazon.com/zh_cn/general/latest/gr/rande.html#regional-endpoints">AWS service endpoints</a>. For example: s3.us-west-2.amazonaws.com.</p>
         :rtype: str
         """
         return self._Endpoint
@@ -299,7 +299,7 @@ class AWSS3(AbstractModel):
 
     @property
     def BucketName(self):
-        r"""<p>Name of the AWS S3 bucket. You can view the bucket name in the Buckets list in the AWS S3 console.</p><p>It must be 3 to 63 characters in length, contain only lowercase letters, digits, periods (.), and hyphens (-), and start and end with a letter or a digit.</p>
+        r"""<p>Name of the AWS S3 bucket. You can view the bucket name in the Buckets list in the AWS S3 console.<br>The name must be 3–63 characters in length, and can contain only lowercase letters, digits, periods (.), and hyphens (-). It must start and end with a letter or digit.</p>
         :rtype: str
         """
         return self._BucketName
@@ -310,7 +310,7 @@ class AWSS3(AbstractModel):
 
     @property
     def Path(self):
-        r"""<p>Directory path where log files are stored in the AWS S3 bucket. Multiple directory levels can be created by separating with `/`. It cannot contain relative path segments such as `./..`, and the total path length cannot exceed 1024 bytes.</p><p>If the directory path exists, it is used directly; if it does not exist, it is automatically created.</p><p>Directory names can only consist of letters, digits, and `!-_.*'()`.</p><p>Example: `eo-logs/l7-access-logs`.</p>
+        r"""<p>Directory path in the AWS S3 bucket where log files are stored. Use <code>/</code> as the separator to create multi-level directories. Relative path segments such as <code>./..</code> are not allowed. The total path length cannot exceed 1024 bytes.<br>If the directory path exists, it will be used directly. If it does not exist, it will be created automatically.<br>Directory names can contain only letters, digits, and <code>!-_.*&#39;()</code>.<br>Example: <code>eo-logs/l7-access-logs</code>.</p>
         :rtype: str
         """
         return self._Path
@@ -321,7 +321,7 @@ class AWSS3(AbstractModel):
 
     @property
     def RoleARN(self):
-        r"""<p>ARN of the IAM role that authorizes EdgeOne to access the AWS S3 bucket.</p><p>You need to first create an IAM role in your AWS account that grants EdgeOne write permissions (for how to create it, see <a href="https://www.tencentcloud.com/document/product/1145/56251">Delivering Logs to AWS S3</a>). After creation, you can view and copy the ARN at the top of the role details page in the AWS IAM console.</p><p>Example: `arn:aws:iam::123456789012:role/eo-logs`.</p>
+        r"""<p>ARN of the IAM role that authorizes EdgeOne to access the AWS S3 bucket.<br>You need to first create an IAM role in your AWS account that grants EdgeOne write permissions (for creation details, see <a href="https://www.tencentcloud.com/document/product/1552/96007?from_cn_redirect=1">Shipping to AWS S3</a>). After creation, you can view and copy the ARN of the role at the top of the role details page in the AWS IAM console.<br>Example: <code>arn:aws:iam::123456789012:role/eo-logs</code>.</p>
         :rtype: str
         """
         return self._RoleARN
@@ -332,7 +332,7 @@ class AWSS3(AbstractModel):
 
     @property
     def CompressType(self):
-        r"""<p>Data compression type. Valid values:</p><ul><li>`gzip`: gzip compression.</li></ul>If left empty, compression is disabled.
+        r"""<p>Data compression type. Valid values: <ul><li> gzip: gzip compression.</li></ul>If this parameter is not specified, compression is not enabled.</p>
         :rtype: str
         """
         return self._CompressType
@@ -1878,8 +1878,8 @@ class Addresses(AbstractModel):
 
 
 class AdvancedFilter(AbstractModel):
-    r"""Description key-value pair filter, which is used for conditional filtering queries and supports fuzzy query. For example, filter by ID, name, and status.
-    If there are multiple Filters, the logical relationship between them is AND.
+    r"""Describes key-value pair filters used for conditional filtering queries and supports fuzzy queries, such as filtering by ID, name, and status.
+    If there are multiple Filters, the logical relationship between the Filters is AND.
     If there are multiple Values in the same Filter, the logical relationship between the Values under the same Filter is OR.
 
     """
@@ -1890,7 +1890,7 @@ class AdvancedFilter(AbstractModel):
         :type Name: str
         :param _Values: Filter value of the field.
         :type Values: list of str
-        :param _Fuzzy: Whether to enable fuzzy query.
+        :param _Fuzzy: Indicates whether fuzzy query is enabled.
         :type Fuzzy: bool
         """
         self._Name = None
@@ -1921,7 +1921,7 @@ class AdvancedFilter(AbstractModel):
 
     @property
     def Fuzzy(self):
-        r"""Whether to enable fuzzy query.
+        r"""Indicates whether fuzzy query is enabled.
         :rtype: bool
         """
         return self._Fuzzy
@@ -6160,17 +6160,17 @@ class CC(AbstractModel):
 
 
 class CLSTopic(AbstractModel):
-    r"""Configuration information of real-time log delivery to Tencent Cloud CLS.
+    r"""Configuration information for real-time log shipping to Tencent Cloud CLS.
 
     """
 
     def __init__(self):
         r"""
-        :param _LogSetId: Tencent Cloud CLS log set ID.	
+        :param _LogSetId: ID of the Tencent Cloud CLS logset.	
         :type LogSetId: str
-        :param _TopicId: Tencent Cloud CLS log topic ID.
+        :param _TopicId: ID of the Tencent Cloud CLS log topic.
         :type TopicId: str
-        :param _LogSetRegion: Region of the Tencent Cloud CLS log set.
+        :param _LogSetRegion: Region where the Tencent Cloud CLS logset resides.
         :type LogSetRegion: str
         """
         self._LogSetId = None
@@ -6179,7 +6179,7 @@ class CLSTopic(AbstractModel):
 
     @property
     def LogSetId(self):
-        r"""Tencent Cloud CLS log set ID.	
+        r"""ID of the Tencent Cloud CLS logset.	
         :rtype: str
         """
         return self._LogSetId
@@ -6190,7 +6190,7 @@ class CLSTopic(AbstractModel):
 
     @property
     def TopicId(self):
-        r"""Tencent Cloud CLS log topic ID.
+        r"""ID of the Tencent Cloud CLS log topic.
         :rtype: str
         """
         return self._TopicId
@@ -6201,7 +6201,7 @@ class CLSTopic(AbstractModel):
 
     @property
     def LogSetRegion(self):
-        r"""Region of the Tencent Cloud CLS log set.
+        r"""Region where the Tencent Cloud CLS logset resides.
         :rtype: str
         """
         return self._LogSetRegion
@@ -13449,6 +13449,130 @@ class CreateLogAnalysisDownloadTaskResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateLogStoreRequest(AbstractModel):
+    r"""CreateLogStore request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>ID of the site to which the log store belongs.</p>
+        :type ZoneId: str
+        :param _LogType: <p>Log type. Valid values:</p><ul><li>l7-access-logs: Layer-7 access logs;</li><li>web-attack: Managed rule logs.</li></ul><p></p>
+        :type LogType: str
+        :param _Area: <p>Data region. Valid values:</p><ul><li>mainland: Chinese mainland;</li><li>overseas: Global (excluding the Chinese mainland).</li></ul><p></p>
+        :type Area: str
+        :param _RetentionDays: <p>Retention period of logs in the log store, in the unit of days. Valid values:</p><ul><li>31;</li><li>183;</li><li>365.</li></ul><p></p>
+        :type RetentionDays: int
+        """
+        self._ZoneId = None
+        self._LogType = None
+        self._Area = None
+        self._RetentionDays = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>ID of the site to which the log store belongs.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogType(self):
+        r"""<p>Log type. Valid values:</p><ul><li>l7-access-logs: Layer-7 access logs;</li><li>web-attack: Managed rule logs.</li></ul><p></p>
+        :rtype: str
+        """
+        return self._LogType
+
+    @LogType.setter
+    def LogType(self, LogType):
+        self._LogType = LogType
+
+    @property
+    def Area(self):
+        r"""<p>Data region. Valid values:</p><ul><li>mainland: Chinese mainland;</li><li>overseas: Global (excluding the Chinese mainland).</li></ul><p></p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def RetentionDays(self):
+        r"""<p>Retention period of logs in the log store, in the unit of days. Valid values:</p><ul><li>31;</li><li>183;</li><li>365.</li></ul><p></p>
+        :rtype: int
+        """
+        return self._RetentionDays
+
+    @RetentionDays.setter
+    def RetentionDays(self, RetentionDays):
+        self._RetentionDays = RetentionDays
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogType = params.get("LogType")
+        self._Area = params.get("Area")
+        self._RetentionDays = params.get("RetentionDays")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLogStoreResponse(AbstractModel):
+    r"""CreateLogStore response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogStoreId: <p>ID of the created log store.</p>
+        :type LogStoreId: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._LogStoreId = None
+        self._RequestId = None
+
+    @property
+    def LogStoreId(self):
+        r"""<p>ID of the created log store.</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._LogStoreId = params.get("LogStoreId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateMultiPathGatewayLineRequest(AbstractModel):
     r"""CreateMultiPathGatewayLine request structure.
 
@@ -14685,36 +14809,39 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Site ID.</p>
         :type ZoneId: str
-        :param _Area: <p>Data delivery area. Valid values:</p><ul><li>`mainland`: Chinese mainland;</li><li>`overseas`: Global (excluding the Chinese mainland).</li></ul>
+        :param _Area: <p>Data delivery region. Valid values: <ul><li>mainland: within the Chinese mainland;</li><li>overseas: global (excluding the Chinese mainland).</li></ul></p>
         :type Area: str
-        :param _LogType: <p>Data delivery type. Valid values:</p><ul><li>`l7-access-logs`: Layer 7 access logs;</li><li>`application`: Layer 4 proxy logs;</li><li>`function`: Edge Function execution logs;</li><li>`web-attack`: managed rule logs.</li></ul><p>The following log types have been merged into `l7-access-logs`, and no new tasks can be added for them:</p><ul><li>`domain`: site acceleration logs;</li><li>`web-rateLiming`: rate limiting and CC attack defense logs;</li><li>`web-rule`: custom rule logs;</li><li>`web-bot`: Bot management logs.</li></ul>
+        :param _LogType: <p>Data delivery type. Valid values: <ul><li>l7-access-logs: L7 access logs;</li><li>application: L4 proxy logs;</li><li>function: edge function runtime logs;</li><li>web-attack: managed rule logs;</li></ul>The following log types are merged into l7-access-logs and no longer support new additions:</p><ul><li>domain: site acceleration logs;</li><li>web-rateLiming: rate limiting and CC attack defense logs;</li><li>web-rule: custom rule logs;</li><li>web-bot: Bot management logs.</li></ul>
         :type LogType: str
-        :param _TaskName: <p>Name of a real-time log delivery task, which can contain up to 200 characters, including digits, English letters, hyphens (-) and underscores (_).</p>
+        :param _TaskName: <p>Name of the real-time log shipping task. It can contain digits, letters, hyphens (-), and underscores (_), and can contain up to 200 characters.</p>
         :type TaskName: str
-        :param _TaskType: <p>Type of the real-time log delivery task. Valid values:</p><ul><li>`cls`: deliver to Tencent Cloud CLS;</li><li>`custom_endpoint`: deliver to a custom HTTP(S) endpoint;</li><li>`s3`: deliver to an S3-compatible (SigV4 authentication algorithm compatible) object storage endpoint. This task type is not supported when `LogType` = `web-attack`;</li><li>`aws_s3`: deliver to an AWS S3 bucket. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3;</li><li>`log_analysis`: deliver to EdgeOne Log Analysis. This is supported only when `LogType` = `l7-access-logs` or `web-attack`.</li></ul>
+        :param _TaskType: <p>Type of the real-time log shipping task. Valid values: <ul><li>cls: Push to Tencent Cloud CLS;</li><li>custom_endpoint: Push to a custom HTTP(S) endpoint;</li><li>s3: Push to an S3-compatible object storage endpoint (compatible with the SigV4 authentication algorithm). This task type is not supported when <code>LogType = web-attack</code>;</li><li>aws_s3: Push to an AWS S3 bucket endpoint, authorized through an IAM role without long-term credentials. This applies only to AWS native S3;</li><li>log_analysis: Push to EdgeOne log analysis. This is supported only when <code>LogType = l7-access-logs</code> or <code>web-attack</code>.</li></ul></p>
         :type TaskType: str
-        :param _EntityList: <p>List of entities that the real-time log delivery task applies to. Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`</li><li>Edge Function instance: `test-zone-2mxigizoh9l9-1257626257`</li></ul>For valid values, see <a href="https://www.tencentcloud.com/document/product/1145/59024">DescribeL4Proxy</a>.
+        :param _EntityList: <p>List of entities corresponding to the real-time log shipping task. Valid value examples: <ul><li>L7 domain name: domain.example.com</li><li>L4 proxy instance: sid-2s69eb5wcms7</li><li>Edge function instance: test-zone-2mxigizoh9l9-1257626257</li></ul></p><p>For valid values, see <a href="https://www.tencentcloud.com/document/api/1552/103413?from_cn_redirect=1">DescribeL4Proxy</a></p>
         :type EntityList: list of str
-        :param _Fields: <p>List of preset fields to deliver. For valid values, see:</p><ul><li><a href="https://www.tencentcloud.com/document/product/1145/61300">Layer 7 access logs (site acceleration logs)</a></li><li><a href="https://www.tencentcloud.com/document/product/1145/61301">Layer 4 proxy logs</a></li><li><a href="https://www.tencentcloud.com/document/product/1145/67840">Edge Function execution logs</a></li></ul>For valid values, see also `DescribeLogFields`.
+        :param _Fields: <p>List of preset fields to deliver. For valid values, see: <ul><li><a href="https://www.tencentcloud.com/document/product/1552/105791?from_cn_redirect=1">L7 access logs (site acceleration logs)</a></li><li><a href="https://www.tencentcloud.com/document/product/1552/105792?from_cn_redirect=1">L4 proxy logs</a></li><li><a href="https://www.tencentcloud.com/document/product/1552/115585?from_cn_redirect=1">Edge function runtime logs</a></li></ul></p><p>For valid values, see DescribeLogFields</p>
         :type Fields: list of str
-        :param _CustomFields: <p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.</p><p>Custom field names must be unique. Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p>
+        :param _CustomFields: <p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.<br>Custom field names cannot be duplicated. Custom fields can be added only for L7 access logs (LogType= l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to quota limits. If the quota is insufficient, [contact us](https://www.tencentcloud.com/zh/contact-us).</p>
         :type CustomFields: list of CustomField
-        :param _CustomExpressionFields: <p>List of custom expression fields to deliver. By defining the field name and value expression for log delivery, you can deliver personalized real-time log content. For details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expressions</a>.</p><p>Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p><p><strong>Note</strong>: If a field in `CustomExpressionFields` has the same name as a field in `Fields` or `CustomFields`, the value in `CustomExpressionFields` takes precedence.</p>
+        :param _CustomExpressionFields: List of custom expression fields to deliver. You can customize the log field names and value expressions to deliver personalized real-time log content. For details, see [Custom log field expressions](https://www.tencentcloud.com/document/product/1552/105794?from_cn_redirect=1).<br>Custom fields can be added only for L7 access logs (LogType= l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to quota limits. If the quota is insufficient, [contact us](https://www.tencentcloud.com/zh/contact-us).
+**Note**: If a field in CustomExpressionFields has the same name as a field in Fields or CustomFields, the value in CustomExpressionFields prevails.</p>
         :type CustomExpressionFields: list of CustomExpressionField
-        :param _DeliveryConditions: <p>Filter conditions for log delivery. If left empty, all logs are delivered.</p>
+        :param _DeliveryConditions: <p>Filter criteria for log delivery. If not specified, all logs are delivered.</p>
         :type DeliveryConditions: list of DeliveryCondition
-        :param _Sample: <p>Sampling ratio, in per mille. Value range: 1-1000. For example, 605 means a sampling ratio of 60.5%. If left empty, the sampling ratio is 100%.</p>
+        :param _Sample: <p>Sampling ratio in per mille. Valid values: 1-1000. For example, 605 indicates a sampling ratio of 60.5%. If not specified, the sampling ratio is 100%.</p>
         :type Sample: int
-        :param _LogFormat: <p>Output format for log delivery. For usage details, see <a href="https://www.tencentcloud.com/document/product/1145/64485">Custom Log Output Format</a>. If left blank, the default format applies. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3` or `aws_s3`, the default format is JSON Lines;</li></ul><p>Particularly, when `TaskType` is `cls` or `log_analysis`, the only allowed value for `LogFormat.FormatType` is `json`, and other parameters in `LogFormat` will be ignored. It is recommended not to transfer `LogFormat`.</p>
+        :param _LogFormat: <p>Output format of log delivery. For details, see <a href="https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1">Custom log output format</a>. If not specified, the default format is used. The default format logic is as follows: <ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3 or aws_s3, the default format is JSON Lines;</li></ul>In particular, when TaskType is cls or log_analysis, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.</p>
         :type LogFormat: :class:`tencentcloud.teo.v20220901.models.LogFormat`
-        :param _CLS: <p>CLS configuration. This parameter is required when `TaskType` is `cls`.</p>
+        :param _CLS: <p>CLS configuration. This parameter is required when TaskType is cls.</p>
         :type CLS: :class:`tencentcloud.teo.v20220901.models.CLSTopic`
-        :param _CustomEndpoint: <p>Configuration of the custom HTTP service. This parameter is required when `TaskType` is `custom_endpoint`.</p>
+        :param _CustomEndpoint: <p>Configuration of the custom HTTP service. This parameter is required when TaskType is custom_endpoint.</p>
         :type CustomEndpoint: :class:`tencentcloud.teo.v20220901.models.CustomEndpoint`
-        :param _S3: <p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage. This parameter is required when `TaskType` is `s3`.</p>
+        :param _S3: <p>Configuration of the S3-compatible object storage (compatible with the SigV4 authentication algorithm). This parameter is required when TaskType is s3.</p>
         :type S3: :class:`tencentcloud.teo.v20220901.models.S3`
-        :param _AWSS3: <p>Configuration of the AWS S3 object storage. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3. This parameter is required when `TaskType` is `aws_s3`.</p>
+        :param _AWSS3: <p>Configuration of the AWS S3 object storage. IAM role authorization is used, eliminating the need for long-term keys. This applies only to AWS native S3. This parameter is required when TaskType is aws_s3.</p>
         :type AWSS3: :class:`tencentcloud.teo.v20220901.models.AWSS3`
+        :param _LogStoreDeliveryInfo: <p>Configuration for delivering logs to the EdgeOne log store, which serves as the data source for <a href="https://www.tencentcloud.com/document/product/1552/124661?from_cn_redirect=1">EdgeOne log analysis</a>. This parameter is required when <code>TaskType</code> = <code>edgeone_logstore</code>.<br>The specified log store can be the log store of any site under the current account for which you have permissions. Cross-site log store delivery is allowed.<br>You can query the log stores you own through <code>DescribeLogStores</code>. Only log stores with the same <code>LogType</code> + <code>Area</code> as the current delivery task can be selected as the delivery target.<br>If no log store is available, create one through the <code>CreateLogStore</code> API first.</p>
+        :type LogStoreDeliveryInfo: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
         """
         self._ZoneId = None
         self._Area = None
@@ -14732,6 +14859,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         self._CustomEndpoint = None
         self._S3 = None
         self._AWSS3 = None
+        self._LogStoreDeliveryInfo = None
 
     @property
     def ZoneId(self):
@@ -14746,7 +14874,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>Data delivery area. Valid values:</p><ul><li>`mainland`: Chinese mainland;</li><li>`overseas`: Global (excluding the Chinese mainland).</li></ul>
+        r"""<p>Data delivery region. Valid values: <ul><li>mainland: within the Chinese mainland;</li><li>overseas: global (excluding the Chinese mainland).</li></ul></p>
         :rtype: str
         """
         return self._Area
@@ -14757,7 +14885,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def LogType(self):
-        r"""<p>Data delivery type. Valid values:</p><ul><li>`l7-access-logs`: Layer 7 access logs;</li><li>`application`: Layer 4 proxy logs;</li><li>`function`: Edge Function execution logs;</li><li>`web-attack`: managed rule logs.</li></ul><p>The following log types have been merged into `l7-access-logs`, and no new tasks can be added for them:</p><ul><li>`domain`: site acceleration logs;</li><li>`web-rateLiming`: rate limiting and CC attack defense logs;</li><li>`web-rule`: custom rule logs;</li><li>`web-bot`: Bot management logs.</li></ul>
+        r"""<p>Data delivery type. Valid values: <ul><li>l7-access-logs: L7 access logs;</li><li>application: L4 proxy logs;</li><li>function: edge function runtime logs;</li><li>web-attack: managed rule logs;</li></ul>The following log types are merged into l7-access-logs and no longer support new additions:</p><ul><li>domain: site acceleration logs;</li><li>web-rateLiming: rate limiting and CC attack defense logs;</li><li>web-rule: custom rule logs;</li><li>web-bot: Bot management logs.</li></ul>
         :rtype: str
         """
         return self._LogType
@@ -14768,7 +14896,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def TaskName(self):
-        r"""<p>Name of a real-time log delivery task, which can contain up to 200 characters, including digits, English letters, hyphens (-) and underscores (_).</p>
+        r"""<p>Name of the real-time log shipping task. It can contain digits, letters, hyphens (-), and underscores (_), and can contain up to 200 characters.</p>
         :rtype: str
         """
         return self._TaskName
@@ -14779,7 +14907,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def TaskType(self):
-        r"""<p>Type of the real-time log delivery task. Valid values:</p><ul><li>`cls`: deliver to Tencent Cloud CLS;</li><li>`custom_endpoint`: deliver to a custom HTTP(S) endpoint;</li><li>`s3`: deliver to an S3-compatible (SigV4 authentication algorithm compatible) object storage endpoint. This task type is not supported when `LogType` = `web-attack`;</li><li>`aws_s3`: deliver to an AWS S3 bucket. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3;</li><li>`log_analysis`: deliver to EdgeOne Log Analysis. This is supported only when `LogType` = `l7-access-logs` or `web-attack`.</li></ul>
+        r"""<p>Type of the real-time log shipping task. Valid values: <ul><li>cls: Push to Tencent Cloud CLS;</li><li>custom_endpoint: Push to a custom HTTP(S) endpoint;</li><li>s3: Push to an S3-compatible object storage endpoint (compatible with the SigV4 authentication algorithm). This task type is not supported when <code>LogType = web-attack</code>;</li><li>aws_s3: Push to an AWS S3 bucket endpoint, authorized through an IAM role without long-term credentials. This applies only to AWS native S3;</li><li>log_analysis: Push to EdgeOne log analysis. This is supported only when <code>LogType = l7-access-logs</code> or <code>web-attack</code>.</li></ul></p>
         :rtype: str
         """
         return self._TaskType
@@ -14790,7 +14918,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def EntityList(self):
-        r"""<p>List of entities that the real-time log delivery task applies to. Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`</li><li>Edge Function instance: `test-zone-2mxigizoh9l9-1257626257`</li></ul>For valid values, see <a href="https://www.tencentcloud.com/document/product/1145/59024">DescribeL4Proxy</a>.
+        r"""<p>List of entities corresponding to the real-time log shipping task. Valid value examples: <ul><li>L7 domain name: domain.example.com</li><li>L4 proxy instance: sid-2s69eb5wcms7</li><li>Edge function instance: test-zone-2mxigizoh9l9-1257626257</li></ul></p><p>For valid values, see <a href="https://www.tencentcloud.com/document/api/1552/103413?from_cn_redirect=1">DescribeL4Proxy</a></p>
         :rtype: list of str
         """
         return self._EntityList
@@ -14801,7 +14929,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def Fields(self):
-        r"""<p>List of preset fields to deliver. For valid values, see:</p><ul><li><a href="https://www.tencentcloud.com/document/product/1145/61300">Layer 7 access logs (site acceleration logs)</a></li><li><a href="https://www.tencentcloud.com/document/product/1145/61301">Layer 4 proxy logs</a></li><li><a href="https://www.tencentcloud.com/document/product/1145/67840">Edge Function execution logs</a></li></ul>For valid values, see also `DescribeLogFields`.
+        r"""<p>List of preset fields to deliver. For valid values, see: <ul><li><a href="https://www.tencentcloud.com/document/product/1552/105791?from_cn_redirect=1">L7 access logs (site acceleration logs)</a></li><li><a href="https://www.tencentcloud.com/document/product/1552/105792?from_cn_redirect=1">L4 proxy logs</a></li><li><a href="https://www.tencentcloud.com/document/product/1552/115585?from_cn_redirect=1">Edge function runtime logs</a></li></ul></p><p>For valid values, see DescribeLogFields</p>
         :rtype: list of str
         """
         return self._Fields
@@ -14812,7 +14940,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def CustomFields(self):
-        r"""<p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.</p><p>Custom field names must be unique. Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p>
+        r"""<p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.<br>Custom field names cannot be duplicated. Custom fields can be added only for L7 access logs (LogType= l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to quota limits. If the quota is insufficient, [contact us](https://www.tencentcloud.com/zh/contact-us).</p>
         :rtype: list of CustomField
         """
         return self._CustomFields
@@ -14823,7 +14951,8 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def CustomExpressionFields(self):
-        r"""<p>List of custom expression fields to deliver. By defining the field name and value expression for log delivery, you can deliver personalized real-time log content. For details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expressions</a>.</p><p>Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p><p><strong>Note</strong>: If a field in `CustomExpressionFields` has the same name as a field in `Fields` or `CustomFields`, the value in `CustomExpressionFields` takes precedence.</p>
+        r"""List of custom expression fields to deliver. You can customize the log field names and value expressions to deliver personalized real-time log content. For details, see [Custom log field expressions](https://www.tencentcloud.com/document/product/1552/105794?from_cn_redirect=1).<br>Custom fields can be added only for L7 access logs (LogType= l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to quota limits. If the quota is insufficient, [contact us](https://www.tencentcloud.com/zh/contact-us).
+**Note**: If a field in CustomExpressionFields has the same name as a field in Fields or CustomFields, the value in CustomExpressionFields prevails.</p>
         :rtype: list of CustomExpressionField
         """
         return self._CustomExpressionFields
@@ -14834,7 +14963,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def DeliveryConditions(self):
-        r"""<p>Filter conditions for log delivery. If left empty, all logs are delivered.</p>
+        r"""<p>Filter criteria for log delivery. If not specified, all logs are delivered.</p>
         :rtype: list of DeliveryCondition
         """
         return self._DeliveryConditions
@@ -14845,7 +14974,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def Sample(self):
-        r"""<p>Sampling ratio, in per mille. Value range: 1-1000. For example, 605 means a sampling ratio of 60.5%. If left empty, the sampling ratio is 100%.</p>
+        r"""<p>Sampling ratio in per mille. Valid values: 1-1000. For example, 605 indicates a sampling ratio of 60.5%. If not specified, the sampling ratio is 100%.</p>
         :rtype: int
         """
         return self._Sample
@@ -14856,7 +14985,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def LogFormat(self):
-        r"""<p>Output format for log delivery. For usage details, see <a href="https://www.tencentcloud.com/document/product/1145/64485">Custom Log Output Format</a>. If left blank, the default format applies. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3` or `aws_s3`, the default format is JSON Lines;</li></ul><p>Particularly, when `TaskType` is `cls` or `log_analysis`, the only allowed value for `LogFormat.FormatType` is `json`, and other parameters in `LogFormat` will be ignored. It is recommended not to transfer `LogFormat`.</p>
+        r"""<p>Output format of log delivery. For details, see <a href="https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1">Custom log output format</a>. If not specified, the default format is used. The default format logic is as follows: <ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3 or aws_s3, the default format is JSON Lines;</li></ul>In particular, when TaskType is cls or log_analysis, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.LogFormat`
         """
         return self._LogFormat
@@ -14867,7 +14996,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def CLS(self):
-        r"""<p>CLS configuration. This parameter is required when `TaskType` is `cls`.</p>
+        r"""<p>CLS configuration. This parameter is required when TaskType is cls.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CLSTopic`
         """
         return self._CLS
@@ -14878,7 +15007,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def CustomEndpoint(self):
-        r"""<p>Configuration of the custom HTTP service. This parameter is required when `TaskType` is `custom_endpoint`.</p>
+        r"""<p>Configuration of the custom HTTP service. This parameter is required when TaskType is custom_endpoint.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CustomEndpoint`
         """
         return self._CustomEndpoint
@@ -14889,7 +15018,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def S3(self):
-        r"""<p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage. This parameter is required when `TaskType` is `s3`.</p>
+        r"""<p>Configuration of the S3-compatible object storage (compatible with the SigV4 authentication algorithm). This parameter is required when TaskType is s3.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.S3`
         """
         return self._S3
@@ -14900,7 +15029,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def AWSS3(self):
-        r"""<p>Configuration of the AWS S3 object storage. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3. This parameter is required when `TaskType` is `aws_s3`.</p>
+        r"""<p>Configuration of the AWS S3 object storage. IAM role authorization is used, eliminating the need for long-term keys. This applies only to AWS native S3. This parameter is required when TaskType is aws_s3.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.AWSS3`
         """
         return self._AWSS3
@@ -14908,6 +15037,17 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
     @AWSS3.setter
     def AWSS3(self, AWSS3):
         self._AWSS3 = AWSS3
+
+    @property
+    def LogStoreDeliveryInfo(self):
+        r"""<p>Configuration for delivering logs to the EdgeOne log store, which serves as the data source for <a href="https://www.tencentcloud.com/document/product/1552/124661?from_cn_redirect=1">EdgeOne log analysis</a>. This parameter is required when <code>TaskType</code> = <code>edgeone_logstore</code>.<br>The specified log store can be the log store of any site under the current account for which you have permissions. Cross-site log store delivery is allowed.<br>You can query the log stores you own through <code>DescribeLogStores</code>. Only log stores with the same <code>LogType</code> + <code>Area</code> as the current delivery task can be selected as the delivery target.<br>If no log store is available, create one through the <code>CreateLogStore</code> API first.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
+        """
+        return self._LogStoreDeliveryInfo
+
+    @LogStoreDeliveryInfo.setter
+    def LogStoreDeliveryInfo(self, LogStoreDeliveryInfo):
+        self._LogStoreDeliveryInfo = LogStoreDeliveryInfo
 
 
     def _deserialize(self, params):
@@ -14952,6 +15092,9 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         if params.get("AWSS3") is not None:
             self._AWSS3 = AWSS3()
             self._AWSS3._deserialize(params.get("AWSS3"))
+        if params.get("LogStoreDeliveryInfo") is not None:
+            self._LogStoreDeliveryInfo = LogStoreDeliveryInfo()
+            self._LogStoreDeliveryInfo._deserialize(params.get("LogStoreDeliveryInfo"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14969,7 +15112,7 @@ class CreateRealtimeLogDeliveryTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: <p>ID of the successfully created task.</p>
+        :param _TaskId: <p>ID of the created task.</p>
         :type TaskId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -14979,7 +15122,7 @@ class CreateRealtimeLogDeliveryTaskResponse(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""<p>ID of the successfully created task.</p>
+        r"""<p>ID of the created task.</p>
         :rtype: str
         """
         return self._TaskId
@@ -16466,7 +16609,7 @@ class CustomActionParameters(AbstractModel):
 
 
 class CustomEndpoint(AbstractModel):
-    r"""The configuration information of real-time log delivery to a custom HTTP(S) interface
+    r"""Configuration information for real-time log shipping to a custom HTTP(S) API.
 
     """
 
@@ -16480,9 +16623,9 @@ class CustomEndpoint(AbstractModel):
         :type AccessKey: str
         :param _CompressType: Type of data compression. Valid values:<li>gzip: gzip compression.</li>If this parameter is not input, compression is disabled.
         :type CompressType: str
-        :param _Protocol: Type of the application layer protocol used in POST requests for log shipping. Valid values: 
-<li>http: HTTP protocol;</li>
-<li>https: HTTPS protocol.</li>If this parameter is not input, the protocol type is parsed from the URL field.	
+        :param _Protocol: Application-layer protocol type used when shipping logs via POST requests. Valid values: 
+<li>http: HTTP protocol</li>
+<li>https: HTTPS protocol</li>If this parameter is not input, the protocol type is parsed from the URL address you input by default.	
         :type Protocol: str
         :param _Headers: Custom request header carried in log shipping. For a header carried by default in EdgeOne log pushing, such as Content-Type, the header value you input will overwrite the default value. The header value references a single variable ${batchSize} to obtain the number of log entries included in each POST request.
         :type Headers: list of Header
@@ -16540,9 +16683,9 @@ class CustomEndpoint(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""Type of the application layer protocol used in POST requests for log shipping. Valid values: 
-<li>http: HTTP protocol;</li>
-<li>https: HTTPS protocol.</li>If this parameter is not input, the protocol type is parsed from the URL field.	
+        r"""Application-layer protocol type used when shipping logs via POST requests. Valid values: 
+<li>http: HTTP protocol</li>
+<li>https: HTTPS protocol</li>If this parameter is not input, the protocol type is parsed from the URL address you input by default.	
         :rtype: str
         """
         return self._Protocol
@@ -16717,17 +16860,17 @@ class CustomErrorPage(AbstractModel):
 
 
 class CustomExpressionField(AbstractModel):
-    r"""Custom log field in a real-time log delivery task. You can define a custom field name and configure a value expression for it. For details, see [Custom Log Field Expressions](https://www.tencentcloud.com/document/product/1145/61302).
+    r"""Custom log fields in a real-time log shipping task. Fields support custom naming and value expression configuration. For details, see [Custom log field expressions]().
 
     """
 
     def __init__(self):
         r"""
-        :param _Name: <p>Custom log field name. Enter 1-100 characters. Allowed characters are letters, digits, and _. It must start with a letter. This name must be unique.</p>
+        :param _Name: <p>Custom log field name. It can contain 1 to 100 characters, including letters, digits, and underscores (_), and must start with a letter. The name must be unique.</p>
         :type Name: str
-        :param _Expression: <p>The value expression of a custom log field. The maximum length of the expression is 4KB. For syntax details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expression</a>.</p>
+        :param _Expression: <p>Value expression of the custom log field. The expression can contain up to 4 KB of characters. For syntax details, see <a href="">Custom log field expressions</a>.</p>
         :type Expression: str
-        :param _Enabled: <p>Whether to deliver this field. If left blank, it means not to deliver this field.</p>
+        :param _Enabled: <p>Whether to ship this field. If this parameter is not specified, the field is not shipped.</p>
         :type Enabled: bool
         """
         self._Name = None
@@ -16736,7 +16879,7 @@ class CustomExpressionField(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Custom log field name. Enter 1-100 characters. Allowed characters are letters, digits, and _. It must start with a letter. This name must be unique.</p>
+        r"""<p>Custom log field name. It can contain 1 to 100 characters, including letters, digits, and underscores (_), and must start with a letter. The name must be unique.</p>
         :rtype: str
         """
         return self._Name
@@ -16747,7 +16890,7 @@ class CustomExpressionField(AbstractModel):
 
     @property
     def Expression(self):
-        r"""<p>The value expression of a custom log field. The maximum length of the expression is 4KB. For syntax details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expression</a>.</p>
+        r"""<p>Value expression of the custom log field. The expression can contain up to 4 KB of characters. For syntax details, see <a href="">Custom log field expressions</a>.</p>
         :rtype: str
         """
         return self._Expression
@@ -16758,7 +16901,7 @@ class CustomExpressionField(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""<p>Whether to deliver this field. If left blank, it means not to deliver this field.</p>
+        r"""<p>Whether to ship this field. If this parameter is not specified, the field is not shipped.</p>
         :rtype: bool
         """
         return self._Enabled
@@ -16783,23 +16926,23 @@ class CustomExpressionField(AbstractModel):
 
 
 class CustomField(AbstractModel):
-    r"""The custom log field in a real-time log delivery task.
+    r"""Custom log fields in a real-time log shipping task.
 
     """
 
     def __init__(self):
         r"""
-        :param _Name: Type of the custom log field, which indicates extracting data from specified positions in HTTP requests and responses. Valid values:
-<li>ReqHeader: extract the value of a specified field from an HTTP request header;</li>
-<li>RspHeader: extracts the value of a specified field from an HTTP response header.</li>
-<li>Cookie: extract the specified field value from a cookie;</li>
-<li>ReqBody: extract specified content from an HTTP request body using a Google RE2 regular expression.</li>
+        :param _Name: Type of the custom log field. Data is extracted from the specified position in HTTP requests and responses. Valid values:
+<li>ReqHeader: extracts the value of the specified field from the HTTP request header.</li>
+<li>RspHeader: extracts the value of the specified field from the HTTP response header.</li>
+<li>Cookie: extracts the value of the specified field from the Cookie.</li>
+<li>ReqBody: extracts the specified content from the HTTP request body through Google RE2 regular expression.</li>
         :type Name: str
-        :param _Value: Enter the field value definition based on the field type (`Name`). This parameter is case-sensitive.
-<li>When the field type is `ReqHeader`, `RspHeader`, or `Cookie`, enter the parameter name for value extraction, such as `Accept-Language`. You can enter 1-100 characters. the name must start with a letter, contain letters, digits, or hyphens (-) in the middle, and end with a letter or digit.</li>
-<li>When the field type is `ReqBody`, enter the Google RE2 regular expression. The maximum length of the regular expression is 4 KB.</li>
+        :param _Value: Definition of the field value based on the field type (Name). Case-sensitive.
+<li>When the field type is ReqHeader, RspHeader, or Cookie, enter the name of the parameter whose value is to be extracted, for example, Accept-Language. You can enter 1 to 100 characters. The value must start with a letter, contain only letters, digits, and hyphens (-), and end with a letter or digit.</li>
+<li>When the field type is ReqBody, enter the Google RE2 regular expression. The maximum length of the regular expression is 4 KB.</li>
         :type Value: str
-        :param _Enabled: Whether to deliver this field. Leave blank to skip delivery.
+        :param _Enabled: Indicates whether to ship this field. If not specified, this field will not be shipped.
         :type Enabled: bool
         """
         self._Name = None
@@ -16808,11 +16951,11 @@ class CustomField(AbstractModel):
 
     @property
     def Name(self):
-        r"""Type of the custom log field, which indicates extracting data from specified positions in HTTP requests and responses. Valid values:
-<li>ReqHeader: extract the value of a specified field from an HTTP request header;</li>
-<li>RspHeader: extracts the value of a specified field from an HTTP response header.</li>
-<li>Cookie: extract the specified field value from a cookie;</li>
-<li>ReqBody: extract specified content from an HTTP request body using a Google RE2 regular expression.</li>
+        r"""Type of the custom log field. Data is extracted from the specified position in HTTP requests and responses. Valid values:
+<li>ReqHeader: extracts the value of the specified field from the HTTP request header.</li>
+<li>RspHeader: extracts the value of the specified field from the HTTP response header.</li>
+<li>Cookie: extracts the value of the specified field from the Cookie.</li>
+<li>ReqBody: extracts the specified content from the HTTP request body through Google RE2 regular expression.</li>
         :rtype: str
         """
         return self._Name
@@ -16823,9 +16966,9 @@ class CustomField(AbstractModel):
 
     @property
     def Value(self):
-        r"""Enter the field value definition based on the field type (`Name`). This parameter is case-sensitive.
-<li>When the field type is `ReqHeader`, `RspHeader`, or `Cookie`, enter the parameter name for value extraction, such as `Accept-Language`. You can enter 1-100 characters. the name must start with a letter, contain letters, digits, or hyphens (-) in the middle, and end with a letter or digit.</li>
-<li>When the field type is `ReqBody`, enter the Google RE2 regular expression. The maximum length of the regular expression is 4 KB.</li>
+        r"""Definition of the field value based on the field type (Name). Case-sensitive.
+<li>When the field type is ReqHeader, RspHeader, or Cookie, enter the name of the parameter whose value is to be extracted, for example, Accept-Language. You can enter 1 to 100 characters. The value must start with a letter, contain only letters, digits, and hyphens (-), and end with a letter or digit.</li>
+<li>When the field type is ReqBody, enter the Google RE2 regular expression. The maximum length of the regular expression is 4 KB.</li>
         :rtype: str
         """
         return self._Value
@@ -16836,7 +16979,7 @@ class CustomField(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""Whether to deliver this field. Leave blank to skip delivery.
+        r"""Indicates whether to ship this field. If not specified, this field will not be shipped.
         :rtype: bool
         """
         return self._Enabled
@@ -19989,6 +20132,85 @@ class DeleteLoadBalancerResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteLogStoreRequest(AbstractModel):
+    r"""DeleteLogStore request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>The site ID to which the log store to be deleted belongs.</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>The ID of the log store to be deleted.</p>
+        :type LogStoreId: str
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>The site ID to which the log store to be deleted belongs.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>The ID of the log store to be deleted.</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLogStoreResponse(AbstractModel):
+    r"""DeleteLogStore response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteMultiPathGatewayLineRequest(AbstractModel):
     r"""DeleteMultiPathGatewayLine request structure.
 
@@ -21017,20 +21239,28 @@ class DeleteZoneResponse(AbstractModel):
 
 
 class DeliveryCondition(AbstractModel):
-    r"""Real-time log delivery conditions, used to define the scope of delivered logs. Multiple items in the `DeliveryCondition` array are in an "OR" relationship, and multiple items in the inner `Conditions` array are in an "AND" relationship.
+    r"""Real-time log shipping conditions, used to define the scope of logs to ship. Multiple items in the DeliveryCondition array are in an "OR" relationship, while multiple items in the inner Conditions array are in an "AND" relationship.
 
     """
 
     def __init__(self):
         r"""
-        :param _Conditions: <p>Log filter conditions. The supported conditions are as follows:<ul><li>`EdgeResponseStatusCode`: filters by the status code that the EdgeOne node returns to the client.<ul><li>Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`</li><li>Value range: any integer greater than or equal to 0</li></ul></li><li>`OriginResponseStatusCode`: filters by the status code returned by the origin server.<ul><li>Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`</li><li>Value range: any integer greater than or equal to -1</li></ul></li><li>`SecurityAction`: filters by the final action taken after the request hits a security rule.<ul><li>Supported operators: `equal`</li><li>Valid values:<ul><li>`-`: unknown or no rule hit</li><li>`Monitor`: Monitor</li><li>`JSChallenge`: JavaScript Challenge</li><li>`Deny`: Deny</li><li>`Allow`: Allow</li><li>`BlockIP`: Block IP</li><li>`Redirect`: Redirect</li><li>`ReturnCustomPage`: Return custom page</li><li>`ManagedChallenge`: Managed Challenge</li><li>`Silence`: Silence</li><li>`LongDelay`: Respond after a long delay</li><li>`ShortDelay`: Respond after a short delay</li></ul></li></ul></li><li>`SecurityModule`: filters by the name of the security module that finally handled the request.<ul><li>Supported operators: `equal`</li><li>Valid values:<ul><li>`-`: unknown or no rule hit</li><li>`CustomRule`: Web Security - Custom Rules</li><li>`RateLimitingCustomRule`: Web Security - Rate Limiting Rules</li><li>`ManagedRule`: Web Security - Managed Rules</li><li>`L7DDoS`: Web Security - CC Attack Defense</li><li>`BotManagement`: Bot Management - Basic Bot Management</li><li>`BotClientReputation`: Bot Management - Client Reputation Analysis</li><li>`BotBehaviorAnalysis`: Bot Management - Intelligent Bot Analysis</li><li>`BotCustomRule`: Bot Management - Custom Bot Rules</li><li>`BotActiveDetection`: Bot Management - Active Detection</li></ul></li></ul></li></ul></p>
+        :param _Conditions: Log filter criteria. The detailed filter criteria are as follows:
+<li>EdgeResponseStatusCode: Filter by the status code returned by the EdgeOne node to the client.<br>??Supported operators: equal, great, less, great_equal, less_equal<br>??Value range: any integer greater than or equal to 0</li>
+<li>OriginResponseStatusCode: Filter by the origin server response status code.<br>??Supported operators: equal, great, less, great_equal, less_equal<br>??Value range: any integer greater than or equal to -1</li>
+<li>SecurityAction: Filter by the final action taken after a request matches a security rule.<br>??Supported operator: equal<br>??Options:<br>?? -: unknown/not matched<br>?? Monitor: Monitor<br>?? JSChallenge: JavaScript Challenge<br>?? Deny: Deny<br>?? Allow: Allow<br>?? BlockIP: IP Block<br>?? Redirect: Redirect<br>?? ReturnCustomPage: Return Custom Page<br>?? ManagedChallenge: Managed Challenge<br>?? Silence: Silence<br>?? LongDelay: Long Delay Response<br>?? ShortDelay: Short Delay Response</li>
+<li>SecurityModule: Filter by name of the security module finally handling the request.<br>??Supported operator: equal<br>??Options:<br>?? -: unknown/not matched<br>?? CustomRule: Custom Rules in Web Protection<br>?? RateLimitingCustomRule: Rate Limiting Rules in Web Protection<br>?? ManagedRule: Managed Rules in Web Protection<br>?? L7DDoS: CC Attack Defense in Web Protection<br>?? BotManagement: Bot Basic Management in Bot Management<br>?? BotClientReputation: Client Reputation Analysis in Bot Management<br>?? BotBehaviorAnalysis: Bot Intelligent Analysis in Bot Management<br>?? BotCustomRule: Custom Bot Rules in Bot Management<br>?? BotActiveDetection: Active Detection in Bot Management</li>
         :type Conditions: list of QueryCondition
         """
         self._Conditions = None
 
     @property
     def Conditions(self):
-        r"""<p>Log filter conditions. The supported conditions are as follows:<ul><li>`EdgeResponseStatusCode`: filters by the status code that the EdgeOne node returns to the client.<ul><li>Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`</li><li>Value range: any integer greater than or equal to 0</li></ul></li><li>`OriginResponseStatusCode`: filters by the status code returned by the origin server.<ul><li>Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`</li><li>Value range: any integer greater than or equal to -1</li></ul></li><li>`SecurityAction`: filters by the final action taken after the request hits a security rule.<ul><li>Supported operators: `equal`</li><li>Valid values:<ul><li>`-`: unknown or no rule hit</li><li>`Monitor`: Monitor</li><li>`JSChallenge`: JavaScript Challenge</li><li>`Deny`: Deny</li><li>`Allow`: Allow</li><li>`BlockIP`: Block IP</li><li>`Redirect`: Redirect</li><li>`ReturnCustomPage`: Return custom page</li><li>`ManagedChallenge`: Managed Challenge</li><li>`Silence`: Silence</li><li>`LongDelay`: Respond after a long delay</li><li>`ShortDelay`: Respond after a short delay</li></ul></li></ul></li><li>`SecurityModule`: filters by the name of the security module that finally handled the request.<ul><li>Supported operators: `equal`</li><li>Valid values:<ul><li>`-`: unknown or no rule hit</li><li>`CustomRule`: Web Security - Custom Rules</li><li>`RateLimitingCustomRule`: Web Security - Rate Limiting Rules</li><li>`ManagedRule`: Web Security - Managed Rules</li><li>`L7DDoS`: Web Security - CC Attack Defense</li><li>`BotManagement`: Bot Management - Basic Bot Management</li><li>`BotClientReputation`: Bot Management - Client Reputation Analysis</li><li>`BotBehaviorAnalysis`: Bot Management - Intelligent Bot Analysis</li><li>`BotCustomRule`: Bot Management - Custom Bot Rules</li><li>`BotActiveDetection`: Bot Management - Active Detection</li></ul></li></ul></li></ul></p>
+        r"""Log filter criteria. The detailed filter criteria are as follows:
+<li>EdgeResponseStatusCode: Filter by the status code returned by the EdgeOne node to the client.<br>??Supported operators: equal, great, less, great_equal, less_equal<br>??Value range: any integer greater than or equal to 0</li>
+<li>OriginResponseStatusCode: Filter by the origin server response status code.<br>??Supported operators: equal, great, less, great_equal, less_equal<br>??Value range: any integer greater than or equal to -1</li>
+<li>SecurityAction: Filter by the final action taken after a request matches a security rule.<br>??Supported operator: equal<br>??Options:<br>?? -: unknown/not matched<br>?? Monitor: Monitor<br>?? JSChallenge: JavaScript Challenge<br>?? Deny: Deny<br>?? Allow: Allow<br>?? BlockIP: IP Block<br>?? Redirect: Redirect<br>?? ReturnCustomPage: Return Custom Page<br>?? ManagedChallenge: Managed Challenge<br>?? Silence: Silence<br>?? LongDelay: Long Delay Response<br>?? ShortDelay: Short Delay Response</li>
+<li>SecurityModule: Filter by name of the security module finally handling the request.<br>??Supported operator: equal<br>??Options:<br>?? -: unknown/not matched<br>?? CustomRule: Custom Rules in Web Protection<br>?? RateLimitingCustomRule: Rate Limiting Rules in Web Protection<br>?? ManagedRule: Managed Rules in Web Protection<br>?? L7DDoS: CC Attack Defense in Web Protection<br>?? BotManagement: Bot Basic Management in Bot Management<br>?? BotClientReputation: Client Reputation Analysis in Bot Management<br>?? BotBehaviorAnalysis: Bot Intelligent Analysis in Bot Management<br>?? BotCustomRule: Custom Bot Rules in Bot Management<br>?? BotActiveDetection: Active Detection in Bot Management</li>
         :rtype: list of QueryCondition
         """
         return self._Conditions
@@ -29105,6 +29335,155 @@ class DescribeLogAnalysisStatisticsResponse(AbstractModel):
                 obj = StatisticsRecord()
                 obj._deserialize(item)
                 self._Records.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogStoresRequest(AbstractModel):
+    r"""DescribeLogStores request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneIds: <p>List of zone IDs. You can pass in up to 100 zone IDs. To query data of all zones under the Tencent Cloud root account, use <code>["*"]</code> instead. To query account-level data, you must have permissions for all zone resources of this API.</p>
+        :type ZoneIds: list of str
+        :param _Filters: <p>Filter criteria. The maximum number of Filters.Values is 20. The detailed filter criteria are as follows:</p><ul><li>log-store-id: filters by log store ID;</li><li>area: filters by data area. Valid values: <ol>mainland: Chinese mainland;</ol><ol>overseas: global (excluding the Chinese mainland);</ol></li><li>log-type: filters by log type. Valid values: <ol>l7-access-logs: L7 access logs;</ol><ol>web-attack: managed rule logs.</ol></li></ul><p></p>
+        :type Filters: list of AdvancedFilter
+        :param _Limit: <p>Number limit of paginated query. Default value: 20. Maximum value: 100.</p>
+        :type Limit: int
+        :param _Offset: <p>Offset of paginated query. Default value: 0.</p>
+        :type Offset: int
+        """
+        self._ZoneIds = None
+        self._Filters = None
+        self._Limit = None
+        self._Offset = None
+
+    @property
+    def ZoneIds(self):
+        r"""<p>List of zone IDs. You can pass in up to 100 zone IDs. To query data of all zones under the Tencent Cloud root account, use <code>["*"]</code> instead. To query account-level data, you must have permissions for all zone resources of this API.</p>
+        :rtype: list of str
+        """
+        return self._ZoneIds
+
+    @ZoneIds.setter
+    def ZoneIds(self, ZoneIds):
+        self._ZoneIds = ZoneIds
+
+    @property
+    def Filters(self):
+        r"""<p>Filter criteria. The maximum number of Filters.Values is 20. The detailed filter criteria are as follows:</p><ul><li>log-store-id: filters by log store ID;</li><li>area: filters by data area. Valid values: <ol>mainland: Chinese mainland;</ol><ol>overseas: global (excluding the Chinese mainland);</ol></li><li>log-type: filters by log type. Valid values: <ol>l7-access-logs: L7 access logs;</ol><ol>web-attack: managed rule logs.</ol></li></ul><p></p>
+        :rtype: list of AdvancedFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Limit(self):
+        r"""<p>Number limit of paginated query. Default value: 20. Maximum value: 100.</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>Offset of paginated query. Default value: 0.</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._ZoneIds = params.get("ZoneIds")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = AdvancedFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogStoresResponse(AbstractModel):
+    r"""DescribeLogStores response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogStores: <p>List of log stores that meet the conditions.</p>
+        :type LogStores: list of LogStore
+        :param _TotalCount: <p>Total number of log stores that meet the conditions.</p>
+        :type TotalCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._LogStores = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def LogStores(self):
+        r"""<p>List of log stores that meet the conditions.</p>
+        :rtype: list of LogStore
+        """
+        return self._LogStores
+
+    @LogStores.setter
+    def LogStores(self, LogStores):
+        self._LogStores = LogStores
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of log stores that meet the conditions.</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("LogStores") is not None:
+            self._LogStores = []
+            for item in params.get("LogStores"):
+                obj = LogStore()
+                obj._deserialize(item)
+                self._LogStores.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -40993,7 +41372,7 @@ class HandleFunctionRuntimeEnvironmentResponse(AbstractModel):
 
 
 class Header(AbstractModel):
-    r"""HTTP header, used as input for the CreatePrefetchTask API
+    r"""Header information attached to purge and prefetch
 
     """
 
@@ -41001,7 +41380,7 @@ class Header(AbstractModel):
         r"""
         :param _Name: HTTP header name.
         :type Name: str
-        :param _Value: HTTP header value
+        :param _Value: HTTP header value.
         :type Value: str
         """
         self._Name = None
@@ -41020,7 +41399,7 @@ class Header(AbstractModel):
 
     @property
     def Value(self):
-        r"""HTTP header value
+        r"""HTTP header value.
         :rtype: str
         """
         return self._Value
@@ -48233,27 +48612,27 @@ class LogAnalysisDownloadTask(AbstractModel):
 
 
 class LogFormat(AbstractModel):
-    r"""Output format for real-time log delivery. You can directly use the specified predefined log output format (JSON Lines / csv) through the FormatType parameter, or define a variant output format through additional parameters based on the predefined log output format. For usage details, see [Custom Log Output Format](https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1).
+    r"""Output format of real-time log shipping. You can use the FormatType parameter to directly specify a preset log output format (JSON Lines / csv), or customize a variant output format based on the preset format by using other parameters. For details, see [Custom Log Output Format](https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1).
 
     """
 
     def __init__(self):
         r"""
-        :param _FormatType: <p>Log output format. Valid values:</p><ul><li>`json`: uses the preset JSON Lines format, where the fields in each log entry are presented as key-value pairs;</li><li>`csv`: uses the preset CSV format, where each log entry presents only field values and not field names;</li><li>`template`: uses a user-defined output template, which allows you to customize the layout and concatenation of each log entry. It must be used together with the `RecordTemplate` parameter.</li></ul>
+        :param _FormatType: <p>Log output format. Valid values:</p><ul><li>json: Use the preset log output format JSON Lines, where fields in a single log are presented as key-value pairs.</li><li>csv: Use the preset log output format csv, where only field values are presented in a single log, without field names.</li><li>template: Use a custom output template, which supports custom layout and concatenation in a single log according to the custom template. This must be used together with the RecordTemplate field.</li></ul>
         :type FormatType: str
-        :param _BatchPrefix: <p>A string added before each log delivery batch. Each log delivery batch may contain multiple log records.</p>
+        :param _BatchPrefix: <p>String added before each log shipping batch. Each log shipping batch may contain multiple log records.</p>
         :type BatchPrefix: str
-        :param _BatchSuffix: <p>A string appended after each log delivery batch.</p>
+        :param _BatchSuffix: <p>String appended after each log shipping batch.</p>
         :type BatchSuffix: str
-        :param _RecordPrefix: <p>Prefix of a single log entry. String added before each log record.</p>
+        :param _RecordPrefix: <p>Log prefix, a string added before each log record.</p>
         :type RecordPrefix: str
-        :param _RecordSuffix: <p>Suffix of a single log entry. String appended after each log record.</p>
+        :param _RecordSuffix: <p>Log suffix, a string appended after each log record.</p>
         :type RecordSuffix: str
-        :param _RecordDelimiter: <p>Log delimiter. String inserted between log records as a separator. Valid values:</p><ul><li>`\n`: line feed;</li><li>`\t`: tab;</li><li>`,`: half-width comma.</li></ul>
+        :param _RecordDelimiter: <p>Log delimiter, a string inserted between log records as a separator. Valid values:</p><ul><li>\n: Line break</li><li>\t: Tab</li><li>,: Halfwidth comma</li></ul>
         :type RecordDelimiter: str
-        :param _RecordTemplate: <p>Log template. Output template of a single log entry, with a length limit of 4 KB. It takes effect only when `FormatType` = `template`. It allows you to customize the layout and concatenation of the configured delivery fields according to the template.</p>
+        :param _RecordTemplate: <p>Log template, the output template for a single log, with a length limit of 4 KB. It takes effect only when FormatType = template. It supports custom layout and concatenation of configured push fields according to the template.</p>
         :type RecordTemplate: str
-        :param _FieldDelimiter: <p>Field delimiter. String inserted between fields within a single log record as a separator. It takes effect only when `FormatType` = `csv`. Valid values:</p><ul><li>`\t`: tab;</li><li>`,`: half-width comma;</li><li>`;`: half-width semicolon.</li></ul>
+        :param _FieldDelimiter: <p>Field delimiter, a string inserted between fields within a single log record as a separator. It takes effect only when FormatType = csv. Valid values:<ul><li>\t: Tab</li><li>,: Halfwidth comma</li><li>;: Halfwidth semicolon</li></ul></p>
         :type FieldDelimiter: str
         """
         self._FormatType = None
@@ -48267,7 +48646,7 @@ class LogFormat(AbstractModel):
 
     @property
     def FormatType(self):
-        r"""<p>Log output format. Valid values:</p><ul><li>`json`: uses the preset JSON Lines format, where the fields in each log entry are presented as key-value pairs;</li><li>`csv`: uses the preset CSV format, where each log entry presents only field values and not field names;</li><li>`template`: uses a user-defined output template, which allows you to customize the layout and concatenation of each log entry. It must be used together with the `RecordTemplate` parameter.</li></ul>
+        r"""<p>Log output format. Valid values:</p><ul><li>json: Use the preset log output format JSON Lines, where fields in a single log are presented as key-value pairs.</li><li>csv: Use the preset log output format csv, where only field values are presented in a single log, without field names.</li><li>template: Use a custom output template, which supports custom layout and concatenation in a single log according to the custom template. This must be used together with the RecordTemplate field.</li></ul>
         :rtype: str
         """
         return self._FormatType
@@ -48278,7 +48657,7 @@ class LogFormat(AbstractModel):
 
     @property
     def BatchPrefix(self):
-        r"""<p>A string added before each log delivery batch. Each log delivery batch may contain multiple log records.</p>
+        r"""<p>String added before each log shipping batch. Each log shipping batch may contain multiple log records.</p>
         :rtype: str
         """
         return self._BatchPrefix
@@ -48289,7 +48668,7 @@ class LogFormat(AbstractModel):
 
     @property
     def BatchSuffix(self):
-        r"""<p>A string appended after each log delivery batch.</p>
+        r"""<p>String appended after each log shipping batch.</p>
         :rtype: str
         """
         return self._BatchSuffix
@@ -48300,7 +48679,7 @@ class LogFormat(AbstractModel):
 
     @property
     def RecordPrefix(self):
-        r"""<p>Prefix of a single log entry. String added before each log record.</p>
+        r"""<p>Log prefix, a string added before each log record.</p>
         :rtype: str
         """
         return self._RecordPrefix
@@ -48311,7 +48690,7 @@ class LogFormat(AbstractModel):
 
     @property
     def RecordSuffix(self):
-        r"""<p>Suffix of a single log entry. String appended after each log record.</p>
+        r"""<p>Log suffix, a string appended after each log record.</p>
         :rtype: str
         """
         return self._RecordSuffix
@@ -48322,7 +48701,7 @@ class LogFormat(AbstractModel):
 
     @property
     def RecordDelimiter(self):
-        r"""<p>Log delimiter. String inserted between log records as a separator. Valid values:</p><ul><li>`\n`: line feed;</li><li>`\t`: tab;</li><li>`,`: half-width comma.</li></ul>
+        r"""<p>Log delimiter, a string inserted between log records as a separator. Valid values:</p><ul><li>\n: Line break</li><li>\t: Tab</li><li>,: Halfwidth comma</li></ul>
         :rtype: str
         """
         return self._RecordDelimiter
@@ -48333,7 +48712,7 @@ class LogFormat(AbstractModel):
 
     @property
     def RecordTemplate(self):
-        r"""<p>Log template. Output template of a single log entry, with a length limit of 4 KB. It takes effect only when `FormatType` = `template`. It allows you to customize the layout and concatenation of the configured delivery fields according to the template.</p>
+        r"""<p>Log template, the output template for a single log, with a length limit of 4 KB. It takes effect only when FormatType = template. It supports custom layout and concatenation of configured push fields according to the template.</p>
         :rtype: str
         """
         return self._RecordTemplate
@@ -48344,7 +48723,7 @@ class LogFormat(AbstractModel):
 
     @property
     def FieldDelimiter(self):
-        r"""<p>Field delimiter. String inserted between fields within a single log record as a separator. It takes effect only when `FormatType` = `csv`. Valid values:</p><ul><li>`\t`: tab;</li><li>`,`: half-width comma;</li><li>`;`: half-width semicolon.</li></ul>
+        r"""<p>Field delimiter, a string inserted between fields within a single log record as a separator. It takes effect only when FormatType = csv. Valid values:<ul><li>\t: Tab</li><li>,: Halfwidth comma</li><li>;: Halfwidth semicolon</li></ul></p>
         :rtype: str
         """
         return self._FieldDelimiter
@@ -48414,6 +48793,270 @@ class LogItem(AbstractModel):
     def _deserialize(self, params):
         self._Timestamp = params.get("Timestamp")
         self._LogJson = params.get("LogJson")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogStore(AbstractModel):
+    r"""Log analysis log store.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>ID of the zone to which the log store belongs.</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>Log store ID.</p>
+        :type LogStoreId: str
+        :param _LogType: <p>Log type. Valid values:</p><ul><li>l7-access-logs: L7 access logs;</li><li>web-attack: Managed rule logs.</li></ul><p></p>
+        :type LogType: str
+        :param _Area: <p>Data area. Valid values:</p><ul><li>mainland: Chinese mainland;</li><li>overseas: Global (excluding the Chinese mainland).</li></ul><p></p>
+        :type Area: str
+        :param _UsedStorageSize: <p>Current storage capacity of the log store, in the unit of <code>Byte</code>.</p>
+        :type UsedStorageSize: int
+        :param _RetentionDays: <p>Retention period of logs in the log store, in the unit of days. Valid values:</p><ul><li>31;</li><li>183;</li><li>365.</li></ul><p></p>
+        :type RetentionDays: int
+        :param _DataSources: <p>List of log source details in the log store.</p>
+        :type DataSources: list of LogStoreDataSource
+        :param _CreateTime: <p>Creation time.</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>Update time.</p>
+        :type UpdateTime: str
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+        self._LogType = None
+        self._Area = None
+        self._UsedStorageSize = None
+        self._RetentionDays = None
+        self._DataSources = None
+        self._CreateTime = None
+        self._UpdateTime = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>ID of the zone to which the log store belongs.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>Log store ID.</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+    @property
+    def LogType(self):
+        r"""<p>Log type. Valid values:</p><ul><li>l7-access-logs: L7 access logs;</li><li>web-attack: Managed rule logs.</li></ul><p></p>
+        :rtype: str
+        """
+        return self._LogType
+
+    @LogType.setter
+    def LogType(self, LogType):
+        self._LogType = LogType
+
+    @property
+    def Area(self):
+        r"""<p>Data area. Valid values:</p><ul><li>mainland: Chinese mainland;</li><li>overseas: Global (excluding the Chinese mainland).</li></ul><p></p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def UsedStorageSize(self):
+        r"""<p>Current storage capacity of the log store, in the unit of <code>Byte</code>.</p>
+        :rtype: int
+        """
+        return self._UsedStorageSize
+
+    @UsedStorageSize.setter
+    def UsedStorageSize(self, UsedStorageSize):
+        self._UsedStorageSize = UsedStorageSize
+
+    @property
+    def RetentionDays(self):
+        r"""<p>Retention period of logs in the log store, in the unit of days. Valid values:</p><ul><li>31;</li><li>183;</li><li>365.</li></ul><p></p>
+        :rtype: int
+        """
+        return self._RetentionDays
+
+    @RetentionDays.setter
+    def RetentionDays(self, RetentionDays):
+        self._RetentionDays = RetentionDays
+
+    @property
+    def DataSources(self):
+        r"""<p>List of log source details in the log store.</p>
+        :rtype: list of LogStoreDataSource
+        """
+        return self._DataSources
+
+    @DataSources.setter
+    def DataSources(self, DataSources):
+        self._DataSources = DataSources
+
+    @property
+    def CreateTime(self):
+        r"""<p>Creation time.</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>Update time.</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
+        self._LogType = params.get("LogType")
+        self._Area = params.get("Area")
+        self._UsedStorageSize = params.get("UsedStorageSize")
+        self._RetentionDays = params.get("RetentionDays")
+        if params.get("DataSources") is not None:
+            self._DataSources = []
+            for item in params.get("DataSources"):
+                obj = LogStoreDataSource()
+                obj._deserialize(item)
+                self._DataSources.append(obj)
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogStoreDataSource(AbstractModel):
+    r"""Log source in the log store. Currently, the supported log source is real-time log shipping task.
+    You can call the [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1552/104110?from_cn_redirect=1) API to query the details of the corresponding real-time log shipping task.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>ID of the site to which the real-time log shipping task belongs.</p>
+        :type ZoneId: str
+        :param _RealtimeLogDeliveryTaskId: <p>ID of the real-time log shipping task that writes to this log store.</p>
+        :type RealtimeLogDeliveryTaskId: str
+        """
+        self._ZoneId = None
+        self._RealtimeLogDeliveryTaskId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>ID of the site to which the real-time log shipping task belongs.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def RealtimeLogDeliveryTaskId(self):
+        r"""<p>ID of the real-time log shipping task that writes to this log store.</p>
+        :rtype: str
+        """
+        return self._RealtimeLogDeliveryTaskId
+
+    @RealtimeLogDeliveryTaskId.setter
+    def RealtimeLogDeliveryTaskId(self, RealtimeLogDeliveryTaskId):
+        self._RealtimeLogDeliveryTaskId = RealtimeLogDeliveryTaskId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._RealtimeLogDeliveryTaskId = params.get("RealtimeLogDeliveryTaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogStoreDeliveryInfo(AbstractModel):
+    r"""Configuration information for delivery to the EdgeOne log store. You can call DescribeLogStores to query the configurable log stores.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>ID of the site to which the push destination log store belongs.</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>ID of the push destination log store.</p>
+        :type LogStoreId: str
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>ID of the site to which the push destination log store belongs.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>ID of the push destination log store.</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -52853,6 +53496,100 @@ class ModifyLoadBalancerResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyLogStoreRequest(AbstractModel):
+    r"""ModifyLogStore request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>The ID of the site to which the log repository to be modified belongs.</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>The ID of the log repository to be modified.</p>
+        :type LogStoreId: str
+        :param _RetentionDays: <p>The retention period of logs in the log repository, in the unit of days. Valid values: <ul><li>31; </li><li>183; </li><li>365. </li></ul><strong>Note</strong>: After the log retention period is modified, both existing logs and new logs will be evicted according to the modified retention period, which takes effect in about 24 hours. <strong>You cannot modify the retention period again before the previous modification takes effect. Modify it with caution.</strong></p>
+        :type RetentionDays: int
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+        self._RetentionDays = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>The ID of the site to which the log repository to be modified belongs.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>The ID of the log repository to be modified.</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+    @property
+    def RetentionDays(self):
+        r"""<p>The retention period of logs in the log repository, in the unit of days. Valid values: <ul><li>31; </li><li>183; </li><li>365. </li></ul><strong>Note</strong>: After the log retention period is modified, both existing logs and new logs will be evicted according to the modified retention period, which takes effect in about 24 hours. <strong>You cannot modify the retention period again before the previous modification takes effect. Modify it with caution.</strong></p>
+        :rtype: int
+        """
+        return self._RetentionDays
+
+    @RetentionDays.setter
+    def RetentionDays(self, RetentionDays):
+        self._RetentionDays = RetentionDays
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
+        self._RetentionDays = params.get("RetentionDays")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLogStoreResponse(AbstractModel):
+    r"""ModifyLogStore response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyMultiPathGatewayLineRequest(AbstractModel):
     r"""ModifyMultiPathGatewayLine request structure.
 
@@ -53973,33 +54710,33 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Site ID.</p>
+        :param _ZoneId: <p>Zone ID.</p>
         :type ZoneId: str
-        :param _TaskId: <p>ID of the real-time log delivery task.</p>
+        :param _TaskId: <p>ID of the real-time log shipping task.</p>
         :type TaskId: str
-        :param _TaskName: <p>Name of the real-time log delivery task. It can contain digits, letters, hyphens (-), and underscores (_), with a maximum of 200 characters. If left empty, the original configuration applies.</p>
+        :param _TaskName: <p>Name of the real-time log shipping task. It can contain up to 200 characters, including digits, letters, hyphens (-), and underscores (_). If this parameter is not specified, the original configuration is retained.</p>
         :type TaskName: str
-        :param _DeliveryStatus: <p>Status of the real-time log delivery task. Valid values:</p><ul><li>`enabled`: enabled;</li><li>`disabled`: disabled.</li></ul>If left empty, the original configuration applies.
+        :param _DeliveryStatus: <p>Status of the real-time log shipping task. Valid values:</p><li>enabled: enabled;</li><li>disabled: disabled.</li>If this parameter is not specified, the original configuration is retained.
         :type DeliveryStatus: str
-        :param _EntityList: <p>List of entities that the real-time log delivery task applies to (Layer 7 domain names or Layer 4 proxy instances). Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`;</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`.</li></ul>If left empty, the original configuration applies. For valid values, see <a href="https://www.tencentcloud.com/document/product/1145/59024">DescribeL4Proxy</a>.
+        :param _EntityList: <p>List of entities (L7 domain names or L4 proxy instances) corresponding to a real-time log shipping task. Valid value examples:</p><li>L7 domain name: domain.example.com;</li><li>L4 proxy instance: sid-2s69eb5wcms7.</li>If this parameter is not specified, the original configuration is retained.<p>For valid values, see <a href="https://www.tencentcloud.com/document/api/1552/80690?from_cn_redirect=1">DescribeApplicationProxies</a></p>
         :type EntityList: list of str
-        :param _Fields: <p>List of preset fields to deliver. If left empty, the original configuration applies. For valid values, see `DescribeLogFields`.</p>
+        :param _Fields: <p>List of preset fields to ship. If this parameter is not specified, the original configuration is retained.</p><p>For valid values, see DescribeLogFields</p>
         :type Fields: list of str
-        :param _CustomFields: <p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.</p><p>Custom field names must be unique. Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p>
+        :param _CustomFields: <p>List of custom fields to ship. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.<br>Custom field names must be unique. Custom fields can be added only for L7 access logs (LogType=l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to a quota limit. If the quota is insufficient, please [contact us](https://www.tencentcloud.com/online?from_cn_redirect=1-service?from=sales&amp;source=PRESALE).</p>
         :type CustomFields: list of CustomField
-        :param _CustomExpressionFields: <p>List of custom expression fields to deliver. By defining the field name and value expression for log delivery, you can deliver personalized real-time log content. For details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expressions</a>.</p><p>Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p><p><strong>Note</strong>: If a field in `CustomExpressionFields` has the same name as a field in `Fields` or `CustomFields`, the value in `CustomExpressionFields` takes precedence.</p>
+        :param _CustomExpressionFields: <p>List of custom expression fields to ship. You can customize the field name and value expression for log push to implement personalized real-time log content push. For details, see [Custom log field expressions](https://www.tencentcloud.com/document/product/1552/105794?from_cn_redirect=1).<br>Custom fields can be added only for L7 access logs (LogType=l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to a quota limit. If the quota is insufficient, please [contact us](https://www.tencentcloud.com/online?from_cn_redirect=1-service?from=sales&amp;source=PRESALE).<br>**Note**: If a field in CustomExpressionFields has the same name as a field in Fields or CustomFields, the value in CustomExpressionFields takes precedence.</p>
         :type CustomExpressionFields: list of CustomExpressionField
-        :param _DeliveryConditions: <p>Filter conditions for log delivery. If left empty, all logs are delivered.</p>
+        :param _DeliveryConditions: <p>Filter criteria for log shipping. If this parameter is not specified, all logs are shipped.</p>
         :type DeliveryConditions: list of DeliveryCondition
-        :param _Sample: <p>Sampling ratio, in per mille. Value range: 1-1000. For example, 605 means a sampling ratio of 60.5%. If left empty, the original configuration applies.</p>
+        :param _Sample: <p>Sampling rate in per mille. Valid range: 1-1000. For example, 605 indicates a sampling rate of 60.5%. If this parameter is not specified, the original configuration is retained.</p>
         :type Sample: int
-        :param _LogFormat: <p>Output format for log delivery. For usage details, see <a href="https://www.tencentcloud.com/document/product/1145/64485">Custom Log Output Format</a>. If left blank, the default format applies. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3`, the default format is JSON Lines;</li></ul><p>Particularly, when `TaskType` is `cls` or `log_analysis`, the only allowed value for `LogFormat.FormatType` is `json`, and other parameters in `LogFormat` will be ignored. It is recommended not to transfer `LogFormat`.</p>
+        :param _LogFormat: <p>Output format of log shipping. For details, see <a href="https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1">Custom log output format</a>. If this parameter is not specified, the default format is used. The default format logic is as follows:<ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3, the default format is JSON Lines;</li></ul>In particular, when TaskType is cls or log_analysis, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass in LogFormat.</p>
         :type LogFormat: :class:`tencentcloud.teo.v20220901.models.LogFormat`
-        :param _CustomEndpoint: <p>Configuration of the custom HTTP service. If left empty, the original configuration applies.</p>
+        :param _CustomEndpoint: <p>Configuration information of the custom HTTP service. If this parameter is not specified, the original configuration is retained.</p>
         :type CustomEndpoint: :class:`tencentcloud.teo.v20220901.models.CustomEndpoint`
-        :param _S3: <p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage. If left empty, the original configuration applies.</p>
+        :param _S3: <p>Configuration information of the S3-compatible object storage (compatible with the SigV4 authentication algorithm). If this parameter is not specified, the original configuration is retained.</p>
         :type S3: :class:`tencentcloud.teo.v20220901.models.S3`
-        :param _AWSS3: <p>Configuration of the AWS S3 object storage. If left empty, the original configuration applies.</p>
+        :param _AWSS3: <p>Configuration information of the AWS S3 object storage. If this parameter is not specified, the original configuration is retained.</p>
         :type AWSS3: :class:`tencentcloud.teo.v20220901.models.AWSS3`
         """
         self._ZoneId = None
@@ -54019,7 +54756,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Site ID.</p>
+        r"""<p>Zone ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -54030,7 +54767,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""<p>ID of the real-time log delivery task.</p>
+        r"""<p>ID of the real-time log shipping task.</p>
         :rtype: str
         """
         return self._TaskId
@@ -54041,7 +54778,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def TaskName(self):
-        r"""<p>Name of the real-time log delivery task. It can contain digits, letters, hyphens (-), and underscores (_), with a maximum of 200 characters. If left empty, the original configuration applies.</p>
+        r"""<p>Name of the real-time log shipping task. It can contain up to 200 characters, including digits, letters, hyphens (-), and underscores (_). If this parameter is not specified, the original configuration is retained.</p>
         :rtype: str
         """
         return self._TaskName
@@ -54052,7 +54789,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def DeliveryStatus(self):
-        r"""<p>Status of the real-time log delivery task. Valid values:</p><ul><li>`enabled`: enabled;</li><li>`disabled`: disabled.</li></ul>If left empty, the original configuration applies.
+        r"""<p>Status of the real-time log shipping task. Valid values:</p><li>enabled: enabled;</li><li>disabled: disabled.</li>If this parameter is not specified, the original configuration is retained.
         :rtype: str
         """
         return self._DeliveryStatus
@@ -54063,7 +54800,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def EntityList(self):
-        r"""<p>List of entities that the real-time log delivery task applies to (Layer 7 domain names or Layer 4 proxy instances). Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`;</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`.</li></ul>If left empty, the original configuration applies. For valid values, see <a href="https://www.tencentcloud.com/document/product/1145/59024">DescribeL4Proxy</a>.
+        r"""<p>List of entities (L7 domain names or L4 proxy instances) corresponding to a real-time log shipping task. Valid value examples:</p><li>L7 domain name: domain.example.com;</li><li>L4 proxy instance: sid-2s69eb5wcms7.</li>If this parameter is not specified, the original configuration is retained.<p>For valid values, see <a href="https://www.tencentcloud.com/document/api/1552/80690?from_cn_redirect=1">DescribeApplicationProxies</a></p>
         :rtype: list of str
         """
         return self._EntityList
@@ -54074,7 +54811,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def Fields(self):
-        r"""<p>List of preset fields to deliver. If left empty, the original configuration applies. For valid values, see `DescribeLogFields`.</p>
+        r"""<p>List of preset fields to ship. If this parameter is not specified, the original configuration is retained.</p><p>For valid values, see DescribeLogFields</p>
         :rtype: list of str
         """
         return self._Fields
@@ -54085,7 +54822,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def CustomFields(self):
-        r"""<p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.</p><p>Custom field names must be unique. Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p>
+        r"""<p>List of custom fields to ship. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.<br>Custom field names must be unique. Custom fields can be added only for L7 access logs (LogType=l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to a quota limit. If the quota is insufficient, please [contact us](https://www.tencentcloud.com/online?from_cn_redirect=1-service?from=sales&amp;source=PRESALE).</p>
         :rtype: list of CustomField
         """
         return self._CustomFields
@@ -54096,7 +54833,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def CustomExpressionFields(self):
-        r"""<p>List of custom expression fields to deliver. By defining the field name and value expression for log delivery, you can deliver personalized real-time log content. For details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expressions</a>.</p><p>Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p><p><strong>Note</strong>: If a field in `CustomExpressionFields` has the same name as a field in `Fields` or `CustomFields`, the value in `CustomExpressionFields` takes precedence.</p>
+        r"""<p>List of custom expression fields to ship. You can customize the field name and value expression for log push to implement personalized real-time log content push. For details, see [Custom log field expressions](https://www.tencentcloud.com/document/product/1552/105794?from_cn_redirect=1).<br>Custom fields can be added only for L7 access logs (LogType=l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to a quota limit. If the quota is insufficient, please [contact us](https://www.tencentcloud.com/online?from_cn_redirect=1-service?from=sales&amp;source=PRESALE).<br>**Note**: If a field in CustomExpressionFields has the same name as a field in Fields or CustomFields, the value in CustomExpressionFields takes precedence.</p>
         :rtype: list of CustomExpressionField
         """
         return self._CustomExpressionFields
@@ -54107,7 +54844,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def DeliveryConditions(self):
-        r"""<p>Filter conditions for log delivery. If left empty, all logs are delivered.</p>
+        r"""<p>Filter criteria for log shipping. If this parameter is not specified, all logs are shipped.</p>
         :rtype: list of DeliveryCondition
         """
         return self._DeliveryConditions
@@ -54118,7 +54855,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def Sample(self):
-        r"""<p>Sampling ratio, in per mille. Value range: 1-1000. For example, 605 means a sampling ratio of 60.5%. If left empty, the original configuration applies.</p>
+        r"""<p>Sampling rate in per mille. Valid range: 1-1000. For example, 605 indicates a sampling rate of 60.5%. If this parameter is not specified, the original configuration is retained.</p>
         :rtype: int
         """
         return self._Sample
@@ -54129,7 +54866,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def LogFormat(self):
-        r"""<p>Output format for log delivery. For usage details, see <a href="https://www.tencentcloud.com/document/product/1145/64485">Custom Log Output Format</a>. If left blank, the default format applies. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3`, the default format is JSON Lines;</li></ul><p>Particularly, when `TaskType` is `cls` or `log_analysis`, the only allowed value for `LogFormat.FormatType` is `json`, and other parameters in `LogFormat` will be ignored. It is recommended not to transfer `LogFormat`.</p>
+        r"""<p>Output format of log shipping. For details, see <a href="https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1">Custom log output format</a>. If this parameter is not specified, the default format is used. The default format logic is as follows:<ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3, the default format is JSON Lines;</li></ul>In particular, when TaskType is cls or log_analysis, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass in LogFormat.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.LogFormat`
         """
         return self._LogFormat
@@ -54140,7 +54877,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def CustomEndpoint(self):
-        r"""<p>Configuration of the custom HTTP service. If left empty, the original configuration applies.</p>
+        r"""<p>Configuration information of the custom HTTP service. If this parameter is not specified, the original configuration is retained.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CustomEndpoint`
         """
         return self._CustomEndpoint
@@ -54151,7 +54888,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def S3(self):
-        r"""<p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage. If left empty, the original configuration applies.</p>
+        r"""<p>Configuration information of the S3-compatible object storage (compatible with the SigV4 authentication algorithm). If this parameter is not specified, the original configuration is retained.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.S3`
         """
         return self._S3
@@ -54162,7 +54899,7 @@ class ModifyRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def AWSS3(self):
-        r"""<p>Configuration of the AWS S3 object storage. If left empty, the original configuration applies.</p>
+        r"""<p>Configuration information of the AWS S3 object storage. If this parameter is not specified, the original configuration is retained.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.AWSS3`
         """
         return self._AWSS3
@@ -60669,25 +61406,17 @@ class QUICParameters(AbstractModel):
 
 
 class QueryCondition(AbstractModel):
-    r"""The query condition
+    r"""Query conditions
 
     """
 
     def __init__(self):
         r"""
-        :param _Key: The key of QueryCondition.
+        :param _Key: <p>key of the filter condition.</p>
         :type Key: str
-        :param _Operator: The conditional operator. Values:
-<li>`equals`: Equals</li>
-<li>`notEquals`: Does not equal</li>
-<li>`include`: Contains</li>
-<li>`notInclude`: Does not contain</li>
-<li>`startWith`: Starts with</li>
-<li>`notStartWith`: Does not start with</li>
-<li>`endWith`: Ends with</li>
-<li>`notEndWith`: Does not end with</li>
+        :param _Operator: <p>Filter condition operator. Valid operator types:</p><li>equals: equal to</li><li>notEquals: not equal to</li><li>include: includes</li><li>notInclude: does not include</li><li>startWith: starts with the value</li><li>notStartWith: does not start with the value</li><li>endWith: ends with the value</li><li>notEndWith: does not end with the value</li>
         :type Operator: str
-        :param _Value: The value of QueryCondition.
+        :param _Value: <p>Value of the filter condition.</p>
         :type Value: list of str
         """
         self._Key = None
@@ -60696,7 +61425,7 @@ class QueryCondition(AbstractModel):
 
     @property
     def Key(self):
-        r"""The key of QueryCondition.
+        r"""<p>key of the filter condition.</p>
         :rtype: str
         """
         return self._Key
@@ -60707,15 +61436,7 @@ class QueryCondition(AbstractModel):
 
     @property
     def Operator(self):
-        r"""The conditional operator. Values:
-<li>`equals`: Equals</li>
-<li>`notEquals`: Does not equal</li>
-<li>`include`: Contains</li>
-<li>`notInclude`: Does not contain</li>
-<li>`startWith`: Starts with</li>
-<li>`notStartWith`: Does not start with</li>
-<li>`endWith`: Ends with</li>
-<li>`notEndWith`: Does not end with</li>
+        r"""<p>Filter condition operator. Valid operator types:</p><li>equals: equal to</li><li>notEquals: not equal to</li><li>include: includes</li><li>notInclude: does not include</li><li>startWith: starts with the value</li><li>notStartWith: does not start with the value</li><li>endWith: ends with the value</li><li>notEndWith: does not end with the value</li>
         :rtype: str
         """
         return self._Operator
@@ -60726,7 +61447,7 @@ class QueryCondition(AbstractModel):
 
     @property
     def Value(self):
-        r"""The value of QueryCondition.
+        r"""<p>Value of the filter condition.</p>
         :rtype: list of str
         """
         return self._Value
@@ -61925,46 +62646,48 @@ class RateLimitingRules(AbstractModel):
 
 
 class RealtimeLogDeliveryTask(AbstractModel):
-    r"""Real-time log delivery task.
+    r"""Real-time log shipping task.
 
     """
 
     def __init__(self):
         r"""
-        :param _TaskId: <p>ID of the real-time log delivery task.</p>
+        :param _TaskId: <p>ID of the real-time log shipping task.</p>
         :type TaskId: str
-        :param _TaskName: <p>Name of the real-time log delivery task.</p>
+        :param _TaskName: <p>Name of the real-time log shipping task.</p>
         :type TaskName: str
-        :param _DeliveryStatus: <p>Status of the real-time log delivery task. Valid values:</p><ul><li>`enabled`: enabled;</li><li>`disabled`: disabled;</li><li>`deleted`: abnormally deleted. Check whether the destination Tencent Cloud CLS log set or log topic has been deleted.</li></ul>
+        :param _DeliveryStatus: <p>Status of the real-time log shipping task. Valid values: <ul><li>enabled: enabled;</li> <li>disabled: disabled;</li><li>deleted: deleted abnormally. Check whether the push destination can still receive logs normally.</li></ul></p>
         :type DeliveryStatus: str
-        :param _TaskType: <p>Type of the real-time log delivery task. Valid values:</p><ul><li>`cls`: deliver to Tencent Cloud CLS;</li><li>`custom_endpoint`: deliver to a custom HTTP(S) endpoint;</li><li>`s3`: deliver to an S3-compatible (SigV4 authentication algorithm compatible) object storage endpoint;</li><li>`aws_s3`: deliver to an AWS S3 bucket;</li><li>`log_analysis`: deliver to EdgeOne Log Analysis.</li></ul>
+        :param _TaskType: <p>Type of the real-time log shipping task. Valid values: <ul><li>cls: push to Tencent Cloud CLS;</li> <li>custom_endpoint: push to a custom HTTP(S) address;</li> <li>s3: push to an S3-compatible (compatible with the SigV4 authentication algorithm) object storage address;</li><li>aws_s3: push to an AWS S3 bucket address;</li><li>edgeone_logstore: push to the EdgeOne log store as the data source for <a href="https://www.tencentcloud.com/document/product/1552/124661?from_cn_redirect=1">EdgeOne log analysis</a>.</li><li>log_analysis: push to EdgeOne log analysis.</li></ul></p>
         :type TaskType: str
-        :param _EntityList: <p>List of entities that the real-time log delivery task applies to (Layer 7 domain names or Layer 4 proxy instances). Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`;</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`.</li></ul>
+        :param _EntityList: <p>List of entities (L7 domain names or layer-4 proxy instances) corresponding to the real-time log shipping task. Valid value examples: <ul><li>L7 domain name: domain.example.com;</li> <li>Layer-4 proxy instance: sid-2s69eb5wcms7.</li></ul></p>
         :type EntityList: list of str
-        :param _LogType: <p>Data delivery type. Valid values:</p><ul><li>`l7-access-logs`: Layer 7 access logs;</li><li>`application`: Layer 4 proxy logs;</li><li>`function`: Edge Function execution logs;</li><li>`web-attack`: managed rule logs;</li><li>`domain`: site acceleration logs;</li><li>`web-rateLiming`: rate limiting and CC attack defense logs;</li><li>`web-rule`: custom rule logs;</li><li>`web-bot`: Bot management logs.</li></ul>
+        :param _LogType: <p>Data shipping type. Valid values: <ul><li>l7-access-logs: L7 access logs;</li><li>application: Layer-4 proxy logs;</li> <li>function: edge function execution logs;</li> <li>web-attack: managed rule logs;</li> <li>domain: site acceleration logs;</li> <li>web-rateLiming: rate limiting and CC attack defense logs;</li><li>web-rule: custom rule logs;</li> <li>web-bot: Bot management logs.</li></ul></p>
         :type LogType: str
-        :param _Area: <p>Data delivery area. Valid values:</p><ul><li>`mainland`: Chinese mainland;</li><li>`overseas`: Global (excluding the Chinese mainland).</li></ul>
+        :param _Area: <p>Data shipping region. Valid values: <ul><li>mainland: within the Chinese mainland;</li> <li>overseas: global (excluding the Chinese mainland).</li></ul></p>
         :type Area: str
-        :param _Fields: <p>List of preset fields to deliver.</p>
+        :param _Fields: <p>List of preset fields to ship.</p>
         :type Fields: list of str
-        :param _CustomFields: <p>List of custom fields to deliver.</p>
+        :param _CustomFields: <p>List of custom fields to ship.</p>
         :type CustomFields: list of CustomField
-        :param _CustomExpressionFields: <p>List of custom expression fields to deliver.</p>
+        :param _CustomExpressionFields: <p>List of custom expression fields to ship.</p>
         :type CustomExpressionFields: list of CustomExpressionField
-        :param _DeliveryConditions: <p>Filter conditions for log delivery.</p>
+        :param _DeliveryConditions: <p>Filter criteria for log shipping.</p>
         :type DeliveryConditions: list of DeliveryCondition
-        :param _Sample: <p>Sampling ratio in permille. Value range: 1-1000. For example, 605 indicates a sampling ratio of 60.5%.</p>
+        :param _Sample: <p>Sampling ratio in per mille. Valid range: 1-1000. For example, 605 indicates a sampling ratio of 60.5%.</p>
         :type Sample: int
-        :param _LogFormat: <p>Output format for log delivery. A null value indicates the default format. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3`, the default format is JSON Lines.</li></ul>
+        :param _LogFormat: <p>Output format of log shipping. If the output parameter is null, the default format is used. The default format logic is as follows: <ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3, the default format is JSON Lines.</li></ul></p>
         :type LogFormat: :class:`tencentcloud.teo.v20220901.models.LogFormat`
-        :param _CLS: <p>Configuration of CLS.</p>
+        :param _CLS: <p>CLS configuration information.</p>
         :type CLS: :class:`tencentcloud.teo.v20220901.models.CLSTopic`
-        :param _CustomEndpoint: <p>Configuration of the custom HTTP service.</p>
+        :param _CustomEndpoint: <p>Configuration information of the custom HTTP service.</p>
         :type CustomEndpoint: :class:`tencentcloud.teo.v20220901.models.CustomEndpoint`
-        :param _S3: <p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage.</p>
+        :param _S3: <p>Configuration information of the S3-compatible object storage (compatible with the SigV4 authentication algorithm).</p>
         :type S3: :class:`tencentcloud.teo.v20220901.models.S3`
-        :param _AWSS3: <p>Configuration of the AWS S3 object storage. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3.</p>
+        :param _AWSS3: <p>Configuration information of AWS S3 object storage. IAM role authorization is used, eliminating the need for long-term keys. This applies only to AWS native S3.</p>
         :type AWSS3: :class:`tencentcloud.teo.v20220901.models.AWSS3`
+        :param _LogStoreDeliveryInfo: <p>Configuration information for shipping to the EdgeOne log store. Returned only for tasks with TaskType = edgeone_logstore or TaskType = log_analysis.</p>
+        :type LogStoreDeliveryInfo: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
         :param _CreateTime: <p>Creation time.</p>
         :type CreateTime: str
         :param _UpdateTime: <p>Update time.</p>
@@ -61987,12 +62710,13 @@ class RealtimeLogDeliveryTask(AbstractModel):
         self._CustomEndpoint = None
         self._S3 = None
         self._AWSS3 = None
+        self._LogStoreDeliveryInfo = None
         self._CreateTime = None
         self._UpdateTime = None
 
     @property
     def TaskId(self):
-        r"""<p>ID of the real-time log delivery task.</p>
+        r"""<p>ID of the real-time log shipping task.</p>
         :rtype: str
         """
         return self._TaskId
@@ -62003,7 +62727,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def TaskName(self):
-        r"""<p>Name of the real-time log delivery task.</p>
+        r"""<p>Name of the real-time log shipping task.</p>
         :rtype: str
         """
         return self._TaskName
@@ -62014,7 +62738,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def DeliveryStatus(self):
-        r"""<p>Status of the real-time log delivery task. Valid values:</p><ul><li>`enabled`: enabled;</li><li>`disabled`: disabled;</li><li>`deleted`: abnormally deleted. Check whether the destination Tencent Cloud CLS log set or log topic has been deleted.</li></ul>
+        r"""<p>Status of the real-time log shipping task. Valid values: <ul><li>enabled: enabled;</li> <li>disabled: disabled;</li><li>deleted: deleted abnormally. Check whether the push destination can still receive logs normally.</li></ul></p>
         :rtype: str
         """
         return self._DeliveryStatus
@@ -62025,7 +62749,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def TaskType(self):
-        r"""<p>Type of the real-time log delivery task. Valid values:</p><ul><li>`cls`: deliver to Tencent Cloud CLS;</li><li>`custom_endpoint`: deliver to a custom HTTP(S) endpoint;</li><li>`s3`: deliver to an S3-compatible (SigV4 authentication algorithm compatible) object storage endpoint;</li><li>`aws_s3`: deliver to an AWS S3 bucket;</li><li>`log_analysis`: deliver to EdgeOne Log Analysis.</li></ul>
+        r"""<p>Type of the real-time log shipping task. Valid values: <ul><li>cls: push to Tencent Cloud CLS;</li> <li>custom_endpoint: push to a custom HTTP(S) address;</li> <li>s3: push to an S3-compatible (compatible with the SigV4 authentication algorithm) object storage address;</li><li>aws_s3: push to an AWS S3 bucket address;</li><li>edgeone_logstore: push to the EdgeOne log store as the data source for <a href="https://www.tencentcloud.com/document/product/1552/124661?from_cn_redirect=1">EdgeOne log analysis</a>.</li><li>log_analysis: push to EdgeOne log analysis.</li></ul></p>
         :rtype: str
         """
         return self._TaskType
@@ -62036,7 +62760,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def EntityList(self):
-        r"""<p>List of entities that the real-time log delivery task applies to (Layer 7 domain names or Layer 4 proxy instances). Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`;</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`.</li></ul>
+        r"""<p>List of entities (L7 domain names or layer-4 proxy instances) corresponding to the real-time log shipping task. Valid value examples: <ul><li>L7 domain name: domain.example.com;</li> <li>Layer-4 proxy instance: sid-2s69eb5wcms7.</li></ul></p>
         :rtype: list of str
         """
         return self._EntityList
@@ -62047,7 +62771,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def LogType(self):
-        r"""<p>Data delivery type. Valid values:</p><ul><li>`l7-access-logs`: Layer 7 access logs;</li><li>`application`: Layer 4 proxy logs;</li><li>`function`: Edge Function execution logs;</li><li>`web-attack`: managed rule logs;</li><li>`domain`: site acceleration logs;</li><li>`web-rateLiming`: rate limiting and CC attack defense logs;</li><li>`web-rule`: custom rule logs;</li><li>`web-bot`: Bot management logs.</li></ul>
+        r"""<p>Data shipping type. Valid values: <ul><li>l7-access-logs: L7 access logs;</li><li>application: Layer-4 proxy logs;</li> <li>function: edge function execution logs;</li> <li>web-attack: managed rule logs;</li> <li>domain: site acceleration logs;</li> <li>web-rateLiming: rate limiting and CC attack defense logs;</li><li>web-rule: custom rule logs;</li> <li>web-bot: Bot management logs.</li></ul></p>
         :rtype: str
         """
         return self._LogType
@@ -62058,7 +62782,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>Data delivery area. Valid values:</p><ul><li>`mainland`: Chinese mainland;</li><li>`overseas`: Global (excluding the Chinese mainland).</li></ul>
+        r"""<p>Data shipping region. Valid values: <ul><li>mainland: within the Chinese mainland;</li> <li>overseas: global (excluding the Chinese mainland).</li></ul></p>
         :rtype: str
         """
         return self._Area
@@ -62069,7 +62793,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def Fields(self):
-        r"""<p>List of preset fields to deliver.</p>
+        r"""<p>List of preset fields to ship.</p>
         :rtype: list of str
         """
         return self._Fields
@@ -62080,7 +62804,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def CustomFields(self):
-        r"""<p>List of custom fields to deliver.</p>
+        r"""<p>List of custom fields to ship.</p>
         :rtype: list of CustomField
         """
         return self._CustomFields
@@ -62091,7 +62815,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def CustomExpressionFields(self):
-        r"""<p>List of custom expression fields to deliver.</p>
+        r"""<p>List of custom expression fields to ship.</p>
         :rtype: list of CustomExpressionField
         """
         return self._CustomExpressionFields
@@ -62102,7 +62826,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def DeliveryConditions(self):
-        r"""<p>Filter conditions for log delivery.</p>
+        r"""<p>Filter criteria for log shipping.</p>
         :rtype: list of DeliveryCondition
         """
         return self._DeliveryConditions
@@ -62113,7 +62837,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def Sample(self):
-        r"""<p>Sampling ratio in permille. Value range: 1-1000. For example, 605 indicates a sampling ratio of 60.5%.</p>
+        r"""<p>Sampling ratio in per mille. Valid range: 1-1000. For example, 605 indicates a sampling ratio of 60.5%.</p>
         :rtype: int
         """
         return self._Sample
@@ -62124,7 +62848,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def LogFormat(self):
-        r"""<p>Output format for log delivery. A null value indicates the default format. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3`, the default format is JSON Lines.</li></ul>
+        r"""<p>Output format of log shipping. If the output parameter is null, the default format is used. The default format logic is as follows: <ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3, the default format is JSON Lines.</li></ul></p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.LogFormat`
         """
         return self._LogFormat
@@ -62135,7 +62859,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def CLS(self):
-        r"""<p>Configuration of CLS.</p>
+        r"""<p>CLS configuration information.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CLSTopic`
         """
         return self._CLS
@@ -62146,7 +62870,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def CustomEndpoint(self):
-        r"""<p>Configuration of the custom HTTP service.</p>
+        r"""<p>Configuration information of the custom HTTP service.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.CustomEndpoint`
         """
         return self._CustomEndpoint
@@ -62157,7 +62881,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def S3(self):
-        r"""<p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage.</p>
+        r"""<p>Configuration information of the S3-compatible object storage (compatible with the SigV4 authentication algorithm).</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.S3`
         """
         return self._S3
@@ -62168,7 +62892,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def AWSS3(self):
-        r"""<p>Configuration of the AWS S3 object storage. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3.</p>
+        r"""<p>Configuration information of AWS S3 object storage. IAM role authorization is used, eliminating the need for long-term keys. This applies only to AWS native S3.</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.AWSS3`
         """
         return self._AWSS3
@@ -62176,6 +62900,17 @@ class RealtimeLogDeliveryTask(AbstractModel):
     @AWSS3.setter
     def AWSS3(self, AWSS3):
         self._AWSS3 = AWSS3
+
+    @property
+    def LogStoreDeliveryInfo(self):
+        r"""<p>Configuration information for shipping to the EdgeOne log store. Returned only for tasks with TaskType = edgeone_logstore or TaskType = log_analysis.</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
+        """
+        return self._LogStoreDeliveryInfo
+
+    @LogStoreDeliveryInfo.setter
+    def LogStoreDeliveryInfo(self, LogStoreDeliveryInfo):
+        self._LogStoreDeliveryInfo = LogStoreDeliveryInfo
 
     @property
     def CreateTime(self):
@@ -62243,6 +62978,9 @@ class RealtimeLogDeliveryTask(AbstractModel):
         if params.get("AWSS3") is not None:
             self._AWSS3 = AWSS3()
             self._AWSS3._deserialize(params.get("AWSS3"))
+        if params.get("LogStoreDeliveryInfo") is not None:
+            self._LogStoreDeliveryInfo = LogStoreDeliveryInfo()
+            self._LogStoreDeliveryInfo._deserialize(params.get("LogStoreDeliveryInfo"))
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
         memeber_set = set(params.keys())
@@ -65684,23 +66422,23 @@ class RulesSettingAction(AbstractModel):
 
 
 class S3(AbstractModel):
-    r"""The configuration information of real-time log delivery to an AWS S3 compatible bucket
+    r"""Configuration information for shipping real-time logs to an AWS S3-compatible bucket.
 
     """
 
     def __init__(self):
         r"""
-        :param _Endpoint: The URL without bucket name or path, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, and `https://cos.ap-nanjing.myqcloud.com`.
+        :param _Endpoint: URL that does not include the bucket name or path, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, `https://cos.ap-nanjing.myqcloud.com`.
         :type Endpoint: str
-        :param _Region: The region where the bucket is located, for example: `ap-northeast-2`.
+        :param _Region: Region where the bucket resides, for example: `ap-northeast-2`.
         :type Region: str
-        :param _Bucket: The bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If the directory does not exist in the bucket, it will be created automatically.
+        :param _Bucket: Bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If the directory does not exist in the bucket, it will be created automatically.
         :type Bucket: str
-        :param _AccessId: The Access Key ID used to access the bucket.
+        :param _AccessId: Access Key ID used to access the bucket.
         :type AccessId: str
-        :param _AccessKey: The secret key used to access the bucket.
+        :param _AccessKey: secret key used to access the bucket.
         :type AccessKey: str
-        :param _CompressType: The data compress type. Valid values:<li>gzip: gzip compression.</li>If this field is not filled in, compression is disabled.
+        :param _CompressType: Data compression type. Valid values: <li> gzip: gzip compression.</li>If this parameter is not specified, compression is not enabled.
         :type CompressType: str
         """
         self._Endpoint = None
@@ -65712,7 +66450,7 @@ class S3(AbstractModel):
 
     @property
     def Endpoint(self):
-        r"""The URL without bucket name or path, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, and `https://cos.ap-nanjing.myqcloud.com`.
+        r"""URL that does not include the bucket name or path, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, `https://cos.ap-nanjing.myqcloud.com`.
         :rtype: str
         """
         return self._Endpoint
@@ -65723,7 +66461,7 @@ class S3(AbstractModel):
 
     @property
     def Region(self):
-        r"""The region where the bucket is located, for example: `ap-northeast-2`.
+        r"""Region where the bucket resides, for example: `ap-northeast-2`.
         :rtype: str
         """
         return self._Region
@@ -65734,7 +66472,7 @@ class S3(AbstractModel):
 
     @property
     def Bucket(self):
-        r"""The bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If the directory does not exist in the bucket, it will be created automatically.
+        r"""Bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If the directory does not exist in the bucket, it will be created automatically.
         :rtype: str
         """
         return self._Bucket
@@ -65745,7 +66483,7 @@ class S3(AbstractModel):
 
     @property
     def AccessId(self):
-        r"""The Access Key ID used to access the bucket.
+        r"""Access Key ID used to access the bucket.
         :rtype: str
         """
         return self._AccessId
@@ -65756,7 +66494,7 @@ class S3(AbstractModel):
 
     @property
     def AccessKey(self):
-        r"""The secret key used to access the bucket.
+        r"""secret key used to access the bucket.
         :rtype: str
         """
         return self._AccessKey
@@ -65767,7 +66505,7 @@ class S3(AbstractModel):
 
     @property
     def CompressType(self):
-        r"""The data compress type. Valid values:<li>gzip: gzip compression.</li>If this field is not filled in, compression is disabled.
+        r"""Data compression type. Valid values: <li> gzip: gzip compression.</li>If this parameter is not specified, compression is not enabled.
         :rtype: str
         """
         return self._CompressType
