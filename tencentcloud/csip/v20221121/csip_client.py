@@ -11221,6 +11221,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeLogAnalysisAccessConfig(self, request):
+        r"""This API is used to query the list of log ingestion overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
+
+        :param request: Request instance for DescribeLogAnalysisAccessConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisAccessConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisAccessConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLoginTypeGlobalConf(self, request):
         r"""This API is used to obtain the global configuration for anti-uninstallation.
 
@@ -16293,6 +16316,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyLogAnalysisAccessConfig(self, request):
+        r"""This API is used to modify the log ingestion overview information.
+
+        :param request: Request instance for ModifyLogAnalysisAccessConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisAccessConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisAccessConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisAccessConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisAccessConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyLogAnalysisCLSDeliveryDetail(self, request):
         r"""This API is used to save a CLS shipping rule.
 
@@ -16307,6 +16353,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyLogAnalysisCLSDeliveryDetail", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLogAnalysisCLSDeliveryDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisStoreRegion(self, request):
+        r"""This API is used to save the user storage region.
+
+        :param request: Request instance for ModifyLogAnalysisStoreRegion.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisStoreRegionRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisStoreRegionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisStoreRegion", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisStoreRegionResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

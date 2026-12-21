@@ -1176,6 +1176,29 @@ class TdmysqlClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyPasswordComplexity(self, request):
+        r"""This API is used to modify password complexity.
+
+        :param request: Request instance for ModifyPasswordComplexity.
+        :type request: :class:`tencentcloud.tdmysql.v20211122.models.ModifyPasswordComplexityRequest`
+        :rtype: :class:`tencentcloud.tdmysql.v20211122.models.ModifyPasswordComplexityResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPasswordComplexity", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPasswordComplexityResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyUserPrivileges(self, request):
         r"""This API is used to modify user permissions.
 

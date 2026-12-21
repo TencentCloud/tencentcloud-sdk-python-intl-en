@@ -925,6 +925,24 @@ class TdmysqlClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyPasswordComplexity(
+            self,
+            request: models.ModifyPasswordComplexityRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPasswordComplexityResponse:
+        """
+        This API is used to modify password complexity.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPasswordComplexity"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPasswordComplexityResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyUserPrivileges(
             self,
             request: models.ModifyUserPrivilegesRequest,

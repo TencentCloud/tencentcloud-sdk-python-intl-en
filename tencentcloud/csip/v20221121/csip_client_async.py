@@ -8790,6 +8790,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLogAnalysisAccessConfig(
+            self,
+            request: models.DescribeLogAnalysisAccessConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessConfigResponse:
+        """
+        This API is used to query the list of log ingestion overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLoginTypeGlobalConf(
             self,
             request: models.DescribeLoginTypeGlobalConfRequest,
@@ -12762,6 +12780,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyLogAnalysisAccessConfig(
+            self,
+            request: models.ModifyLogAnalysisAccessConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisAccessConfigResponse:
+        """
+        This API is used to modify the log ingestion overview information.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisAccessConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisAccessConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyLogAnalysisCLSDeliveryDetail(
             self,
             request: models.ModifyLogAnalysisCLSDeliveryDetailRequest,
@@ -12775,6 +12811,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisStoreRegion(
+            self,
+            request: models.ModifyLogAnalysisStoreRegionRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisStoreRegionResponse:
+        """
+        This API is used to save the user storage region.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisStoreRegion"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisStoreRegionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
