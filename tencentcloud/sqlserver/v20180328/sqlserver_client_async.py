@@ -2314,6 +2314,24 @@ class SqlserverClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def PauseDBInstance(
+            self,
+            request: models.PauseDBInstanceRequest,
+            opts: Dict = None,
+    ) -> models.PauseDBInstanceResponse:
+        """
+        This API is used to pause instances (single/batch combined, pause billing + disconnect traffic + shut down CVM + HA exclusion).
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "PauseDBInstance"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.PauseDBInstanceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def QueryMigrationCheckProcess(
             self,
             request: models.QueryMigrationCheckProcessRequest,
@@ -2525,6 +2543,24 @@ class SqlserverClient(AbstractClient):
         kwargs["action"] = "StartBackupMigration"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.StartBackupMigrationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def StartDBInstance(
+            self,
+            request: models.StartDBInstanceRequest,
+            opts: Dict = None,
+    ) -> models.StartDBInstanceResponse:
+        """
+        This API is used to start an instance (single instance, resume billing + resume traffic + power on CVM + resume HA probing).
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "StartDBInstance"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.StartDBInstanceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -17556,9 +17556,9 @@ class VoiceConversationConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserId: [UserId](https://www.tencentcloud.com/document/product/647/46351?from_cn_redirect=1#userid) used by the conversation service in the TRTC room. It must not match a UserId already used by another TRTC user or by the conversation service. Include the room ID in the UserId.
+        :param _UserId: [UserId](https://trtc.io/document/69909#342f509c-6ccc-4052-b051-39e96ff26974) used by the conversation service in the TRTC room. It must not match a UserId already used by another TRTC user or by the conversation service. Include the room ID in the UserId.
         :type UserId: str
-        :param _UserSig: [UserSig](https://www.tencentcloud.com/document/product/647/45910?from_cn_redirect=1#UserSig) for the conversation service to join the TRTC room. It is the authentication signature of this UserId and works like a login password. For how to calculate UserSig, see the linked topic.
+        :param _UserSig: [UserSig](https://trtc.io/document/69909#usersig) for the conversation service to join the TRTC room. It is the authentication signature of this UserId and works like a login password. For how to calculate UserSig, see the linked topic.
         :type UserSig: str
         :param _TargetUserId: <p>UserId of the anchor whose audio the conversation service subscribes to. Specify one anchor only.</p>
         :type TargetUserId: list of str
@@ -17597,7 +17597,7 @@ Valid values:
 
     @property
     def UserId(self):
-        r"""[UserId](https://www.tencentcloud.com/document/product/647/46351?from_cn_redirect=1#userid) used by the conversation service in the TRTC room. It must not match a UserId already used by another TRTC user or by the conversation service. Include the room ID in the UserId.
+        r"""[UserId](https://trtc.io/document/69909#342f509c-6ccc-4052-b051-39e96ff26974) used by the conversation service in the TRTC room. It must not match a UserId already used by another TRTC user or by the conversation service. Include the room ID in the UserId.
         :rtype: str
         """
         return self._UserId
@@ -17608,7 +17608,7 @@ Valid values:
 
     @property
     def UserSig(self):
-        r"""[UserSig](https://www.tencentcloud.com/document/product/647/45910?from_cn_redirect=1#UserSig) for the conversation service to join the TRTC room. It is the authentication signature of this UserId and works like a login password. For how to calculate UserSig, see the linked topic.
+        r"""[UserSig](https://trtc.io/document/69909#usersig) for the conversation service to join the TRTC room. It is the authentication signature of this UserId and works like a login password. For how to calculate UserSig, see the linked topic.
         :rtype: str
         """
         return self._UserSig

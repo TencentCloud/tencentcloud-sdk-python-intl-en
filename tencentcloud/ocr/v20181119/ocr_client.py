@@ -656,7 +656,7 @@ class OcrClient(AbstractClient):
 
 
     def RecognizePhilippinesSssIDOCR(self, request):
-        r"""This API is used to recognize a Philippine SSSID/UMID card.
+        r"""This API is used to recognize a Philippine SSSID card.
 
         :param request: Request instance for RecognizePhilippinesSssIDOCR.
         :type request: :class:`tencentcloud.ocr.v20181119.models.RecognizePhilippinesSssIDOCRRequest`

@@ -530,7 +530,7 @@ class OcrClient(AbstractClient):
             opts: Dict = None,
     ) -> models.RecognizePhilippinesSssIDOCRResponse:
         """
-        This API is used to recognize a Philippine SSSID/UMID card.
+        This API is used to recognize a Philippine SSSID card.
         """
         
         kwargs = {}

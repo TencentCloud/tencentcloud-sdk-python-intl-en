@@ -547,6 +547,24 @@ class TdmysqlClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribePasswordComplexity(
+            self,
+            request: models.DescribePasswordComplexityRequest,
+            opts: Dict = None,
+    ) -> models.DescribePasswordComplexityResponse:
+        """
+        This API is used to query the password complexity of an instance.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePasswordComplexity"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePasswordComplexityResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeSaleInfo(
             self,
             request: models.DescribeSaleInfoRequest,

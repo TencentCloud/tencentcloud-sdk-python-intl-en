@@ -2013,7 +2013,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateVulFixTaskResponse:
         """
-        This API is used to manually submit vulnerability repair tasks, specify the vulnerabilities to fix and the target hosts, create fixing tasks, and dispatch execution. It supports options such as specifying the timeout period and whether to create a snapshot. The FixItems array is used to precisely control which hosts each vulnerability or KB patch repairs.
+        This API is used to manually submit a vulnerability fix task, specify the vulnerabilities to fix and target hosts, and the system creates the fix task and dispatches it for execution. Options such as the fix timeout period and whether to create snapshots are supported. The FixItems array is used to precisely control which hosts are fixed for each vulnerability/KB patch.
         """
         
         kwargs = {}
@@ -3089,6 +3089,42 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAIAgentHostList(
+            self,
+            request: models.DescribeAIAgentHostListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAIAgentHostListResponse:
+        """
+        This API is used to obtain the AI Agent host list, including host IDs, basic host information (machine type, public/private IP, tags, unique cloud host ID, and region), the Agent list on the host (name/model), metadata risks, identification time and identification method, sandbox information (plugin status, rule activation status/rule count/unhandled alert count for each module), unhandled alert count from skill scanning, and paid edition. Supported filters: InstanceID/InstanceId (exact match), InstanceName (fuzzy match, search by asset name), AgentName (exact match, multiple values with OR), Quuid (unique cloud host ID, multiple values with OR), MachineType (machine type, multiple values with OR), Region (region, exact match), TagList (asset tag name, multiple values with OR; the output parameter is a structured tag list named TagItems), PayStatus (paid edition, multiple values with OR; valid values are the same as the output parameter enumeration: BASIC/PRO/ULTIMATE/CHEAP_PRO). Multiple filters are combined with AND.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAIAgentHostList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAIAgentHostListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAIAgentOverview(
+            self,
+            request: models.DescribeAIAgentOverviewRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAIAgentOverviewResponse:
+        """
+        This API is used to obtain AI Agent overview statistics, including AI Agent asset statistics, sandbox module rule activation/effective coverage and alert statistics, skill scanning alert statistics, and asset credential statistics.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAIAgentOverview"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAIAgentOverviewResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAIAgentSkillList(
             self,
             request: models.DescribeAIAgentSkillListRequest,
@@ -3303,9 +3339,9 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeAIScheduleTaskListResponse:
         """
-        This API is used to query the scheduled AI task execution list.
+        This API is used to query the execution list of AI scheduled tasks.
 
-        Queries the historical execution records of AI scheduled tasks. Supports pagination and filtering by scheduled task ID.
+        This API is used to query the historical execution records of AI scheduled tasks. Pagination and filtering by scheduled task ID are supported.
         """
         
         kwargs = {}
@@ -3551,6 +3587,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAgentRunModePolicy(
+            self,
+            request: models.DescribeAgentRunModePolicyRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAgentRunModePolicyResponse:
+        """
+        This API is used to return the client's custom runtime parameters and separate paginated lists for three host groups: business-first, security-first, and custom.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAgentRunModePolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAgentRunModePolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAgentRunPolicy(
             self,
             request: models.DescribeAgentRunPolicyRequest,
@@ -3564,6 +3618,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeAgentRunPolicy"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAgentRunPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAgentSecurityConfig(
+            self,
+            request: models.DescribeAgentSecurityConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAgentSecurityConfigResponse:
+        """
+        This API is used to query the CSC standalone client configuration and the asset scope for log collection. It is used together with ModifyAgentSecurityConfig.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAgentSecurityConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAgentSecurityConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -4338,6 +4410,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeBucketInvokeIpList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeBucketInvokeIpListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCFGRiskClassifyTrend(
+            self,
+            request: models.DescribeCFGRiskClassifyTrendRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCFGRiskClassifyTrendResponse:
+        """
+        This API is used to collect statistics on the trend of cloud resource configuration risks by handling category.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCFGRiskClassifyTrend"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCFGRiskClassifyTrendResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -7590,7 +7680,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeEdrAlertListResponse:
         """
-        Query the EDR alarm list.
+        This API is used to obtain the EDR alert list.
         """
         
         kwargs = {}
@@ -7914,7 +8004,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeExposureTrendResponse:
         """
-        Query Internet exposure cycle count trend statistics.
+        This API is used to query the trend statistics of internet-exposed assets by cycle.
         """
         
         kwargs = {}
@@ -8328,7 +8418,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeImageRegistryAssetOverviewResponse:
         """
-        Query the repository asset overview of images
+        This API is used to query the overview of image repository assets.
         """
         
         kwargs = {}
@@ -8790,19 +8880,217 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLogAnalysisAccessAutoSyncConfig(
+            self,
+            request: models.DescribeLogAnalysisAccessAutoSyncConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessAutoSyncConfigResponse:
+        """
+        This API is used to query the automatic synchronization policy for the log storage configuration of the current group. After this feature is enabled, the log ingestion and storage configurations of the source account are automatically synchronized to existing and newly managed group member accounts.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessAutoSyncConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessAutoSyncConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLogAnalysisAccessConfig(
             self,
             request: models.DescribeLogAnalysisAccessConfigRequest,
             opts: Dict = None,
     ) -> models.DescribeLogAnalysisAccessConfigResponse:
         """
-        This API is used to query the list of log ingestion overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
+        This API is used to query the list of log access overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
         """
         
         kwargs = {}
         kwargs["action"] = "DescribeLogAnalysisAccessConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeLogAnalysisAccessConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisAccessOrganization(
+            self,
+            request: models.DescribeLogAnalysisAccessOrganizationRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessOrganizationResponse:
+        """
+        This API is used to query the log access configurations of group members managed by an administrator. A group administrator can view the entire group, while a delegated administrator can only view the accounts under their management. Only administrators or delegated administrators can call this API; otherwise, UnauthorizedOperation is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessOrganization"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessOrganizationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisAccessSyncList(
+            self,
+            request: models.DescribeLogAnalysisAccessSyncListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessSyncListResponse:
+        """
+        This API is used to query the managed accounts whose log ingestion configurations can be synchronized, excluding the first account in the public parameter MemberAppIDs. Group admins can view the entire group, while delegated admins can only view their managed accounts. Only the admin or delegated admin can call this API. Otherwise, UnauthorizedOperation is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessSyncList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessSyncListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisAccessSyncTask(
+            self,
+            request: models.DescribeLogAnalysisAccessSyncTaskRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessSyncTaskResponse:
+        """
+        This API is used to query the running log ingestion configuration synchronization tasks. Only the admin or delegated admin can call this API. Otherwise, UnauthorizedOperation is returned. If no task is running, an empty result is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessSyncTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessSyncTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisCLSDelivery(
+            self,
+            request: models.DescribeLogAnalysisCLSDeliveryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisCLSDeliveryResponse:
+        """
+        Queries CLS log delivery configurations, aggregates them by log category, with rule groups nested under categories.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisCLSDelivery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisCLSDeliveryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisCategoryTree(
+            self,
+            request: models.DescribeLogAnalysisCategoryTreeRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisCategoryTreeResponse:
+        """
+        Query log type.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisCategoryTree"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisCategoryTreeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaDelivery(
+            self,
+            request: models.DescribeLogAnalysisKafkaDeliveryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaDeliveryResponse:
+        """
+        This API is used to query Kafka log delivery configurations.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaDelivery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaDeliveryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisPayInfo(
+            self,
+            request: models.DescribeLogAnalysisPayInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisPayInfoResponse:
+        """
+        This API is used to query the overall entitlement information of log analysis.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisPayInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisPayInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisSplunkDelivery(
+            self,
+            request: models.DescribeLogAnalysisSplunkDeliveryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisSplunkDeliveryResponse:
+        """
+        This API is used to get the SPLUNK delivery configuration (only target address configurations) of the current account and the log type switches for delivery.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisSplunkDelivery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisSplunkDeliveryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisStorageLanguage(
+            self,
+            request: models.DescribeLogAnalysisStorageLanguageRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisStorageLanguageResponse:
+        """
+        This API is used to query the list of log center storage language configurations.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisStorageLanguage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisStorageLanguageResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisStoreRegion(
+            self,
+            request: models.DescribeLogAnalysisStoreRegionRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisStoreRegionResponse:
+        """
+        This API is used to get the region where user logs are stored.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisStoreRegion"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisStoreRegionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -9132,6 +9420,42 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeNetScanQuotaInfo(
+            self,
+            request: models.DescribeNetScanQuotaInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeNetScanQuotaInfoResponse:
+        """
+        This API is used to query the user quota information for network scanning.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeNetScanQuotaInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeNetScanQuotaInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeNetScanVulRiskDetail(
+            self,
+            request: models.DescribeNetScanVulRiskDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeNetScanVulRiskDetailResponse:
+        """
+        This API is used to query the details of a single vulnerability risk.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeNetScanVulRiskDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeNetScanVulRiskDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeNotifyAgentOfflineDuration(
             self,
             request: models.DescribeNotifyAgentOfflineDurationRequest,
@@ -9217,6 +9541,32 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeNotifySettingAlert"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeNotifySettingAlertResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeOrganizationAutoShareConfig(
+            self,
+            request: models.DescribeOrganizationAutoShareConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeOrganizationAutoShareConfigResponse:
+        """
+        This API is used to query the automatic sharing configuration of the group to which the current account belongs. It is used to display the "Group Auto Sharing" configuration dialog.
+
+        This API is used to return the auto sharing switch, the order account used as the sharing source, the shared account scope, and the enabling status of the unified sharing module and the list of optional order accounts. To query the quota value and sharing relationships of shared quotas, call DescribeShareQuotaInfo.
+
+        Additional notes:
+        1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a permission error is returned. If the current account has not joined any group, a parameter error is returned.
+        2. The group to which the configuration belongs is located by the currently logged-in account, so there is no need to pass in a member.
+        3. If no configuration has been saved, no error is reported. The disabled status and the default configuration with the current account as the order account are returned. The query does not create a configuration record.
+        4. If the saved order account leaves the group or is no longer an administrator, OwnerInvalidReason returns the reason for the invalidity. Auto sharing is suspended, and the original configuration is still displayed. You need to select an order account again and save the configuration.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeOrganizationAutoShareConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeOrganizationAutoShareConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -9816,6 +10166,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeRiskRuleParams(
+            self,
+            request: models.DescribeRiskRuleParamsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRiskRuleParamsResponse:
+        """
+        This API is used to query the custom threshold form of risk rules and the current configuration of the selected account.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRiskRuleParams"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRiskRuleParamsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeRiskRules(
             self,
             request: models.DescribeRiskRulesRequest,
@@ -10194,6 +10562,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeScanTaskStatus(
+            self,
+            request: models.DescribeScanTaskStatusRequest,
+            opts: Dict = None,
+    ) -> models.DescribeScanTaskStatusResponse:
+        """
+        This API is used to obtain the information of a task with a specified scan task ID.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeScanTaskStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeScanTaskStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeScfCustomDomainEndpoints(
             self,
             request: models.DescribeScfCustomDomainEndpointsRequest,
@@ -10225,6 +10611,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeSearchBugInfo"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeSearchBugInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSecurityGroupBindCVMs(
+            self,
+            request: models.DescribeSecurityGroupBindCVMsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSecurityGroupBindCVMsResponse:
+        """
+        This API is used to query the list of CVM instance IDs bound to a security group by security group ID. It is used for the "Associated Instances" scenario in security group details. Only Tencent Cloud is supported. The results are filtered by the visible scope of the current account (including group account members), and a maximum of 2,000 instance IDs can be returned at a time.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSecurityGroupBindCVMs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSecurityGroupBindCVMsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10698,6 +11102,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeUserSecurityLakeInfoList(
+            self,
+            request: models.DescribeUserSecurityLakeInfoListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUserSecurityLakeInfoListResponse:
+        """
+        This API is used to get account security lake information.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUserSecurityLakeInfoList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUserSecurityLakeInfoListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeVULList(
             self,
             request: models.DescribeVULListRequest,
@@ -10837,6 +11259,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeVulFixRecommendList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeVulFixRecommendListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeVulFixSnapshotPreCheck(
+            self,
+            request: models.DescribeVulFixSnapshotPreCheckRequest,
+            opts: Dict = None,
+    ) -> models.DescribeVulFixSnapshotPreCheckResponse:
+        """
+        This API is used to check the snapshot package capability of the selected LH instances, the shared snapshot quota of the primary account, and recently reusable snapshots before submitting a vulnerability fix task. Snapshot quantity quota check is not performed for CVM.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeVulFixSnapshotPreCheck"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeVulFixSnapshotPreCheckResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -11064,7 +11504,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVulScanPeriodicResponse:
         """
-        This API is used to query vulnerability scan settings.
+        This API is used to obtain vulnerability scans (periodic scan).
         """
         
         kwargs = {}
@@ -11430,6 +11870,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyAgentRunModePolicy(
+            self,
+            request: models.ModifyAgentRunModePolicyRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAgentRunModePolicyResponse:
+        """
+        This API is used to modify custom parameters and machine ownership in two modes as needed. A maximum of 3,000 instances are allowed after deduplication of the four groups of instance IDs.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAgentRunModePolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAgentRunModePolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyAgentRunPolicy(
             self,
             request: models.ModifyAgentRunPolicyRequest,
@@ -11443,6 +11901,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyAgentRunPolicy"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyAgentRunPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyAgentSecurityConfig(
+            self,
+            request: models.ModifyAgentSecurityConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAgentSecurityConfigResponse:
+        """
+        This API is used to modify the CSC standalone client configuration and log collection asset scope as needed. It is used together with DescribeAgentSecurityConfig.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAgentSecurityConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAgentSecurityConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -12780,19 +13256,55 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyLogAnalysisAccessAutoSyncConfig(
+            self,
+            request: models.ModifyLogAnalysisAccessAutoSyncConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisAccessAutoSyncConfigResponse:
+        """
+        This API is used to enable, modify, or disable the automatic synchronization policy for the current group's log storage configuration. After it is enabled, in addition to synchronizing the current eligible member accounts, the configuration of the source account will also be automatically synchronized by scheduled background tasks for accounts newly added to the group. To disable it, you only need to pass in Enabled=false.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisAccessAutoSyncConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisAccessAutoSyncConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyLogAnalysisAccessConfig(
             self,
             request: models.ModifyLogAnalysisAccessConfigRequest,
             opts: Dict = None,
     ) -> models.ModifyLogAnalysisAccessConfigResponse:
         """
-        This API is used to modify the log ingestion overview information.
+        This API is used to modify log access overview information.
         """
         
         kwargs = {}
         kwargs["action"] = "ModifyLogAnalysisAccessConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogAnalysisAccessConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisCLSDeliveryConfig(
+            self,
+            request: models.ModifyLogAnalysisCLSDeliveryConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisCLSDeliveryConfigResponse:
+        """
+        This API is used to save CLS access configurations and only writes the access account. If not accessed, an access configuration is created for the current user (first-time access). If already accessed, member_appids is updated.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisCLSDeliveryConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -12811,6 +13323,78 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisKafkaDeliveryConfig(
+            self,
+            request: models.ModifyLogAnalysisKafkaDeliveryConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisKafkaDeliveryConfigResponse:
+        """
+        This API is used to save Kafka access configurations and delivery rules.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisKafkaDeliveryConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisKafkaDeliveryConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisKafkaDeliveryDetail(
+            self,
+            request: models.ModifyLogAnalysisKafkaDeliveryDetailRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisKafkaDeliveryDetailResponse:
+        """
+        This API is used to save Kafka delivery rules.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisKafkaDeliveryDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisKafkaDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisSplunkDeliveryConfig(
+            self,
+            request: models.ModifyLogAnalysisSplunkDeliveryConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisSplunkDeliveryConfigResponse:
+        """
+        This API is used to save the SPLUNK delivery configuration.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisSplunkDeliveryConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisSplunkDeliveryConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisStorageLanguage(
+            self,
+            request: models.ModifyLogAnalysisStorageLanguageRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisStorageLanguageResponse:
+        """
+        This API is used to modify the storage language configuration of the log center.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisStorageLanguage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisStorageLanguageResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13140,6 +13724,36 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyOrganizationAutoShareConfig(
+            self,
+            request: models.ModifyOrganizationAutoShareConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyOrganizationAutoShareConfigResponse:
+        """
+        This API is used to save the auto-sharing configuration of the group to which the current account belongs. It is used to submit the "Group Auto-Sharing" configuration dialog.
+
+        After it is enabled or modified, the backend automatically shares the module quota of the specified order account with group member accounts within the scope based on the configuration. Disabling it only stops subsequent auto-sharing and does not revoke the sharing that has already been generated.
+
+        Additional notes:
+        1. Only administrators or delegated administrators can call this API. If a regular member calls this API, an operation permission error is returned. If the current account has not joined any group, a parameter error is returned.
+        2. The group to which the configuration belongs is located by the currently logged-in account, and no member needs to be passed in.
+        3. When disabling, only pass in Enabled=false. The saved sharing scope and module configuration are retained. Repeated disabling returns success.
+        4. When enabling or modifying, OwnerAppID must be the administrator or delegated administrator account of the current group and must be able to manage all group members. A delegated administrator who can only manage some members will receive an operation permission error. When AccountScope is ALL, it is shared with all group accounts. When AccountScope is ADMIN, it is shared only with administrators and delegated administrators.
+        5. If the submitted configuration is exactly the same as the saved configuration, it is not saved again and success is returned directly. Modified configurations take effect as a whole based on the submitted content and do not retroactively process sharing that has already been generated.
+        6. If the configuration of the same group is modified by multiple administrators at the same time, a request submitted later may fail because the configuration has already been modified by another administrator. Query the configuration again before resubmitting.
+        7. A successful save only indicates that the configuration has been saved. Auto-sharing is executed step by step based on the configuration. Call DescribeOrganizationAutoShareConfig again to confirm the latest configuration.
+        8. Only the unified sharing modules mentioned above are supported. COS_AUDIT is not supported. If the request contains unsupported modules, a parameter error is returned for the entire request and no configuration is saved. To share COS audit, use the ModifyCosAuditMonitorAccount API.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyOrganizationAutoShareConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyOrganizationAutoShareConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyPayConfig(
             self,
             request: models.ModifyPayConfigRequest,
@@ -13275,6 +13889,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyRiskRuleParams(
+            self,
+            request: models.ModifyRiskRuleParamsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyRiskRuleParamsResponse:
+        """
+        This API is used to modify custom thresholds for risk rules.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyRiskRuleParams"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyRiskRuleParamsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyRiskScanCronConfig(
             self,
             request: models.ModifyRiskScanCronConfigRequest,
@@ -13342,6 +13974,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifySandboxAlertStatus"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifySandboxAlertStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifySandboxAutoHookSwitch(
+            self,
+            request: models.ModifySandboxAutoHookSwitchRequest,
+            opts: Dict = None,
+    ) -> models.ModifySandboxAutoHookSwitchResponse:
+        """
+        This API is used to batch set the sandbox hook auto-injection switch for host AI Agents, controlling whether the policy delivers the configuration for enabling hooks.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySandboxAutoHookSwitch"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySandboxAutoHookSwitchResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13569,7 +14219,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyVulScanPeriodicResponse:
         """
-        This API is used to modify vulnerability scanning (period scanning).
+        This API is used to modify vulnerability scanning (periodic scan).
         """
         
         kwargs = {}
@@ -14134,6 +14784,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "SyncImageRegistry"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.SyncImageRegistryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def SyncLogAnalysisAccessConfig(
+            self,
+            request: models.SyncLogAnalysisAccessConfigRequest,
+            opts: Dict = None,
+    ) -> models.SyncLogAnalysisAccessConfigResponse:
+        """
+        This API is used to synchronize log ingestion configurations.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "SyncLogAnalysisAccessConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.SyncLogAnalysisAccessConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

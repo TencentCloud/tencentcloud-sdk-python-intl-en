@@ -18182,8 +18182,14 @@ class DeliverRule(AbstractModel):
         r"""
         :param _DataScope: <p>Data delivery range.</p><p>Enumeration values:</p><ul><li>1: History + newly added data</li><li>2: Custom time range</li><li>3: New additions only</li></ul><p>This time, only 3 newly added data is supported. Subsequent support: 2 custom time range and 1 history + newly added data</p>
         :type DataScope: int
+        :param _StartTime: <p>Start time</p><p>Measurement unit: unix second-level timestamp</p><p>Required when DataScope=2</p>
+        :type StartTime: int
+        :param _EndTime: <p>End time. If not specified, continuous delivery applies.</p><p>Unit: unix second-level timestamp</p>
+        :type EndTime: int
         """
         self._DataScope = None
+        self._StartTime = None
+        self._EndTime = None
 
     @property
     def DataScope(self):
@@ -18196,9 +18202,33 @@ class DeliverRule(AbstractModel):
     def DataScope(self, DataScope):
         self._DataScope = DataScope
 
+    @property
+    def StartTime(self):
+        r"""<p>Start time</p><p>Measurement unit: unix second-level timestamp</p><p>Required when DataScope=2</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>End time. If not specified, continuous delivery applies.</p><p>Unit: unix second-level timestamp</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
 
     def _deserialize(self, params):
         self._DataScope = params.get("DataScope")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -2950,6 +2950,29 @@ class SqlserverClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def PauseDBInstance(self, request):
+        r"""This API is used to pause instances (single/batch combined, pause billing + disconnect traffic + shut down CVM + HA exclusion).
+
+        :param request: Request instance for PauseDBInstance.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.PauseDBInstanceRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.PauseDBInstanceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("PauseDBInstance", params, headers=headers)
+            response = json.loads(body)
+            model = models.PauseDBInstanceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def QueryMigrationCheckProcess(self, request):
         r"""This API is used to query the progress of the migration verification task, inquiry of migration check task progress, applicable to the migration method where the migration source type is TencentDB for SQL Server.
 
@@ -3217,6 +3240,29 @@ class SqlserverClient(AbstractClient):
             body = self.call("StartBackupMigration", params, headers=headers)
             response = json.loads(body)
             model = models.StartBackupMigrationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def StartDBInstance(self, request):
+        r"""This API is used to start an instance (single instance, resume billing + resume traffic + power on CVM + resume HA probing).
+
+        :param request: Request instance for StartDBInstance.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.StartDBInstanceRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.StartDBInstanceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("StartDBInstance", params, headers=headers)
+            response = json.loads(body)
+            model = models.StartDBInstanceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

@@ -279,6 +279,29 @@ class CkafkaClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateSystemMaintenanceTime(self, request):
+        r"""This API is used to create or change the system maintenance window.
+
+        :param request: Request instance for CreateSystemMaintenanceTime.
+        :type request: :class:`tencentcloud.ckafka.v20190819.models.CreateSystemMaintenanceTimeRequest`
+        :rtype: :class:`tencentcloud.ckafka.v20190819.models.CreateSystemMaintenanceTimeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateSystemMaintenanceTime", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateSystemMaintenanceTimeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateTopic(self, request):
         r"""This API is used to create a CKafka topic.
 

@@ -693,6 +693,29 @@ class TdmysqlClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribePasswordComplexity(self, request):
+        r"""This API is used to query the password complexity of an instance.
+
+        :param request: Request instance for DescribePasswordComplexity.
+        :type request: :class:`tencentcloud.tdmysql.v20211122.models.DescribePasswordComplexityRequest`
+        :rtype: :class:`tencentcloud.tdmysql.v20211122.models.DescribePasswordComplexityResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePasswordComplexity", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePasswordComplexityResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeSaleInfo(self, request):
         r"""This API is used to query available regions.
 

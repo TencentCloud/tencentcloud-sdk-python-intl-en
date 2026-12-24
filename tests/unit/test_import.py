@@ -204,6 +204,11 @@ def test_import_cmq_v20190304():
     from tencentcloud.cmq.v20190304 import models
 
 
+def test_import_cngw_v20230418():
+    from tencentcloud.cngw.v20230418 import cngw_client
+    from tencentcloud.cngw.v20230418 import models
+
+
 def test_import_config_v20220802():
     from tencentcloud.config.v20220802 import config_client
     from tencentcloud.config.v20220802 import models

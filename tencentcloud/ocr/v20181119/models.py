@@ -309,7 +309,7 @@ class ApplyCardVerificationExternalRequest(AbstractModel):
         r"""
         :param _Nationality: Country/Region of the document. For the full list of supported countries/regions, refer to the API description.
         :type Nationality: str
-        :param _CardType: Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT (only supported in certain countries/regions, including Australia, Canada, Germany, New Zealand, Nigeria, Singapore).
+        :param _CardType: Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT
         :type CardType: str
         :param _ImageBase64Front: Base64-encoded image of the document front.
 Supported image formats: PNG, JPG/JPEG (GIF not supported).
@@ -365,7 +365,7 @@ If set to true, the image constraints are:
 
     @property
     def CardType(self):
-        r"""Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT (only supported in certain countries/regions, including Australia, Canada, Germany, New Zealand, Nigeria, Singapore).
+        r"""Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT
         :rtype: str
         """
         return self._CardType
@@ -3915,6 +3915,15 @@ COMPLETED
 
 Note: This field may return null, indicating that no valid values can be obtained.
         :type WarnInfo: list of str
+        :param _WarnCardInfos: Card Warning Information
+
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+        :type WarnCardInfos: list of int
         :param _Nationality: Country or region of the document.
 Note: This field may return null, indicating that no valid values can be obtained.
         :type Nationality: str
@@ -3933,6 +3942,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
         """
         self._Status = None
         self._WarnInfo = None
+        self._WarnCardInfos = None
         self._Nationality = None
         self._CardInfo = None
         self._BackCardInfo = None
@@ -3975,6 +3985,24 @@ Note: This field may return null, indicating that no valid values can be obtaine
     @WarnInfo.setter
     def WarnInfo(self, WarnInfo):
         self._WarnInfo = WarnInfo
+
+    @property
+    def WarnCardInfos(self):
+        r"""Card Warning Information
+
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+        :rtype: list of int
+        """
+        return self._WarnCardInfos
+
+    @WarnCardInfos.setter
+    def WarnCardInfos(self, WarnCardInfos):
+        self._WarnCardInfos = WarnCardInfos
 
     @property
     def Nationality(self):
@@ -4053,6 +4081,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
     def _deserialize(self, params):
         self._Status = params.get("Status")
         self._WarnInfo = params.get("WarnInfo")
+        self._WarnCardInfos = params.get("WarnCardInfos")
         self._Nationality = params.get("Nationality")
         if params.get("CardInfo") is not None:
             self._CardInfo = GeneralCard()
@@ -5624,12 +5653,10 @@ class MLIDCardOCRResponse(AbstractModel):
         :param _AdvancedInfo: This field is deprecated and will always return "1". Usage is not recommended.
         :type AdvancedInfo: str
         :param _Type: Certificate type: 
-- MyKad: ID card 
-- MyPR: Permanent resident card 
-- MyTentera: Military identity card 
-- MyKAS: Temporary ID card 
-- POLIS: Police card 
-- IKAD: Work permit 
+- MyKad: ID card
+- MyPR: Permanent resident card
+- MyTentera: Military identity card
+- MyKAS: Temporary ID card
 - MyKid: Child ID card
         :type Type: str
         :param _Birthday: Date of birth. This field is available only for work permits (i-Kad) and ID cards (MyKad).
@@ -5638,13 +5665,13 @@ class MLIDCardOCRResponse(AbstractModel):
         :type MyKadNumber: str
         :param _WarnCardInfos: Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9104 Alarm for PS certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
         :type WarnCardInfos: list of int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -5750,12 +5777,10 @@ class MLIDCardOCRResponse(AbstractModel):
     @property
     def Type(self):
         r"""Certificate type: 
-- MyKad: ID card 
-- MyPR: Permanent resident card 
-- MyTentera: Military identity card 
-- MyKAS: Temporary ID card 
-- POLIS: Police card 
-- IKAD: Work permit 
+- MyKad: ID card
+- MyPR: Permanent resident card
+- MyTentera: Military identity card
+- MyKAS: Temporary ID card
 - MyKid: Child ID card
         :rtype: str
         """
@@ -5791,13 +5816,13 @@ class MLIDCardOCRResponse(AbstractModel):
     def WarnCardInfos(self):
         r"""Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9104 Alarm for PS certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
         :rtype: list of int
         """
         return self._WarnCardInfos
@@ -6592,19 +6617,19 @@ Note: Only supported for the back side of the Mainland Travel Permit for Hong Ko
 
 
 class MainlandTravelPermitBackInfos(AbstractModel):
-    r"""
+    r"""Back side fields of Mainland Travel Permits for Hong Kong, Macao and Taiwan Residents
 
     """
 
     def __init__(self):
         r"""
-        :param _Type: 
+        :param _Type: String ID Type, e.g., Mainland Travel Permit for Taiwan Residents, Mainland Travel Permit for Hong Kong and Macao Residents
         :type Type: str
-        :param _Name: 
+        :param _Name: Chinese Name on the back side of the card
         :type Name: str
-        :param _IDNumber: 
+        :param _IDNumber: ID Number on the back side of the card
         :type IDNumber: str
-        :param _HistoryNumber: 
+        :param _HistoryNumber: Previous Permit Number
         :type HistoryNumber: str
         """
         self._Type = None
@@ -6614,7 +6639,7 @@ class MainlandTravelPermitBackInfos(AbstractModel):
 
     @property
     def Type(self):
-        r"""
+        r"""String ID Type, e.g., Mainland Travel Permit for Taiwan Residents, Mainland Travel Permit for Hong Kong and Macao Residents
         :rtype: str
         """
         return self._Type
@@ -6625,7 +6650,7 @@ class MainlandTravelPermitBackInfos(AbstractModel):
 
     @property
     def Name(self):
-        r"""
+        r"""Chinese Name on the back side of the card
         :rtype: str
         """
         return self._Name
@@ -6636,7 +6661,7 @@ class MainlandTravelPermitBackInfos(AbstractModel):
 
     @property
     def IDNumber(self):
-        r"""
+        r"""ID Number on the back side of the card
         :rtype: str
         """
         return self._IDNumber
@@ -6647,7 +6672,7 @@ class MainlandTravelPermitBackInfos(AbstractModel):
 
     @property
     def HistoryNumber(self):
-        r"""
+        r"""Previous Permit Number
         :rtype: str
         """
         return self._HistoryNumber
@@ -12712,13 +12737,13 @@ class RecognizeSingaporeIDCardOCRResponse(AbstractModel):
         :type Photo: str
         :param _WarnCardInfos: Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9104 Alarm for PS certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
         :type WarnCardInfos: list of int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -12886,13 +12911,13 @@ class RecognizeSingaporeIDCardOCRResponse(AbstractModel):
     def WarnCardInfos(self):
         r"""Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9104 Alarm for PS certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
         :rtype: list of int
         """
         return self._WarnCardInfos
@@ -13513,12 +13538,12 @@ class RecognizeThaiPinkCardResponse(AbstractModel):
         :type PortraitImage: str
         :param _WarnCardInfos: Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
         :type WarnCardInfos: list of int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -13738,12 +13763,12 @@ class RecognizeThaiPinkCardResponse(AbstractModel):
     def WarnCardInfos(self):
         r"""Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
         :rtype: list of int
         """
         return self._WarnCardInfos
