@@ -142,7 +142,7 @@ class CsipClient(AbstractClient):
 
 
     def AddVulWhitelist(self, request):
-        r"""Add a vulnerability allowlist
+        r"""Adds a vulnerability allowlist.
 
         :param request: Request instance for AddVulWhitelist.
         :type request: :class:`tencentcloud.csip.v20221121.models.AddVulWhitelistRequest`
@@ -2605,7 +2605,7 @@ class CsipClient(AbstractClient):
 
 
     def CreateVulReScan(self, request):
-        r"""This API is used to create a vulnerability rescan
+        r"""This API is used to create a vulnerability rescan.
 
         :param request: Request instance for CreateVulReScan.
         :type request: :class:`tencentcloud.csip.v20221121.models.CreateVulReScanRequest`
@@ -2651,7 +2651,7 @@ class CsipClient(AbstractClient):
 
 
     def CreateVulScanManual(self, request):
-        r"""This API is used to create a vulnerability scanning (one-click scan).
+        r"""This API is used to create a one-click vulnerability scan.
 
         :param request: Request instance for CreateVulScanManual.
         :type request: :class:`tencentcloud.csip.v20221121.models.CreateVulScanManualRequest`
@@ -3803,7 +3803,7 @@ class CsipClient(AbstractClient):
 
 
     def DeleteVulWhitelist(self, request):
-        r"""This API is used to delete a vulnerability allowlist.
+        r"""Deletes a vulnerability allowlist
 
         :param request: Request instance for DeleteVulWhitelist.
         :type request: :class:`tencentcloud.csip.v20221121.models.DeleteVulWhitelistRequest`
@@ -4150,9 +4150,9 @@ class CsipClient(AbstractClient):
 
 
     def DescribeAIScheduleList(self, request):
-        r"""Query the list of AI scheduled tasks.
+        r"""This API is used to query the list of AI scheduled tasks.
 
-        Supports paging query and status filtering, and returns the scheduled task list and total number of entries.
+        This API supports paginated queries and status filtering, and returns the list of scheduled tasks and the total count.
 
         :param request: Request instance for DescribeAIScheduleList.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeAIScheduleListRequest`
@@ -5585,6 +5585,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeBruteAttackConfigEDR(self, request):
+        r"""This API is used to query password cracking configuration, including determining rules, three blocking switches, blocking duration, and effective asset scopes of custom rules and built-in rules. If the tenant has not saved determining rules, default rules are returned.
+
+        :param request: Request instance for DescribeBruteAttackConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeBruteAttackConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeBruteAttackConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBruteAttackConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBruteAttackConfigEDRResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeBruteAttackRules(self, request):
         r"""This API is used to obtain brute force cracking rules.
 
@@ -5760,6 +5783,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeCLSLogListV3", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCLSLogListV3Response()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCLSRegions(self, request):
+        r"""Get cls regional information
+
+        :param request: Request instance for DescribeCLSRegions.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCLSRegionsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCLSRegionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCLSRegions", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCLSRegionsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -9773,7 +9819,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeEdrAlertInfo(self, request):
-        r"""This API is used to obtain EDR alert details, including complete information such as alert content JSON, asset enrichment, and intelligence enrichment.
+        r"""This API is used to obtain EDR alarm details, including complete information such as alarm content JSON, asset enrichment, and threat intelligence enrichment.
 
         :param request: Request instance for DescribeEdrAlertInfo.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeEdrAlertInfoRequest`
@@ -10325,7 +10371,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeHostVulItemVPRInfo(self, request):
-        r"""This API is used to obtain host vulnerability VPR information.
+        r"""This API is used to obtain VPR information of host vulnerabilities.
 
         :param request: Request instance for DescribeHostVulItemVPRInfo.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeHostVulItemVPRInfoRequest`
@@ -10348,7 +10394,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeHostVulOverview(self, request):
-        r"""This API is used to obtain the host vulnerability overview.
+        r"""This API is used to obtain the vulnerability overview of hosts.
 
         :param request: Request instance for DescribeHostVulOverview.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeHostVulOverviewRequest`
@@ -10394,7 +10440,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeHostVulRiskList(self, request):
-        r"""This API is used to retrieve the host vulnerability risk list.
+        r"""This API is used to obtain the vulnerability risk list of a host.
 
         :param request: Request instance for DescribeHostVulRiskList.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeHostVulRiskListRequest`
@@ -11511,6 +11557,75 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeLogAnalysisKafkaDelivery", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeLogAnalysisKafkaDeliveryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisKafkaInstances(self, request):
+        r"""This API is used to query the list of running CKafka instances under the current account, with results covering multiple supported regions.
+
+        :param request: Request instance for DescribeLogAnalysisKafkaInstances.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaInstancesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaInstancesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisKafkaInstances", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisKafkaInstancesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisKafkaRouters(self, request):
+        r"""This API is used to query the routing configuration of a CKafka instance in a specified region and return the access address and authentication information by access method.
+
+        :param request: Request instance for DescribeLogAnalysisKafkaRouters.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaRoutersRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaRoutersResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisKafkaRouters", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisKafkaRoutersResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisKafkaTopics(self, request):
+        r"""This API is used to query the Topic list in CKafka instances in a specified region.
+
+        :param request: Request instance for DescribeLogAnalysisKafkaTopics.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaTopicsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaTopicsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisKafkaTopics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisKafkaTopicsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -12839,6 +12954,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeRiskCenterScanPlans(self, request):
+        r"""Risk center period scanning plan
+
+        :param request: Request instance for DescribeRiskCenterScanPlans.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeRiskCenterScanPlansRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeRiskCenterScanPlansResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeRiskCenterScanPlans", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeRiskCenterScanPlansResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeRiskCenterServerRiskList(self, request):
         r"""Obtain Risk Service List
 
@@ -12945,6 +13083,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeRiskItemList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeRiskItemListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeRiskLoginDetectConfigEDR(self, request):
+        r"""Query exception login detection settings. If the tenant has no configuration record, return the default configuration constructed by payment level (not stored).
+
+        :param request: Request instance for DescribeRiskLoginDetectConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeRiskLoginDetectConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeRiskLoginDetectConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeRiskLoginDetectConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeRiskLoginDetectConfigEDRResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -13714,7 +13875,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeSkillScanPayInfo(self, request):
-        r"""This API is used to query Skill security detection billing information, including order status, total quota, consumed quota, expiration time, and payment mode. If no order exists, zero values are returned (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and official orders are created through the billing system.
+        r"""Queries billing information for Skill security detection, including order status, total quota, consumed quota, expiration time, and payment mode. Returns zero values when no order exists (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and formal orders are generated by the billing system. Postpaid resource information is returned through PostPayStatus, PostPayResourceId, and PostPayBeginTime, independent of prepaid order fields. Both can be valid at the same time (overflow usage enters postpaid after the prepaid quota is exhausted).
 
         :param request: Request instance for DescribeSkillScanPayInfo.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeSkillScanPayInfoRequest`
@@ -14335,7 +14496,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeVulComponentRelateHost(self, request):
-        r"""This API is used to query the associated server of a vulnerable component.
+        r"""This API is used to obtain the hosts associated with a vulnerability component.
 
         :param request: Request instance for DescribeVulComponentRelateHost.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulComponentRelateHostRequest`
@@ -14519,7 +14680,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeVulHostRelateComponent(self, request):
-        r"""This API is used to query host-associated vulnerability components.
+        r"""This API is used to obtain associated components of vulnerable hosts.
 
         :param request: Request instance for DescribeVulHostRelateComponent.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulHostRelateComponentRequest`
@@ -14542,7 +14703,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeVulIgnoreRuleList(self, request):
-        r"""This API is used to retrieve the vulnerability ignore list.
+        r"""Get the vulnerability ignore list
 
         :param request: Request instance for DescribeVulIgnoreRuleList.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulIgnoreRuleListRequest`
@@ -14565,7 +14726,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeVulItemList(self, request):
-        r"""This API is used to obtain vulnerability list
+        r"""This API is used to obtain vulnerability list.
 
         :param request: Request instance for DescribeVulItemList.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulItemListRequest`
@@ -14703,7 +14864,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeVulScanTaskDetail(self, request):
-        r"""This API is used to retrieve vulnerability scanning task detail
+        r"""Get vulnerability scan task details
 
         :param request: Request instance for DescribeVulScanTaskDetail.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulScanTaskDetailRequest`
@@ -14726,7 +14887,7 @@ class CsipClient(AbstractClient):
 
 
     def DescribeVulScanTaskList(self, request):
-        r"""This API is used to search vulnerability scanning task history
+        r"""Query vulnerability scanning task history
 
         :param request: Request instance for DescribeVulScanTaskList.
         :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulScanTaskListRequest`
@@ -15542,6 +15703,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyBruteAttackConfigEDR(self, request):
+        r"""Modify password cracking configuration and save with full coverage by AppId. Determining rules support 1-5 entries, with full coverage across 5 levels and inactive levels set to 0. Support selecting asset scope by security center tag. When Scope=0, the tag and corresponding Quuids are in an OR relationship.
+
+        :param request: Request instance for ModifyBruteAttackConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyBruteAttackConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyBruteAttackConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBruteAttackConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBruteAttackConfigEDRResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyBruteAttackRules(self, request):
         r"""This API is used to modify brute force cracking rules.
 
@@ -15832,6 +16016,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyCspmShardConfig", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyCspmShardConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyDisableShareSecurityLake(self, request):
+        r"""Edit sdl shared account
+
+        :param request: Request instance for ModifyDisableShareSecurityLake.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyDisableShareSecurityLakeRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyDisableShareSecurityLakeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDisableShareSecurityLake", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDisableShareSecurityLakeResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -16715,6 +16922,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyEnableShareSecurityLake(self, request):
+        r"""Edit sdl shared account
+
+        :param request: Request instance for ModifyEnableShareSecurityLake.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyEnableShareSecurityLakeRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyEnableShareSecurityLakeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEnableShareSecurityLake", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEnableShareSecurityLakeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyExposureAutoTagRule(self, request):
         r"""Update automatic cloud boundary tagging rules
 
@@ -17005,6 +17235,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyLogAnalysisCLSDeliveryDetail", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLogAnalysisCLSDeliveryDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisDeliverySwitch(self, request):
+        r"""Modify the shipping switch for log categories (kafka / cls / splunk). All rule groups under each category take effect together.
+
+        :param request: Request instance for ModifyLogAnalysisDeliverySwitch.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisDeliverySwitchRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisDeliverySwitchResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisDeliverySwitch", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisDeliverySwitchResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -17725,6 +17978,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyRiskLoginDetectConfigEDR(self, request):
+        r"""Modify exception login detection settings and save the configuration with full coverage by AppId.
+
+        :param request: Request instance for ModifyRiskLoginDetectConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyRiskLoginDetectConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyRiskLoginDetectConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyRiskLoginDetectConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyRiskLoginDetectConfigEDRResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyRiskRuleParams(self, request):
         r"""This API is used to modify custom thresholds for risk rules.
 
@@ -18186,7 +18462,7 @@ class CsipClient(AbstractClient):
 
 
     def ModifyVulWhitelistSwitch(self, request):
-        r"""This API is used to modify the vulnerability allowlist switch.
+        r"""Modify the vulnerability allowlist switch
 
         :param request: Request instance for ModifyVulWhitelistSwitch.
         :type request: :class:`tencentcloud.csip.v20221121.models.ModifyVulWhitelistSwitchRequest`

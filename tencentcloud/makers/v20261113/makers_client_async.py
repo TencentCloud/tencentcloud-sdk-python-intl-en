@@ -331,6 +331,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeletePlatformMiddleware(
+            self,
+            request: models.DeletePlatformMiddlewareRequest,
+            opts: Dict = None,
+    ) -> models.DeletePlatformMiddlewareResponse:
+        """
+        This API is used to delete the platform request middleware.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeletePlatformMiddleware"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeletePlatformMiddlewareResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteProject(
             self,
             request: models.DeleteProjectRequest,
@@ -727,6 +745,42 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribePlatformMiddleware(
+            self,
+            request: models.DescribePlatformMiddlewareRequest,
+            opts: Dict = None,
+    ) -> models.DescribePlatformMiddlewareResponse:
+        """
+        This API is used to query the platform request middleware.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePlatformMiddleware"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePlatformMiddlewareResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePlatformMiddlewareToken(
+            self,
+            request: models.DescribePlatformMiddlewareTokenRequest,
+            opts: Dict = None,
+    ) -> models.DescribePlatformMiddlewareTokenResponse:
+        """
+        This API is used to query the upload Token of the platform middleware.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePlatformMiddlewareToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePlatformMiddlewareTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectDatabases(
             self,
             request: models.DescribeProjectDatabasesRequest,
@@ -938,6 +992,31 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "ModifyEventSubscriptions"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPlatformMiddleware(
+            self,
+            request: models.ModifyPlatformMiddlewareRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPlatformMiddlewareResponse:
+        """
+        This API is used to modify the platform request middleware.
+        This API cannot be used to directly upload files or code content. The correct steps are as follows:
+
+        1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
+        2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+        3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
+
+        Otherwise, this API reports an error.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPlatformMiddleware"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPlatformMiddlewareResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

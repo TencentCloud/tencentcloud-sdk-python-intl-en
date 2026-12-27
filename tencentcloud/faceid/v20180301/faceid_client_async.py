@@ -193,7 +193,7 @@ class FaceidClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CompareFaceLivenessResponse:
         """
-        This interface supports judgment of real person and photo comparison to verify the user's identity online. By passing the video and photo into the interface, it will first judge whether the person in the video is real. If yes, it judges whether the person in the video is the same one as the uploaded photo and returns authentication result.
+        This API is used to determine whether a video contains a real person and compare the person in the video with a photo for online identity verification. By passing a video and a photo to the API, it first determines whether the video contains a real person. If so, it then determines whether the person in the video and the person in the uploaded photo are the same person, and returns the verification result.
         """
         
         kwargs = {}

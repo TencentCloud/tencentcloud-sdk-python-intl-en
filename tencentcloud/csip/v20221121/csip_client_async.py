@@ -121,7 +121,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.AddVulWhitelistResponse:
         """
-        Add a vulnerability allowlist
+        Adds a vulnerability allowlist.
         """
         
         kwargs = {}
@@ -2049,7 +2049,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateVulReScanResponse:
         """
-        This API is used to create a vulnerability rescan
+        This API is used to create a vulnerability rescan.
         """
         
         kwargs = {}
@@ -2085,7 +2085,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateVulScanManualResponse:
         """
-        This API is used to create a vulnerability scanning (one-click scan).
+        This API is used to create a one-click vulnerability scan.
         """
         
         kwargs = {}
@@ -2987,7 +2987,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteVulWhitelistResponse:
         """
-        This API is used to delete a vulnerability allowlist.
+        Deletes a vulnerability allowlist
         """
         
         kwargs = {}
@@ -3259,9 +3259,9 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeAIScheduleListResponse:
         """
-        Query the list of AI scheduled tasks.
+        This API is used to query the list of AI scheduled tasks.
 
-        Supports paging query and status filtering, and returns the scheduled task list and total number of entries.
+        This API supports paginated queries and status filtering, and returns the list of scheduled tasks and the total count.
         """
         
         kwargs = {}
@@ -4379,6 +4379,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeBruteAttackConfigEDR(
+            self,
+            request: models.DescribeBruteAttackConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBruteAttackConfigEDRResponse:
+        """
+        This API is used to query password cracking configuration, including determining rules, three blocking switches, blocking duration, and effective asset scopes of custom rules and built-in rules. If the tenant has not saved determining rules, default rules are returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBruteAttackConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBruteAttackConfigEDRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeBruteAttackRules(
             self,
             request: models.DescribeBruteAttackRulesRequest,
@@ -4518,6 +4536,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeCLSLogListV3"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCLSLogListV3Response
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCLSRegions(
+            self,
+            request: models.DescribeCLSRegionsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCLSRegionsResponse:
+        """
+        Get cls regional information
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCLSRegions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCLSRegionsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -7662,7 +7698,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeEdrAlertInfoResponse:
         """
-        This API is used to obtain EDR alert details, including complete information such as alert content JSON, asset enrichment, and intelligence enrichment.
+        This API is used to obtain EDR alarm details, including complete information such as alarm content JSON, asset enrichment, and threat intelligence enrichment.
         """
         
         kwargs = {}
@@ -8094,7 +8130,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeHostVulItemVPRInfoResponse:
         """
-        This API is used to obtain host vulnerability VPR information.
+        This API is used to obtain VPR information of host vulnerabilities.
         """
         
         kwargs = {}
@@ -8112,7 +8148,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeHostVulOverviewResponse:
         """
-        This API is used to obtain the host vulnerability overview.
+        This API is used to obtain the vulnerability overview of hosts.
         """
         
         kwargs = {}
@@ -8148,7 +8184,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeHostVulRiskListResponse:
         """
-        This API is used to retrieve the host vulnerability risk list.
+        This API is used to obtain the vulnerability risk list of a host.
         """
         
         kwargs = {}
@@ -9019,6 +9055,60 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeLogAnalysisKafkaDelivery"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaDeliveryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaInstances(
+            self,
+            request: models.DescribeLogAnalysisKafkaInstancesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaInstancesResponse:
+        """
+        This API is used to query the list of running CKafka instances under the current account, with results covering multiple supported regions.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaInstances"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaInstancesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaRouters(
+            self,
+            request: models.DescribeLogAnalysisKafkaRoutersRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaRoutersResponse:
+        """
+        This API is used to query the routing configuration of a CKafka instance in a specified region and return the access address and authentication information by access method.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaRouters"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaRoutersResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaTopics(
+            self,
+            request: models.DescribeLogAnalysisKafkaTopicsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaTopicsResponse:
+        """
+        This API is used to query the Topic list in CKafka instances in a specified region.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaTopics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaTopicsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10058,6 +10148,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeRiskCenterScanPlans(
+            self,
+            request: models.DescribeRiskCenterScanPlansRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRiskCenterScanPlansResponse:
+        """
+        Risk center period scanning plan
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRiskCenterScanPlans"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRiskCenterScanPlansResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeRiskCenterServerRiskList(
             self,
             request: models.DescribeRiskCenterServerRiskListRequest,
@@ -10143,6 +10251,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeRiskItemList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeRiskItemListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeRiskLoginDetectConfigEDR(
+            self,
+            request: models.DescribeRiskLoginDetectConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRiskLoginDetectConfigEDRResponse:
+        """
+        Query exception login detection settings. If the tenant has no configuration record, return the default configuration constructed by payment level (not stored).
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRiskLoginDetectConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRiskLoginDetectConfigEDRResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10748,7 +10874,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeSkillScanPayInfoResponse:
         """
-        This API is used to query Skill security detection billing information, including order status, total quota, consumed quota, expiration time, and payment mode. If no order exists, zero values are returned (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and official orders are created through the billing system.
+        Queries billing information for Skill security detection, including order status, total quota, consumed quota, expiration time, and payment mode. Returns zero values when no order exists (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and formal orders are generated by the billing system. Postpaid resource information is returned through PostPayStatus, PostPayResourceId, and PostPayBeginTime, independent of prepaid order fields. Both can be valid at the same time (overflow usage enters postpaid after the prepaid quota is exhausted).
         """
         
         kwargs = {}
@@ -11234,7 +11360,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVulComponentRelateHostResponse:
         """
-        This API is used to query the associated server of a vulnerable component.
+        This API is used to obtain the hosts associated with a vulnerability component.
         """
         
         kwargs = {}
@@ -11378,7 +11504,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVulHostRelateComponentResponse:
         """
-        This API is used to query host-associated vulnerability components.
+        This API is used to obtain associated components of vulnerable hosts.
         """
         
         kwargs = {}
@@ -11396,7 +11522,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVulIgnoreRuleListResponse:
         """
-        This API is used to retrieve the vulnerability ignore list.
+        Get the vulnerability ignore list
         """
         
         kwargs = {}
@@ -11414,7 +11540,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVulItemListResponse:
         """
-        This API is used to obtain vulnerability list
+        This API is used to obtain vulnerability list.
         """
         
         kwargs = {}
@@ -11522,7 +11648,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVulScanTaskDetailResponse:
         """
-        This API is used to retrieve vulnerability scanning task detail
+        Get vulnerability scan task details
         """
         
         kwargs = {}
@@ -11540,7 +11666,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVulScanTaskListResponse:
         """
-        This API is used to search vulnerability scanning task history
+        Query vulnerability scanning task history
         """
         
         kwargs = {}
@@ -12176,6 +12302,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyBruteAttackConfigEDR(
+            self,
+            request: models.ModifyBruteAttackConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBruteAttackConfigEDRResponse:
+        """
+        Modify password cracking configuration and save with full coverage by AppId. Determining rules support 1-5 entries, with full coverage across 5 levels and inactive levels set to 0. Support selecting asset scope by security center tag. When Scope=0, the tag and corresponding Quuids are in an OR relationship.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBruteAttackConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBruteAttackConfigEDRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyBruteAttackRules(
             self,
             request: models.ModifyBruteAttackRulesRequest,
@@ -12405,6 +12549,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyCspmShardConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyCspmShardConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyDisableShareSecurityLake(
+            self,
+            request: models.ModifyDisableShareSecurityLakeRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDisableShareSecurityLakeResponse:
+        """
+        Edit sdl shared account
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDisableShareSecurityLake"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDisableShareSecurityLakeResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13094,6 +13256,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyEnableShareSecurityLake(
+            self,
+            request: models.ModifyEnableShareSecurityLakeRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEnableShareSecurityLakeResponse:
+        """
+        Edit sdl shared account
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEnableShareSecurityLake"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEnableShareSecurityLakeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyExposureAutoTagRule(
             self,
             request: models.ModifyExposureAutoTagRuleRequest,
@@ -13323,6 +13503,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisDeliverySwitch(
+            self,
+            request: models.ModifyLogAnalysisDeliverySwitchRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisDeliverySwitchResponse:
+        """
+        Modify the shipping switch for log categories (kafka / cls / splunk). All rule groups under each category take effect together.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisDeliverySwitch"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisDeliverySwitchResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13889,6 +14087,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyRiskLoginDetectConfigEDR(
+            self,
+            request: models.ModifyRiskLoginDetectConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.ModifyRiskLoginDetectConfigEDRResponse:
+        """
+        Modify exception login detection settings and save the configuration with full coverage by AppId.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyRiskLoginDetectConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyRiskLoginDetectConfigEDRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyRiskRuleParams(
             self,
             request: models.ModifyRiskRuleParamsRequest,
@@ -14255,7 +14471,7 @@ class CsipClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyVulWhitelistSwitchResponse:
         """
-        This API is used to modify the vulnerability allowlist switch.
+        Modify the vulnerability allowlist switch
         """
         
         kwargs = {}

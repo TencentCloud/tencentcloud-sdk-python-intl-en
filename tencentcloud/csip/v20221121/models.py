@@ -1322,7 +1322,7 @@ class AIRecommendAction(AbstractModel):
 
 
 class AIScheduleUserIdentity(AbstractModel):
-    r"""User identity information for the AI assistant
+    r"""AI assistant user identity information.
 
     """
 
@@ -1332,15 +1332,15 @@ class AIScheduleUserIdentity(AbstractModel):
         :type AppId: int
         :param _Uin: <p>Account UIN.</p>
         :type Uin: str
-        :param _SubUin: <p>Sub-account uin</p>
+        :param _SubUin: <p>Sub-account uin.</p>
         :type SubUin: str
-        :param _UserId: <p>uid</p>
+        :param _UserId: <p>User ID.</p>
         :type UserId: str
-        :param _BotId: <p>Robot ID</p>
+        :param _BotId: <p>Robot ID.</p>
         :type BotId: str
         :param _ChatId: <p>Chat ID.</p>
         :type ChatId: str
-        :param _Channel: <p>Channel identifier, such as wecom / qq / wx / feishu / dingtalk / cloud</p>
+        :param _Channel: <p>Channel identifier, such as wecom / qq / wx / feishu / dingtalk / cloud.</p>
         :type Channel: str
         """
         self._AppId = None
@@ -1375,7 +1375,7 @@ class AIScheduleUserIdentity(AbstractModel):
 
     @property
     def SubUin(self):
-        r"""<p>Sub-account uin</p>
+        r"""<p>Sub-account uin.</p>
         :rtype: str
         """
         return self._SubUin
@@ -1386,7 +1386,7 @@ class AIScheduleUserIdentity(AbstractModel):
 
     @property
     def UserId(self):
-        r"""<p>uid</p>
+        r"""<p>User ID.</p>
         :rtype: str
         """
         return self._UserId
@@ -1397,7 +1397,7 @@ class AIScheduleUserIdentity(AbstractModel):
 
     @property
     def BotId(self):
-        r"""<p>Robot ID</p>
+        r"""<p>Robot ID.</p>
         :rtype: str
         """
         return self._BotId
@@ -1419,7 +1419,7 @@ class AIScheduleUserIdentity(AbstractModel):
 
     @property
     def Channel(self):
-        r"""<p>Channel identifier, such as wecom / qq / wx / feishu / dingtalk / cloud</p>
+        r"""<p>Channel identifier, such as wecom / qq / wx / feishu / dingtalk / cloud.</p>
         :rtype: str
         """
         return self._Channel
@@ -4537,26 +4537,30 @@ class AiScheduleInfo(AbstractModel):
         :type ScheduleId: str
         :param _Name: <p>Task name. Maximum 128 characters.</p>
         :type Name: str
-        :param _Prompts: <p>Execute the prompt content. Maximum 2048 characters.</p>
+        :param _Prompts: <p>Execution prompt. Maximum 2048 characters.</p>
         :type Prompts: str
-        :param _Status: <p>Status. Value: 1 (enabled), 2 (disabled).</p>
+        :param _Status: <p>Status. Valid values: 1 (enabled) and 2 (disabled).</p>
         :type Status: int
         :param _Triggers: <p>Trigger</p>
         :type Triggers: list of AiScheduleTriggerInfo
         :param _MaxFireCount: <p>Maximum trigger count. 0 indicates unlimited.</p>
         :type MaxFireCount: int
-        :param _CurrentFireCount: <p>Trigger count.</p>
+        :param _CurrentFireCount: <p>Triggered count.</p>
         :type CurrentFireCount: int
-        :param _StartTime: <p>Start of effective time, Unix millisecond timestamp. 0 means effective immediately.</p>
+        :param _StartTime: <p>Effective start time, Unix timestamp in milliseconds. 0 indicates immediate effect.</p>
         :type StartTime: int
-        :param _EndTime: <p>Expiration time, Unix millisecond timestamp. 0 means never expires.</p>
+        :param _EndTime: <p>Effective end time, Unix timestamp in milliseconds. 0 indicates never expires.</p>
         :type EndTime: int
-        :param _CreateTime: <p>Creation time, Unix millisecond timestamp.</p>
+        :param _CreateTime: <p>Creation time, Unix timestamp in milliseconds.</p>
         :type CreateTime: int
-        :param _UpdateTime: <p>Update time, Unix millisecond timestamp.</p>
+        :param _UpdateTime: <p>Update time, Unix timestamp in milliseconds.</p>
         :type UpdateTime: int
-        :param _Identity: <p>Identity information</p>
+        :param _Identity: <p>Identity information.</p>
         :type Identity: :class:`tencentcloud.csip.v20221121.models.AIScheduleUserIdentity`
+        :param _ScheduleType: <p>Scheduled task type. HUNT: scheduled task for hunting analysis. This field is not returned for general tasks (general tasks are used by default).</p><p>Valid values:</p><ul><li>HUNT: scheduled task for hunting analysis</li></ul><p>Default value: GENERAL</p>
+        :type ScheduleType: str
+        :param _ConfigId: <p>Primary key of the configuration for the scheduled hunting analysis task. Returned only when ScheduleType=HUNT. Used for displaying and locating the configuration record in edit mode.</p>
+        :type ConfigId: str
         """
         self._ScheduleId = None
         self._Name = None
@@ -4570,6 +4574,8 @@ class AiScheduleInfo(AbstractModel):
         self._CreateTime = None
         self._UpdateTime = None
         self._Identity = None
+        self._ScheduleType = None
+        self._ConfigId = None
 
     @property
     def ScheduleId(self):
@@ -4595,7 +4601,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def Prompts(self):
-        r"""<p>Execute the prompt content. Maximum 2048 characters.</p>
+        r"""<p>Execution prompt. Maximum 2048 characters.</p>
         :rtype: str
         """
         return self._Prompts
@@ -4606,7 +4612,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Status. Value: 1 (enabled), 2 (disabled).</p>
+        r"""<p>Status. Valid values: 1 (enabled) and 2 (disabled).</p>
         :rtype: int
         """
         return self._Status
@@ -4639,7 +4645,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def CurrentFireCount(self):
-        r"""<p>Trigger count.</p>
+        r"""<p>Triggered count.</p>
         :rtype: int
         """
         return self._CurrentFireCount
@@ -4650,7 +4656,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start of effective time, Unix millisecond timestamp. 0 means effective immediately.</p>
+        r"""<p>Effective start time, Unix timestamp in milliseconds. 0 indicates immediate effect.</p>
         :rtype: int
         """
         return self._StartTime
@@ -4661,7 +4667,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>Expiration time, Unix millisecond timestamp. 0 means never expires.</p>
+        r"""<p>Effective end time, Unix timestamp in milliseconds. 0 indicates never expires.</p>
         :rtype: int
         """
         return self._EndTime
@@ -4672,7 +4678,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""<p>Creation time, Unix millisecond timestamp.</p>
+        r"""<p>Creation time, Unix timestamp in milliseconds.</p>
         :rtype: int
         """
         return self._CreateTime
@@ -4683,7 +4689,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""<p>Update time, Unix millisecond timestamp.</p>
+        r"""<p>Update time, Unix timestamp in milliseconds.</p>
         :rtype: int
         """
         return self._UpdateTime
@@ -4694,7 +4700,7 @@ class AiScheduleInfo(AbstractModel):
 
     @property
     def Identity(self):
-        r"""<p>Identity information</p>
+        r"""<p>Identity information.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.AIScheduleUserIdentity`
         """
         return self._Identity
@@ -4702,6 +4708,28 @@ class AiScheduleInfo(AbstractModel):
     @Identity.setter
     def Identity(self, Identity):
         self._Identity = Identity
+
+    @property
+    def ScheduleType(self):
+        r"""<p>Scheduled task type. HUNT: scheduled task for hunting analysis. This field is not returned for general tasks (general tasks are used by default).</p><p>Valid values:</p><ul><li>HUNT: scheduled task for hunting analysis</li></ul><p>Default value: GENERAL</p>
+        :rtype: str
+        """
+        return self._ScheduleType
+
+    @ScheduleType.setter
+    def ScheduleType(self, ScheduleType):
+        self._ScheduleType = ScheduleType
+
+    @property
+    def ConfigId(self):
+        r"""<p>Primary key of the configuration for the scheduled hunting analysis task. Returned only when ScheduleType=HUNT. Used for displaying and locating the configuration record in edit mode.</p>
+        :rtype: str
+        """
+        return self._ConfigId
+
+    @ConfigId.setter
+    def ConfigId(self, ConfigId):
+        self._ConfigId = ConfigId
 
 
     def _deserialize(self, params):
@@ -4724,6 +4752,8 @@ class AiScheduleInfo(AbstractModel):
         if params.get("Identity") is not None:
             self._Identity = AIScheduleUserIdentity()
             self._Identity._deserialize(params.get("Identity"))
+        self._ScheduleType = params.get("ScheduleType")
+        self._ConfigId = params.get("ConfigId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5040,7 +5070,7 @@ class AiScheduleTriggerInfo(AbstractModel):
         r"""
         :param _TriggerId: <p>Trigger ID.</p>
         :type TriggerId: str
-        :param _TriggerType: <p>Trigger type. Value: 1 (Cron expression), 2 (fixed time).</p>
+        :param _TriggerType: <p>Trigger type. Valid values: 1 (Cron expression) and 2 (fixed time).</p>
         :type TriggerType: int
         """
         self._TriggerId = None
@@ -5059,7 +5089,7 @@ class AiScheduleTriggerInfo(AbstractModel):
 
     @property
     def TriggerType(self):
-        r"""<p>Trigger type. Value: 1 (Cron expression), 2 (fixed time).</p>
+        r"""<p>Trigger type. Valid values: 1 (Cron expression) and 2 (fixed time).</p>
         :rtype: int
         """
         return self._TriggerType
@@ -6972,7 +7002,7 @@ class AssetBaseInfoResponse(AbstractModel):
         :type VpcId: str
         :param _VpcName: vpc-name
         :type VpcName: str
-        :param _AssetName: Asset name
+        :param _AssetName: Asset name.
         :type AssetName: str
         :param _Os: Operating system.
         :type Os: str
@@ -6982,7 +7012,7 @@ class AssetBaseInfoResponse(AbstractModel):
         :type PrivateIp: str
         :param _Region: Region.
         :type Region: str
-        :param _AssetType: Asset type
+        :param _AssetType: Asset type.
         :type AssetType: str
         :param _AssetId: Asset ID
         :type AssetId: str
@@ -7081,7 +7111,7 @@ class AssetBaseInfoResponse(AbstractModel):
 
     @property
     def AssetName(self):
-        r"""Asset name
+        r"""Asset name.
         :rtype: str
         """
         return self._AssetName
@@ -7136,7 +7166,7 @@ class AssetBaseInfoResponse(AbstractModel):
 
     @property
     def AssetType(self):
-        r"""Asset type
+        r"""Asset type.
         :rtype: str
         """
         return self._AssetType
@@ -10123,12 +10153,15 @@ class AssetProviderDistributeInfo(AbstractModel):
         :type OtherAssetCount: int
         :param _AzureAssetCount: <p>Number of Microsoft cloud assets</p>
         :type AzureAssetCount: int
+        :param _TceAssetCount: <p>Number of Tencent TCE proprietary cloud assets</p>
+        :type TceAssetCount: int
         """
         self._TencentAssetCount = None
         self._AliAssetCount = None
         self._AwsAssetCount = None
         self._OtherAssetCount = None
         self._AzureAssetCount = None
+        self._TceAssetCount = None
 
     @property
     def TencentAssetCount(self):
@@ -10185,6 +10218,17 @@ class AssetProviderDistributeInfo(AbstractModel):
     def AzureAssetCount(self, AzureAssetCount):
         self._AzureAssetCount = AzureAssetCount
 
+    @property
+    def TceAssetCount(self):
+        r"""<p>Number of Tencent TCE proprietary cloud assets</p>
+        :rtype: int
+        """
+        return self._TceAssetCount
+
+    @TceAssetCount.setter
+    def TceAssetCount(self, TceAssetCount):
+        self._TceAssetCount = TceAssetCount
+
 
     def _deserialize(self, params):
         self._TencentAssetCount = params.get("TencentAssetCount")
@@ -10192,6 +10236,7 @@ class AssetProviderDistributeInfo(AbstractModel):
         self._AwsAssetCount = params.get("AwsAssetCount")
         self._OtherAssetCount = params.get("OtherAssetCount")
         self._AzureAssetCount = params.get("AzureAssetCount")
+        self._TceAssetCount = params.get("TceAssetCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14951,32 +14996,38 @@ class BackupLog(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: Index.
+        :param _Id: <p>Index</p>
         :type Id: int
-        :param _IndexStartTime: Index start time.
+        :param _IndexStartTime: <p>Index start time</p>
         :type IndexStartTime: int
-        :param _IndexEndTime: Index end time.
+        :param _IndexEndTime: <p>Index end time</p>
         :type IndexEndTime: int
-        :param _BackupSize: Compressed size after backup, in MB.
+        :param _BackupSize: <p>Compressed size after backup. Unit: M</p>
         :type BackupSize: int
-        :param _Status: Log status. 0: backup incomplete; 1: backup file; 2: restoration in progress; 3: restored; 4: deleted.
+        :param _Status: <p>Log status: 0 - backup not completed, 1 - backup file, 2 - recovering, 3 - restored, 4 - deleted</p>
         :type Status: int
-        :param _RestoreProcessRemindTime: Remaining restore time in minutes. Minutes must be converted by the frontend.
+        :param _RestoreProcessRemindTime: <p>Number of minutes remaining for recovery, minutes, frontend switch is required</p>
         :type RestoreProcessRemindTime: int
-        :param _RestoreRemindTime: Time until which restored logs are retained.
+        :param _RestoreRemindTime: <p>Time retained for restore logs</p>
         :type RestoreRemindTime: int
-        :param _RestoreIndexSize: Restoration index size.
+        :param _RestoreIndexSize: <p>Index size for recovery</p>
         :type RestoreIndexSize: int
-        :param _RestoreEndTime: End time of the recovery log execution.
+        :param _RestoreEndTime: <p>Restore log execution end time</p>
         :type RestoreEndTime: int
-        :param _AppId: appId to which the backup belongs
+        :param _AppId: <p>appId of the backup</p>
         :type AppId: int
-        :param _AssetId: Asset ID to which the backup belongs
+        :param _AssetId: <p>Asset ID to which the backup belongs</p>
         :type AssetId: int
-        :param _NickName: Account nickname
+        :param _NickName: <p>Account nickname.</p>
         :type NickName: str
-        :param _Uin: uin of the account to which the asset belongs
+        :param _Uin: <p>uin of the account associated with the asset</p>
         :type Uin: str
+        :param _InstanceId: <p>Instance ID.</p>
+        :type InstanceId: str
+        :param _InstanceName: <p>Instance name.</p>
+        :type InstanceName: str
+        :param _AssetType: <p>Instance type</p><p>Enumeration values:</p><ul><li>cdb: cdb</li><li>mariadb: mariadb</li></ul>
+        :type AssetType: str
         """
         self._Id = None
         self._IndexStartTime = None
@@ -14991,10 +15042,13 @@ class BackupLog(AbstractModel):
         self._AssetId = None
         self._NickName = None
         self._Uin = None
+        self._InstanceId = None
+        self._InstanceName = None
+        self._AssetType = None
 
     @property
     def Id(self):
-        r"""Index.
+        r"""<p>Index</p>
         :rtype: int
         """
         return self._Id
@@ -15005,7 +15059,7 @@ class BackupLog(AbstractModel):
 
     @property
     def IndexStartTime(self):
-        r"""Index start time.
+        r"""<p>Index start time</p>
         :rtype: int
         """
         return self._IndexStartTime
@@ -15016,7 +15070,7 @@ class BackupLog(AbstractModel):
 
     @property
     def IndexEndTime(self):
-        r"""Index end time.
+        r"""<p>Index end time</p>
         :rtype: int
         """
         return self._IndexEndTime
@@ -15027,7 +15081,7 @@ class BackupLog(AbstractModel):
 
     @property
     def BackupSize(self):
-        r"""Compressed size after backup, in MB.
+        r"""<p>Compressed size after backup. Unit: M</p>
         :rtype: int
         """
         return self._BackupSize
@@ -15038,7 +15092,7 @@ class BackupLog(AbstractModel):
 
     @property
     def Status(self):
-        r"""Log status. 0: backup incomplete; 1: backup file; 2: restoration in progress; 3: restored; 4: deleted.
+        r"""<p>Log status: 0 - backup not completed, 1 - backup file, 2 - recovering, 3 - restored, 4 - deleted</p>
         :rtype: int
         """
         return self._Status
@@ -15049,7 +15103,7 @@ class BackupLog(AbstractModel):
 
     @property
     def RestoreProcessRemindTime(self):
-        r"""Remaining restore time in minutes. Minutes must be converted by the frontend.
+        r"""<p>Number of minutes remaining for recovery, minutes, frontend switch is required</p>
         :rtype: int
         """
         return self._RestoreProcessRemindTime
@@ -15060,7 +15114,7 @@ class BackupLog(AbstractModel):
 
     @property
     def RestoreRemindTime(self):
-        r"""Time until which restored logs are retained.
+        r"""<p>Time retained for restore logs</p>
         :rtype: int
         """
         return self._RestoreRemindTime
@@ -15071,7 +15125,7 @@ class BackupLog(AbstractModel):
 
     @property
     def RestoreIndexSize(self):
-        r"""Restoration index size.
+        r"""<p>Index size for recovery</p>
         :rtype: int
         """
         return self._RestoreIndexSize
@@ -15082,7 +15136,7 @@ class BackupLog(AbstractModel):
 
     @property
     def RestoreEndTime(self):
-        r"""End time of the recovery log execution.
+        r"""<p>Restore log execution end time</p>
         :rtype: int
         """
         return self._RestoreEndTime
@@ -15093,7 +15147,7 @@ class BackupLog(AbstractModel):
 
     @property
     def AppId(self):
-        r"""appId to which the backup belongs
+        r"""<p>appId of the backup</p>
         :rtype: int
         """
         return self._AppId
@@ -15104,7 +15158,7 @@ class BackupLog(AbstractModel):
 
     @property
     def AssetId(self):
-        r"""Asset ID to which the backup belongs
+        r"""<p>Asset ID to which the backup belongs</p>
         :rtype: int
         """
         return self._AssetId
@@ -15115,7 +15169,7 @@ class BackupLog(AbstractModel):
 
     @property
     def NickName(self):
-        r"""Account nickname
+        r"""<p>Account nickname.</p>
         :rtype: str
         """
         return self._NickName
@@ -15126,7 +15180,7 @@ class BackupLog(AbstractModel):
 
     @property
     def Uin(self):
-        r"""uin of the account to which the asset belongs
+        r"""<p>uin of the account associated with the asset</p>
         :rtype: str
         """
         return self._Uin
@@ -15134,6 +15188,39 @@ class BackupLog(AbstractModel):
     @Uin.setter
     def Uin(self, Uin):
         self._Uin = Uin
+
+    @property
+    def InstanceId(self):
+        r"""<p>Instance ID.</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceName(self):
+        r"""<p>Instance name.</p>
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def AssetType(self):
+        r"""<p>Instance type</p><p>Enumeration values:</p><ul><li>cdb: cdb</li><li>mariadb: mariadb</li></ul>
+        :rtype: str
+        """
+        return self._AssetType
+
+    @AssetType.setter
+    def AssetType(self, AssetType):
+        self._AssetType = AssetType
 
 
     def _deserialize(self, params):
@@ -15150,6 +15237,9 @@ class BackupLog(AbstractModel):
         self._AssetId = params.get("AssetId")
         self._NickName = params.get("NickName")
         self._Uin = params.get("Uin")
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceName = params.get("InstanceName")
+        self._AssetType = params.get("AssetType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19084,6 +19174,108 @@ class BehaviorSummary(AbstractModel):
         
 
 
+class BruteAttackConfigRuleEDR(AbstractModel):
+    r"""Password cracking determining rule (output parameter)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeRange: <p>Judgment duration, in minutes</p>
+        :type TimeRange: int
+        :param _LoginFailTimes: <p>Threshold. Login failure (crack) count, greater than 0</p>
+        :type LoginFailTimes: int
+        """
+        self._TimeRange = None
+        self._LoginFailTimes = None
+
+    @property
+    def TimeRange(self):
+        r"""<p>Judgment duration, in minutes</p>
+        :rtype: int
+        """
+        return self._TimeRange
+
+    @TimeRange.setter
+    def TimeRange(self, TimeRange):
+        self._TimeRange = TimeRange
+
+    @property
+    def LoginFailTimes(self):
+        r"""<p>Threshold. Login failure (crack) count, greater than 0</p>
+        :rtype: int
+        """
+        return self._LoginFailTimes
+
+    @LoginFailTimes.setter
+    def LoginFailTimes(self, LoginFailTimes):
+        self._LoginFailTimes = LoginFailTimes
+
+
+    def _deserialize(self, params):
+        self._TimeRange = params.get("TimeRange")
+        self._LoginFailTimes = params.get("LoginFailTimes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BruteAttackConfigRuleEDRInput(AbstractModel):
+    r"""Password cracking determining rule (input parameter)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeRange: <p>Judgment duration, in minutes. Value: 1, 5, 10, 15, 20, 30, 60. The value must be unique for each option.</p>
+        :type TimeRange: int
+        :param _LoginFailTimes: <p>Threshold, login failure (crack) count, above 0</p>
+        :type LoginFailTimes: int
+        """
+        self._TimeRange = None
+        self._LoginFailTimes = None
+
+    @property
+    def TimeRange(self):
+        r"""<p>Judgment duration, in minutes. Value: 1, 5, 10, 15, 20, 30, 60. The value must be unique for each option.</p>
+        :rtype: int
+        """
+        return self._TimeRange
+
+    @TimeRange.setter
+    def TimeRange(self, TimeRange):
+        self._TimeRange = TimeRange
+
+    @property
+    def LoginFailTimes(self):
+        r"""<p>Threshold, login failure (crack) count, above 0</p>
+        :rtype: int
+        """
+        return self._LoginFailTimes
+
+    @LoginFailTimes.setter
+    def LoginFailTimes(self, LoginFailTimes):
+        self._LoginFailTimes = LoginFailTimes
+
+
+    def _deserialize(self, params):
+        self._TimeRange = params.get("TimeRange")
+        self._LoginFailTimes = params.get("LoginFailTimes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class BruteAttackRule(AbstractModel):
     r"""Standard blocking mode rule
 
@@ -20247,6 +20439,113 @@ class CICDToken(AbstractModel):
         
 
 
+class CLSRegionGroupInfo(AbstractModel):
+    r"""cls log region group information
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Group: <p>Region group name.</p>
+        :type Group: str
+        :param _StoreRegions: <p>Region information.</p>
+        :type StoreRegions: list of CLSRegionInfo
+        """
+        self._Group = None
+        self._StoreRegions = None
+
+    @property
+    def Group(self):
+        r"""<p>Region group name.</p>
+        :rtype: str
+        """
+        return self._Group
+
+    @Group.setter
+    def Group(self, Group):
+        self._Group = Group
+
+    @property
+    def StoreRegions(self):
+        r"""<p>Region information.</p>
+        :rtype: list of CLSRegionInfo
+        """
+        return self._StoreRegions
+
+    @StoreRegions.setter
+    def StoreRegions(self, StoreRegions):
+        self._StoreRegions = StoreRegions
+
+
+    def _deserialize(self, params):
+        self._Group = params.get("Group")
+        if params.get("StoreRegions") is not None:
+            self._StoreRegions = []
+            for item in params.get("StoreRegions"):
+                obj = CLSRegionInfo()
+                obj._deserialize(item)
+                self._StoreRegions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CLSRegionInfo(AbstractModel):
+    r"""Regional information for cls
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Region: <p>Region.</p>
+        :type Region: str
+        :param _RegionName: <p>Region name.</p>
+        :type RegionName: str
+        """
+        self._Region = None
+        self._RegionName = None
+
+    @property
+    def Region(self):
+        r"""<p>Region.</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def RegionName(self):
+        r"""<p>Region name.</p>
+        :rtype: str
+        """
+        return self._RegionName
+
+    @RegionName.setter
+    def RegionName(self, RegionName):
+        self._RegionName = RegionName
+
+
+    def _deserialize(self, params):
+        self._Region = params.get("Region")
+        self._RegionName = params.get("RegionName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CSIPMachineExtraInfo(AbstractModel):
     r"""Additional asset information of the host in the CSIP scan task
 
@@ -20547,17 +20846,17 @@ class CSIPMalwareScanUuidDetailItem(AbstractModel):
 
 
 class CSIPTag(AbstractModel):
-    r"""Security center tag
+    r"""Security Center tag.
 
     """
 
     def __init__(self):
         r"""
-        :param _TagColor: <p>Tag color</p>
+        :param _TagColor: <p>Tag color.</p>
         :type TagColor: str
-        :param _TagID: <p>Tag ID</p>
+        :param _TagID: <p>Tag ID.</p>
         :type TagID: int
-        :param _TagKey: <p>Tag key (returned in Chinese or English according to the language environment)</p>
+        :param _TagKey: <p>Tag key (returned in Chinese or English based on the language environment).</p>
         :type TagKey: str
         :param _TagValue: <p>Tag value (returned in Chinese or English based on the language environment).</p>
         :type TagValue: str
@@ -20569,7 +20868,7 @@ class CSIPTag(AbstractModel):
 
     @property
     def TagColor(self):
-        r"""<p>Tag color</p>
+        r"""<p>Tag color.</p>
         :rtype: str
         """
         return self._TagColor
@@ -20580,7 +20879,7 @@ class CSIPTag(AbstractModel):
 
     @property
     def TagID(self):
-        r"""<p>Tag ID</p>
+        r"""<p>Tag ID.</p>
         :rtype: int
         """
         return self._TagID
@@ -20591,7 +20890,7 @@ class CSIPTag(AbstractModel):
 
     @property
     def TagKey(self):
-        r"""<p>Tag key (returned in Chinese or English according to the language environment)</p>
+        r"""<p>Tag key (returned in Chinese or English based on the language environment).</p>
         :rtype: str
         """
         return self._TagKey
@@ -28006,29 +28305,35 @@ class ComponentDetailItem(AbstractModel):
 
 
 class ConditionMatch(AbstractModel):
-    r"""Advanced mirror conditional matching (one and only one of the three match strings is non-empty)
+    r"""Advanced image condition match (only one of the five match strings can be non-empty).
 
     """
 
     def __init__(self):
         r"""
-        :param _ImageIDMatchString: <p>Image ID match string (select one of the three, one and only one can be non-empty)</p>
+        :param _ImageIDMatchString: <p>Image ID match string (choose one of three, and only one can be non-empty).</p>
         :type ImageIDMatchString: str
-        :param _ImageNameMatchString: <p>Image name match string (choose one of three, one and only one is non-empty)</p>
+        :param _ImageNameMatchString: <p>Image name match string (choose one of three, and only one can be non-empty).</p>
         :type ImageNameMatchString: str
-        :param _ImageAddressMatchString: <p>Image address match string (Select one of the three. One and only one is non-empty)</p>
+        :param _ImageAddressMatchString: <p>Image address match string (choose one of three, and only one can be non-empty).</p>
         :type ImageAddressMatchString: str
-        :param _MatchType: <p>Match condition. Value: EQUALS-equal to/NOT_EQUALS-not equal to/STARTS_WITH-starting with/NOT_STARTS_WITH-not starting with/ENDS_WITH-ending with/NOT_ENDS_WITH-not ending with/CONTAINS-containing/NOT_CONTAINS-excluding</p>
+        :param _MatchType: <p>Match condition. Valid values: EQUALS-equal to/NOT_EQUALS-not equal to/STARTS_WITH-starts with/NOT_STARTS_WITH-does not start with/ENDS_WITH-ends with/NOT_ENDS_WITH-does not end with/CONTAINS-contains/NOT_CONTAINS-does not contain</p>
         :type MatchType: str
+        :param _NodeIDMatchString: <p>Node ID match string.</p>
+        :type NodeIDMatchString: str
+        :param _NodeNameMatchString: <p>Node name match string.</p>
+        :type NodeNameMatchString: str
         """
         self._ImageIDMatchString = None
         self._ImageNameMatchString = None
         self._ImageAddressMatchString = None
         self._MatchType = None
+        self._NodeIDMatchString = None
+        self._NodeNameMatchString = None
 
     @property
     def ImageIDMatchString(self):
-        r"""<p>Image ID match string (select one of the three, one and only one can be non-empty)</p>
+        r"""<p>Image ID match string (choose one of three, and only one can be non-empty).</p>
         :rtype: str
         """
         return self._ImageIDMatchString
@@ -28039,7 +28344,7 @@ class ConditionMatch(AbstractModel):
 
     @property
     def ImageNameMatchString(self):
-        r"""<p>Image name match string (choose one of three, one and only one is non-empty)</p>
+        r"""<p>Image name match string (choose one of three, and only one can be non-empty).</p>
         :rtype: str
         """
         return self._ImageNameMatchString
@@ -28050,7 +28355,7 @@ class ConditionMatch(AbstractModel):
 
     @property
     def ImageAddressMatchString(self):
-        r"""<p>Image address match string (Select one of the three. One and only one is non-empty)</p>
+        r"""<p>Image address match string (choose one of three, and only one can be non-empty).</p>
         :rtype: str
         """
         return self._ImageAddressMatchString
@@ -28061,7 +28366,7 @@ class ConditionMatch(AbstractModel):
 
     @property
     def MatchType(self):
-        r"""<p>Match condition. Value: EQUALS-equal to/NOT_EQUALS-not equal to/STARTS_WITH-starting with/NOT_STARTS_WITH-not starting with/ENDS_WITH-ending with/NOT_ENDS_WITH-not ending with/CONTAINS-containing/NOT_CONTAINS-excluding</p>
+        r"""<p>Match condition. Valid values: EQUALS-equal to/NOT_EQUALS-not equal to/STARTS_WITH-starts with/NOT_STARTS_WITH-does not start with/ENDS_WITH-ends with/NOT_ENDS_WITH-does not end with/CONTAINS-contains/NOT_CONTAINS-does not contain</p>
         :rtype: str
         """
         return self._MatchType
@@ -28070,12 +28375,36 @@ class ConditionMatch(AbstractModel):
     def MatchType(self, MatchType):
         self._MatchType = MatchType
 
+    @property
+    def NodeIDMatchString(self):
+        r"""<p>Node ID match string.</p>
+        :rtype: str
+        """
+        return self._NodeIDMatchString
+
+    @NodeIDMatchString.setter
+    def NodeIDMatchString(self, NodeIDMatchString):
+        self._NodeIDMatchString = NodeIDMatchString
+
+    @property
+    def NodeNameMatchString(self):
+        r"""<p>Node name match string.</p>
+        :rtype: str
+        """
+        return self._NodeNameMatchString
+
+    @NodeNameMatchString.setter
+    def NodeNameMatchString(self, NodeNameMatchString):
+        self._NodeNameMatchString = NodeNameMatchString
+
 
     def _deserialize(self, params):
         self._ImageIDMatchString = params.get("ImageIDMatchString")
         self._ImageNameMatchString = params.get("ImageNameMatchString")
         self._ImageAddressMatchString = params.get("ImageAddressMatchString")
         self._MatchType = params.get("MatchType")
+        self._NodeIDMatchString = params.get("NodeIDMatchString")
+        self._NodeNameMatchString = params.get("NodeNameMatchString")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -48309,9 +48638,9 @@ class CreateVulScanManualRequest(AbstractModel):
         r"""
         :param _Timeout: <p>Timeout period (seconds)</p>
         :type Timeout: int
-        :param _AssetRange: <p>Asset scope (0-all assets, 1-Custom assets, 2-remove asset, 3-automatic asset match)</p>
+        :param _AssetRange: <p>Asset scope (0 - all assets, 1 - custom asset, 2 - remove asset, 3 - automatic asset match)</p>
         :type AssetRange: int
-        :param _Method: <p>Scanning method (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
+        :param _Method: <p>Scan mode (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
         :type Method: list of str
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
@@ -48319,11 +48648,11 @@ class CreateVulScanManualRequest(AbstractModel):
         :type VulId: list of int non-negative
         :param _KbNo: <p>kb No.</p>
         :type KbNo: list of str
-        :param _VulCategory: <p>Vulnerability scan type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+        :param _VulCategory: <p>Vulnerability scan type</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
         :type VulCategory: list of str
-        :param _Level: <p>Vulnerability level (INVALID: Invalid, INFO: Notification, LOW: Low risk, MEDIUM: Medium risk, HIGH: High risk, CRITICAL: Critical)</p>
+        :param _Level: <p>Vulnerability level (INVALID: invalid, INFO: notification, LOW: low risk, MEDIUM: medium risk, HIGH: high risk, CRITICAL: critical)</p>
         :type Level: list of str
-        :param _AssetList: <p>Asset list (UUID list)</p>
+        :param _AssetList: <p>Asset list (Quuid list)</p>
         :type AssetList: list of str
         :param _TagIds: <p>Tag id</p>
         :type TagIds: list of int non-negative
@@ -48352,7 +48681,7 @@ class CreateVulScanManualRequest(AbstractModel):
 
     @property
     def AssetRange(self):
-        r"""<p>Asset scope (0-all assets, 1-Custom assets, 2-remove asset, 3-automatic asset match)</p>
+        r"""<p>Asset scope (0 - all assets, 1 - custom asset, 2 - remove asset, 3 - automatic asset match)</p>
         :rtype: int
         """
         return self._AssetRange
@@ -48363,7 +48692,7 @@ class CreateVulScanManualRequest(AbstractModel):
 
     @property
     def Method(self):
-        r"""<p>Scanning method (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
+        r"""<p>Scan mode (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
         :rtype: list of str
         """
         return self._Method
@@ -48407,7 +48736,7 @@ class CreateVulScanManualRequest(AbstractModel):
 
     @property
     def VulCategory(self):
-        r"""<p>Vulnerability scan type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+        r"""<p>Vulnerability scan type</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
         :rtype: list of str
         """
         return self._VulCategory
@@ -48418,7 +48747,7 @@ class CreateVulScanManualRequest(AbstractModel):
 
     @property
     def Level(self):
-        r"""<p>Vulnerability level (INVALID: Invalid, INFO: Notification, LOW: Low risk, MEDIUM: Medium risk, HIGH: High risk, CRITICAL: Critical)</p>
+        r"""<p>Vulnerability level (INVALID: invalid, INFO: notification, LOW: low risk, MEDIUM: medium risk, HIGH: high risk, CRITICAL: critical)</p>
         :rtype: list of str
         """
         return self._Level
@@ -48429,7 +48758,7 @@ class CreateVulScanManualRequest(AbstractModel):
 
     @property
     def AssetList(self):
-        r"""<p>Asset list (UUID list)</p>
+        r"""<p>Asset list (Quuid list)</p>
         :rtype: list of str
         """
         return self._AssetList
@@ -56632,13 +56961,13 @@ class DescribeAIScheduleListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: <p>Pagination offset. Default: 0.</p>
+        :param _Offset: <p>Pagination offset. Default value: 0.</p>
         :type Offset: int
-        :param _Limit: <p>Pagination size. Default: 20. Maximum: 100.</p>
+        :param _Limit: <p>Pagination size. Default value: 20. Maximum value: 100.</p>
         :type Limit: int
-        :param _Status: <p>Status filtering. Value: 0 (all), 1 (enabled), 2 (disabled). Default: 0.</p>
+        :param _Status: <p>Status filter. Valid values: 0 (all), 1 (enabled), and 2 (disabled). Default value: 0.</p>
         :type Status: int
-        :param _ScheduleId: <p>Scheduled task ID. It is optional. If it is empty, a full query is performed.</p>
+        :param _ScheduleId: <p>Scheduled task ID. This parameter is optional. If it is empty, all tasks are queried.</p>
         :type ScheduleId: str
         """
         self._Offset = None
@@ -56648,7 +56977,7 @@ class DescribeAIScheduleListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Pagination offset. Default: 0.</p>
+        r"""<p>Pagination offset. Default value: 0.</p>
         :rtype: int
         """
         return self._Offset
@@ -56659,7 +56988,7 @@ class DescribeAIScheduleListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Pagination size. Default: 20. Maximum: 100.</p>
+        r"""<p>Pagination size. Default value: 20. Maximum value: 100.</p>
         :rtype: int
         """
         return self._Limit
@@ -56670,7 +56999,7 @@ class DescribeAIScheduleListRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Status filtering. Value: 0 (all), 1 (enabled), 2 (disabled). Default: 0.</p>
+        r"""<p>Status filter. Valid values: 0 (all), 1 (enabled), and 2 (disabled). Default value: 0.</p>
         :rtype: int
         """
         return self._Status
@@ -56681,7 +57010,7 @@ class DescribeAIScheduleListRequest(AbstractModel):
 
     @property
     def ScheduleId(self):
-        r"""<p>Scheduled task ID. It is optional. If it is empty, a full query is performed.</p>
+        r"""<p>Scheduled task ID. This parameter is optional. If it is empty, all tasks are queried.</p>
         :rtype: str
         """
         return self._ScheduleId
@@ -56713,9 +57042,9 @@ class DescribeAIScheduleListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ScheduleSet: <p>AI scheduled task list.</p>
+        :param _ScheduleSet: <p>List of AI scheduled tasks.</p>
         :type ScheduleSet: list of AiScheduleInfo
-        :param _TotalCount: <p>Total quantity.</p>
+        :param _TotalCount: <p>Total number of entries.</p>
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -56726,7 +57055,7 @@ class DescribeAIScheduleListResponse(AbstractModel):
 
     @property
     def ScheduleSet(self):
-        r"""<p>AI scheduled task list.</p>
+        r"""<p>List of AI scheduled tasks.</p>
         :rtype: list of AiScheduleInfo
         """
         return self._ScheduleSet
@@ -56737,7 +57066,7 @@ class DescribeAIScheduleListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total quantity.</p>
+        r"""<p>Total number of entries.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -65531,6 +65860,315 @@ class DescribeBaselineUserWeakPasswordConfResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeBruteAttackConfigEDRRequest(AbstractModel):
+    r"""DescribeBruteAttackConfigEDR request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeBruteAttackConfigEDRResponse(AbstractModel):
+    r"""DescribeBruteAttackConfigEDR response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Rules: <p>Currently effective gear selection of the custom rule (judgment rules), 1-5 rules; when IsDefault=true, it is the subset shown for the default rule set (3 rules by default)</p>
+        :type Rules: list of BruteAttackConfigRuleEDR
+        :param _BanByRule: <p>Custom rule blocking switch: 0-off 1-on</p>
+        :type BanByRule: int
+        :param _BanBlackIp: <p>Built-in block IP blocking switch: 0-off 1-on</p>
+        :type BanBlackIp: int
+        :param _BanVulIp: <p>Built-in vulnerability IP blocking switch: 0 - off, 1 - on</p>
+        :type BanVulIp: int
+        :param _BanTtl: <p>Blocking duration, in seconds; default value is 3600 when IsDefault=true</p>
+        :type BanTtl: int
+        :param _CustomScope: <p>Asset scope where the custom rule takes effect: 0 - specified hosts (hit by CustomQuuids or CustomTagIds) 1 - all hosts</p>
+        :type CustomScope: int
+        :param _CustomQuuids: <p>Custom rule - selected host QUUID list (valid when CustomScope=0)</p>
+        :type CustomQuuids: list of str
+        :param _CustomExcludeQuuids: <p>Custom rule - remove Host QUUID list, highest priority, effective for all CustomScope</p>
+        :type CustomExcludeQuuids: list of str
+        :param _CustomTagIds: <p>Custom rule - Security center tag ID list (when CustomScope=0, it is in OR relationship with CustomQuuids)</p>
+        :type CustomTagIds: list of str
+        :param _SystemScope: <p>Asset scope where the built-in rule takes effect: 0 - specified hosts (hit by SystemQuuids or SystemTagIds) 1 - all hosts</p>
+        :type SystemScope: int
+        :param _SystemQuuids: <p>Built-in rule - selected host QUUID list (valid when SystemScope=0)</p>
+        :type SystemQuuids: list of str
+        :param _SystemExcludeQuuids: <p>Built-in rule - remove Host QUUID list, highest priority, effective for all SystemScope</p>
+        :type SystemExcludeQuuids: list of str
+        :param _SystemTagIds: <p>Built-in rule - Security center tag ID list (when SystemScope=0, it is in OR relationship with SystemQuuids)</p>
+        :type SystemTagIds: list of str
+        :param _IsDefault: <p>true indicates the tenant has never saved judgment rules, and Rules and BanTtl are default values (not stored). false indicates the saved configuration in the database</p>
+        :type IsDefault: bool
+        :param _ModifyTime: <p>Last modification time (YYYY-MM-DD HH:MM:SS). It is an empty string when IsDefault=true.</p>
+        :type ModifyTime: str
+        :param _OpenSmartMode: <p>Whether intelligent allowlisting is enabled</p><p>Enumeration values:</p><ul><li>0: Disabled</li><li>1: Enabled</li></ul>
+        :type OpenSmartMode: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Rules = None
+        self._BanByRule = None
+        self._BanBlackIp = None
+        self._BanVulIp = None
+        self._BanTtl = None
+        self._CustomScope = None
+        self._CustomQuuids = None
+        self._CustomExcludeQuuids = None
+        self._CustomTagIds = None
+        self._SystemScope = None
+        self._SystemQuuids = None
+        self._SystemExcludeQuuids = None
+        self._SystemTagIds = None
+        self._IsDefault = None
+        self._ModifyTime = None
+        self._OpenSmartMode = None
+        self._RequestId = None
+
+    @property
+    def Rules(self):
+        r"""<p>Currently effective gear selection of the custom rule (judgment rules), 1-5 rules; when IsDefault=true, it is the subset shown for the default rule set (3 rules by default)</p>
+        :rtype: list of BruteAttackConfigRuleEDR
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+    @property
+    def BanByRule(self):
+        r"""<p>Custom rule blocking switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._BanByRule
+
+    @BanByRule.setter
+    def BanByRule(self, BanByRule):
+        self._BanByRule = BanByRule
+
+    @property
+    def BanBlackIp(self):
+        r"""<p>Built-in block IP blocking switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._BanBlackIp
+
+    @BanBlackIp.setter
+    def BanBlackIp(self, BanBlackIp):
+        self._BanBlackIp = BanBlackIp
+
+    @property
+    def BanVulIp(self):
+        r"""<p>Built-in vulnerability IP blocking switch: 0 - off, 1 - on</p>
+        :rtype: int
+        """
+        return self._BanVulIp
+
+    @BanVulIp.setter
+    def BanVulIp(self, BanVulIp):
+        self._BanVulIp = BanVulIp
+
+    @property
+    def BanTtl(self):
+        r"""<p>Blocking duration, in seconds; default value is 3600 when IsDefault=true</p>
+        :rtype: int
+        """
+        return self._BanTtl
+
+    @BanTtl.setter
+    def BanTtl(self, BanTtl):
+        self._BanTtl = BanTtl
+
+    @property
+    def CustomScope(self):
+        r"""<p>Asset scope where the custom rule takes effect: 0 - specified hosts (hit by CustomQuuids or CustomTagIds) 1 - all hosts</p>
+        :rtype: int
+        """
+        return self._CustomScope
+
+    @CustomScope.setter
+    def CustomScope(self, CustomScope):
+        self._CustomScope = CustomScope
+
+    @property
+    def CustomQuuids(self):
+        r"""<p>Custom rule - selected host QUUID list (valid when CustomScope=0)</p>
+        :rtype: list of str
+        """
+        return self._CustomQuuids
+
+    @CustomQuuids.setter
+    def CustomQuuids(self, CustomQuuids):
+        self._CustomQuuids = CustomQuuids
+
+    @property
+    def CustomExcludeQuuids(self):
+        r"""<p>Custom rule - remove Host QUUID list, highest priority, effective for all CustomScope</p>
+        :rtype: list of str
+        """
+        return self._CustomExcludeQuuids
+
+    @CustomExcludeQuuids.setter
+    def CustomExcludeQuuids(self, CustomExcludeQuuids):
+        self._CustomExcludeQuuids = CustomExcludeQuuids
+
+    @property
+    def CustomTagIds(self):
+        r"""<p>Custom rule - Security center tag ID list (when CustomScope=0, it is in OR relationship with CustomQuuids)</p>
+        :rtype: list of str
+        """
+        return self._CustomTagIds
+
+    @CustomTagIds.setter
+    def CustomTagIds(self, CustomTagIds):
+        self._CustomTagIds = CustomTagIds
+
+    @property
+    def SystemScope(self):
+        r"""<p>Asset scope where the built-in rule takes effect: 0 - specified hosts (hit by SystemQuuids or SystemTagIds) 1 - all hosts</p>
+        :rtype: int
+        """
+        return self._SystemScope
+
+    @SystemScope.setter
+    def SystemScope(self, SystemScope):
+        self._SystemScope = SystemScope
+
+    @property
+    def SystemQuuids(self):
+        r"""<p>Built-in rule - selected host QUUID list (valid when SystemScope=0)</p>
+        :rtype: list of str
+        """
+        return self._SystemQuuids
+
+    @SystemQuuids.setter
+    def SystemQuuids(self, SystemQuuids):
+        self._SystemQuuids = SystemQuuids
+
+    @property
+    def SystemExcludeQuuids(self):
+        r"""<p>Built-in rule - remove Host QUUID list, highest priority, effective for all SystemScope</p>
+        :rtype: list of str
+        """
+        return self._SystemExcludeQuuids
+
+    @SystemExcludeQuuids.setter
+    def SystemExcludeQuuids(self, SystemExcludeQuuids):
+        self._SystemExcludeQuuids = SystemExcludeQuuids
+
+    @property
+    def SystemTagIds(self):
+        r"""<p>Built-in rule - Security center tag ID list (when SystemScope=0, it is in OR relationship with SystemQuuids)</p>
+        :rtype: list of str
+        """
+        return self._SystemTagIds
+
+    @SystemTagIds.setter
+    def SystemTagIds(self, SystemTagIds):
+        self._SystemTagIds = SystemTagIds
+
+    @property
+    def IsDefault(self):
+        r"""<p>true indicates the tenant has never saved judgment rules, and Rules and BanTtl are default values (not stored). false indicates the saved configuration in the database</p>
+        :rtype: bool
+        """
+        return self._IsDefault
+
+    @IsDefault.setter
+    def IsDefault(self, IsDefault):
+        self._IsDefault = IsDefault
+
+    @property
+    def ModifyTime(self):
+        r"""<p>Last modification time (YYYY-MM-DD HH:MM:SS). It is an empty string when IsDefault=true.</p>
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def OpenSmartMode(self):
+        r"""<p>Whether intelligent allowlisting is enabled</p><p>Enumeration values:</p><ul><li>0: Disabled</li><li>1: Enabled</li></ul>
+        :rtype: int
+        """
+        return self._OpenSmartMode
+
+    @OpenSmartMode.setter
+    def OpenSmartMode(self, OpenSmartMode):
+        self._OpenSmartMode = OpenSmartMode
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = BruteAttackConfigRuleEDR()
+                obj._deserialize(item)
+                self._Rules.append(obj)
+        self._BanByRule = params.get("BanByRule")
+        self._BanBlackIp = params.get("BanBlackIp")
+        self._BanVulIp = params.get("BanVulIp")
+        self._BanTtl = params.get("BanTtl")
+        self._CustomScope = params.get("CustomScope")
+        self._CustomQuuids = params.get("CustomQuuids")
+        self._CustomExcludeQuuids = params.get("CustomExcludeQuuids")
+        self._CustomTagIds = params.get("CustomTagIds")
+        self._SystemScope = params.get("SystemScope")
+        self._SystemQuuids = params.get("SystemQuuids")
+        self._SystemExcludeQuuids = params.get("SystemExcludeQuuids")
+        self._SystemTagIds = params.get("SystemTagIds")
+        self._IsDefault = params.get("IsDefault")
+        self._ModifyTime = params.get("ModifyTime")
+        self._OpenSmartMode = params.get("OpenSmartMode")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeBruteAttackRulesRequest(AbstractModel):
     r"""DescribeBruteAttackRules request structure.
 
@@ -66871,6 +67509,60 @@ class DescribeCLSLogListV3Response(AbstractModel):
         if params.get("Topics") is not None:
             self._Topics = LogSearchTopics()
             self._Topics._deserialize(params.get("Topics"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCLSRegionsRequest(AbstractModel):
+    r"""DescribeCLSRegions request structure.
+
+    """
+
+
+class DescribeCLSRegionsResponse(AbstractModel):
+    r"""DescribeCLSRegions response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RegionInfo: <p>Region information.</p>
+        :type RegionInfo: list of CLSRegionGroupInfo
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RegionInfo = None
+        self._RequestId = None
+
+    @property
+    def RegionInfo(self):
+        r"""<p>Region information.</p>
+        :rtype: list of CLSRegionGroupInfo
+        """
+        return self._RegionInfo
+
+    @RegionInfo.setter
+    def RegionInfo(self, RegionInfo):
+        self._RegionInfo = RegionInfo
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("RegionInfo") is not None:
+            self._RegionInfo = []
+            for item in params.get("RegionInfo"):
+                obj = CLSRegionGroupInfo()
+                obj._deserialize(item)
+                self._RegionInfo.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -68886,10 +69578,13 @@ class DescribeCWPExposePathResponse(AbstractModel):
         r"""
         :param _Content: <p>Cloud boundary analysis path node content</p>
         :type Content: str
+        :param _PathCount: <p>Number of Internet nodes</p>
+        :type PathCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._Content = None
+        self._PathCount = None
         self._RequestId = None
 
     @property
@@ -68902,6 +69597,17 @@ class DescribeCWPExposePathResponse(AbstractModel):
     @Content.setter
     def Content(self, Content):
         self._Content = Content
+
+    @property
+    def PathCount(self):
+        r"""<p>Number of Internet nodes</p>
+        :rtype: int
+        """
+        return self._PathCount
+
+    @PathCount.setter
+    def PathCount(self, PathCount):
+        self._PathCount = PathCount
 
     @property
     def RequestId(self):
@@ -68917,6 +69623,7 @@ class DescribeCWPExposePathResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Content = params.get("Content")
+        self._PathCount = params.get("PathCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -80614,6 +81321,36 @@ class DescribeCosAuditAppIdListRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _MemberId: 
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribeCosAuditAppIdListResponse(AbstractModel):
     r"""DescribeCosAuditAppIdList response structure.
@@ -80766,6 +81503,36 @@ class DescribeCosAuditPayInfoRequest(AbstractModel):
     r"""DescribeCosAuditPayInfo request structure.
 
     """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: 
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class DescribeCosAuditPayInfoResponse(AbstractModel):
@@ -85860,26 +86627,29 @@ class DescribeDspmAssetFieldListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AssetId: Asset instance ID
+        :param _AssetId: <p>Asset instance id</p>
         :type AssetId: str
-        :param _DbName: Database name.
+        :param _DbName: <p>Database name</p>
         :type DbName: str
-        :param _TableName: Table name
+        :param _TableName: <p>Table name.</p>
         :type TableName: str
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Filter: Filter items.
+        :param _Filter: <p>Filter item</p>
         :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _SchemaName: <p>SchemaName</p>
+        :type SchemaName: str
         """
         self._AssetId = None
         self._DbName = None
         self._TableName = None
         self._MemberId = None
         self._Filter = None
+        self._SchemaName = None
 
     @property
     def AssetId(self):
-        r"""Asset instance ID
+        r"""<p>Asset instance id</p>
         :rtype: str
         """
         return self._AssetId
@@ -85890,7 +86660,7 @@ class DescribeDspmAssetFieldListRequest(AbstractModel):
 
     @property
     def DbName(self):
-        r"""Database name.
+        r"""<p>Database name</p>
         :rtype: str
         """
         return self._DbName
@@ -85901,7 +86671,7 @@ class DescribeDspmAssetFieldListRequest(AbstractModel):
 
     @property
     def TableName(self):
-        r"""Table name
+        r"""<p>Table name.</p>
         :rtype: str
         """
         return self._TableName
@@ -85923,7 +86693,7 @@ class DescribeDspmAssetFieldListRequest(AbstractModel):
 
     @property
     def Filter(self):
-        r"""Filter items.
+        r"""<p>Filter item</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
         return self._Filter
@@ -85931,6 +86701,17 @@ class DescribeDspmAssetFieldListRequest(AbstractModel):
     @Filter.setter
     def Filter(self, Filter):
         self._Filter = Filter
+
+    @property
+    def SchemaName(self):
+        r"""<p>SchemaName</p>
+        :rtype: str
+        """
+        return self._SchemaName
+
+    @SchemaName.setter
+    def SchemaName(self, SchemaName):
+        self._SchemaName = SchemaName
 
 
     def _deserialize(self, params):
@@ -85941,6 +86722,7 @@ class DescribeDspmAssetFieldListRequest(AbstractModel):
         if params.get("Filter") is not None:
             self._Filter = Filter()
             self._Filter._deserialize(params.get("Filter"))
+        self._SchemaName = params.get("SchemaName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -85958,9 +86740,9 @@ class DescribeDspmAssetFieldListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: Total number.
+        :param _TotalCount: <p>Total.</p>
         :type TotalCount: int
-        :param _DataSet: Result set.
+        :param _DataSet: <p>Result set</p>
         :type DataSet: list of DspmAssetFieldInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -85971,7 +86753,7 @@ class DescribeDspmAssetFieldListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""Total number.
+        r"""<p>Total.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -85982,7 +86764,7 @@ class DescribeDspmAssetFieldListResponse(AbstractModel):
 
     @property
     def DataSet(self):
-        r"""Result set.
+        r"""<p>Result set</p>
         :rtype: list of DspmAssetFieldInfo
         """
         return self._DataSet
@@ -86816,23 +87598,26 @@ class DescribeDspmAssetTableListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AssetId: Asset instance ID
+        :param _AssetId: <p>Asset instance id</p>
         :type AssetId: str
-        :param _DbName: Database name.
+        :param _DbName: <p>Database name.</p>
         :type DbName: str
+        :param _SchemaName: <p>Schema name</p>
+        :type SchemaName: str
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Filter: Filter items.
+        :param _Filter: <p>Filter item</p>
         :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
         self._AssetId = None
         self._DbName = None
+        self._SchemaName = None
         self._MemberId = None
         self._Filter = None
 
     @property
     def AssetId(self):
-        r"""Asset instance ID
+        r"""<p>Asset instance id</p>
         :rtype: str
         """
         return self._AssetId
@@ -86843,7 +87628,7 @@ class DescribeDspmAssetTableListRequest(AbstractModel):
 
     @property
     def DbName(self):
-        r"""Database name.
+        r"""<p>Database name.</p>
         :rtype: str
         """
         return self._DbName
@@ -86851,6 +87636,17 @@ class DescribeDspmAssetTableListRequest(AbstractModel):
     @DbName.setter
     def DbName(self, DbName):
         self._DbName = DbName
+
+    @property
+    def SchemaName(self):
+        r"""<p>Schema name</p>
+        :rtype: str
+        """
+        return self._SchemaName
+
+    @SchemaName.setter
+    def SchemaName(self, SchemaName):
+        self._SchemaName = SchemaName
 
     @property
     def MemberId(self):
@@ -86865,7 +87661,7 @@ class DescribeDspmAssetTableListRequest(AbstractModel):
 
     @property
     def Filter(self):
-        r"""Filter items.
+        r"""<p>Filter item</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
         return self._Filter
@@ -86878,6 +87674,7 @@ class DescribeDspmAssetTableListRequest(AbstractModel):
     def _deserialize(self, params):
         self._AssetId = params.get("AssetId")
         self._DbName = params.get("DbName")
+        self._SchemaName = params.get("SchemaName")
         self._MemberId = params.get("MemberId")
         if params.get("Filter") is not None:
             self._Filter = Filter()
@@ -86899,9 +87696,9 @@ class DescribeDspmAssetTableListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: Total number.
+        :param _TotalCount: <p>Total.</p>
         :type TotalCount: int
-        :param _DataSet: Result set.
+        :param _DataSet: <p>Result set</p>
         :type DataSet: list of DspmAssetTableInfo
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -86912,7 +87709,7 @@ class DescribeDspmAssetTableListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""Total number.
+        r"""<p>Total.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -86923,7 +87720,7 @@ class DescribeDspmAssetTableListResponse(AbstractModel):
 
     @property
     def DataSet(self):
-        r"""Result set.
+        r"""<p>Result set</p>
         :rtype: list of DspmAssetTableInfo
         """
         return self._DataSet
@@ -94834,9 +95631,9 @@ class DescribeEdrAlertInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Target: <p>Alarm location information (including cross-account AppID)</p>
+        :param _Target: <p>Alert locating information (including cross-account AppID).</p>
         :type Target: :class:`tencentcloud.csip.v20221121.models.EdrAlertTarget`
-        :param _MemberId: <p>Group account member id</p>
+        :param _MemberId: <p>Member id of the organization account.</p>
         :type MemberId: list of str
         """
         self._Target = None
@@ -94844,7 +95641,7 @@ class DescribeEdrAlertInfoRequest(AbstractModel):
 
     @property
     def Target(self):
-        r"""<p>Alarm location information (including cross-account AppID)</p>
+        r"""<p>Alert locating information (including cross-account AppID).</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.EdrAlertTarget`
         """
         return self._Target
@@ -94855,7 +95652,7 @@ class DescribeEdrAlertInfoRequest(AbstractModel):
 
     @property
     def MemberId(self):
-        r"""<p>Group account member id</p>
+        r"""<p>Member id of the organization account.</p>
         :rtype: list of str
         """
         return self._MemberId
@@ -94887,7 +95684,7 @@ class DescribeEdrAlertInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Alert: <p>Alert details</p>
+        :param _Alert: <p>Alert details.</p>
         :type Alert: :class:`tencentcloud.csip.v20221121.models.EdrAlertDetail`
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -94897,7 +95694,7 @@ class DescribeEdrAlertInfoResponse(AbstractModel):
 
     @property
     def Alert(self):
-        r"""<p>Alert details</p>
+        r"""<p>Alert details.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.EdrAlertDetail`
         """
         return self._Alert
@@ -96497,13 +97294,13 @@ class DescribeExposePathRequest(AbstractModel):
         r"""
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _AssetId: Asset ID
+        :param _AssetId: <p>Asset ID.</p>
         :type AssetId: str
-        :param _Ip: Asset IP
+        :param _Ip: <p>Asset IP</p>
         :type Ip: str
-        :param _Domain: Asset domain
+        :param _Domain: <p>Asset Domain</p>
         :type Domain: str
-        :param _Port: Port or port range
+        :param _Port: <p>Port or port range</p>
         :type Port: str
         """
         self._MemberId = None
@@ -96525,7 +97322,7 @@ class DescribeExposePathRequest(AbstractModel):
 
     @property
     def AssetId(self):
-        r"""Asset ID
+        r"""<p>Asset ID.</p>
         :rtype: str
         """
         return self._AssetId
@@ -96536,7 +97333,7 @@ class DescribeExposePathRequest(AbstractModel):
 
     @property
     def Ip(self):
-        r"""Asset IP
+        r"""<p>Asset IP</p>
         :rtype: str
         """
         return self._Ip
@@ -96547,7 +97344,7 @@ class DescribeExposePathRequest(AbstractModel):
 
     @property
     def Domain(self):
-        r"""Asset domain
+        r"""<p>Asset Domain</p>
         :rtype: str
         """
         return self._Domain
@@ -96558,7 +97355,7 @@ class DescribeExposePathRequest(AbstractModel):
 
     @property
     def Port(self):
-        r"""Port or port range
+        r"""<p>Port or port range</p>
         :rtype: str
         """
         return self._Port
@@ -96591,17 +97388,20 @@ class DescribeExposePathResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Content: Content within the cloud boundary analysis path node
+        :param _Content: <p>Cloud boundary analysis path node content</p>
         :type Content: str
+        :param _PathCount: <p>Number of Internet nodes</p>
+        :type PathCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
         self._Content = None
+        self._PathCount = None
         self._RequestId = None
 
     @property
     def Content(self):
-        r"""Content within the cloud boundary analysis path node
+        r"""<p>Cloud boundary analysis path node content</p>
         :rtype: str
         """
         return self._Content
@@ -96609,6 +97409,17 @@ class DescribeExposePathResponse(AbstractModel):
     @Content.setter
     def Content(self, Content):
         self._Content = Content
+
+    @property
+    def PathCount(self):
+        r"""<p>Number of Internet nodes</p>
+        :rtype: int
+        """
+        return self._PathCount
+
+    @PathCount.setter
+    def PathCount(self, PathCount):
+        self._PathCount = PathCount
 
     @property
     def RequestId(self):
@@ -96624,6 +97435,7 @@ class DescribeExposePathResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Content = params.get("Content")
+        self._PathCount = params.get("PathCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -98625,15 +99437,15 @@ class DescribeHostVulRiskListRequest(AbstractModel):
         r"""
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Filters: <p>Filter condition array. Multi-condition with each other is AND relationship<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filter<br>Keyword: Keyword fuzzy search (multiple words use | to separate, fuzzy matching for vulnerability name/CVEID)<br>Category: Vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: Remediation status<br>Label: VPR risk tag<br>InstanceID: Instance ID<br>CheckMethod: Detection method</p>
+        :param _Filters: <p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filtering<br>Keyword: keyword fuzzy search (use | to separate multiple words, fuzzy matching for vulnerability name/CVEID)<br>Category: vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: remediation status<br>Label: VPR risk tag<br>InstanceID: instance ID<br>CheckMethod: detection method</p>
         :type Filters: list of Filters
-        :param _Limit: <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+        :param _Limit: <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
         :type Limit: int
-        :param _Offset: <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+        :param _Offset: <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
         :type Offset: int
-        :param _Order: <p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+        :param _Order: <p>Sorting order<br>Enumeration values:<br>ASC: ascending<br>DESC: descending<br>Default value: DESC</p>
         :type Order: str
-        :param _By: <p>Sorting field<br>Enumeration value:<br>LatestScanTime: latest scan time<br>Default value: LatestScanTime</p>
+        :param _By: <p>Sorting field<br>Enumeration values:<br>LatestScanTime: Latest scan time<br>Default value: LatestScanTime</p>
         :type By: str
         """
         self._MemberId = None
@@ -98656,7 +99468,7 @@ class DescribeHostVulRiskListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<p>Filter condition array. Multi-condition with each other is AND relationship<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filter<br>Keyword: Keyword fuzzy search (multiple words use | to separate, fuzzy matching for vulnerability name/CVEID)<br>Category: Vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: Remediation status<br>Label: VPR risk tag<br>InstanceID: Instance ID<br>CheckMethod: Detection method</p>
+        r"""<p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filtering<br>Keyword: keyword fuzzy search (use | to separate multiple words, fuzzy matching for vulnerability name/CVEID)<br>Category: vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: remediation status<br>Label: VPR risk tag<br>InstanceID: instance ID<br>CheckMethod: detection method</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -98667,7 +99479,7 @@ class DescribeHostVulRiskListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+        r"""<p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
         :rtype: int
         """
         return self._Limit
@@ -98678,7 +99490,7 @@ class DescribeHostVulRiskListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+        r"""<p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
         :rtype: int
         """
         return self._Offset
@@ -98689,7 +99501,7 @@ class DescribeHostVulRiskListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""<p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+        r"""<p>Sorting order<br>Enumeration values:<br>ASC: ascending<br>DESC: descending<br>Default value: DESC</p>
         :rtype: str
         """
         return self._Order
@@ -98700,7 +99512,7 @@ class DescribeHostVulRiskListRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""<p>Sorting field<br>Enumeration value:<br>LatestScanTime: latest scan time<br>Default value: LatestScanTime</p>
+        r"""<p>Sorting field<br>Enumeration values:<br>LatestScanTime: Latest scan time<br>Default value: LatestScanTime</p>
         :rtype: str
         """
         return self._By
@@ -98739,9 +99551,9 @@ class DescribeHostVulRiskListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _List: <p>Host vulnerability risk list (aggregated by vulnerability)</p>
+        :param _List: <p>Host vulnerability risk list (aggregated by vulnerability dimension)</p>
         :type List: list of HostVulRisk
-        :param _TotalCount: <p>Total number of secrets.</p>
+        :param _TotalCount: <p>Total number of secrets</p>
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -98752,7 +99564,7 @@ class DescribeHostVulRiskListResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""<p>Host vulnerability risk list (aggregated by vulnerability)</p>
+        r"""<p>Host vulnerability risk list (aggregated by vulnerability dimension)</p>
         :rtype: list of HostVulRisk
         """
         return self._List
@@ -98763,7 +99575,7 @@ class DescribeHostVulRiskListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of secrets.</p>
+        r"""<p>Total number of secrets</p>
         :rtype: int
         """
         return self._TotalCount
@@ -104637,6 +105449,363 @@ class DescribeLogAnalysisKafkaDeliveryResponse(AbstractModel):
                 obj = LogAnalysisDeliveryCategory()
                 obj._deserialize(item)
                 self._DeliveryCategories.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisKafkaInstancesRequest(AbstractModel):
+    r"""DescribeLogAnalysisKafkaInstances request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CkafkaUin: <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+        :type CkafkaUin: str
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        """
+        self._CkafkaUin = None
+        self._MemberId = None
+
+    @property
+    def CkafkaUin(self):
+        r"""<p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+        :rtype: str
+        """
+        return self._CkafkaUin
+
+    @CkafkaUin.setter
+    def CkafkaUin(self, CkafkaUin):
+        self._CkafkaUin = CkafkaUin
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._CkafkaUin = params.get("CkafkaUin")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisKafkaInstancesResponse(AbstractModel):
+    r"""DescribeLogAnalysisKafkaInstances response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>List of running CKafka instances, returned as a summary of results by region.</p>
+        :type Data: list of KafkaInstanceItem
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>List of running CKafka instances, returned as a summary of results by region.</p>
+        :rtype: list of KafkaInstanceItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = KafkaInstanceItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisKafkaRoutersRequest(AbstractModel):
+    r"""DescribeLogAnalysisKafkaRouters request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RegionId: <p>Region ID of the CKafka instance, for example, ap-guangzhou.</p>
+        :type RegionId: str
+        :param _Instance: <p>ID of the CKafka instance whose route is to be queried, for example, ckafka-7ghz3q2m.</p>
+        :type Instance: str
+        :param _CkafkaUin: <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the login account UIN.</p>
+        :type CkafkaUin: str
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        """
+        self._RegionId = None
+        self._Instance = None
+        self._CkafkaUin = None
+        self._MemberId = None
+
+    @property
+    def RegionId(self):
+        r"""<p>Region ID of the CKafka instance, for example, ap-guangzhou.</p>
+        :rtype: str
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+    @property
+    def Instance(self):
+        r"""<p>ID of the CKafka instance whose route is to be queried, for example, ckafka-7ghz3q2m.</p>
+        :rtype: str
+        """
+        return self._Instance
+
+    @Instance.setter
+    def Instance(self, Instance):
+        self._Instance = Instance
+
+    @property
+    def CkafkaUin(self):
+        r"""<p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the login account UIN.</p>
+        :rtype: str
+        """
+        return self._CkafkaUin
+
+    @CkafkaUin.setter
+    def CkafkaUin(self, CkafkaUin):
+        self._CkafkaUin = CkafkaUin
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._RegionId = params.get("RegionId")
+        self._Instance = params.get("Instance")
+        self._CkafkaUin = params.get("CkafkaUin")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisKafkaRoutersResponse(AbstractModel):
+    r"""DescribeLogAnalysisKafkaRouters response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>CKafka routing configuration returned by three access methods: public network domain, support environment, and VPC internal routing.</p>
+        :type Data: list of RouterConfigItem
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>CKafka routing configuration returned by three access methods: public network domain, support environment, and VPC internal routing.</p>
+        :rtype: list of RouterConfigItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = RouterConfigItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisKafkaTopicsRequest(AbstractModel):
+    r"""DescribeLogAnalysisKafkaTopics request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RegionId: <p>ID of the region where the CKafka instance resides, for example, ap-guangzhou.</p>
+        :type RegionId: str
+        :param _Instance: <p>ID of the CKafka instance for the Topic to query, for example, CKafka-7ghz3q2m.</p>
+        :type Instance: str
+        :param _CkafkaUin: <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+        :type CkafkaUin: str
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        """
+        self._RegionId = None
+        self._Instance = None
+        self._CkafkaUin = None
+        self._MemberId = None
+
+    @property
+    def RegionId(self):
+        r"""<p>ID of the region where the CKafka instance resides, for example, ap-guangzhou.</p>
+        :rtype: str
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+    @property
+    def Instance(self):
+        r"""<p>ID of the CKafka instance for the Topic to query, for example, CKafka-7ghz3q2m.</p>
+        :rtype: str
+        """
+        return self._Instance
+
+    @Instance.setter
+    def Instance(self, Instance):
+        self._Instance = Instance
+
+    @property
+    def CkafkaUin(self):
+        r"""<p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+        :rtype: str
+        """
+        return self._CkafkaUin
+
+    @CkafkaUin.setter
+    def CkafkaUin(self, CkafkaUin):
+        self._CkafkaUin = CkafkaUin
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._RegionId = params.get("RegionId")
+        self._Instance = params.get("Instance")
+        self._CkafkaUin = params.get("CkafkaUin")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisKafkaTopicsResponse(AbstractModel):
+    r"""DescribeLogAnalysisKafkaTopics response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>CKafka Topic list. This API paginates queries for all topics in a specified CKafka instance.</p>
+        :type Data: list of KafkaTopicItem
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>CKafka Topic list. This API paginates queries for all topics in a specified CKafka instance.</p>
+        :rtype: list of KafkaTopicItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = KafkaTopicItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -114051,6 +115220,185 @@ class DescribeRiskCenterRiskTrendAnalysisResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeRiskCenterScanPlansRequest(AbstractModel):
+    r"""DescribeRiskCenterScanPlans request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        :param _Order: Sorting type
+        :type Order: str
+        :param _By: Sorting field.
+        :type By: str
+        :param _Filters: Filtered Content
+        :type Filters: list of Filters
+        :param _Limit: Pagination size.
+        :type Limit: int
+        :param _Offset: Offset.
+        :type Offset: int
+        """
+        self._MemberId = None
+        self._Order = None
+        self._By = None
+        self._Filters = None
+        self._Limit = None
+        self._Offset = None
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Order(self):
+        r"""Sorting type
+        :rtype: str
+        """
+        return self._Order
+
+    @Order.setter
+    def Order(self, Order):
+        self._Order = Order
+
+    @property
+    def By(self):
+        r"""Sorting field.
+        :rtype: str
+        """
+        return self._By
+
+    @By.setter
+    def By(self, By):
+        self._By = By
+
+    @property
+    def Filters(self):
+        r"""Filtered Content
+        :rtype: list of Filters
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Limit(self):
+        r"""Pagination size.
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""Offset.
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Order = params.get("Order")
+        self._By = params.get("By")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filters()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeRiskCenterScanPlansResponse(AbstractModel):
+    r"""DescribeRiskCenterScanPlans response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ScanPlans: Scan plan
+        :type ScanPlans: list of RiskCenterScanPlanItem
+        :param _TotalCount: Number of plans
+        :type TotalCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._ScanPlans = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def ScanPlans(self):
+        r"""Scan plan
+        :rtype: list of RiskCenterScanPlanItem
+        """
+        return self._ScanPlans
+
+    @ScanPlans.setter
+    def ScanPlans(self, ScanPlans):
+        self._ScanPlans = ScanPlans
+
+    @property
+    def TotalCount(self):
+        r"""Number of plans
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ScanPlans") is not None:
+            self._ScanPlans = []
+            for item in params.get("ScanPlans"):
+                obj = RiskCenterScanPlanItem()
+                obj._deserialize(item)
+                self._ScanPlans.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeRiskCenterServerRiskListRequest(AbstractModel):
     r"""DescribeRiskCenterServerRiskList request structure.
 
@@ -114941,6 +116289,310 @@ class DescribeRiskItemListResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Data.append(obj)
         self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeRiskLoginDetectConfigEDRRequest(AbstractModel):
+    r"""DescribeRiskLoginDetectConfigEDR request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeRiskLoginDetectConfigEDRResponse(AbstractModel):
+    r"""DescribeRiskLoginDetectConfigEDR response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _OverseasIPEnable: <p>Overseas IP login switch: 0 - off, 1 - on</p>
+        :type OverseasIPEnable: int
+        :param _OverseasIPLevel: <p>Overseas IP logon alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :type OverseasIPLevel: int
+        :param _UnusualAreaEnable: <p>IP unusual location switch: 0-off 1-on</p>
+        :type UnusualAreaEnable: int
+        :param _UnusualAreaLevel: <p>Alarm level for IP login from an unusual location: 0: high risk, 1: notification, 2: medium risk, 3: low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :type UnusualAreaLevel: int
+        :param _OffWorkTimeEnable: <p>Non-working hours login switch: 0-off 1-on</p>
+        :type OffWorkTimeEnable: int
+        :param _OffWorkTimeLevel: <p>Non-working time login alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :type OffWorkTimeLevel: int
+        :param _WorkTimeStart: <p>Valid working hours start from, HH:MM (00:00-23:59)</p>
+        :type WorkTimeStart: str
+        :param _WorkTimeEnd: <p>Valid working hours end at, HH:MM (00:00-23:59)</p>
+        :type WorkTimeEnd: str
+        :param _WorkDays: <p>Effective week, separate with commas 1-7 (1=Monday). An empty string means all</p>
+        :type WorkDays: str
+        :param _AutoLearnEnable: <p>Login baseline automatic learning switch: 0-off 1-on</p>
+        :type AutoLearnEnable: int
+        :param _Scope: <p>Effective asset scope: 0 - specified hosts (Quuids or TagIds hit) 1 - all hosts</p>
+        :type Scope: int
+        :param _Quuids: <p>Selected host QUUID list (valid when Scope=0)</p>
+        :type Quuids: list of str
+        :param _ExcludeQuuids: <p>Host QUUID removal list, highest priority, takes effect for ALL scopes</p>
+        :type ExcludeQuuids: list of str
+        :param _TagIds: <p>Security center tag ID list (OR with Quuids when Scope=0)</p>
+        :type TagIds: list of str
+        :param _IsDefault: <p>true indicates the tenant has no configuration record, and this response is a default configuration constructed by payment level (not saved to the database); false indicates a saved configuration in the database</p>
+        :type IsDefault: bool
+        :param _ModifyTime: <p>Last modification time (YYYY-MM-DD HH:MM:SS). It is an empty string when IsDefault=true.</p>
+        :type ModifyTime: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._OverseasIPEnable = None
+        self._OverseasIPLevel = None
+        self._UnusualAreaEnable = None
+        self._UnusualAreaLevel = None
+        self._OffWorkTimeEnable = None
+        self._OffWorkTimeLevel = None
+        self._WorkTimeStart = None
+        self._WorkTimeEnd = None
+        self._WorkDays = None
+        self._AutoLearnEnable = None
+        self._Scope = None
+        self._Quuids = None
+        self._ExcludeQuuids = None
+        self._TagIds = None
+        self._IsDefault = None
+        self._ModifyTime = None
+        self._RequestId = None
+
+    @property
+    def OverseasIPEnable(self):
+        r"""<p>Overseas IP login switch: 0 - off, 1 - on</p>
+        :rtype: int
+        """
+        return self._OverseasIPEnable
+
+    @OverseasIPEnable.setter
+    def OverseasIPEnable(self, OverseasIPEnable):
+        self._OverseasIPEnable = OverseasIPEnable
+
+    @property
+    def OverseasIPLevel(self):
+        r"""<p>Overseas IP logon alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :rtype: int
+        """
+        return self._OverseasIPLevel
+
+    @OverseasIPLevel.setter
+    def OverseasIPLevel(self, OverseasIPLevel):
+        self._OverseasIPLevel = OverseasIPLevel
+
+    @property
+    def UnusualAreaEnable(self):
+        r"""<p>IP unusual location switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._UnusualAreaEnable
+
+    @UnusualAreaEnable.setter
+    def UnusualAreaEnable(self, UnusualAreaEnable):
+        self._UnusualAreaEnable = UnusualAreaEnable
+
+    @property
+    def UnusualAreaLevel(self):
+        r"""<p>Alarm level for IP login from an unusual location: 0: high risk, 1: notification, 2: medium risk, 3: low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :rtype: int
+        """
+        return self._UnusualAreaLevel
+
+    @UnusualAreaLevel.setter
+    def UnusualAreaLevel(self, UnusualAreaLevel):
+        self._UnusualAreaLevel = UnusualAreaLevel
+
+    @property
+    def OffWorkTimeEnable(self):
+        r"""<p>Non-working hours login switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._OffWorkTimeEnable
+
+    @OffWorkTimeEnable.setter
+    def OffWorkTimeEnable(self, OffWorkTimeEnable):
+        self._OffWorkTimeEnable = OffWorkTimeEnable
+
+    @property
+    def OffWorkTimeLevel(self):
+        r"""<p>Non-working time login alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :rtype: int
+        """
+        return self._OffWorkTimeLevel
+
+    @OffWorkTimeLevel.setter
+    def OffWorkTimeLevel(self, OffWorkTimeLevel):
+        self._OffWorkTimeLevel = OffWorkTimeLevel
+
+    @property
+    def WorkTimeStart(self):
+        r"""<p>Valid working hours start from, HH:MM (00:00-23:59)</p>
+        :rtype: str
+        """
+        return self._WorkTimeStart
+
+    @WorkTimeStart.setter
+    def WorkTimeStart(self, WorkTimeStart):
+        self._WorkTimeStart = WorkTimeStart
+
+    @property
+    def WorkTimeEnd(self):
+        r"""<p>Valid working hours end at, HH:MM (00:00-23:59)</p>
+        :rtype: str
+        """
+        return self._WorkTimeEnd
+
+    @WorkTimeEnd.setter
+    def WorkTimeEnd(self, WorkTimeEnd):
+        self._WorkTimeEnd = WorkTimeEnd
+
+    @property
+    def WorkDays(self):
+        r"""<p>Effective week, separate with commas 1-7 (1=Monday). An empty string means all</p>
+        :rtype: str
+        """
+        return self._WorkDays
+
+    @WorkDays.setter
+    def WorkDays(self, WorkDays):
+        self._WorkDays = WorkDays
+
+    @property
+    def AutoLearnEnable(self):
+        r"""<p>Login baseline automatic learning switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._AutoLearnEnable
+
+    @AutoLearnEnable.setter
+    def AutoLearnEnable(self, AutoLearnEnable):
+        self._AutoLearnEnable = AutoLearnEnable
+
+    @property
+    def Scope(self):
+        r"""<p>Effective asset scope: 0 - specified hosts (Quuids or TagIds hit) 1 - all hosts</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Quuids(self):
+        r"""<p>Selected host QUUID list (valid when Scope=0)</p>
+        :rtype: list of str
+        """
+        return self._Quuids
+
+    @Quuids.setter
+    def Quuids(self, Quuids):
+        self._Quuids = Quuids
+
+    @property
+    def ExcludeQuuids(self):
+        r"""<p>Host QUUID removal list, highest priority, takes effect for ALL scopes</p>
+        :rtype: list of str
+        """
+        return self._ExcludeQuuids
+
+    @ExcludeQuuids.setter
+    def ExcludeQuuids(self, ExcludeQuuids):
+        self._ExcludeQuuids = ExcludeQuuids
+
+    @property
+    def TagIds(self):
+        r"""<p>Security center tag ID list (OR with Quuids when Scope=0)</p>
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+    @property
+    def IsDefault(self):
+        r"""<p>true indicates the tenant has no configuration record, and this response is a default configuration constructed by payment level (not saved to the database); false indicates a saved configuration in the database</p>
+        :rtype: bool
+        """
+        return self._IsDefault
+
+    @IsDefault.setter
+    def IsDefault(self, IsDefault):
+        self._IsDefault = IsDefault
+
+    @property
+    def ModifyTime(self):
+        r"""<p>Last modification time (YYYY-MM-DD HH:MM:SS). It is an empty string when IsDefault=true.</p>
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._OverseasIPEnable = params.get("OverseasIPEnable")
+        self._OverseasIPLevel = params.get("OverseasIPLevel")
+        self._UnusualAreaEnable = params.get("UnusualAreaEnable")
+        self._UnusualAreaLevel = params.get("UnusualAreaLevel")
+        self._OffWorkTimeEnable = params.get("OffWorkTimeEnable")
+        self._OffWorkTimeLevel = params.get("OffWorkTimeLevel")
+        self._WorkTimeStart = params.get("WorkTimeStart")
+        self._WorkTimeEnd = params.get("WorkTimeEnd")
+        self._WorkDays = params.get("WorkDays")
+        self._AutoLearnEnable = params.get("AutoLearnEnable")
+        self._Scope = params.get("Scope")
+        self._Quuids = params.get("Quuids")
+        self._ExcludeQuuids = params.get("ExcludeQuuids")
+        self._TagIds = params.get("TagIds")
+        self._IsDefault = params.get("IsDefault")
+        self._ModifyTime = params.get("ModifyTime")
         self._RequestId = params.get("RequestId")
 
 
@@ -120093,6 +121745,12 @@ class DescribeSkillScanPayInfoResponse(AbstractModel):
         :type Uin: str
         :param _NickName: <p>Tenant nickname</p>
         :type NickName: str
+        :param _PostPayStatus: <p>Postpaid resource status<br>Enumeration values:<br>0: Not activated<br>1: Normal<br>2: Isolated</p>
+        :type PostPayStatus: int
+        :param _PostPayResourceId: <p>Postpaid resource ID, empty if post-payment is not enabled</p>
+        :type PostPayResourceId: str
+        :param _PostPayBeginTime: <p>Activation time of the postpaid resources. This field is empty if the postpaid mode is not enabled. Format: YYYY-MM-DD HH:mm:ss</p>
+        :type PostPayBeginTime: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
         """
@@ -120111,6 +121769,9 @@ class DescribeSkillScanPayInfoResponse(AbstractModel):
         self._TimeNow = None
         self._Uin = None
         self._NickName = None
+        self._PostPayStatus = None
+        self._PostPayResourceId = None
+        self._PostPayBeginTime = None
         self._RequestId = None
 
     @property
@@ -120279,6 +121940,39 @@ class DescribeSkillScanPayInfoResponse(AbstractModel):
         self._NickName = NickName
 
     @property
+    def PostPayStatus(self):
+        r"""<p>Postpaid resource status<br>Enumeration values:<br>0: Not activated<br>1: Normal<br>2: Isolated</p>
+        :rtype: int
+        """
+        return self._PostPayStatus
+
+    @PostPayStatus.setter
+    def PostPayStatus(self, PostPayStatus):
+        self._PostPayStatus = PostPayStatus
+
+    @property
+    def PostPayResourceId(self):
+        r"""<p>Postpaid resource ID, empty if post-payment is not enabled</p>
+        :rtype: str
+        """
+        return self._PostPayResourceId
+
+    @PostPayResourceId.setter
+    def PostPayResourceId(self, PostPayResourceId):
+        self._PostPayResourceId = PostPayResourceId
+
+    @property
+    def PostPayBeginTime(self):
+        r"""<p>Activation time of the postpaid resources. This field is empty if the postpaid mode is not enabled. Format: YYYY-MM-DD HH:mm:ss</p>
+        :rtype: str
+        """
+        return self._PostPayBeginTime
+
+    @PostPayBeginTime.setter
+    def PostPayBeginTime(self, PostPayBeginTime):
+        self._PostPayBeginTime = PostPayBeginTime
+
+    @property
     def RequestId(self):
         r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :rtype: str
@@ -120306,6 +122000,9 @@ class DescribeSkillScanPayInfoResponse(AbstractModel):
         self._TimeNow = params.get("TimeNow")
         self._Uin = params.get("Uin")
         self._NickName = params.get("NickName")
+        self._PostPayStatus = params.get("PostPayStatus")
+        self._PostPayResourceId = params.get("PostPayResourceId")
+        self._PostPayBeginTime = params.get("PostPayBeginTime")
         self._RequestId = params.get("RequestId")
 
 
@@ -123927,15 +125624,15 @@ class DescribeVulComponentRelateHostRequest(AbstractModel):
         r"""
         :param _VulID: <p>Vulnerability ID (vul_vuls.id)</p>
         :type VulID: int
-        :param _Name: <p>Component name.</p>
+        :param _Name: <p>Component name</p>
         :type Name: str
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Filters: <p>Filter conditions array, multi-condition with each other are AND relationship<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
+        :param _Filters: <p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
         :type Filters: list of Filters
-        :param _Limit: <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+        :param _Limit: <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
         :type Limit: int
-        :param _Offset: <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+        :param _Offset: <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
         :type Offset: int
         """
         self._VulID = None
@@ -123958,7 +125655,7 @@ class DescribeVulComponentRelateHostRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Component name.</p>
+        r"""<p>Component name</p>
         :rtype: str
         """
         return self._Name
@@ -123980,7 +125677,7 @@ class DescribeVulComponentRelateHostRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<p>Filter conditions array, multi-condition with each other are AND relationship<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
+        r"""<p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -123991,7 +125688,7 @@ class DescribeVulComponentRelateHostRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+        r"""<p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
         :rtype: int
         """
         return self._Limit
@@ -124002,7 +125699,7 @@ class DescribeVulComponentRelateHostRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+        r"""<p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
         :rtype: int
         """
         return self._Offset
@@ -124041,9 +125738,9 @@ class DescribeVulComponentRelateHostResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _List: <p>List of hosts affected by the component</p>
+        :param _List: <p>List of affected hosts</p>
         :type List: list of HostVulComponent
-        :param _TotalCount: <p>Total number of secrets.</p>
+        :param _TotalCount: <p>Total number of secrets</p>
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -124054,7 +125751,7 @@ class DescribeVulComponentRelateHostResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""<p>List of hosts affected by the component</p>
+        r"""<p>List of affected hosts</p>
         :rtype: list of HostVulComponent
         """
         return self._List
@@ -124065,7 +125762,7 @@ class DescribeVulComponentRelateHostResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of secrets.</p>
+        r"""<p>Total number of secrets</p>
         :rtype: int
         """
         return self._TotalCount
@@ -125549,7 +127246,7 @@ class DescribeVulHostRelateComponentRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _VulID: <p>Vulnerability ID (vul_vuls.id)</p>
+        :param _VulID: <p>vulnerability ID (vul_vuls.id)</p>
         :type VulID: int
         :param _InstanceID: <p>Instance ID.</p>
         :type InstanceID: str
@@ -125562,7 +127259,7 @@ class DescribeVulHostRelateComponentRequest(AbstractModel):
 
     @property
     def VulID(self):
-        r"""<p>Vulnerability ID (vul_vuls.id)</p>
+        r"""<p>vulnerability ID (vul_vuls.id)</p>
         :rtype: int
         """
         return self._VulID
@@ -125615,7 +127312,7 @@ class DescribeVulHostRelateComponentResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _List: <p>List of hosts affected by the component</p>
+        :param _List: <p>Host list affected by this component</p>
         :type List: list of HostVulComponent
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -125625,7 +127322,7 @@ class DescribeVulHostRelateComponentResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""<p>List of hosts affected by the component</p>
+        r"""<p>Host list affected by this component</p>
         :rtype: list of HostVulComponent
         """
         return self._List
@@ -125665,15 +127362,15 @@ class DescribeVulIgnoreRuleListRequest(AbstractModel):
         r"""
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Filters: <p>Filter criteria support the following Name:</p><li>Keyword - Vulnerability name/remark, fuzzy matching</li><li>Switch - Switch status, filter value: 0 (off) / 1 (on)</li>
+        :param _Filters: <p>Filter criteria. The following Name is supported:</p><li>Keyword - vulnerability name/remark, fuzzy matching</li><li>Switch - switch state. Filter value: 0 (off)/1 (on)</li>
         :type Filters: list of Filters
-        :param _Limit: <p>Page size, default 10, maximum 100</p>
+        :param _Limit: <p>Pagination size. Default: 10. Maximum: 100</p>
         :type Limit: int
-        :param _Offset: <p>Pagination offset, starting from 0.</p>
+        :param _Offset: <p>Pagination offset, starts from 0</p>
         :type Offset: int
-        :param _Order: <p>Sorting order: asc (ascending)/ desc (descending order), default desc</p>
+        :param _Order: <p>Sorting order: asc (in ascending order) / desc (in descending order). Default value: desc</p>
         :type Order: str
-        :param _By: <p>Sorting field. Default sorting order is by last update time (UpdateTime).</p>
+        :param _By: <p>Sorting field. By default, items are sorted by update time (UpdateTime)</p>
         :type By: str
         """
         self._MemberId = None
@@ -125696,7 +127393,7 @@ class DescribeVulIgnoreRuleListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<p>Filter criteria support the following Name:</p><li>Keyword - Vulnerability name/remark, fuzzy matching</li><li>Switch - Switch status, filter value: 0 (off) / 1 (on)</li>
+        r"""<p>Filter criteria. The following Name is supported:</p><li>Keyword - vulnerability name/remark, fuzzy matching</li><li>Switch - switch state. Filter value: 0 (off)/1 (on)</li>
         :rtype: list of Filters
         """
         return self._Filters
@@ -125707,7 +127404,7 @@ class DescribeVulIgnoreRuleListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Page size, default 10, maximum 100</p>
+        r"""<p>Pagination size. Default: 10. Maximum: 100</p>
         :rtype: int
         """
         return self._Limit
@@ -125718,7 +127415,7 @@ class DescribeVulIgnoreRuleListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Pagination offset, starting from 0.</p>
+        r"""<p>Pagination offset, starts from 0</p>
         :rtype: int
         """
         return self._Offset
@@ -125729,7 +127426,7 @@ class DescribeVulIgnoreRuleListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""<p>Sorting order: asc (ascending)/ desc (descending order), default desc</p>
+        r"""<p>Sorting order: asc (in ascending order) / desc (in descending order). Default value: desc</p>
         :rtype: str
         """
         return self._Order
@@ -125740,7 +127437,7 @@ class DescribeVulIgnoreRuleListRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""<p>Sorting field. Default sorting order is by last update time (UpdateTime).</p>
+        r"""<p>Sorting field. By default, items are sorted by update time (UpdateTime)</p>
         :rtype: str
         """
         return self._By
@@ -125779,7 +127476,7 @@ class DescribeVulIgnoreRuleListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _List: <p>Allowlist</p>
+        :param _List: <p>allowlist</p>
         :type List: list of VulWhitelist
         :param _Total: <p>Total.</p>
         :type Total: int
@@ -125792,7 +127489,7 @@ class DescribeVulIgnoreRuleListResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""<p>Allowlist</p>
+        r"""<p>allowlist</p>
         :rtype: list of VulWhitelist
         """
         return self._List
@@ -125842,15 +127539,15 @@ class DescribeVulItemListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filters: <p>Filter condition array. Multi-condition with each other is AND relationship<br>SUPPORTED Filter.Name:<br>Keyword: Fuzzy search by Keyword (fuzzy matching for vulnerability Name/CVE/VulID)<br>Category: Vulnerability Category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: Threat Level<br>VPRLevel: VPR rating<br>Label: Risk tag<br>CheckMethod: Detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: Vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: Whether one-click repair is SUPPORTED (true/false)<br>EMERGENCY: EMERGENCY vulnerability query (0/1)<br>Top5HotVul: Top 5 hotspot vulnerabilities (0/1)</p>
+        :param _Filters: <p>Filter criteria array. Multiple criteria are in an AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching on vulnerability name/CVE/VulID)<br>Category: vulnerability category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: threat level<br>VPRLevel: VPR rating<br>Label: risk tag<br>CheckMethod: detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: whether one-click repair is supported (true/false)<br>Emergency: query emergency vulnerabilities (0/1)<br>Top5HotVul: top 5 hotspot vulnerabilities (0/1)</p>
         :type Filters: list of Filters
-        :param _Limit: <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+        :param _Limit: <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
         :type Limit: int
-        :param _Offset: <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+        :param _Offset: <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
         :type Offset: int
-        :param _Order: <p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+        :param _Order: <p>Sorting order<br>Enumeration values:<br>ASC: in ascending order<br>DESC: in descending order<br>Default value: DESC</p>
         :type Order: str
-        :param _By: <p>Sorting field<br>Enumeration value:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
+        :param _By: <p>Sorting field<br>Enumeration values:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
         :type By: str
         """
         self._Filters = None
@@ -125861,7 +127558,7 @@ class DescribeVulItemListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<p>Filter condition array. Multi-condition with each other is AND relationship<br>SUPPORTED Filter.Name:<br>Keyword: Fuzzy search by Keyword (fuzzy matching for vulnerability Name/CVE/VulID)<br>Category: Vulnerability Category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: Threat Level<br>VPRLevel: VPR rating<br>Label: Risk tag<br>CheckMethod: Detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: Vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: Whether one-click repair is SUPPORTED (true/false)<br>EMERGENCY: EMERGENCY vulnerability query (0/1)<br>Top5HotVul: Top 5 hotspot vulnerabilities (0/1)</p>
+        r"""<p>Filter criteria array. Multiple criteria are in an AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching on vulnerability name/CVE/VulID)<br>Category: vulnerability category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: threat level<br>VPRLevel: VPR rating<br>Label: risk tag<br>CheckMethod: detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: whether one-click repair is supported (true/false)<br>Emergency: query emergency vulnerabilities (0/1)<br>Top5HotVul: top 5 hotspot vulnerabilities (0/1)</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -125872,7 +127569,7 @@ class DescribeVulItemListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+        r"""<p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
         :rtype: int
         """
         return self._Limit
@@ -125883,7 +127580,7 @@ class DescribeVulItemListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+        r"""<p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
         :rtype: int
         """
         return self._Offset
@@ -125894,7 +127591,7 @@ class DescribeVulItemListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""<p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+        r"""<p>Sorting order<br>Enumeration values:<br>ASC: in ascending order<br>DESC: in descending order<br>Default value: DESC</p>
         :rtype: str
         """
         return self._Order
@@ -125905,7 +127602,7 @@ class DescribeVulItemListRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""<p>Sorting field<br>Enumeration value:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
+        r"""<p>Sorting field<br>Enumeration values:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
         :rtype: str
         """
         return self._By
@@ -125945,7 +127642,7 @@ class DescribeVulItemListResponse(AbstractModel):
         r"""
         :param _List: <p>Vulnerability entry list</p>
         :type List: list of VulDetailInfo
-        :param _TotalCount: <p>Total number of secrets.</p>
+        :param _TotalCount: <p>Total number of secrets</p>
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -125967,7 +127664,7 @@ class DescribeVulItemListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of secrets.</p>
+        r"""<p>Total number of secrets</p>
         :rtype: int
         """
         return self._TotalCount
@@ -126907,15 +128604,15 @@ class DescribeVulScanTaskDetailRequest(AbstractModel):
         :type Id: int
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Filters: <p>Filter criteria, support the following Name:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact matching when ExactMatch=1)</li><li>Ip - Asset IP, exact match</li><li>Status - Scan status, exact match</li>
+        :param _Filters: <p>Filter criteria support the following Names:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact match when ExactMatch=1)</li><li>Ip - Asset IP address, exact match</li><li>Status - Scan status, exact match</li>
         :type Filters: list of Filters
-        :param _Limit: <p>Page size. Default: 10. Maximum: 100</p>
+        :param _Limit: <p>Pagination size. Default value: 10. Maximum value: 100</p>
         :type Limit: int
         :param _Offset: <p>Pagination offset, starting from 0</p>
         :type Offset: int
-        :param _Order: <p>Sorting order: asc (ascending)/ desc (descending). Default is desc.</p>
+        :param _Order: <p>Sorting order: asc (ascending) / desc (descending). Default value: desc</p>
         :type Order: str
-        :param _By: <p>Sorting field, default sorting order is creation time (CreateTime)</p>
+        :param _By: <p>Sorting field. Sorted by creation time (CreateTime) by default.</p>
         :type By: str
         """
         self._Id = None
@@ -126950,7 +128647,7 @@ class DescribeVulScanTaskDetailRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<p>Filter criteria, support the following Name:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact matching when ExactMatch=1)</li><li>Ip - Asset IP, exact match</li><li>Status - Scan status, exact match</li>
+        r"""<p>Filter criteria support the following Names:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact match when ExactMatch=1)</li><li>Ip - Asset IP address, exact match</li><li>Status - Scan status, exact match</li>
         :rtype: list of Filters
         """
         return self._Filters
@@ -126961,7 +128658,7 @@ class DescribeVulScanTaskDetailRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Page size. Default: 10. Maximum: 100</p>
+        r"""<p>Pagination size. Default value: 10. Maximum value: 100</p>
         :rtype: int
         """
         return self._Limit
@@ -126983,7 +128680,7 @@ class DescribeVulScanTaskDetailRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""<p>Sorting order: asc (ascending)/ desc (descending). Default is desc.</p>
+        r"""<p>Sorting order: asc (ascending) / desc (descending). Default value: desc</p>
         :rtype: str
         """
         return self._Order
@@ -126994,7 +128691,7 @@ class DescribeVulScanTaskDetailRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""<p>Sorting field, default sorting order is creation time (CreateTime)</p>
+        r"""<p>Sorting field. Sorted by creation time (CreateTime) by default.</p>
         :rtype: str
         """
         return self._By
@@ -127038,19 +128735,19 @@ class DescribeVulScanTaskDetailResponse(AbstractModel):
         :type List: list of VulScanTaskDetail
         :param _Total: <p>Total.</p>
         :type Total: int
-        :param _Vuls: <p>Vulnerability count</p>
+        :param _Vuls: <p>Number of vulnerabilities</p>
         :type Vuls: int
         :param _Scanned: <p>Number of scans</p>
         :type Scanned: int
-        :param _Risk: <p>Risk quantity.</p>
+        :param _Risk: <p>Number of risks</p>
         :type Risk: int
-        :param _Failed: <p>Number of failures.</p>
+        :param _Failed: <p>Number of failures</p>
         :type Failed: int
         :param _Progress: <p>Scan progress (0-100)</p>
         :type Progress: int
         :param _TaskPdf: <p>Task pdf report address</p>
         :type TaskPdf: str
-        :param _TaskExcel: <p>Task excel report address</p>
+        :param _TaskExcel: <p>excel report address of the task</p>
         :type TaskExcel: str
         :param _StartTime: <p>Task start time, format: 2006-01-02T15:04:05+08:00</p>
         :type StartTime: str
@@ -127102,7 +128799,7 @@ class DescribeVulScanTaskDetailResponse(AbstractModel):
 
     @property
     def Vuls(self):
-        r"""<p>Vulnerability count</p>
+        r"""<p>Number of vulnerabilities</p>
         :rtype: int
         """
         return self._Vuls
@@ -127124,7 +128821,7 @@ class DescribeVulScanTaskDetailResponse(AbstractModel):
 
     @property
     def Risk(self):
-        r"""<p>Risk quantity.</p>
+        r"""<p>Number of risks</p>
         :rtype: int
         """
         return self._Risk
@@ -127135,7 +128832,7 @@ class DescribeVulScanTaskDetailResponse(AbstractModel):
 
     @property
     def Failed(self):
-        r"""<p>Number of failures.</p>
+        r"""<p>Number of failures</p>
         :rtype: int
         """
         return self._Failed
@@ -127168,7 +128865,7 @@ class DescribeVulScanTaskDetailResponse(AbstractModel):
 
     @property
     def TaskExcel(self):
-        r"""<p>Task excel report address</p>
+        r"""<p>excel report address of the task</p>
         :rtype: str
         """
         return self._TaskExcel
@@ -127264,13 +128961,13 @@ class DescribeVulScanTaskListRequest(AbstractModel):
         r"""
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Filters: <p>Filtering Conditions, support the following Name: <li>JobId - exact match of task ID</li><li>TaskType - exact match of task type</li></p>
+        :param _Filters: <p>Filter criteria, support the following Name: <li>JobId - exact match by task ID</li><li>TaskType - exact match by task type</li></p>
         :type Filters: list of Filters
-        :param _Limit: <p>Page size</p><p>Value ranges from 1 to 100</p><p>Unit: entry</p><p>Default value: 10</p>
+        :param _Limit: <p>Page size</p><p>Value range: [1, 100]</p><p>Unit: items</p><p>Default value: 10</p>
         :type Limit: int
-        :param _Offset: <p>Pagination offset</p><p>Value ranges from 0 to 99999</p><p>Unit: piece</p>
+        :param _Offset: <p>Pagination offset</p><p>Value range: [0, 99999]</p><p>Unit: item</p>
         :type Offset: int
-        :param _Order: <p>Filter orientation</p><p>Enumeration value:</p><ul><li>DESC: Descending order</li><li>ASC: Ascending order</li></ul>
+        :param _Order: <p>Filtering order</p><p>Enumeration values:</p><ul><li>DESC: descending</li><li>ASC: ascending</li></ul>
         :type Order: str
         :param _By: <p>Sorting field</p><p>Default value: ScanTime</p>
         :type By: str
@@ -127295,7 +128992,7 @@ class DescribeVulScanTaskListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<p>Filtering Conditions, support the following Name: <li>JobId - exact match of task ID</li><li>TaskType - exact match of task type</li></p>
+        r"""<p>Filter criteria, support the following Name: <li>JobId - exact match by task ID</li><li>TaskType - exact match by task type</li></p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -127306,7 +129003,7 @@ class DescribeVulScanTaskListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Page size</p><p>Value ranges from 1 to 100</p><p>Unit: entry</p><p>Default value: 10</p>
+        r"""<p>Page size</p><p>Value range: [1, 100]</p><p>Unit: items</p><p>Default value: 10</p>
         :rtype: int
         """
         return self._Limit
@@ -127317,7 +129014,7 @@ class DescribeVulScanTaskListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Pagination offset</p><p>Value ranges from 0 to 99999</p><p>Unit: piece</p>
+        r"""<p>Pagination offset</p><p>Value range: [0, 99999]</p><p>Unit: item</p>
         :rtype: int
         """
         return self._Offset
@@ -127328,7 +129025,7 @@ class DescribeVulScanTaskListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""<p>Filter orientation</p><p>Enumeration value:</p><ul><li>DESC: Descending order</li><li>ASC: Ascending order</li></ul>
+        r"""<p>Filtering order</p><p>Enumeration values:</p><ul><li>DESC: descending</li><li>ASC: ascending</li></ul>
         :rtype: str
         """
         return self._Order
@@ -129017,15 +130714,15 @@ class DomainAssetVO(AbstractModel):
 
 
 class DomainInfo(AbstractModel):
-    r"""Reverse-check domain information
+    r"""Reverse domain lookup information.
 
     """
 
     def __init__(self):
         r"""
-        :param _Domain: <p>Domain name</p>
+        :param _Domain: <p>Domain.</p>
         :type Domain: str
-        :param _AnalysisTime: <p>Analysis time</p>
+        :param _AnalysisTime: <p>Analysis time.</p>
         :type AnalysisTime: str
         :param _Tags: <p>Tag.</p>
         :type Tags: list of str
@@ -129036,7 +130733,7 @@ class DomainInfo(AbstractModel):
 
     @property
     def Domain(self):
-        r"""<p>Domain name</p>
+        r"""<p>Domain.</p>
         :rtype: str
         """
         return self._Domain
@@ -129047,7 +130744,7 @@ class DomainInfo(AbstractModel):
 
     @property
     def AnalysisTime(self):
-        r"""<p>Analysis time</p>
+        r"""<p>Analysis time.</p>
         :rtype: str
         """
         return self._AnalysisTime
@@ -133493,6 +135190,8 @@ class DspmDbAsset(AbstractModel):
         :type TotalAuditLogs: int
         :param _LogDeliveryDisableReason: <p>Reasons why log audit is forbidden. Available values: VersionNotSupportLogSubscription, InstanceIsUpgrading, CdbRuleAuditEnabled, AssetNotExists</p>
         :type LogDeliveryDisableReason: str
+        :param _LogDeliveryDisableMessage: <p>Detailed explanation of why log audit cannot be enabled</p>
+        :type LogDeliveryDisableMessage: str
         :param _OldestOnlineLogTimestamp: <p>Start timestamp of online log, accurate to second</p>
         :type OldestOnlineLogTimestamp: int
         :param _NewestOnlineLogTimestamp: <p>Latest timestamp of the online log, accurate to the second</p>
@@ -133511,6 +135210,8 @@ class DspmDbAsset(AbstractModel):
         :type ClusterId: str
         :param _ClusterName: <p>Cluster name.</p>
         :type ClusterName: str
+        :param _DbVersion: <p>Database version.</p>
+        :type DbVersion: str
         """
         self._AssetId = None
         self._AssetType = None
@@ -133540,6 +135241,7 @@ class DspmDbAsset(AbstractModel):
         self._SecurityAnalyseStatus = None
         self._TotalAuditLogs = None
         self._LogDeliveryDisableReason = None
+        self._LogDeliveryDisableMessage = None
         self._OldestOnlineLogTimestamp = None
         self._NewestOnlineLogTimestamp = None
         self._OperationErrorMsg = None
@@ -133549,6 +135251,7 @@ class DspmDbAsset(AbstractModel):
         self._IdentifyScanSupported = None
         self._ClusterId = None
         self._ClusterName = None
+        self._DbVersion = None
 
     @property
     def AssetId(self):
@@ -133859,6 +135562,17 @@ class DspmDbAsset(AbstractModel):
         self._LogDeliveryDisableReason = LogDeliveryDisableReason
 
     @property
+    def LogDeliveryDisableMessage(self):
+        r"""<p>Detailed explanation of why log audit cannot be enabled</p>
+        :rtype: str
+        """
+        return self._LogDeliveryDisableMessage
+
+    @LogDeliveryDisableMessage.setter
+    def LogDeliveryDisableMessage(self, LogDeliveryDisableMessage):
+        self._LogDeliveryDisableMessage = LogDeliveryDisableMessage
+
+    @property
     def OldestOnlineLogTimestamp(self):
         r"""<p>Start timestamp of online log, accurate to second</p>
         :rtype: int
@@ -133957,6 +135671,17 @@ class DspmDbAsset(AbstractModel):
     def ClusterName(self, ClusterName):
         self._ClusterName = ClusterName
 
+    @property
+    def DbVersion(self):
+        r"""<p>Database version.</p>
+        :rtype: str
+        """
+        return self._DbVersion
+
+    @DbVersion.setter
+    def DbVersion(self, DbVersion):
+        self._DbVersion = DbVersion
+
 
     def _deserialize(self, params):
         self._AssetId = params.get("AssetId")
@@ -133996,6 +135721,7 @@ class DspmDbAsset(AbstractModel):
         self._SecurityAnalyseStatus = params.get("SecurityAnalyseStatus")
         self._TotalAuditLogs = params.get("TotalAuditLogs")
         self._LogDeliveryDisableReason = params.get("LogDeliveryDisableReason")
+        self._LogDeliveryDisableMessage = params.get("LogDeliveryDisableMessage")
         self._OldestOnlineLogTimestamp = params.get("OldestOnlineLogTimestamp")
         self._NewestOnlineLogTimestamp = params.get("NewestOnlineLogTimestamp")
         self._OperationErrorMsg = params.get("OperationErrorMsg")
@@ -134005,6 +135731,7 @@ class DspmDbAsset(AbstractModel):
         self._IdentifyScanSupported = params.get("IdentifyScanSupported")
         self._ClusterId = params.get("ClusterId")
         self._ClusterName = params.get("ClusterName")
+        self._DbVersion = params.get("DbVersion")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -137057,30 +138784,34 @@ class DspmRiskCount(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UnprocessedRisk: Number of Pending Risks
+        :param _UnprocessedRisk: <p>Number of pending risks</p>
         :type UnprocessedRisk: int
-        :param _ConfigurationRisk: Configuration risk count
+        :param _ConfigurationRisk: <p>Number of configuration risks</p>
         :type ConfigurationRisk: int
-        :param _BaselineDeviation: Baseline risk count
+        :param _BaselineDeviation: <p>Baseline risk count</p>
         :type BaselineDeviation: int
-        :param _LeakDetection: Number of leakage risks
+        :param _LeakDetection: <p>Number of leakage risks</p>
         :type LeakDetection: int
-        :param _SQLBehaviorAnomaly: Number of SQL abnormal behavior risks
+        :param _SQLBehaviorAnomaly: <p>Number of SQL abnormal behavior risks</p>
         :type SQLBehaviorAnomaly: int
-        :param _PermissionAnomaly: Number of permission exception risks
+        :param _PermissionAnomaly: <p>Number of permission exception risks</p>
         :type PermissionAnomaly: int
-        :param _LoginBehaviorAnomaly: Number of login behavior anomaly risks
+        :param _LoginBehaviorAnomaly: <p>Number of login behavior anomaly risks</p>
         :type LoginBehaviorAnomaly: int
-        :param _AttackSurfaceRisk: Number of attack surface risks
+        :param _AttackSurfaceRisk: <p>Number of attack surface risks</p>
         :type AttackSurfaceRisk: int
-        :param _AccountSensitiveOperation: Number of sensitive operations on the account
+        :param _AccountSensitiveOperation: <p>Count of sensitive operations on the account</p>
         :type AccountSensitiveOperation: int
-        :param _UnprocessedAlarm: Pending alarm count
+        :param _UnprocessedAlarm: <p>Number of pending alarms</p>
         :type UnprocessedAlarm: int
-        :param _NumOfNewAlarmEvent: Newly-added event alarm
+        :param _NumOfNewAlarmEvent: <p>Add new event alarm</p>
         :type NumOfNewAlarmEvent: int
-        :param _NumOfNewConfigRisk: Newly-added configuration risk
+        :param _NumOfNewConfigRisk: <p>New configuration risk</p>
         :type NumOfNewConfigRisk: int
+        :param _AccountRisk: <p>Number of account risk entries</p>
+        :type AccountRisk: int
+        :param _ConfigRisk: <p>Number of configuration risk entries</p>
+        :type ConfigRisk: int
         """
         self._UnprocessedRisk = None
         self._ConfigurationRisk = None
@@ -137094,10 +138825,12 @@ class DspmRiskCount(AbstractModel):
         self._UnprocessedAlarm = None
         self._NumOfNewAlarmEvent = None
         self._NumOfNewConfigRisk = None
+        self._AccountRisk = None
+        self._ConfigRisk = None
 
     @property
     def UnprocessedRisk(self):
-        r"""Number of Pending Risks
+        r"""<p>Number of pending risks</p>
         :rtype: int
         """
         return self._UnprocessedRisk
@@ -137110,7 +138843,7 @@ class DspmRiskCount(AbstractModel):
     def ConfigurationRisk(self):
         warnings.warn("parameter `ConfigurationRisk` is deprecated", DeprecationWarning) 
 
-        r"""Configuration risk count
+        r"""<p>Number of configuration risks</p>
         :rtype: int
         """
         return self._ConfigurationRisk
@@ -137125,7 +138858,7 @@ class DspmRiskCount(AbstractModel):
     def BaselineDeviation(self):
         warnings.warn("parameter `BaselineDeviation` is deprecated", DeprecationWarning) 
 
-        r"""Baseline risk count
+        r"""<p>Baseline risk count</p>
         :rtype: int
         """
         return self._BaselineDeviation
@@ -137140,7 +138873,7 @@ class DspmRiskCount(AbstractModel):
     def LeakDetection(self):
         warnings.warn("parameter `LeakDetection` is deprecated", DeprecationWarning) 
 
-        r"""Number of leakage risks
+        r"""<p>Number of leakage risks</p>
         :rtype: int
         """
         return self._LeakDetection
@@ -137153,7 +138886,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def SQLBehaviorAnomaly(self):
-        r"""Number of SQL abnormal behavior risks
+        r"""<p>Number of SQL abnormal behavior risks</p>
         :rtype: int
         """
         return self._SQLBehaviorAnomaly
@@ -137164,7 +138897,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def PermissionAnomaly(self):
-        r"""Number of permission exception risks
+        r"""<p>Number of permission exception risks</p>
         :rtype: int
         """
         return self._PermissionAnomaly
@@ -137175,7 +138908,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def LoginBehaviorAnomaly(self):
-        r"""Number of login behavior anomaly risks
+        r"""<p>Number of login behavior anomaly risks</p>
         :rtype: int
         """
         return self._LoginBehaviorAnomaly
@@ -137186,7 +138919,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def AttackSurfaceRisk(self):
-        r"""Number of attack surface risks
+        r"""<p>Number of attack surface risks</p>
         :rtype: int
         """
         return self._AttackSurfaceRisk
@@ -137197,7 +138930,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def AccountSensitiveOperation(self):
-        r"""Number of sensitive operations on the account
+        r"""<p>Count of sensitive operations on the account</p>
         :rtype: int
         """
         return self._AccountSensitiveOperation
@@ -137208,7 +138941,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def UnprocessedAlarm(self):
-        r"""Pending alarm count
+        r"""<p>Number of pending alarms</p>
         :rtype: int
         """
         return self._UnprocessedAlarm
@@ -137219,7 +138952,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def NumOfNewAlarmEvent(self):
-        r"""Newly-added event alarm
+        r"""<p>Add new event alarm</p>
         :rtype: int
         """
         return self._NumOfNewAlarmEvent
@@ -137230,7 +138963,7 @@ class DspmRiskCount(AbstractModel):
 
     @property
     def NumOfNewConfigRisk(self):
-        r"""Newly-added configuration risk
+        r"""<p>New configuration risk</p>
         :rtype: int
         """
         return self._NumOfNewConfigRisk
@@ -137238,6 +138971,28 @@ class DspmRiskCount(AbstractModel):
     @NumOfNewConfigRisk.setter
     def NumOfNewConfigRisk(self, NumOfNewConfigRisk):
         self._NumOfNewConfigRisk = NumOfNewConfigRisk
+
+    @property
+    def AccountRisk(self):
+        r"""<p>Number of account risk entries</p>
+        :rtype: int
+        """
+        return self._AccountRisk
+
+    @AccountRisk.setter
+    def AccountRisk(self, AccountRisk):
+        self._AccountRisk = AccountRisk
+
+    @property
+    def ConfigRisk(self):
+        r"""<p>Number of configuration risk entries</p>
+        :rtype: int
+        """
+        return self._ConfigRisk
+
+    @ConfigRisk.setter
+    def ConfigRisk(self, ConfigRisk):
+        self._ConfigRisk = ConfigRisk
 
 
     def _deserialize(self, params):
@@ -137253,6 +139008,8 @@ class DspmRiskCount(AbstractModel):
         self._UnprocessedAlarm = params.get("UnprocessedAlarm")
         self._NumOfNewAlarmEvent = params.get("NumOfNewAlarmEvent")
         self._NumOfNewConfigRisk = params.get("NumOfNewConfigRisk")
+        self._AccountRisk = params.get("AccountRisk")
+        self._ConfigRisk = params.get("ConfigRisk")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -140699,7 +142456,7 @@ class EdrAlertCountItem(AbstractModel):
 
 
 class EdrAlertDetail(AbstractModel):
-    r"""EDR alert details (including content JSON and asset/intelligence enrichment fields)
+    r"""EDR alert details (including content JSON + asset/intelligence enrichment fields)
 
     """
 
@@ -140709,35 +142466,35 @@ class EdrAlertDetail(AbstractModel):
         :type Id: int
         :param _AppId: <p>Tenant ID</p>
         :type AppId: int
-        :param _AlertId: <p>Alarm unique ID</p>
+        :param _AlertId: <p>Unique alert ID</p>
         :type AlertId: str
-        :param _AlertCategory: <p>Major category of alarm (English enumeration: VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE)</p>
+        :param _AlertCategory: <p>Alert category (English enum: VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE)</p>
         :type AlertCategory: str
-        :param _AlertSubType: <p>Alarm sub-type (enum: MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK)</p>
+        :param _AlertSubType: <p>Alert subtype (English enum: MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST)</p><p>Enum values:</p><ul><li>MALWARE_FILE: Malicious file</li><li>MALWARE_PROCESS: Malicious process</li><li>RISK_LOGIN: Abnormal login</li><li>BRUTE_FORCE: Password cracking</li><li>MALICIOUS_REQUEST: Malicious request</li><li>HIGH_RISK_COMMAND: High-risk command</li><li>PRIVILEGE_ESCALATION: Local privilege escalation</li><li>REVERSE_SHELL: Reverse shell</li><li>NETWORK_ATTACK: Network attack</li><li>VUL_DEFENSE: Vulnerability defense</li><li>MEMORY_SHELL_INJECT: Memory shell injection</li><li>MEMORY_SHELL_SCAN: Memory shell scan</li><li>MULTI_BEHAVIOR_ATTACK: Multi-behavior attack</li><li>ABNORMAL_K8S_API_REQUEST: Abnormal K8s API request</li></ul>
         :type AlertSubType: str
         :param _RuleId: <p>Associated rule ID</p>
         :type RuleId: str
-        :param _RuleType: <p>Rule type: 0 - system rule; 1 - user-customized</p>
+        :param _RuleType: <p>Rule type: 0 - system rule, 1 - user-defined</p>
         :type RuleType: int
-        :param _Level: <p>Alarm level (English enumeration: CRITICAL/HIGH/MEDIUM/LOW/INFO)</p>
+        :param _Level: <p>Alert severity (English enum: CRITICAL/HIGH/MEDIUM/LOW/INFO)</p>
         :type Level: str
-        :param _Status: <p>Processing status (English enumeration: PENDING/PROCESSED/WHITELISTED/ISOLATED/CLEANED/IGNORED/ISOLATING/RESTORING/BLOCKED/DELETED)</p>
+        :param _Status: <p>Processing status (English enum: PENDING/PROCESSED/WHITELISTED/ISOLATED/CLEANED/IGNORED/ISOLATING/RESTORING/BLOCKED/DELETED)</p>
         :type Status: str
-        :param _AttackStage: <p>ATT&amp;CK attack stages</p>
+        :param _AttackStage: <p>ATT&amp;CK attack phase</p>
         :type AttackStage: str
-        :param _DetectMode: <p>Detection Mode (Enum: PRECISE/BALANCED/DEEP)</p>
+        :param _DetectMode: <p>Detection mode (English enum: PRECISE/BALANCED/DEEP)</p>
         :type DetectMode: str
         :param _InstanceId: <p>Instance ID.</p>
         :type InstanceId: str
         :param _Quuid: <p>Host UUID</p>
         :type Quuid: str
-        :param _EventCount: <p>Number of aggregations</p>
+        :param _EventCount: <p>Number of aggregated events</p>
         :type EventCount: int
-        :param _IsProVersion: <p>Whether it is a paid edition</p>
+        :param _IsProVersion: <p>Whether it is the paid edition</p>
         :type IsProVersion: int
-        :param _AlertSource: <p>Alarm source (English enumeration: HOST/CONTAINER/K8S/CSIP)</p>
+        :param _AlertSource: <p>Alert source (English enum: HOST/CONTAINER/K8S/CSIP)</p>
         :type AlertSource: str
-        :param _ImageId: <p>Container image ID (reserved field, always an empty string).</p>
+        :param _ImageId: <p>Container image ID (reserved field, always an empty string)</p>
         :type ImageId: str
         :param _ContainerId: <p>Container ID (reserved field, always an empty string)</p>
         :type ContainerId: str
@@ -140745,7 +142502,7 @@ class EdrAlertDetail(AbstractModel):
         :type ClusterId: str
         :param _FirstDetectTime: <p>First discovery time</p>
         :type FirstDetectTime: str
-        :param _LatestDetectTime: <p>Most recent discovery time</p>
+        :param _LatestDetectTime: <p>Latest discovery time</p>
         :type LatestDetectTime: str
         :param _RuleName: <p>Rule name (rule enrichment)</p>
         :type RuleName: str
@@ -140753,43 +142510,43 @@ class EdrAlertDetail(AbstractModel):
         :type ContentType: str
         :param _InstanceName: <p>Instance name (asset enrichment)</p>
         :type InstanceName: str
-        :param _PublicIp: <p>Public IP address (asset enrichment)</p>
+        :param _PublicIp: <p>Public IP (asset enrichment)</p>
         :type PublicIp: str
-        :param _PrivateIp: <p>Private IP address (asset enrichment)</p>
+        :param _PrivateIp: <p>Private IP (asset enrichment)</p>
         :type PrivateIp: str
-        :param _Content: <p>Alert details json string (parsed by the frontend via JSON.parse; empty value is &quot;{}&quot;)</p>
+        :param _Content: <p>Alert details JSON string (parsed by the frontend through JSON.parse; empty value is &quot;{}&quot;)</p>
         :type Content: str
-        :param _AlertName: <p>Alarm name (Chinese and English name of the sub-type)</p>
+        :param _AlertName: <p>Alert name (Chinese and English names of the subtype)</p>
         :type AlertName: str
-        :param _CSIPTags: <p>Security center tag</p>
+        :param _CSIPTags: <p>Security Center tag</p>
         :type CSIPTags: list of CSIPTag
-        :param _HarmDesc: <p>Severity description (unified field, merged from original independent fields of sub-types)</p>
+        :param _HarmDesc: <p>Hazard description (unified field that merges the original independent fields of each subtype)</p>
         :type HarmDesc: str
-        :param _SuggestScheme: <p>Repair advice (unified field)</p>
+        :param _SuggestScheme: <p>Repair suggestion (unified field)</p>
         :type SuggestScheme: str
         :param _HarmDescSource: <p>Data source: vuldb/vdc/intel/default</p>
         :type HarmDescSource: str
-        :param _ThreatTags: <p>Unified threat intelligence tag (routes to different intelligence sources by sub-type)</p>
+        :param _ThreatTags: <p>Unified threat intelligence tag (routes to different intelligence sources by subtype)</p>
         :type ThreatTags: list of str
-        :param _BashCmdDecoded: <p>Base64-decoded command (unique to high-risk command sub-type)</p>
+        :param _BashCmdDecoded: <p>Base64-decoded command (unique to the high-risk command subtype)</p>
         :type BashCmdDecoded: str
-        :param _NetVulName: <p>Vulnerability name (unique to network attack sub-type)</p>
+        :param _NetVulName: <p>Vulnerability name (unique to the network attack subtype)</p>
         :type NetVulName: str
-        :param _NetCVEId: <p>CVE ID (unique to network attack sub-type)</p>
+        :param _NetCVEId: <p>CVE number (unique to the network attack subtype)</p>
         :type NetCVEId: str
-        :param _NetAbnormalAction: <p>Exception behavior (unique to network attack sub-type)</p>
+        :param _NetAbnormalAction: <p>Abnormal behavior (unique to the network attack subtype)</p>
         :type NetAbnormalAction: str
-        :param _IPIntel: <p>IP intelligence information (do not return if empty)</p>
+        :param _IPIntel: <p>IP intelligence information (not returned if empty)</p>
         :type IPIntel: :class:`tencentcloud.csip.v20221121.models.IPIntelInfo`
-        :param _MultiBehaviorDetectionMode: <p>Multi-act attack rule type categorization: sequence/threshold/command</p>
+        :param _MultiBehaviorDetectionMode: <p>Multi-behavior attack rule type classification: sequence/threshold/command</p>
         :type MultiBehaviorDetectionMode: str
-        :param _SourceDesc: <p>Alarm source description (derived by sub-type, describing which engine/rule detects it)</p>
+        :param _SourceDesc: <p>Alert source description (derived by subtype, describing which engine/rule detected the alert)</p>
         :type SourceDesc: str
-        :param _ModifyTime: <p>Time parameter format to process: 2026-05-26 19:45:48</p>
+        :param _ModifyTime: <p>Processing time parameter format: 2026-05-26 19:45:48</p>
         :type ModifyTime: str
-        :param _IntelSource: <p>Source of intelligence enrichment result (flag indicating whether external intelligence is hit successfully this time). Parameter Value: "VDC" / "IPAnalysis" / "BreakingTI" / empty string</p>
+        :param _IntelSource: <p>Source of the intelligence enrichment result (indicates whether external intelligence was successfully matched for this detail). Valid values: &quot;VDC&quot; / &quot;IPAnalysis&quot; / &quot;BreakingTI&quot; / empty string</p>
         :type IntelSource: str
-        :param _Verdict: <p>Comprehensive analysis: Chinese and English are translated. Chinese: Malicious/Safe/Unknown; English: Malicious/Safe/Unknown</p>
+        :param _Verdict: <p>Comprehensive analysis. Valid values: Malicious/Safe/Unknown</p>
         :type Verdict: str
         :param _VerdictBasis: <p>Analysis basis</p>
         :type VerdictBasis: str
@@ -140797,9 +142554,9 @@ class EdrAlertDetail(AbstractModel):
         :type VirusName: str
         :param _VirusFamily: <p>Virus family</p>
         :type VirusFamily: str
-        :param _NetResponsePayload: <p>NetResponsePayload response packet (base64 encoded string)</p>
+        :param _NetResponsePayload: <p>NetResponsePayload response packet (Base64-encoded string)</p>
         :type NetResponsePayload: str
-        :param _NetSvcPs: <p>Service process information (JSON string after base64 encoding)</p>
+        :param _NetSvcPs: <p>Service process information (Base64-encoded JSON string)</p>
         :type NetSvcPs: str
         :param _ContainerName: <p>Container name</p>
         :type ContainerName: str
@@ -140807,9 +142564,9 @@ class EdrAlertDetail(AbstractModel):
         :type ImageName: str
         :param _ClusterName: <p>Cluster name.</p>
         :type ClusterName: str
-        :param _RunStatus: <p>Container running status (raw enumeration: RUNNING/PAUSED/STOPPED...; frontend performs mapping itself)</p><p>Enumeration values:</p><ul><li>RUNNING: running</li><li>PAUSED: suspended</li><li>STOPPED: stopped</li><li>CREATED: created</li><li>DESTROYED: terminated</li><li>RESTARTING: restarting</li><li>REMOVING: migrating</li><li>DEAD: DEAD</li><li>UNKNOWN: unknown</li></ul>
+        :param _RunStatus: <p>Container running status (raw enum values: RUNNING/PAUSED/STOPPED..., mapped by the frontend)</p><p>Enum values:</p><ul><li>RUNNING: Running</li><li>PAUSED: Paused</li><li>STOPPED: Stopped</li><li>CREATED: Created</li><li>DESTROYED: Destroyed</li><li>RESTARTING: Restarting</li><li>REMOVING: Migrating</li><li>DEAD: DEAD</li><li>UNKNOWN: Unknown</li></ul>
         :type RunStatus: str
-        :param _PodName: <p>POD Name</p>
+        :param _PodName: <p>POD name</p>
         :type PodName: str
         :param _PodIp: <p>POD IP</p>
         :type PodIp: str
@@ -140817,10 +142574,14 @@ class EdrAlertDetail(AbstractModel):
         :type Namespace: str
         :param _PodWorkloadType: <p>POD workload type</p>
         :type PodWorkloadType: str
-        :param _ClusterCaMD5: <p>Cluster ca cert md5</p>
+        :param _ClusterCaMD5: <p>md5 of the cluster ca certificate</p>
         :type ClusterCaMD5: str
-        :param _PodUniqueId: <p>POD Unique id</p>
+        :param _PodUniqueId: <p>Unique POD id</p>
         :type PodUniqueId: str
+        :param _RaspAttackType: <p>Name of the application vulnerability/attack type</p>
+        :type RaspAttackType: str
+        :param _MemshellTypeName: <p>Display name of the Java memory shell type. Returned only for MEMORY_SHELL_SCAN.</p>
+        :type MemshellTypeName: str
         """
         self._Id = None
         self._AppId = None
@@ -140880,6 +142641,8 @@ class EdrAlertDetail(AbstractModel):
         self._PodWorkloadType = None
         self._ClusterCaMD5 = None
         self._PodUniqueId = None
+        self._RaspAttackType = None
+        self._MemshellTypeName = None
 
     @property
     def Id(self):
@@ -140905,7 +142668,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AlertId(self):
-        r"""<p>Alarm unique ID</p>
+        r"""<p>Unique alert ID</p>
         :rtype: str
         """
         return self._AlertId
@@ -140916,7 +142679,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AlertCategory(self):
-        r"""<p>Major category of alarm (English enumeration: VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE)</p>
+        r"""<p>Alert category (English enum: VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE)</p>
         :rtype: str
         """
         return self._AlertCategory
@@ -140927,7 +142690,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AlertSubType(self):
-        r"""<p>Alarm sub-type (enum: MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK)</p>
+        r"""<p>Alert subtype (English enum: MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST)</p><p>Enum values:</p><ul><li>MALWARE_FILE: Malicious file</li><li>MALWARE_PROCESS: Malicious process</li><li>RISK_LOGIN: Abnormal login</li><li>BRUTE_FORCE: Password cracking</li><li>MALICIOUS_REQUEST: Malicious request</li><li>HIGH_RISK_COMMAND: High-risk command</li><li>PRIVILEGE_ESCALATION: Local privilege escalation</li><li>REVERSE_SHELL: Reverse shell</li><li>NETWORK_ATTACK: Network attack</li><li>VUL_DEFENSE: Vulnerability defense</li><li>MEMORY_SHELL_INJECT: Memory shell injection</li><li>MEMORY_SHELL_SCAN: Memory shell scan</li><li>MULTI_BEHAVIOR_ATTACK: Multi-behavior attack</li><li>ABNORMAL_K8S_API_REQUEST: Abnormal K8s API request</li></ul>
         :rtype: str
         """
         return self._AlertSubType
@@ -140949,7 +142712,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def RuleType(self):
-        r"""<p>Rule type: 0 - system rule; 1 - user-customized</p>
+        r"""<p>Rule type: 0 - system rule, 1 - user-defined</p>
         :rtype: int
         """
         return self._RuleType
@@ -140960,7 +142723,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def Level(self):
-        r"""<p>Alarm level (English enumeration: CRITICAL/HIGH/MEDIUM/LOW/INFO)</p>
+        r"""<p>Alert severity (English enum: CRITICAL/HIGH/MEDIUM/LOW/INFO)</p>
         :rtype: str
         """
         return self._Level
@@ -140971,7 +142734,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Processing status (English enumeration: PENDING/PROCESSED/WHITELISTED/ISOLATED/CLEANED/IGNORED/ISOLATING/RESTORING/BLOCKED/DELETED)</p>
+        r"""<p>Processing status (English enum: PENDING/PROCESSED/WHITELISTED/ISOLATED/CLEANED/IGNORED/ISOLATING/RESTORING/BLOCKED/DELETED)</p>
         :rtype: str
         """
         return self._Status
@@ -140982,7 +142745,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AttackStage(self):
-        r"""<p>ATT&amp;CK attack stages</p>
+        r"""<p>ATT&amp;CK attack phase</p>
         :rtype: str
         """
         return self._AttackStage
@@ -140993,7 +142756,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def DetectMode(self):
-        r"""<p>Detection Mode (Enum: PRECISE/BALANCED/DEEP)</p>
+        r"""<p>Detection mode (English enum: PRECISE/BALANCED/DEEP)</p>
         :rtype: str
         """
         return self._DetectMode
@@ -141026,7 +142789,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def EventCount(self):
-        r"""<p>Number of aggregations</p>
+        r"""<p>Number of aggregated events</p>
         :rtype: int
         """
         return self._EventCount
@@ -141037,7 +142800,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def IsProVersion(self):
-        r"""<p>Whether it is a paid edition</p>
+        r"""<p>Whether it is the paid edition</p>
         :rtype: int
         """
         return self._IsProVersion
@@ -141048,7 +142811,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AlertSource(self):
-        r"""<p>Alarm source (English enumeration: HOST/CONTAINER/K8S/CSIP)</p>
+        r"""<p>Alert source (English enum: HOST/CONTAINER/K8S/CSIP)</p>
         :rtype: str
         """
         return self._AlertSource
@@ -141059,7 +142822,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def ImageId(self):
-        r"""<p>Container image ID (reserved field, always an empty string).</p>
+        r"""<p>Container image ID (reserved field, always an empty string)</p>
         :rtype: str
         """
         return self._ImageId
@@ -141103,7 +142866,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def LatestDetectTime(self):
-        r"""<p>Most recent discovery time</p>
+        r"""<p>Latest discovery time</p>
         :rtype: str
         """
         return self._LatestDetectTime
@@ -141147,7 +142910,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def PublicIp(self):
-        r"""<p>Public IP address (asset enrichment)</p>
+        r"""<p>Public IP (asset enrichment)</p>
         :rtype: str
         """
         return self._PublicIp
@@ -141158,7 +142921,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def PrivateIp(self):
-        r"""<p>Private IP address (asset enrichment)</p>
+        r"""<p>Private IP (asset enrichment)</p>
         :rtype: str
         """
         return self._PrivateIp
@@ -141169,7 +142932,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def Content(self):
-        r"""<p>Alert details json string (parsed by the frontend via JSON.parse; empty value is &quot;{}&quot;)</p>
+        r"""<p>Alert details JSON string (parsed by the frontend through JSON.parse; empty value is &quot;{}&quot;)</p>
         :rtype: str
         """
         return self._Content
@@ -141180,7 +142943,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AlertName(self):
-        r"""<p>Alarm name (Chinese and English name of the sub-type)</p>
+        r"""<p>Alert name (Chinese and English names of the subtype)</p>
         :rtype: str
         """
         return self._AlertName
@@ -141191,7 +142954,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def CSIPTags(self):
-        r"""<p>Security center tag</p>
+        r"""<p>Security Center tag</p>
         :rtype: list of CSIPTag
         """
         return self._CSIPTags
@@ -141202,7 +142965,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def HarmDesc(self):
-        r"""<p>Severity description (unified field, merged from original independent fields of sub-types)</p>
+        r"""<p>Hazard description (unified field that merges the original independent fields of each subtype)</p>
         :rtype: str
         """
         return self._HarmDesc
@@ -141213,7 +142976,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def SuggestScheme(self):
-        r"""<p>Repair advice (unified field)</p>
+        r"""<p>Repair suggestion (unified field)</p>
         :rtype: str
         """
         return self._SuggestScheme
@@ -141235,7 +142998,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def ThreatTags(self):
-        r"""<p>Unified threat intelligence tag (routes to different intelligence sources by sub-type)</p>
+        r"""<p>Unified threat intelligence tag (routes to different intelligence sources by subtype)</p>
         :rtype: list of str
         """
         return self._ThreatTags
@@ -141246,7 +143009,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def BashCmdDecoded(self):
-        r"""<p>Base64-decoded command (unique to high-risk command sub-type)</p>
+        r"""<p>Base64-decoded command (unique to the high-risk command subtype)</p>
         :rtype: str
         """
         return self._BashCmdDecoded
@@ -141257,7 +143020,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def NetVulName(self):
-        r"""<p>Vulnerability name (unique to network attack sub-type)</p>
+        r"""<p>Vulnerability name (unique to the network attack subtype)</p>
         :rtype: str
         """
         return self._NetVulName
@@ -141268,7 +143031,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def NetCVEId(self):
-        r"""<p>CVE ID (unique to network attack sub-type)</p>
+        r"""<p>CVE number (unique to the network attack subtype)</p>
         :rtype: str
         """
         return self._NetCVEId
@@ -141279,7 +143042,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def NetAbnormalAction(self):
-        r"""<p>Exception behavior (unique to network attack sub-type)</p>
+        r"""<p>Abnormal behavior (unique to the network attack subtype)</p>
         :rtype: str
         """
         return self._NetAbnormalAction
@@ -141290,7 +143053,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def IPIntel(self):
-        r"""<p>IP intelligence information (do not return if empty)</p>
+        r"""<p>IP intelligence information (not returned if empty)</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.IPIntelInfo`
         """
         return self._IPIntel
@@ -141301,7 +143064,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def MultiBehaviorDetectionMode(self):
-        r"""<p>Multi-act attack rule type categorization: sequence/threshold/command</p>
+        r"""<p>Multi-behavior attack rule type classification: sequence/threshold/command</p>
         :rtype: str
         """
         return self._MultiBehaviorDetectionMode
@@ -141312,7 +143075,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def SourceDesc(self):
-        r"""<p>Alarm source description (derived by sub-type, describing which engine/rule detects it)</p>
+        r"""<p>Alert source description (derived by subtype, describing which engine/rule detected the alert)</p>
         :rtype: str
         """
         return self._SourceDesc
@@ -141323,7 +143086,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def ModifyTime(self):
-        r"""<p>Time parameter format to process: 2026-05-26 19:45:48</p>
+        r"""<p>Processing time parameter format: 2026-05-26 19:45:48</p>
         :rtype: str
         """
         return self._ModifyTime
@@ -141334,7 +143097,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def IntelSource(self):
-        r"""<p>Source of intelligence enrichment result (flag indicating whether external intelligence is hit successfully this time). Parameter Value: "VDC" / "IPAnalysis" / "BreakingTI" / empty string</p>
+        r"""<p>Source of the intelligence enrichment result (indicates whether external intelligence was successfully matched for this detail). Valid values: &quot;VDC&quot; / &quot;IPAnalysis&quot; / &quot;BreakingTI&quot; / empty string</p>
         :rtype: str
         """
         return self._IntelSource
@@ -141345,7 +143108,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def Verdict(self):
-        r"""<p>Comprehensive analysis: Chinese and English are translated. Chinese: Malicious/Safe/Unknown; English: Malicious/Safe/Unknown</p>
+        r"""<p>Comprehensive analysis. Valid values: Malicious/Safe/Unknown</p>
         :rtype: str
         """
         return self._Verdict
@@ -141389,7 +143152,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def NetResponsePayload(self):
-        r"""<p>NetResponsePayload response packet (base64 encoded string)</p>
+        r"""<p>NetResponsePayload response packet (Base64-encoded string)</p>
         :rtype: str
         """
         return self._NetResponsePayload
@@ -141400,7 +143163,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def NetSvcPs(self):
-        r"""<p>Service process information (JSON string after base64 encoding)</p>
+        r"""<p>Service process information (Base64-encoded JSON string)</p>
         :rtype: str
         """
         return self._NetSvcPs
@@ -141444,7 +143207,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def RunStatus(self):
-        r"""<p>Container running status (raw enumeration: RUNNING/PAUSED/STOPPED...; frontend performs mapping itself)</p><p>Enumeration values:</p><ul><li>RUNNING: running</li><li>PAUSED: suspended</li><li>STOPPED: stopped</li><li>CREATED: created</li><li>DESTROYED: terminated</li><li>RESTARTING: restarting</li><li>REMOVING: migrating</li><li>DEAD: DEAD</li><li>UNKNOWN: unknown</li></ul>
+        r"""<p>Container running status (raw enum values: RUNNING/PAUSED/STOPPED..., mapped by the frontend)</p><p>Enum values:</p><ul><li>RUNNING: Running</li><li>PAUSED: Paused</li><li>STOPPED: Stopped</li><li>CREATED: Created</li><li>DESTROYED: Destroyed</li><li>RESTARTING: Restarting</li><li>REMOVING: Migrating</li><li>DEAD: DEAD</li><li>UNKNOWN: Unknown</li></ul>
         :rtype: str
         """
         return self._RunStatus
@@ -141455,7 +143218,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def PodName(self):
-        r"""<p>POD Name</p>
+        r"""<p>POD name</p>
         :rtype: str
         """
         return self._PodName
@@ -141499,7 +143262,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def ClusterCaMD5(self):
-        r"""<p>Cluster ca cert md5</p>
+        r"""<p>md5 of the cluster ca certificate</p>
         :rtype: str
         """
         return self._ClusterCaMD5
@@ -141510,7 +143273,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def PodUniqueId(self):
-        r"""<p>POD Unique id</p>
+        r"""<p>Unique POD id</p>
         :rtype: str
         """
         return self._PodUniqueId
@@ -141518,6 +143281,28 @@ class EdrAlertDetail(AbstractModel):
     @PodUniqueId.setter
     def PodUniqueId(self, PodUniqueId):
         self._PodUniqueId = PodUniqueId
+
+    @property
+    def RaspAttackType(self):
+        r"""<p>Name of the application vulnerability/attack type</p>
+        :rtype: str
+        """
+        return self._RaspAttackType
+
+    @RaspAttackType.setter
+    def RaspAttackType(self, RaspAttackType):
+        self._RaspAttackType = RaspAttackType
+
+    @property
+    def MemshellTypeName(self):
+        r"""<p>Display name of the Java memory shell type. Returned only for MEMORY_SHELL_SCAN.</p>
+        :rtype: str
+        """
+        return self._MemshellTypeName
+
+    @MemshellTypeName.setter
+    def MemshellTypeName(self, MemshellTypeName):
+        self._MemshellTypeName = MemshellTypeName
 
 
     def _deserialize(self, params):
@@ -141586,6 +143371,8 @@ class EdrAlertDetail(AbstractModel):
         self._PodWorkloadType = params.get("PodWorkloadType")
         self._ClusterCaMD5 = params.get("ClusterCaMD5")
         self._PodUniqueId = params.get("PodUniqueId")
+        self._RaspAttackType = params.get("RaspAttackType")
+        self._MemshellTypeName = params.get("MemshellTypeName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -142197,17 +143984,17 @@ class EdrAlertTarget(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: <p>Alarm primary key ID</p>
+        :param _Id: <p>Primary key ID of the alert</p>
         :type Id: int
-        :param _AppId: <p>Alarm account ID (across different accounts, required by frontend)</p>
+        :param _AppId: <p>ID of the account to which the alert belongs (cross-account, required by the frontend)</p>
         :type AppId: int
-        :param _AlertId: <p>Alarm unique ID</p>
+        :param _AlertId: <p>Unique alert ID</p>
         :type AlertId: str
-        :param _Quuid: <p>Host UUID (Optional, returned from the list and passed through)</p>
+        :param _Quuid: <p>Host UUID (optional, passed through from the list)</p>
         :type Quuid: str
-        :param _InstanceId: <p>Instance ID (optional, passed through from the list, used for tag enrichment in security center)</p>
+        :param _InstanceId: <p>Instance ID (optional, passed through from the list, used for tag enrichment in the security center)</p>
         :type InstanceId: str
-        :param _AlertSubType: <p>Alarm sub-type</p>
+        :param _AlertSubType: <p>Alert subtype</p>
         :type AlertSubType: str
         """
         self._Id = None
@@ -142219,7 +144006,7 @@ class EdrAlertTarget(AbstractModel):
 
     @property
     def Id(self):
-        r"""<p>Alarm primary key ID</p>
+        r"""<p>Primary key ID of the alert</p>
         :rtype: int
         """
         return self._Id
@@ -142230,7 +144017,7 @@ class EdrAlertTarget(AbstractModel):
 
     @property
     def AppId(self):
-        r"""<p>Alarm account ID (across different accounts, required by frontend)</p>
+        r"""<p>ID of the account to which the alert belongs (cross-account, required by the frontend)</p>
         :rtype: int
         """
         return self._AppId
@@ -142241,7 +144028,7 @@ class EdrAlertTarget(AbstractModel):
 
     @property
     def AlertId(self):
-        r"""<p>Alarm unique ID</p>
+        r"""<p>Unique alert ID</p>
         :rtype: str
         """
         return self._AlertId
@@ -142252,7 +144039,7 @@ class EdrAlertTarget(AbstractModel):
 
     @property
     def Quuid(self):
-        r"""<p>Host UUID (Optional, returned from the list and passed through)</p>
+        r"""<p>Host UUID (optional, passed through from the list)</p>
         :rtype: str
         """
         return self._Quuid
@@ -142263,7 +144050,7 @@ class EdrAlertTarget(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""<p>Instance ID (optional, passed through from the list, used for tag enrichment in security center)</p>
+        r"""<p>Instance ID (optional, passed through from the list, used for tag enrichment in the security center)</p>
         :rtype: str
         """
         return self._InstanceId
@@ -142274,7 +144061,7 @@ class EdrAlertTarget(AbstractModel):
 
     @property
     def AlertSubType(self):
-        r"""<p>Alarm sub-type</p>
+        r"""<p>Alert subtype</p>
         :rtype: str
         """
         return self._AlertSubType
@@ -145673,7 +147460,7 @@ Supplementary description: No modification will be made if this parameter is not
 
 
 class HostBriefInfo(AbstractModel):
-    r"""Host brief information
+    r"""Brief host information
 
     """
 
@@ -145682,7 +147469,7 @@ class HostBriefInfo(AbstractModel):
         :param _InstanceID: Cloud host instance ID
 Parameter format: such as ins-instance
         :type InstanceID: str
-        :param _QUUID: Host QUUID (CWP internal unique identifier)
+        :param _QUUID: Host QUUID (unique ID of CWP)
         :type QUUID: str
         :param _UUID: Host UUID
         :type UUID: str
@@ -145692,23 +147479,23 @@ Parameter format: such as ins-instance
         :type PrivateIP: str
         :param _AgentStatus: CWP Agent status
 Enumeration value:
-ONLINE: Online
-OFFLINE: Offline
-UNINSTALLED: Not installed
+ONLINE: online
+OFFLINE: offline
+UNINSTALLED: not installed
         :type AgentStatus: str
         :param _InstanceStatus: CVM instance status
 Enumeration value:
 RUNNING: running.
-STOPPED: Stopped
+STOPPED: stopped
 UNKNOWN: unknown
         :type InstanceStatus: str
         :param _Name: Host name
         :type Name: str
-        :param _Account: Account information belonging to
+        :param _Account: Account information
         :type Account: :class:`tencentcloud.csip.v20221121.models.AccountBriefInfo`
-        :param _TagItem: Asset tag list (CSIP internal assets)
+        :param _TagItem: List of asset tags (internal CSIP asset tags)
         :type TagItem: list of MiniTagItem
-        :param _CloudTag: Tag list on cloud (Tag on cloud asset)
+        :param _CloudTag: Tag list on the cloud (cloud asset tag)
         :type CloudTag: list of Tag
         """
         self._InstanceID = None
@@ -145737,7 +147524,7 @@ Parameter format: such as ins-instance
 
     @property
     def QUUID(self):
-        r"""Host QUUID (CWP internal unique identifier)
+        r"""Host QUUID (unique ID of CWP)
         :rtype: str
         """
         return self._QUUID
@@ -145783,9 +147570,9 @@ Parameter format: such as ins-instance
     def AgentStatus(self):
         r"""CWP Agent status
 Enumeration value:
-ONLINE: Online
-OFFLINE: Offline
-UNINSTALLED: Not installed
+ONLINE: online
+OFFLINE: offline
+UNINSTALLED: not installed
         :rtype: str
         """
         return self._AgentStatus
@@ -145799,7 +147586,7 @@ UNINSTALLED: Not installed
         r"""CVM instance status
 Enumeration value:
 RUNNING: running.
-STOPPED: Stopped
+STOPPED: stopped
 UNKNOWN: unknown
         :rtype: str
         """
@@ -145822,7 +147609,7 @@ UNKNOWN: unknown
 
     @property
     def Account(self):
-        r"""Account information belonging to
+        r"""Account information
         :rtype: :class:`tencentcloud.csip.v20221121.models.AccountBriefInfo`
         """
         return self._Account
@@ -145833,7 +147620,7 @@ UNKNOWN: unknown
 
     @property
     def TagItem(self):
-        r"""Asset tag list (CSIP internal assets)
+        r"""List of asset tags (internal CSIP asset tags)
         :rtype: list of MiniTagItem
         """
         return self._TagItem
@@ -145844,7 +147631,7 @@ UNKNOWN: unknown
 
     @property
     def CloudTag(self):
-        r"""Tag list on cloud (Tag on cloud asset)
+        r"""Tag list on the cloud (cloud asset tag)
         :rtype: list of Tag
         """
         return self._CloudTag
@@ -146325,13 +148112,13 @@ class HostLoginWhiteObj(AbstractModel):
 
 
 class HostVulComponent(AbstractModel):
-    r"""Host vulnerability component
+    r"""Vulnerable components on a host
 
     """
 
     def __init__(self):
         r"""
-        :param _HostInfo: <p>Host brief information</p>
+        :param _HostInfo: <p>Brief host information</p>
         :type HostInfo: :class:`tencentcloud.csip.v20221121.models.HostBriefInfo`
         :param _EffectVersion: <p>Affected component version</p>
         :type EffectVersion: str
@@ -146339,9 +148126,9 @@ class HostVulComponent(AbstractModel):
         :type Path: str
         :param _ProcessID: <p>Associated process ID.</p>
         :type ProcessID: str
-        :param _FixCommand: <p>Fix Command (only display)</p>
+        :param _FixCommand: <p>Fix command (only display)</p>
         :type FixCommand: str
-        :param _Name: <p>Component name.</p>
+        :param _Name: <p>Component name</p>
         :type Name: str
         """
         self._HostInfo = None
@@ -146353,7 +148140,7 @@ class HostVulComponent(AbstractModel):
 
     @property
     def HostInfo(self):
-        r"""<p>Host brief information</p>
+        r"""<p>Brief host information</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.HostBriefInfo`
         """
         return self._HostInfo
@@ -146397,7 +148184,7 @@ class HostVulComponent(AbstractModel):
 
     @property
     def FixCommand(self):
-        r"""<p>Fix Command (only display)</p>
+        r"""<p>Fix command (only display)</p>
         :rtype: str
         """
         return self._FixCommand
@@ -146408,7 +148195,7 @@ class HostVulComponent(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Component name.</p>
+        r"""<p>Component name</p>
         :rtype: str
         """
         return self._Name
@@ -146438,21 +148225,21 @@ class HostVulComponent(AbstractModel):
 
 
 class HostVulOverview(AbstractModel):
-    r"""Host Vulnerability Overview
+    r"""Host vulnerability overview
 
     """
 
     def __init__(self):
         r"""
-        :param _UrgentRepairCount: <p>Number of vulnerabilities that require immediate fix (number of vulnerabilities with VPR rating of URGENT)</p>
+        :param _UrgentRepairCount: <p>Number of vulnerabilities to fix immediately (number of vulnerabilities with a VPR rating of URGENT)</p>
         :type UrgentRepairCount: int
         :param _DefendHostCount: <p>Hosts with vulnerability protection enabled</p>
         :type DefendHostCount: int
-        :param _TotalHostCount: <p>Total hosts</p>
+        :param _TotalHostCount: <p>Total number of hosts</p>
         :type TotalHostCount: int
-        :param _FixedVulCount: <p>Total number of times vulnerabilities have been fixed</p>
+        :param _FixedVulCount: <p>Total number of fixed vulnerabilities</p>
         :type FixedVulCount: int
-        :param _LinuxVulCount: <p>Linux software vulnerability count</p>
+        :param _LinuxVulCount: <p>Number of Linux software vulnerabilities</p>
         :type LinuxVulCount: int
         :param _WindowVulCount: <p>Number of Windows system patches</p>
         :type WindowVulCount: int
@@ -146462,21 +148249,21 @@ class HostVulOverview(AbstractModel):
         :type AppVulCount: int
         :param _EmergencyCount: <p>Number of emergency vulnerabilities</p>
         :type EmergencyCount: int
-        :param _VulItemCount: <p>Total number of vulnerability knowledge base</p>
+        :param _VulItemCount: <p>Total vulnerabilities in the vulnerability knowledge base</p>
         :type VulItemCount: int
-        :param _LatestScanTime: <p>Latest scan time.</p><p>Parameter format: YYYY-MM-DDTHH:mm:ssZ</p>
+        :param _LatestScanTime: <p>Latest scan time</p><p>Parameter format: YYYY-MM-DDTHH:mm:ssZ</p>
         :type LatestScanTime: str
-        :param _EnableTimingScan: <p>Whether period scanning is enabled</p><p>Enumeration value:</p><ul><li>1: Enabled</li><li>0: Not enabled</li></ul>
+        :param _EnableTimingScan: <p>Whether period scanning is enabled</p><p>Enumeration values:</p><ul><li>1: Enabled</li><li>0: Not enabled</li></ul>
         :type EnableTimingScan: int
         :param _CriticalRepairCount: <p>Number of critical fixes</p>
         :type CriticalRepairCount: int
-        :param _CriticalRepairLinuxVulCount: <p>Critical Linux vulnerability fix count</p>
+        :param _CriticalRepairLinuxVulCount: <p>Number of critically fixed Linux vulnerabilities</p>
         :type CriticalRepairLinuxVulCount: int
-        :param _CriticalRepairAppVulCount: <p>Severe application vulnerability fix count</p>
+        :param _CriticalRepairAppVulCount: <p>Number of severely fixed application vulnerabilities</p>
         :type CriticalRepairAppVulCount: int
-        :param _CriticalRepairWebCMSVulCount: <p>Critical fix for Web-CMS vulnerabilities</p>
+        :param _CriticalRepairWebCMSVulCount: <p>Number of critical Web-CMS vulnerabilities fixed</p>
         :type CriticalRepairWebCMSVulCount: int
-        :param _CriticalRepairEmergencyCount: <p>Critical fix emergency vulnerability count</p>
+        :param _CriticalRepairEmergencyCount: <p>Number of critical fixes for emergency vulnerabilities</p>
         :type CriticalRepairEmergencyCount: int
         """
         self._UrgentRepairCount = None
@@ -146499,7 +148286,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def UrgentRepairCount(self):
-        r"""<p>Number of vulnerabilities that require immediate fix (number of vulnerabilities with VPR rating of URGENT)</p>
+        r"""<p>Number of vulnerabilities to fix immediately (number of vulnerabilities with a VPR rating of URGENT)</p>
         :rtype: int
         """
         return self._UrgentRepairCount
@@ -146521,7 +148308,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def TotalHostCount(self):
-        r"""<p>Total hosts</p>
+        r"""<p>Total number of hosts</p>
         :rtype: int
         """
         return self._TotalHostCount
@@ -146532,7 +148319,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def FixedVulCount(self):
-        r"""<p>Total number of times vulnerabilities have been fixed</p>
+        r"""<p>Total number of fixed vulnerabilities</p>
         :rtype: int
         """
         return self._FixedVulCount
@@ -146543,7 +148330,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def LinuxVulCount(self):
-        r"""<p>Linux software vulnerability count</p>
+        r"""<p>Number of Linux software vulnerabilities</p>
         :rtype: int
         """
         return self._LinuxVulCount
@@ -146598,7 +148385,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def VulItemCount(self):
-        r"""<p>Total number of vulnerability knowledge base</p>
+        r"""<p>Total vulnerabilities in the vulnerability knowledge base</p>
         :rtype: int
         """
         return self._VulItemCount
@@ -146609,7 +148396,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def LatestScanTime(self):
-        r"""<p>Latest scan time.</p><p>Parameter format: YYYY-MM-DDTHH:mm:ssZ</p>
+        r"""<p>Latest scan time</p><p>Parameter format: YYYY-MM-DDTHH:mm:ssZ</p>
         :rtype: str
         """
         return self._LatestScanTime
@@ -146620,7 +148407,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def EnableTimingScan(self):
-        r"""<p>Whether period scanning is enabled</p><p>Enumeration value:</p><ul><li>1: Enabled</li><li>0: Not enabled</li></ul>
+        r"""<p>Whether period scanning is enabled</p><p>Enumeration values:</p><ul><li>1: Enabled</li><li>0: Not enabled</li></ul>
         :rtype: int
         """
         return self._EnableTimingScan
@@ -146642,7 +148429,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def CriticalRepairLinuxVulCount(self):
-        r"""<p>Critical Linux vulnerability fix count</p>
+        r"""<p>Number of critically fixed Linux vulnerabilities</p>
         :rtype: int
         """
         return self._CriticalRepairLinuxVulCount
@@ -146653,7 +148440,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def CriticalRepairAppVulCount(self):
-        r"""<p>Severe application vulnerability fix count</p>
+        r"""<p>Number of severely fixed application vulnerabilities</p>
         :rtype: int
         """
         return self._CriticalRepairAppVulCount
@@ -146664,7 +148451,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def CriticalRepairWebCMSVulCount(self):
-        r"""<p>Critical fix for Web-CMS vulnerabilities</p>
+        r"""<p>Number of critical Web-CMS vulnerabilities fixed</p>
         :rtype: int
         """
         return self._CriticalRepairWebCMSVulCount
@@ -146675,7 +148462,7 @@ class HostVulOverview(AbstractModel):
 
     @property
     def CriticalRepairEmergencyCount(self):
-        r"""<p>Critical fix emergency vulnerability count</p>
+        r"""<p>Number of critical fixes for emergency vulnerabilities</p>
         :rtype: int
         """
         return self._CriticalRepairEmergencyCount
@@ -146726,11 +148513,11 @@ class HostVulRisk(AbstractModel):
         :type EffectHostCount: int
         :param _LatestScanTime: <p>Latest scan time<br>Parameter format: YYYY-MM-DD HH:mm:ss</p>
         :type LatestScanTime: str
-        :param _Account: <p>Account list it belongs to</p>
+        :param _Account: <p>Account list belonging to</p>
         :type Account: list of AccountBriefInfo
-        :param _DefendStatus: <p>Vulnerability defense status<br>Enumeration value:<br>ENABLED: Enabled<br>NOT_SUPPORTED: Unsupported<br>NOT_ENABLED: Not enabled</p>
+        :param _DefendStatus: <p>Vulnerability defense status<br>Enumeration values:<br>ENABLED: enabled<br>NOT_SUPPORTED: unsupported<br>NOT_ENABLED: not enabled</p>
         :type DefendStatus: str
-        :param _RiskStatus: <p>Remediation status<br>Enumeration values:<br>PENDING: to be fixed<br>SCANNING: scan in progress<br>FIXED: fixed<br>IGNORED: whitelisted<br>FIXING: fix<br>FIX_FAILED: FIX_FAILURE<br>NOTSCAN: unscanned<br>WITHOUT_RISK: no risk<br>NEED_REBOOT: pending restart</p>
+        :param _RiskStatus: <p>Remediation status<br>Enumeration values:<br>PENDING: to be fixed<br>SCANNING: scanning<br>FIXED: fixed<br>IGNORED: allowlisted<br>FIXING: in remediation<br>FIX_FAILED: fix failed<br>NOTSCAN: unscanned<br>WITHOUT_RISK: no risk<br>NEED_REBOOT: pending restart</p>
         :type RiskStatus: str
         :param _VulDetail: <p>Vulnerability details</p>
         :type VulDetail: :class:`tencentcloud.csip.v20221121.models.VulDetailInfo`
@@ -146778,7 +148565,7 @@ class HostVulRisk(AbstractModel):
 
     @property
     def Account(self):
-        r"""<p>Account list it belongs to</p>
+        r"""<p>Account list belonging to</p>
         :rtype: list of AccountBriefInfo
         """
         return self._Account
@@ -146789,7 +148576,7 @@ class HostVulRisk(AbstractModel):
 
     @property
     def DefendStatus(self):
-        r"""<p>Vulnerability defense status<br>Enumeration value:<br>ENABLED: Enabled<br>NOT_SUPPORTED: Unsupported<br>NOT_ENABLED: Not enabled</p>
+        r"""<p>Vulnerability defense status<br>Enumeration values:<br>ENABLED: enabled<br>NOT_SUPPORTED: unsupported<br>NOT_ENABLED: not enabled</p>
         :rtype: str
         """
         return self._DefendStatus
@@ -146800,7 +148587,7 @@ class HostVulRisk(AbstractModel):
 
     @property
     def RiskStatus(self):
-        r"""<p>Remediation status<br>Enumeration values:<br>PENDING: to be fixed<br>SCANNING: scan in progress<br>FIXED: fixed<br>IGNORED: whitelisted<br>FIXING: fix<br>FIX_FAILED: FIX_FAILURE<br>NOTSCAN: unscanned<br>WITHOUT_RISK: no risk<br>NEED_REBOOT: pending restart</p>
+        r"""<p>Remediation status<br>Enumeration values:<br>PENDING: to be fixed<br>SCANNING: scanning<br>FIXED: fixed<br>IGNORED: allowlisted<br>FIXING: in remediation<br>FIX_FAILED: fix failed<br>NOTSCAN: unscanned<br>WITHOUT_RISK: no risk<br>NEED_REBOOT: pending restart</p>
         :rtype: str
         """
         return self._RiskStatus
@@ -147377,25 +149164,25 @@ Statistics of the latest pending Windows KB risks.
 
 
 class IPIntelInfo(AbstractModel):
-    r"""IP threat intelligence information (obtained through the TIX IPAnalysis API)
+    r"""IP threat intelligence information (obtained through the TIX IPAnalysis API).
 
     """
 
     def __init__(self):
         r"""
-        :param _Tags: <p>Intelligence tag (such as Common Trojan, vulnerability software, Stealer Trojan)</p>
+        :param _Tags: <p>Threat intelligence tags (such as common trojan, vulnerable software, and password-stealing trojan).</p>
         :type Tags: list of str
-        :param _Basis: <p>Analysis basis</p>
+        :param _Basis: <p>Analysis basis.</p>
         :type Basis: str
-        :param _ISP: <p>Associated operator</p>
+        :param _ISP: <p>ISP.</p>
         :type ISP: str
-        :param _Location: <p>Location</p>
+        :param _Location: <p>Geolocation.</p>
         :type Location: str
-        :param _Characteristic: <p>Family gang</p>
+        :param _Characteristic: <p>Family or gang.</p>
         :type Characteristic: str
-        :param _Purpose: <p>IP profiling</p>
+        :param _Purpose: <p>IP profile.</p>
         :type Purpose: str
-        :param _Referer: <p>Reverse-check domain name list</p>
+        :param _Referer: <p>List of reverse-resolved domain names.</p>
         :type Referer: list of DomainInfo
         """
         self._Tags = None
@@ -147408,7 +149195,7 @@ class IPIntelInfo(AbstractModel):
 
     @property
     def Tags(self):
-        r"""<p>Intelligence tag (such as Common Trojan, vulnerability software, Stealer Trojan)</p>
+        r"""<p>Threat intelligence tags (such as common trojan, vulnerable software, and password-stealing trojan).</p>
         :rtype: list of str
         """
         return self._Tags
@@ -147419,7 +149206,7 @@ class IPIntelInfo(AbstractModel):
 
     @property
     def Basis(self):
-        r"""<p>Analysis basis</p>
+        r"""<p>Analysis basis.</p>
         :rtype: str
         """
         return self._Basis
@@ -147430,7 +149217,7 @@ class IPIntelInfo(AbstractModel):
 
     @property
     def ISP(self):
-        r"""<p>Associated operator</p>
+        r"""<p>ISP.</p>
         :rtype: str
         """
         return self._ISP
@@ -147441,7 +149228,7 @@ class IPIntelInfo(AbstractModel):
 
     @property
     def Location(self):
-        r"""<p>Location</p>
+        r"""<p>Geolocation.</p>
         :rtype: str
         """
         return self._Location
@@ -147452,7 +149239,7 @@ class IPIntelInfo(AbstractModel):
 
     @property
     def Characteristic(self):
-        r"""<p>Family gang</p>
+        r"""<p>Family or gang.</p>
         :rtype: str
         """
         return self._Characteristic
@@ -147463,7 +149250,7 @@ class IPIntelInfo(AbstractModel):
 
     @property
     def Purpose(self):
-        r"""<p>IP profiling</p>
+        r"""<p>IP profile.</p>
         :rtype: str
         """
         return self._Purpose
@@ -147474,7 +149261,7 @@ class IPIntelInfo(AbstractModel):
 
     @property
     def Referer(self):
-        r"""<p>Reverse-check domain name list</p>
+        r"""<p>List of reverse-resolved domain names.</p>
         :rtype: list of DomainInfo
         """
         return self._Referer
@@ -149678,15 +151465,15 @@ class ImageComponent(AbstractModel):
 
 
 class ImageIDWithAppIdItem(AbstractModel):
-    r"""Image ID and corresponding appid account information
+    r"""Image ID and corresponding appid account information.
 
     """
 
     def __init__(self):
         r"""
-        :param _AppId: <p>Account ID</p>
+        :param _AppId: <p>Account ID.</p>
         :type AppId: int
-        :param _ImageID: <p>Container image ID</p>
+        :param _ImageID: <p>Container image ID.</p>
         :type ImageID: str
         """
         self._AppId = None
@@ -149694,7 +151481,7 @@ class ImageIDWithAppIdItem(AbstractModel):
 
     @property
     def AppId(self):
-        r"""<p>Account ID</p>
+        r"""<p>Account ID.</p>
         :rtype: int
         """
         return self._AppId
@@ -149705,7 +151492,7 @@ class ImageIDWithAppIdItem(AbstractModel):
 
     @property
     def ImageID(self):
-        r"""<p>Container image ID</p>
+        r"""<p>Container image ID.</p>
         :rtype: str
         """
         return self._ImageID
@@ -155525,6 +157312,123 @@ class KafkaConfigDetailV2(AbstractModel):
         self._SubnetId = params.get("SubnetId")
         self._InstanceStatus = params.get("InstanceStatus")
         self._PasswordType = params.get("PasswordType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KafkaInstanceItem(AbstractModel):
+    r"""CKafka instance information
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Instance: CKafka instance ID.
+        :type Instance: str
+        :param _InstanceName: CKafka instance name.
+        :type InstanceName: str
+        :param _RegionId: Region ID of the CKafka instance, for example, ap-guangzhou
+        :type RegionId: str
+        """
+        self._Instance = None
+        self._InstanceName = None
+        self._RegionId = None
+
+    @property
+    def Instance(self):
+        r"""CKafka instance ID.
+        :rtype: str
+        """
+        return self._Instance
+
+    @Instance.setter
+    def Instance(self, Instance):
+        self._Instance = Instance
+
+    @property
+    def InstanceName(self):
+        r"""CKafka instance name.
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def RegionId(self):
+        r"""Region ID of the CKafka instance, for example, ap-guangzhou
+        :rtype: str
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+
+    def _deserialize(self, params):
+        self._Instance = params.get("Instance")
+        self._InstanceName = params.get("InstanceName")
+        self._RegionId = params.get("RegionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KafkaTopicItem(AbstractModel):
+    r"""CKafka Topic information
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TopicId: Topic ID.
+        :type TopicId: str
+        :param _TopicName: Topic name.
+        :type TopicName: str
+        """
+        self._TopicId = None
+        self._TopicName = None
+
+    @property
+    def TopicId(self):
+        r"""Topic ID.
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def TopicName(self):
+        r"""Topic name.
+        :rtype: str
+        """
+        return self._TopicName
+
+    @TopicName.setter
+    def TopicName(self, TopicName):
+        self._TopicName = TopicName
+
+
+    def _deserialize(self, params):
+        self._TopicId = params.get("TopicId")
+        self._TopicName = params.get("TopicName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -168544,6 +170448,285 @@ class ModifyBruteAttackBanStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyBruteAttackConfigEDRRequest(AbstractModel):
+    r"""ModifyBruteAttackConfigEDR request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Rules: <p>Custom rule (determining rule) gear selection, 1-5 rules; each TimeRange takes values 1, 5, 10, 15, 20, 30, 60 and cannot be duplicated, LoginFailTimes is more than 0; full coverage by 5 gears, unused gears are set to 0</p>
+        :type Rules: list of BruteAttackConfigRuleEDRInput
+        :param _BanByRule: <p>Custom rule blocking switch: 0-off, 1-on</p>
+        :type BanByRule: int
+        :param _BanBlackIp: <p>Built-in block IP blocking switch: 0-off 1-on</p>
+        :type BanBlackIp: int
+        :param _BanVulIp: <p>Built-in vulnerability IP blocking switch: 0-off 1-on</p>
+        :type BanVulIp: int
+        :param _BanTtl: <p>Default block duration, in seconds, minimum 300</p>
+        :type BanTtl: int
+        :param _CustomScope: <p>Asset scope where the custom rule takes effect: 0 - specified hosts; 1 - all hosts. When it is 0, CustomQuuids and CustomTagIds cannot be empty at the same time.</p>
+        :type CustomScope: int
+        :param _SystemScope: <p>Built-in rule effective asset scope: 0-specified hosts 1-all hosts; when set to 0, SystemQuuids and SystemTagIds cannot be empty at the same time</p>
+        :type SystemScope: int
+        :param _OpenSmartMode: <p>Whether to enable intelligent allowlisting</p><p>Enumeration values:</p><ul><li>0: Off</li><li>1: On</li></ul>
+        :type OpenSmartMode: int
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        :param _CustomQuuids: <p>Custom rule - selected host QUUID list (valid when CustomScope=0)</p>
+        :type CustomQuuids: list of str
+        :param _CustomExcludeQuuids: <p>Custom rule - remove Host QUUID list, highest priority, effective for all CustomScope</p>
+        :type CustomExcludeQuuids: list of str
+        :param _CustomTagIds: <p>Custom rule - Security center tag ID list (when CustomScope=0, it is in OR relationship with CustomQuuids)</p>
+        :type CustomTagIds: list of str
+        :param _SystemQuuids: <p>Built-in rule - selected host QUUID list (valid when SystemScope=0)</p>
+        :type SystemQuuids: list of str
+        :param _SystemExcludeQuuids: <p>Built-in rule - remove Host QUUID list, highest priority, takes effect for ALL SystemScope</p>
+        :type SystemExcludeQuuids: list of str
+        :param _SystemTagIds: <p>Built-in rule - Security center tag ID list (when SystemScope=0, it is OR with SystemQuuids)</p>
+        :type SystemTagIds: list of str
+        """
+        self._Rules = None
+        self._BanByRule = None
+        self._BanBlackIp = None
+        self._BanVulIp = None
+        self._BanTtl = None
+        self._CustomScope = None
+        self._SystemScope = None
+        self._OpenSmartMode = None
+        self._MemberId = None
+        self._CustomQuuids = None
+        self._CustomExcludeQuuids = None
+        self._CustomTagIds = None
+        self._SystemQuuids = None
+        self._SystemExcludeQuuids = None
+        self._SystemTagIds = None
+
+    @property
+    def Rules(self):
+        r"""<p>Custom rule (determining rule) gear selection, 1-5 rules; each TimeRange takes values 1, 5, 10, 15, 20, 30, 60 and cannot be duplicated, LoginFailTimes is more than 0; full coverage by 5 gears, unused gears are set to 0</p>
+        :rtype: list of BruteAttackConfigRuleEDRInput
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+    @property
+    def BanByRule(self):
+        r"""<p>Custom rule blocking switch: 0-off, 1-on</p>
+        :rtype: int
+        """
+        return self._BanByRule
+
+    @BanByRule.setter
+    def BanByRule(self, BanByRule):
+        self._BanByRule = BanByRule
+
+    @property
+    def BanBlackIp(self):
+        r"""<p>Built-in block IP blocking switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._BanBlackIp
+
+    @BanBlackIp.setter
+    def BanBlackIp(self, BanBlackIp):
+        self._BanBlackIp = BanBlackIp
+
+    @property
+    def BanVulIp(self):
+        r"""<p>Built-in vulnerability IP blocking switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._BanVulIp
+
+    @BanVulIp.setter
+    def BanVulIp(self, BanVulIp):
+        self._BanVulIp = BanVulIp
+
+    @property
+    def BanTtl(self):
+        r"""<p>Default block duration, in seconds, minimum 300</p>
+        :rtype: int
+        """
+        return self._BanTtl
+
+    @BanTtl.setter
+    def BanTtl(self, BanTtl):
+        self._BanTtl = BanTtl
+
+    @property
+    def CustomScope(self):
+        r"""<p>Asset scope where the custom rule takes effect: 0 - specified hosts; 1 - all hosts. When it is 0, CustomQuuids and CustomTagIds cannot be empty at the same time.</p>
+        :rtype: int
+        """
+        return self._CustomScope
+
+    @CustomScope.setter
+    def CustomScope(self, CustomScope):
+        self._CustomScope = CustomScope
+
+    @property
+    def SystemScope(self):
+        r"""<p>Built-in rule effective asset scope: 0-specified hosts 1-all hosts; when set to 0, SystemQuuids and SystemTagIds cannot be empty at the same time</p>
+        :rtype: int
+        """
+        return self._SystemScope
+
+    @SystemScope.setter
+    def SystemScope(self, SystemScope):
+        self._SystemScope = SystemScope
+
+    @property
+    def OpenSmartMode(self):
+        r"""<p>Whether to enable intelligent allowlisting</p><p>Enumeration values:</p><ul><li>0: Off</li><li>1: On</li></ul>
+        :rtype: int
+        """
+        return self._OpenSmartMode
+
+    @OpenSmartMode.setter
+    def OpenSmartMode(self, OpenSmartMode):
+        self._OpenSmartMode = OpenSmartMode
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def CustomQuuids(self):
+        r"""<p>Custom rule - selected host QUUID list (valid when CustomScope=0)</p>
+        :rtype: list of str
+        """
+        return self._CustomQuuids
+
+    @CustomQuuids.setter
+    def CustomQuuids(self, CustomQuuids):
+        self._CustomQuuids = CustomQuuids
+
+    @property
+    def CustomExcludeQuuids(self):
+        r"""<p>Custom rule - remove Host QUUID list, highest priority, effective for all CustomScope</p>
+        :rtype: list of str
+        """
+        return self._CustomExcludeQuuids
+
+    @CustomExcludeQuuids.setter
+    def CustomExcludeQuuids(self, CustomExcludeQuuids):
+        self._CustomExcludeQuuids = CustomExcludeQuuids
+
+    @property
+    def CustomTagIds(self):
+        r"""<p>Custom rule - Security center tag ID list (when CustomScope=0, it is in OR relationship with CustomQuuids)</p>
+        :rtype: list of str
+        """
+        return self._CustomTagIds
+
+    @CustomTagIds.setter
+    def CustomTagIds(self, CustomTagIds):
+        self._CustomTagIds = CustomTagIds
+
+    @property
+    def SystemQuuids(self):
+        r"""<p>Built-in rule - selected host QUUID list (valid when SystemScope=0)</p>
+        :rtype: list of str
+        """
+        return self._SystemQuuids
+
+    @SystemQuuids.setter
+    def SystemQuuids(self, SystemQuuids):
+        self._SystemQuuids = SystemQuuids
+
+    @property
+    def SystemExcludeQuuids(self):
+        r"""<p>Built-in rule - remove Host QUUID list, highest priority, takes effect for ALL SystemScope</p>
+        :rtype: list of str
+        """
+        return self._SystemExcludeQuuids
+
+    @SystemExcludeQuuids.setter
+    def SystemExcludeQuuids(self, SystemExcludeQuuids):
+        self._SystemExcludeQuuids = SystemExcludeQuuids
+
+    @property
+    def SystemTagIds(self):
+        r"""<p>Built-in rule - Security center tag ID list (when SystemScope=0, it is OR with SystemQuuids)</p>
+        :rtype: list of str
+        """
+        return self._SystemTagIds
+
+    @SystemTagIds.setter
+    def SystemTagIds(self, SystemTagIds):
+        self._SystemTagIds = SystemTagIds
+
+
+    def _deserialize(self, params):
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = BruteAttackConfigRuleEDRInput()
+                obj._deserialize(item)
+                self._Rules.append(obj)
+        self._BanByRule = params.get("BanByRule")
+        self._BanBlackIp = params.get("BanBlackIp")
+        self._BanVulIp = params.get("BanVulIp")
+        self._BanTtl = params.get("BanTtl")
+        self._CustomScope = params.get("CustomScope")
+        self._SystemScope = params.get("SystemScope")
+        self._OpenSmartMode = params.get("OpenSmartMode")
+        self._MemberId = params.get("MemberId")
+        self._CustomQuuids = params.get("CustomQuuids")
+        self._CustomExcludeQuuids = params.get("CustomExcludeQuuids")
+        self._CustomTagIds = params.get("CustomTagIds")
+        self._SystemQuuids = params.get("SystemQuuids")
+        self._SystemExcludeQuuids = params.get("SystemExcludeQuuids")
+        self._SystemTagIds = params.get("SystemTagIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyBruteAttackConfigEDRResponse(AbstractModel):
+    r"""ModifyBruteAttackConfigEDR response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyBruteAttackRulesRequest(AbstractModel):
     r"""ModifyBruteAttackRules request structure.
 
@@ -170072,6 +172255,115 @@ class ModifyCspmShardConfigResponse(AbstractModel):
         self._ShardFromAppID = params.get("ShardFromAppID")
         self._AutoShardStatus = params.get("AutoShardStatus")
         self._ShardAppIDs = params.get("ShardAppIDs")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyDisableShareSecurityLakeRequest(AbstractModel):
+    r"""ModifyDisableShareSecurityLake request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: Group Account Member ID
+        :type MemberId: list of str
+        :param _SharedAppIDList: Disable sdl shared account
+        :type SharedAppIDList: list of int
+        """
+        self._MemberId = None
+        self._SharedAppIDList = None
+
+    @property
+    def MemberId(self):
+        r"""Group Account Member ID
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SharedAppIDList(self):
+        r"""Disable sdl shared account
+        :rtype: list of int
+        """
+        return self._SharedAppIDList
+
+    @SharedAppIDList.setter
+    def SharedAppIDList(self, SharedAppIDList):
+        self._SharedAppIDList = SharedAppIDList
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SharedAppIDList = params.get("SharedAppIDList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDisableShareSecurityLakeResponse(AbstractModel):
+    r"""ModifyDisableShareSecurityLake response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 0: success; 1: failure
+        :type Result: int
+        :param _Msg: Success or failure information
+        :type Msg: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Result = None
+        self._Msg = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""0: success; 1: failure
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Msg(self):
+        r"""Success or failure information
+        :rtype: str
+        """
+        return self._Msg
+
+    @Msg.setter
+    def Msg(self, Msg):
+        self._Msg = Msg
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Msg = params.get("Msg")
         self._RequestId = params.get("RequestId")
 
 
@@ -173663,74 +175955,84 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleType: <p>Policy type / Rule Type: 0-System policy/System Rule, 1-Custom policy/Custom Rule</p>
+        :param _RuleType: <p>Policy type / Rule Type: 0 - System policy / System Rule, 1 - Custom policy / Custom Rule</p>
         :type RuleType: int
-        :param _AlertAction: <p>Execution action / Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
+        :param _AlertAction: <p>Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
         :type AlertAction: int
         :param _CWPScope: <p>Effective Scope: 0-Specified Hosts, 1-All Hosts, 2-Professional, 3-Flagship, 4-Professional+Flagship     QUUIDS        []string json:&quot;QUUIDS&quot;                                      // Host QUUIDS (when Scope=0)</p>
         :type CWPScope: int
         :param _TCSSScope: <p>Container Image Scope: 0-Specified Images, 1-All Images</p>
         :type TCSSScope: int
-        :param _Status: <p>Switch / Status: 0-Enabled, 1-Disabled</p>
+        :param _Status: <p>Status: 0-Enabled, 1-Disabled</p>
         :type Status: int
-        :param _MemberId: <p>Group account member id</p>
+        :param _MemberId: <p>Member id of the group account.</p>
         :type MemberId: list of str
         :param _Name: <p>Policy name.</p>
         :type Name: str
         :param _ContentType: <p>Content Type: md5-File MD5, cmdline-Command Line, dns-DNS, ip_inbound-Inbound IP, ip_outbound-Outbound IP, custom_file-Custom File, process_network-Process Network</p>
         :type ContentType: str
-        :param _Level: <p>Alarm Level: 1-High risk, 2-Medium risk, 3-Low risk, 4-Notification</p>
+        :param _Level: <p>Alert Level: 1-High, 2-Medium, 3-Low, 4-Reminder</p>
         :type Level: int
-        :param _DetectMode: <p>Detection Mode: 0-Precise, 1-Balanced, 2-Deep</p>
+        :param _DetectMode: <p>Detect Mode: 0-Precise, 1-Balanced, 2-Deep</p>
         :type DetectMode: int
-        :param _AttackStage: <p>Attack phase</p>
+        :param _AttackStage: <p>Attack stage.</p>
         :type AttackStage: str
         :param _RuleID: <p>Policy.</p>
         :type RuleID: str
-        :param _Description: <p>Policy description</p>
+        :param _Description: <p>Policy description.</p>
         :type Description: str
         :param _DealOldEvents: <p>Handle Old Events: 0-No, 1-Yes</p>
         :type DealOldEvents: int
-        :param _Md5List: <p>List of MD5 values passed in when ContentType=md5</p>
+        :param _Md5List: <p>List of MD5 values to pass in when ContentType=md5.</p>
         :type Md5List: list of str
-        :param _FileName: <p>List of file names passed in when ContentType=custom_file (Base64 code)</p>
+        :param _FileName: <p>List of file names to pass in when ContentType=custom_file (Base64-encoded).</p>
         :type FileName: list of str
-        :param _FileDirectory: <p>Directory list of files passed in when ContentType=custom_file (Base64-encoded)</p>
+        :param _FileDirectory: <p>List of file directories to pass in when ContentType=custom_file (Base64-encoded).</p>
         :type FileDirectory: list of str
-        :param _CmdLineRules: <p>Command line rule passed in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64 encoded</p>
+        :param _CmdLineRules: <p>Command line rules to pass in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64-encoded.</p>
         :type CmdLineRules: :class:`tencentcloud.csip.v20221121.models.RuleContentCmdLine`
-        :param _Domains: <p>List of domain names passed in when ContentType=dns (Base64-encoded)</p>
+        :param _Domains: <p>List of domain names to pass in when ContentType=dns (Base64-encoded).</p>
         :type Domains: list of str
-        :param _OutboundIP: <p>Outbound IP list passed in when ContentType=ip_outbound (Base64-encoded)</p>
+        :param _OutboundIP: <p>List of outbound IP addresses to pass in when ContentType=ip_outbound (Base64-encoded).</p>
         :type OutboundIP: list of str
-        :param _InboundIP: <p>Inbound IP list passed in when ContentType=ip_inbound (Base64-encoded)</p>
+        :param _InboundIP: <p>List of inbound IP addresses to pass in when ContentType=ip_inbound (Base64-encoded).</p>
         :type InboundIP: list of str
-        :param _ImageIDs: <p>Image ID list / Image IDs (when TCSSScope=0)</p>
+        :param _ImageIDs: <p>Image IDs / Image IDs (when TCSSScope=0)</p>
         :type ImageIDs: list of str
-        :param _ProcessNetworkRules: <p>Process network rule passed in when ContentType=process_network</p>
+        :param _ProcessNetworkRules: <p>Process network rules to pass in when ContentType=process_network.</p>
         :type ProcessNetworkRules: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessNetwork`
-        :param _TargetAppIDs: <p>APPID of the selected accounts</p>
+        :param _TargetAppIDs: <p>APPID of the selected multiple accounts.</p>
         :type TargetAppIDs: list of int non-negative
-        :param _Target: <p>Allowlisted target machine information of the alarm</p>
+        :param _Target: <p>Information about the target machines to be allowlisted for the alert.</p>
         :type Target: :class:`tencentcloud.csip.v20221121.models.EdrAlertTarget`
-        :param _InstanceIDsWithAppId: <p>Instance ID and APPID corresponding to the custom asset</p>
+        :param _InstanceIDsWithAppId: <p>Instance ID and APPID corresponding to the selected asset.</p>
         :type InstanceIDsWithAppId: list of InstanceIDWithAppIdItem
-        :param _ExcludeInstanceIDsWithAppId: <p>Select all instance IDs and APPIDs excluded from assets</p>
+        :param _ExcludeInstanceIDsWithAppId: <p>Instance IDs and APPIDs excluded from the all-selected assets.</p>
         :type ExcludeInstanceIDsWithAppId: list of InstanceIDWithAppIdItem
-        :param _TagIDs: <p>Security center tag ID list (host asset scope "Select by tag", only applicable to hosts); capacity limit 100 (truncate if exceeded). Tag source API: DescribeAssetTagTree</p>
+        :param _TagIDs: <p>List of Security Center tag IDs (host asset scope "Select by tag", effective only for hosts); Upper limit: 100 (truncated if exceeded). Tag source API: DescribeAssetTagTree.</p>
         :type TagIDs: list of str
-        :param _ClusterIDsWithAppId: <p>Specify the cluster list to take effect (each item includes AppId + ClusterID, used when TCSSScope=0). The input parameter set has a capacity limit of 3000 (truncated to retain the first 3000 items if exceeded)</p>
+        :param _ClusterIDsWithAppId: <p>List of clusters to take effect (each item contains AppId + ClusterID, used when TCSSScope=0). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
         :type ClusterIDsWithAppId: list of ClusterIDWithAppIdItem
-        :param _ExcludeClusterIDsWithAppId: <p>Cluster exclusion list (each item contains AppId + ClusterID); input parameter set capacity limit: 3000 (truncate and retain the first 3000 items if exceeded)</p>
+        :param _ExcludeClusterIDsWithAppId: <p>List of clusters to exclude (each item contains AppId + ClusterID). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
         :type ExcludeClusterIDsWithAppId: list of ClusterIDWithAppIdItem
-        :param _ImageIDsWithAppId: <p>Directly select images (each item contains AppId + ImageID, and filter further on the basis of the cluster). In multi-account scenarios, each account only stores its own images. The input parameter set capacity limit is 3000 (truncate and retain the first 3000 items if exceeded)</p>
+        :param _ImageIDsWithAppId: <p>Directly selected images (each item contains AppId + ImageID, further filtered on top of clusters). In multi-account scenarios, each account only stores its own images. Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
         :type ImageIDsWithAppId: list of ImageIDWithAppIdItem
-        :param _ConditionMatches: <p>Container condition matching</p>
+        :param _ConditionMatches: <p>Container condition matching.</p>
         :type ConditionMatches: list of ConditionMatch
-        :param _FileOperationRules: <p>File operation rules, populated when ContentType=file_operation (file path regex AND any selected action)</p>
+        :param _FileOperationRules: <p>File operation rules, filled when ContentType=file_operation (regular expression for file paths AND multiple selected actions with OR logic).</p>
         :type FileOperationRules: :class:`tencentcloud.csip.v20221121.models.RuleContentFileOperation`
-        :param _K8sApiRule: <p>K8s API rule passed when ContentType=k8s_api. Values of all non-empty fields must be Base64-encoded, and k8s_api rules apply only per cluster.</p>
+        :param _K8sApiRule: K8s API rules passed when ContentType=k8s_api. Values of non-empty fields must be Base64-encoded. k8s_api rules take effect only at the cluster level.
         :type K8sApiRule: :class:`tencentcloud.csip.v20221121.models.RuleContentK8sAPI`
+        :param _ContainerEscapeRules: <p>Container escape allowlist rules (passed/returned when ContentType=container_escape).</p>
+        :type ContainerEscapeRules: :class:`tencentcloud.csip.v20221121.models.RuleContentContainerEscape`
+        :param _MemShellScanRule: <p>Memory trojan scan allowlist content.</p>
+        :type MemShellScanRule: :class:`tencentcloud.csip.v20221121.models.RuleContentMemShellScan`
+        :param _RaspAllowRule: <p>Allowlist content for vulnerability defense and memory trojan injection.</p>
+        :type RaspAllowRule: :class:`tencentcloud.csip.v20221121.models.RuleContentRaspAllow`
+        :param _ContainerNodeInstanceIDsWithAppId: <p>Advanced container configuration - Directly select container nodes.</p>
+        :type ContainerNodeInstanceIDsWithAppId: list of InstanceIDWithAppIdItem
+        :param _SuperNodeUniqueIDsWithAppId: <p>Advanced container configuration - Directly select super nodes.</p>
+        :type SuperNodeUniqueIDsWithAppId: list of SuperNodeWithAppIdItem
         """
         self._RuleType = None
         self._AlertAction = None
@@ -173766,10 +176068,15 @@ class ModifyEDRRuleRequest(AbstractModel):
         self._ConditionMatches = None
         self._FileOperationRules = None
         self._K8sApiRule = None
+        self._ContainerEscapeRules = None
+        self._MemShellScanRule = None
+        self._RaspAllowRule = None
+        self._ContainerNodeInstanceIDsWithAppId = None
+        self._SuperNodeUniqueIDsWithAppId = None
 
     @property
     def RuleType(self):
-        r"""<p>Policy type / Rule Type: 0-System policy/System Rule, 1-Custom policy/Custom Rule</p>
+        r"""<p>Policy type / Rule Type: 0 - System policy / System Rule, 1 - Custom policy / Custom Rule</p>
         :rtype: int
         """
         return self._RuleType
@@ -173780,7 +176087,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def AlertAction(self):
-        r"""<p>Execution action / Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
+        r"""<p>Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
         :rtype: int
         """
         return self._AlertAction
@@ -173813,7 +176120,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Switch / Status: 0-Enabled, 1-Disabled</p>
+        r"""<p>Status: 0-Enabled, 1-Disabled</p>
         :rtype: int
         """
         return self._Status
@@ -173824,7 +176131,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def MemberId(self):
-        r"""<p>Group account member id</p>
+        r"""<p>Member id of the group account.</p>
         :rtype: list of str
         """
         return self._MemberId
@@ -173857,7 +176164,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def Level(self):
-        r"""<p>Alarm Level: 1-High risk, 2-Medium risk, 3-Low risk, 4-Notification</p>
+        r"""<p>Alert Level: 1-High, 2-Medium, 3-Low, 4-Reminder</p>
         :rtype: int
         """
         return self._Level
@@ -173868,7 +176175,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def DetectMode(self):
-        r"""<p>Detection Mode: 0-Precise, 1-Balanced, 2-Deep</p>
+        r"""<p>Detect Mode: 0-Precise, 1-Balanced, 2-Deep</p>
         :rtype: int
         """
         return self._DetectMode
@@ -173879,7 +176186,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def AttackStage(self):
-        r"""<p>Attack phase</p>
+        r"""<p>Attack stage.</p>
         :rtype: str
         """
         return self._AttackStage
@@ -173901,7 +176208,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""<p>Policy description</p>
+        r"""<p>Policy description.</p>
         :rtype: str
         """
         return self._Description
@@ -173923,7 +176230,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def Md5List(self):
-        r"""<p>List of MD5 values passed in when ContentType=md5</p>
+        r"""<p>List of MD5 values to pass in when ContentType=md5.</p>
         :rtype: list of str
         """
         return self._Md5List
@@ -173934,7 +176241,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def FileName(self):
-        r"""<p>List of file names passed in when ContentType=custom_file (Base64 code)</p>
+        r"""<p>List of file names to pass in when ContentType=custom_file (Base64-encoded).</p>
         :rtype: list of str
         """
         return self._FileName
@@ -173945,7 +176252,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def FileDirectory(self):
-        r"""<p>Directory list of files passed in when ContentType=custom_file (Base64-encoded)</p>
+        r"""<p>List of file directories to pass in when ContentType=custom_file (Base64-encoded).</p>
         :rtype: list of str
         """
         return self._FileDirectory
@@ -173956,7 +176263,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def CmdLineRules(self):
-        r"""<p>Command line rule passed in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64 encoded</p>
+        r"""<p>Command line rules to pass in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64-encoded.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentCmdLine`
         """
         return self._CmdLineRules
@@ -173967,7 +176274,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def Domains(self):
-        r"""<p>List of domain names passed in when ContentType=dns (Base64-encoded)</p>
+        r"""<p>List of domain names to pass in when ContentType=dns (Base64-encoded).</p>
         :rtype: list of str
         """
         return self._Domains
@@ -173978,7 +176285,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def OutboundIP(self):
-        r"""<p>Outbound IP list passed in when ContentType=ip_outbound (Base64-encoded)</p>
+        r"""<p>List of outbound IP addresses to pass in when ContentType=ip_outbound (Base64-encoded).</p>
         :rtype: list of str
         """
         return self._OutboundIP
@@ -173989,7 +176296,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def InboundIP(self):
-        r"""<p>Inbound IP list passed in when ContentType=ip_inbound (Base64-encoded)</p>
+        r"""<p>List of inbound IP addresses to pass in when ContentType=ip_inbound (Base64-encoded).</p>
         :rtype: list of str
         """
         return self._InboundIP
@@ -174000,7 +176307,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ImageIDs(self):
-        r"""<p>Image ID list / Image IDs (when TCSSScope=0)</p>
+        r"""<p>Image IDs / Image IDs (when TCSSScope=0)</p>
         :rtype: list of str
         """
         return self._ImageIDs
@@ -174011,7 +176318,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ProcessNetworkRules(self):
-        r"""<p>Process network rule passed in when ContentType=process_network</p>
+        r"""<p>Process network rules to pass in when ContentType=process_network.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessNetwork`
         """
         return self._ProcessNetworkRules
@@ -174022,7 +176329,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def TargetAppIDs(self):
-        r"""<p>APPID of the selected accounts</p>
+        r"""<p>APPID of the selected multiple accounts.</p>
         :rtype: list of int non-negative
         """
         return self._TargetAppIDs
@@ -174033,7 +176340,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def Target(self):
-        r"""<p>Allowlisted target machine information of the alarm</p>
+        r"""<p>Information about the target machines to be allowlisted for the alert.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.EdrAlertTarget`
         """
         return self._Target
@@ -174044,7 +176351,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def InstanceIDsWithAppId(self):
-        r"""<p>Instance ID and APPID corresponding to the custom asset</p>
+        r"""<p>Instance ID and APPID corresponding to the selected asset.</p>
         :rtype: list of InstanceIDWithAppIdItem
         """
         return self._InstanceIDsWithAppId
@@ -174055,7 +176362,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ExcludeInstanceIDsWithAppId(self):
-        r"""<p>Select all instance IDs and APPIDs excluded from assets</p>
+        r"""<p>Instance IDs and APPIDs excluded from the all-selected assets.</p>
         :rtype: list of InstanceIDWithAppIdItem
         """
         return self._ExcludeInstanceIDsWithAppId
@@ -174066,7 +176373,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def TagIDs(self):
-        r"""<p>Security center tag ID list (host asset scope "Select by tag", only applicable to hosts); capacity limit 100 (truncate if exceeded). Tag source API: DescribeAssetTagTree</p>
+        r"""<p>List of Security Center tag IDs (host asset scope "Select by tag", effective only for hosts); Upper limit: 100 (truncated if exceeded). Tag source API: DescribeAssetTagTree.</p>
         :rtype: list of str
         """
         return self._TagIDs
@@ -174077,7 +176384,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ClusterIDsWithAppId(self):
-        r"""<p>Specify the cluster list to take effect (each item includes AppId + ClusterID, used when TCSSScope=0). The input parameter set has a capacity limit of 3000 (truncated to retain the first 3000 items if exceeded)</p>
+        r"""<p>List of clusters to take effect (each item contains AppId + ClusterID, used when TCSSScope=0). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
         :rtype: list of ClusterIDWithAppIdItem
         """
         return self._ClusterIDsWithAppId
@@ -174088,7 +176395,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ExcludeClusterIDsWithAppId(self):
-        r"""<p>Cluster exclusion list (each item contains AppId + ClusterID); input parameter set capacity limit: 3000 (truncate and retain the first 3000 items if exceeded)</p>
+        r"""<p>List of clusters to exclude (each item contains AppId + ClusterID). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
         :rtype: list of ClusterIDWithAppIdItem
         """
         return self._ExcludeClusterIDsWithAppId
@@ -174099,7 +176406,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ImageIDsWithAppId(self):
-        r"""<p>Directly select images (each item contains AppId + ImageID, and filter further on the basis of the cluster). In multi-account scenarios, each account only stores its own images. The input parameter set capacity limit is 3000 (truncate and retain the first 3000 items if exceeded)</p>
+        r"""<p>Directly selected images (each item contains AppId + ImageID, further filtered on top of clusters). In multi-account scenarios, each account only stores its own images. Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
         :rtype: list of ImageIDWithAppIdItem
         """
         return self._ImageIDsWithAppId
@@ -174110,7 +176417,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ConditionMatches(self):
-        r"""<p>Container condition matching</p>
+        r"""<p>Container condition matching.</p>
         :rtype: list of ConditionMatch
         """
         return self._ConditionMatches
@@ -174121,7 +176428,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def FileOperationRules(self):
-        r"""<p>File operation rules, populated when ContentType=file_operation (file path regex AND any selected action)</p>
+        r"""<p>File operation rules, filled when ContentType=file_operation (regular expression for file paths AND multiple selected actions with OR logic).</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentFileOperation`
         """
         return self._FileOperationRules
@@ -174132,7 +176439,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def K8sApiRule(self):
-        r"""<p>K8s API rule passed when ContentType=k8s_api. Values of all non-empty fields must be Base64-encoded, and k8s_api rules apply only per cluster.</p>
+        r"""K8s API rules passed when ContentType=k8s_api. Values of non-empty fields must be Base64-encoded. k8s_api rules take effect only at the cluster level.
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentK8sAPI`
         """
         return self._K8sApiRule
@@ -174140,6 +176447,61 @@ class ModifyEDRRuleRequest(AbstractModel):
     @K8sApiRule.setter
     def K8sApiRule(self, K8sApiRule):
         self._K8sApiRule = K8sApiRule
+
+    @property
+    def ContainerEscapeRules(self):
+        r"""<p>Container escape allowlist rules (passed/returned when ContentType=container_escape).</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentContainerEscape`
+        """
+        return self._ContainerEscapeRules
+
+    @ContainerEscapeRules.setter
+    def ContainerEscapeRules(self, ContainerEscapeRules):
+        self._ContainerEscapeRules = ContainerEscapeRules
+
+    @property
+    def MemShellScanRule(self):
+        r"""<p>Memory trojan scan allowlist content.</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentMemShellScan`
+        """
+        return self._MemShellScanRule
+
+    @MemShellScanRule.setter
+    def MemShellScanRule(self, MemShellScanRule):
+        self._MemShellScanRule = MemShellScanRule
+
+    @property
+    def RaspAllowRule(self):
+        r"""<p>Allowlist content for vulnerability defense and memory trojan injection.</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentRaspAllow`
+        """
+        return self._RaspAllowRule
+
+    @RaspAllowRule.setter
+    def RaspAllowRule(self, RaspAllowRule):
+        self._RaspAllowRule = RaspAllowRule
+
+    @property
+    def ContainerNodeInstanceIDsWithAppId(self):
+        r"""<p>Advanced container configuration - Directly select container nodes.</p>
+        :rtype: list of InstanceIDWithAppIdItem
+        """
+        return self._ContainerNodeInstanceIDsWithAppId
+
+    @ContainerNodeInstanceIDsWithAppId.setter
+    def ContainerNodeInstanceIDsWithAppId(self, ContainerNodeInstanceIDsWithAppId):
+        self._ContainerNodeInstanceIDsWithAppId = ContainerNodeInstanceIDsWithAppId
+
+    @property
+    def SuperNodeUniqueIDsWithAppId(self):
+        r"""<p>Advanced container configuration - Directly select super nodes.</p>
+        :rtype: list of SuperNodeWithAppIdItem
+        """
+        return self._SuperNodeUniqueIDsWithAppId
+
+    @SuperNodeUniqueIDsWithAppId.setter
+    def SuperNodeUniqueIDsWithAppId(self, SuperNodeUniqueIDsWithAppId):
+        self._SuperNodeUniqueIDsWithAppId = SuperNodeUniqueIDsWithAppId
 
 
     def _deserialize(self, params):
@@ -174217,6 +176579,27 @@ class ModifyEDRRuleRequest(AbstractModel):
         if params.get("K8sApiRule") is not None:
             self._K8sApiRule = RuleContentK8sAPI()
             self._K8sApiRule._deserialize(params.get("K8sApiRule"))
+        if params.get("ContainerEscapeRules") is not None:
+            self._ContainerEscapeRules = RuleContentContainerEscape()
+            self._ContainerEscapeRules._deserialize(params.get("ContainerEscapeRules"))
+        if params.get("MemShellScanRule") is not None:
+            self._MemShellScanRule = RuleContentMemShellScan()
+            self._MemShellScanRule._deserialize(params.get("MemShellScanRule"))
+        if params.get("RaspAllowRule") is not None:
+            self._RaspAllowRule = RuleContentRaspAllow()
+            self._RaspAllowRule._deserialize(params.get("RaspAllowRule"))
+        if params.get("ContainerNodeInstanceIDsWithAppId") is not None:
+            self._ContainerNodeInstanceIDsWithAppId = []
+            for item in params.get("ContainerNodeInstanceIDsWithAppId"):
+                obj = InstanceIDWithAppIdItem()
+                obj._deserialize(item)
+                self._ContainerNodeInstanceIDsWithAppId.append(obj)
+        if params.get("SuperNodeUniqueIDsWithAppId") is not None:
+            self._SuperNodeUniqueIDsWithAppId = []
+            for item in params.get("SuperNodeUniqueIDsWithAppId"):
+                obj = SuperNodeWithAppIdItem()
+                obj._deserialize(item)
+                self._SuperNodeUniqueIDsWithAppId.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -174960,6 +177343,115 @@ class ModifyEdrLogCollectPathResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEnableShareSecurityLakeRequest(AbstractModel):
+    r"""ModifyEnableShareSecurityLake request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: Group Account Member ID
+        :type MemberId: list of str
+        :param _SharedAppIDList: Add an sdl shared account
+        :type SharedAppIDList: list of int
+        """
+        self._MemberId = None
+        self._SharedAppIDList = None
+
+    @property
+    def MemberId(self):
+        r"""Group Account Member ID
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SharedAppIDList(self):
+        r"""Add an sdl shared account
+        :rtype: list of int
+        """
+        return self._SharedAppIDList
+
+    @SharedAppIDList.setter
+    def SharedAppIDList(self, SharedAppIDList):
+        self._SharedAppIDList = SharedAppIDList
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SharedAppIDList = params.get("SharedAppIDList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEnableShareSecurityLakeResponse(AbstractModel):
+    r"""ModifyEnableShareSecurityLake response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 0: Success; 1: Failure
+        :type Result: int
+        :param _Msg: Success or failure information
+        :type Msg: str
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._Result = None
+        self._Msg = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""0: Success; 1: Failure
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Msg(self):
+        r"""Success or failure information
+        :rtype: str
+        """
+        return self._Msg
+
+    @Msg.setter
+    def Msg(self, Msg):
+        self._Msg = Msg
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Msg = params.get("Msg")
         self._RequestId = params.get("RequestId")
 
 
@@ -176923,6 +179415,100 @@ class ModifyLogAnalysisCLSDeliveryDetailResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLogAnalysisDeliverySwitchRequest(AbstractModel):
+    r"""ModifyLogAnalysisDeliverySwitch request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>Group account member id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLogAnalysisDeliverySwitchResponse(AbstractModel):
+    r"""ModifyLogAnalysisDeliverySwitch response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SuccessCount: <p>Success count</p>
+        :type SuccessCount: int
+        :param _UnsetCount: <p>Quantity not set</p>
+        :type UnsetCount: int
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._SuccessCount = None
+        self._UnsetCount = None
+        self._RequestId = None
+
+    @property
+    def SuccessCount(self):
+        r"""<p>Success count</p>
+        :rtype: int
+        """
+        return self._SuccessCount
+
+    @SuccessCount.setter
+    def SuccessCount(self, SuccessCount):
+        self._SuccessCount = SuccessCount
+
+    @property
+    def UnsetCount(self):
+        r"""<p>Quantity not set</p>
+        :rtype: int
+        """
+        return self._UnsetCount
+
+    @UnsetCount.setter
+    def UnsetCount(self, UnsetCount):
+        self._UnsetCount = UnsetCount
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SuccessCount = params.get("SuccessCount")
+        self._UnsetCount = params.get("UnsetCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -181836,6 +184422,280 @@ class ModifyRiskCenterScanTaskResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyRiskLoginDetectConfigEDRRequest(AbstractModel):
+    r"""ModifyRiskLoginDetectConfigEDR request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _OverseasIPEnable: <p>Overseas IP login switch: 0 - off, 1 - on</p>
+        :type OverseasIPEnable: int
+        :param _OverseasIPLevel: <p>Overseas IP logon alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :type OverseasIPLevel: int
+        :param _UnusualAreaEnable: <p>IP non-regular login location switch: 0 - off, 1 - on</p>
+        :type UnusualAreaEnable: int
+        :param _UnusualAreaLevel: <p>Alarm level for IP login from an unusual location: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :type UnusualAreaLevel: int
+        :param _OffWorkTimeEnable: <p>Non-working hours login switch: 0-off 1-on</p>
+        :type OffWorkTimeEnable: int
+        :param _OffWorkTimeLevel: <p>Non-working hours login alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :type OffWorkTimeLevel: int
+        :param _WorkTimeStart: <p>Valid working hours start time, in HH:MM format, for example, 08:00</p>
+        :type WorkTimeStart: str
+        :param _WorkTimeEnd: <p>Valid working hours end time, format HH:MM, for example 18:00</p>
+        :type WorkTimeEnd: str
+        :param _AutoLearnEnable: <p>Login baseline automatic learning switch: 0-off 1-on</p>
+        :type AutoLearnEnable: int
+        :param _Scope: <p>Effective asset scope: 0 - specified hosts (Quuids or TagIds hit) 1 - all hosts; when Scope=0, Quuids and TagIds cannot be empty at the same time</p>
+        :type Scope: int
+        :param _MemberId: <p>Group account member id.</p>
+        :type MemberId: list of str
+        :param _WorkDays: <p>Effective week, separate with commas 1-7 (1=Monday). The name must be unique or blank; leave empty means all</p>
+        :type WorkDays: str
+        :param _Quuids: <p>Selected host UUID list (valid when Scope=0)</p>
+        :type Quuids: list of str
+        :param _ExcludeQuuids: <p>Removal Host QUUID list, highest priority, takes effect for ALL scopes</p>
+        :type ExcludeQuuids: list of str
+        :param _TagIds: <p>Security center tag ID list (OR with Quuids when Scope=0)</p>
+        :type TagIds: list of str
+        """
+        self._OverseasIPEnable = None
+        self._OverseasIPLevel = None
+        self._UnusualAreaEnable = None
+        self._UnusualAreaLevel = None
+        self._OffWorkTimeEnable = None
+        self._OffWorkTimeLevel = None
+        self._WorkTimeStart = None
+        self._WorkTimeEnd = None
+        self._AutoLearnEnable = None
+        self._Scope = None
+        self._MemberId = None
+        self._WorkDays = None
+        self._Quuids = None
+        self._ExcludeQuuids = None
+        self._TagIds = None
+
+    @property
+    def OverseasIPEnable(self):
+        r"""<p>Overseas IP login switch: 0 - off, 1 - on</p>
+        :rtype: int
+        """
+        return self._OverseasIPEnable
+
+    @OverseasIPEnable.setter
+    def OverseasIPEnable(self, OverseasIPEnable):
+        self._OverseasIPEnable = OverseasIPEnable
+
+    @property
+    def OverseasIPLevel(self):
+        r"""<p>Overseas IP logon alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :rtype: int
+        """
+        return self._OverseasIPLevel
+
+    @OverseasIPLevel.setter
+    def OverseasIPLevel(self, OverseasIPLevel):
+        self._OverseasIPLevel = OverseasIPLevel
+
+    @property
+    def UnusualAreaEnable(self):
+        r"""<p>IP non-regular login location switch: 0 - off, 1 - on</p>
+        :rtype: int
+        """
+        return self._UnusualAreaEnable
+
+    @UnusualAreaEnable.setter
+    def UnusualAreaEnable(self, UnusualAreaEnable):
+        self._UnusualAreaEnable = UnusualAreaEnable
+
+    @property
+    def UnusualAreaLevel(self):
+        r"""<p>Alarm level for IP login from an unusual location: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :rtype: int
+        """
+        return self._UnusualAreaLevel
+
+    @UnusualAreaLevel.setter
+    def UnusualAreaLevel(self, UnusualAreaLevel):
+        self._UnusualAreaLevel = UnusualAreaLevel
+
+    @property
+    def OffWorkTimeEnable(self):
+        r"""<p>Non-working hours login switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._OffWorkTimeEnable
+
+    @OffWorkTimeEnable.setter
+    def OffWorkTimeEnable(self, OffWorkTimeEnable):
+        self._OffWorkTimeEnable = OffWorkTimeEnable
+
+    @property
+    def OffWorkTimeLevel(self):
+        r"""<p>Non-working hours login alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+        :rtype: int
+        """
+        return self._OffWorkTimeLevel
+
+    @OffWorkTimeLevel.setter
+    def OffWorkTimeLevel(self, OffWorkTimeLevel):
+        self._OffWorkTimeLevel = OffWorkTimeLevel
+
+    @property
+    def WorkTimeStart(self):
+        r"""<p>Valid working hours start time, in HH:MM format, for example, 08:00</p>
+        :rtype: str
+        """
+        return self._WorkTimeStart
+
+    @WorkTimeStart.setter
+    def WorkTimeStart(self, WorkTimeStart):
+        self._WorkTimeStart = WorkTimeStart
+
+    @property
+    def WorkTimeEnd(self):
+        r"""<p>Valid working hours end time, format HH:MM, for example 18:00</p>
+        :rtype: str
+        """
+        return self._WorkTimeEnd
+
+    @WorkTimeEnd.setter
+    def WorkTimeEnd(self, WorkTimeEnd):
+        self._WorkTimeEnd = WorkTimeEnd
+
+    @property
+    def AutoLearnEnable(self):
+        r"""<p>Login baseline automatic learning switch: 0-off 1-on</p>
+        :rtype: int
+        """
+        return self._AutoLearnEnable
+
+    @AutoLearnEnable.setter
+    def AutoLearnEnable(self, AutoLearnEnable):
+        self._AutoLearnEnable = AutoLearnEnable
+
+    @property
+    def Scope(self):
+        r"""<p>Effective asset scope: 0 - specified hosts (Quuids or TagIds hit) 1 - all hosts; when Scope=0, Quuids and TagIds cannot be empty at the same time</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def MemberId(self):
+        r"""<p>Group account member id.</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def WorkDays(self):
+        r"""<p>Effective week, separate with commas 1-7 (1=Monday). The name must be unique or blank; leave empty means all</p>
+        :rtype: str
+        """
+        return self._WorkDays
+
+    @WorkDays.setter
+    def WorkDays(self, WorkDays):
+        self._WorkDays = WorkDays
+
+    @property
+    def Quuids(self):
+        r"""<p>Selected host UUID list (valid when Scope=0)</p>
+        :rtype: list of str
+        """
+        return self._Quuids
+
+    @Quuids.setter
+    def Quuids(self, Quuids):
+        self._Quuids = Quuids
+
+    @property
+    def ExcludeQuuids(self):
+        r"""<p>Removal Host QUUID list, highest priority, takes effect for ALL scopes</p>
+        :rtype: list of str
+        """
+        return self._ExcludeQuuids
+
+    @ExcludeQuuids.setter
+    def ExcludeQuuids(self, ExcludeQuuids):
+        self._ExcludeQuuids = ExcludeQuuids
+
+    @property
+    def TagIds(self):
+        r"""<p>Security center tag ID list (OR with Quuids when Scope=0)</p>
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+
+    def _deserialize(self, params):
+        self._OverseasIPEnable = params.get("OverseasIPEnable")
+        self._OverseasIPLevel = params.get("OverseasIPLevel")
+        self._UnusualAreaEnable = params.get("UnusualAreaEnable")
+        self._UnusualAreaLevel = params.get("UnusualAreaLevel")
+        self._OffWorkTimeEnable = params.get("OffWorkTimeEnable")
+        self._OffWorkTimeLevel = params.get("OffWorkTimeLevel")
+        self._WorkTimeStart = params.get("WorkTimeStart")
+        self._WorkTimeEnd = params.get("WorkTimeEnd")
+        self._AutoLearnEnable = params.get("AutoLearnEnable")
+        self._Scope = params.get("Scope")
+        self._MemberId = params.get("MemberId")
+        self._WorkDays = params.get("WorkDays")
+        self._Quuids = params.get("Quuids")
+        self._ExcludeQuuids = params.get("ExcludeQuuids")
+        self._TagIds = params.get("TagIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyRiskLoginDetectConfigEDRResponse(AbstractModel):
+    r"""ModifyRiskLoginDetectConfigEDR response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyRiskRuleParamsRequest(AbstractModel):
     r"""ModifyRiskRuleParams request structure.
 
@@ -184662,7 +187522,7 @@ class ModifyVulWhitelistSwitchRequest(AbstractModel):
         :type Id: list of int non-negative
         :param _MemberId: <p>Group account member id</p>
         :type MemberId: list of str
-        :param _Switch: <p>Policy switch</p><p>Enumeration value:</p><ul><li>0: Turn off</li><li>1: Enable</li></ul>
+        :param _Switch: <p>Policy switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul>
         :type Switch: int
         """
         self._Id = None
@@ -184693,7 +187553,7 @@ class ModifyVulWhitelistSwitchRequest(AbstractModel):
 
     @property
     def Switch(self):
-        r"""<p>Policy switch</p><p>Enumeration value:</p><ul><li>0: Turn off</li><li>1: Enable</li></ul>
+        r"""<p>Policy switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul>
         :rtype: int
         """
         return self._Switch
@@ -186768,6 +189628,8 @@ class NotifyAssetConfigItem(AbstractModel):
         :type CloudTags: list of str
         :param _TotalCount: <p>Total.</p>
         :type TotalCount: int
+        :param _ProjectIds: <p>Project ID</p>
+        :type ProjectIds: list of int non-negative
         """
         self._Module = None
         self._SubModule = None
@@ -186777,6 +189639,7 @@ class NotifyAssetConfigItem(AbstractModel):
         self._TagIds = None
         self._CloudTags = None
         self._TotalCount = None
+        self._ProjectIds = None
 
     @property
     def Module(self):
@@ -186866,6 +189729,17 @@ class NotifyAssetConfigItem(AbstractModel):
     def TotalCount(self, TotalCount):
         self._TotalCount = TotalCount
 
+    @property
+    def ProjectIds(self):
+        r"""<p>Project ID</p>
+        :rtype: list of int non-negative
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
 
     def _deserialize(self, params):
         self._Module = params.get("Module")
@@ -186876,6 +189750,7 @@ class NotifyAssetConfigItem(AbstractModel):
         self._TagIds = params.get("TagIds")
         self._CloudTags = params.get("CloudTags")
         self._TotalCount = params.get("TotalCount")
+        self._ProjectIds = params.get("ProjectIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -192093,6 +194968,222 @@ class RiskCenterOverviewTrendAnalysis(AbstractModel):
         
 
 
+class RiskCenterScanPlanItem(AbstractModel):
+    r"""Periodic schedule in the risk center
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ID: Scan plan ID
+        :type ID: int
+        :param _CreateAppID: Plan creator appid.
+        :type CreateAppID: int
+        :param _ScanPlanName: Scan plan name
+        :type ScanPlanName: str
+        :param _ScanPlanContent: Scanning schedule expression
+        :type ScanPlanContent: str
+        :param _ScanModule: Scan module (1: Network Scan; 2: agentless scan)
+        :type ScanModule: int
+        :param _ScanItem: Scan items
+        :type ScanItem: str
+        :param _ScanAssetType: Asset scan type (0: all assets; 1: removed assets; 2: custom assets; 3: core assets)
+        :type ScanAssetType: int
+        :param _TargetAppIDCount: Number of scanned specified accounts
+        :type TargetAppIDCount: int
+        :param _AssetCount: Number of scanned assets
+        :type AssetCount: int
+        :param _ExcludeAssetCount: Number of removed assets
+        :type ExcludeAssetCount: int
+        :param _ScanPlanStatus: Scanning plan enabled status
+        :type ScanPlanStatus: str
+        :param _TaskCount: Number of executed tasks in the plan
+        :type TaskCount: int
+        :param _ScanPlanTimezone: Time zone
+        :type ScanPlanTimezone: str
+        """
+        self._ID = None
+        self._CreateAppID = None
+        self._ScanPlanName = None
+        self._ScanPlanContent = None
+        self._ScanModule = None
+        self._ScanItem = None
+        self._ScanAssetType = None
+        self._TargetAppIDCount = None
+        self._AssetCount = None
+        self._ExcludeAssetCount = None
+        self._ScanPlanStatus = None
+        self._TaskCount = None
+        self._ScanPlanTimezone = None
+
+    @property
+    def ID(self):
+        r"""Scan plan ID
+        :rtype: int
+        """
+        return self._ID
+
+    @ID.setter
+    def ID(self, ID):
+        self._ID = ID
+
+    @property
+    def CreateAppID(self):
+        r"""Plan creator appid.
+        :rtype: int
+        """
+        return self._CreateAppID
+
+    @CreateAppID.setter
+    def CreateAppID(self, CreateAppID):
+        self._CreateAppID = CreateAppID
+
+    @property
+    def ScanPlanName(self):
+        r"""Scan plan name
+        :rtype: str
+        """
+        return self._ScanPlanName
+
+    @ScanPlanName.setter
+    def ScanPlanName(self, ScanPlanName):
+        self._ScanPlanName = ScanPlanName
+
+    @property
+    def ScanPlanContent(self):
+        r"""Scanning schedule expression
+        :rtype: str
+        """
+        return self._ScanPlanContent
+
+    @ScanPlanContent.setter
+    def ScanPlanContent(self, ScanPlanContent):
+        self._ScanPlanContent = ScanPlanContent
+
+    @property
+    def ScanModule(self):
+        r"""Scan module (1: Network Scan; 2: agentless scan)
+        :rtype: int
+        """
+        return self._ScanModule
+
+    @ScanModule.setter
+    def ScanModule(self, ScanModule):
+        self._ScanModule = ScanModule
+
+    @property
+    def ScanItem(self):
+        r"""Scan items
+        :rtype: str
+        """
+        return self._ScanItem
+
+    @ScanItem.setter
+    def ScanItem(self, ScanItem):
+        self._ScanItem = ScanItem
+
+    @property
+    def ScanAssetType(self):
+        r"""Asset scan type (0: all assets; 1: removed assets; 2: custom assets; 3: core assets)
+        :rtype: int
+        """
+        return self._ScanAssetType
+
+    @ScanAssetType.setter
+    def ScanAssetType(self, ScanAssetType):
+        self._ScanAssetType = ScanAssetType
+
+    @property
+    def TargetAppIDCount(self):
+        r"""Number of scanned specified accounts
+        :rtype: int
+        """
+        return self._TargetAppIDCount
+
+    @TargetAppIDCount.setter
+    def TargetAppIDCount(self, TargetAppIDCount):
+        self._TargetAppIDCount = TargetAppIDCount
+
+    @property
+    def AssetCount(self):
+        r"""Number of scanned assets
+        :rtype: int
+        """
+        return self._AssetCount
+
+    @AssetCount.setter
+    def AssetCount(self, AssetCount):
+        self._AssetCount = AssetCount
+
+    @property
+    def ExcludeAssetCount(self):
+        r"""Number of removed assets
+        :rtype: int
+        """
+        return self._ExcludeAssetCount
+
+    @ExcludeAssetCount.setter
+    def ExcludeAssetCount(self, ExcludeAssetCount):
+        self._ExcludeAssetCount = ExcludeAssetCount
+
+    @property
+    def ScanPlanStatus(self):
+        r"""Scanning plan enabled status
+        :rtype: str
+        """
+        return self._ScanPlanStatus
+
+    @ScanPlanStatus.setter
+    def ScanPlanStatus(self, ScanPlanStatus):
+        self._ScanPlanStatus = ScanPlanStatus
+
+    @property
+    def TaskCount(self):
+        r"""Number of executed tasks in the plan
+        :rtype: int
+        """
+        return self._TaskCount
+
+    @TaskCount.setter
+    def TaskCount(self, TaskCount):
+        self._TaskCount = TaskCount
+
+    @property
+    def ScanPlanTimezone(self):
+        r"""Time zone
+        :rtype: str
+        """
+        return self._ScanPlanTimezone
+
+    @ScanPlanTimezone.setter
+    def ScanPlanTimezone(self, ScanPlanTimezone):
+        self._ScanPlanTimezone = ScanPlanTimezone
+
+
+    def _deserialize(self, params):
+        self._ID = params.get("ID")
+        self._CreateAppID = params.get("CreateAppID")
+        self._ScanPlanName = params.get("ScanPlanName")
+        self._ScanPlanContent = params.get("ScanPlanContent")
+        self._ScanModule = params.get("ScanModule")
+        self._ScanItem = params.get("ScanItem")
+        self._ScanAssetType = params.get("ScanAssetType")
+        self._TargetAppIDCount = params.get("TargetAppIDCount")
+        self._AssetCount = params.get("AssetCount")
+        self._ExcludeAssetCount = params.get("ExcludeAssetCount")
+        self._ScanPlanStatus = params.get("ScanPlanStatus")
+        self._TaskCount = params.get("TaskCount")
+        self._ScanPlanTimezone = params.get("ScanPlanTimezone")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RiskCenterStatusKey(AbstractModel):
     r"""Risk Center Status Handling Key
 
@@ -193714,6 +196805,70 @@ class RouteInfo(AbstractModel):
         
 
 
+class RouterConfigItem(AbstractModel):
+    r"""CKafka routing configuration grouped by access method
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AccessMethod: Access method for CKafka
+Enumeration values:
+1: Access via public domain name
+2: Support environment access
+4: VPC internal routing integration
+        :type AccessMethod: int
+        :param _VipList: List of CKafka access addresses corresponding to the access method.
+        :type VipList: list of VipConfigItem
+        """
+        self._AccessMethod = None
+        self._VipList = None
+
+    @property
+    def AccessMethod(self):
+        r"""Access method for CKafka
+Enumeration values:
+1: Access via public domain name
+2: Support environment access
+4: VPC internal routing integration
+        :rtype: int
+        """
+        return self._AccessMethod
+
+    @AccessMethod.setter
+    def AccessMethod(self, AccessMethod):
+        self._AccessMethod = AccessMethod
+
+    @property
+    def VipList(self):
+        r"""List of CKafka access addresses corresponding to the access method.
+        :rtype: list of VipConfigItem
+        """
+        return self._VipList
+
+    @VipList.setter
+    def VipList(self, VipList):
+        self._VipList = VipList
+
+
+    def _deserialize(self, params):
+        self._AccessMethod = params.get("AccessMethod")
+        if params.get("VipList") is not None:
+            self._VipList = []
+            for item in params.get("VipList"):
+                obj = VipConfigItem()
+                obj._deserialize(item)
+                self._VipList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RuleContentCmdLine(AbstractModel):
     r"""EDR command-line rule.
 
@@ -193721,11 +196876,11 @@ class RuleContentCmdLine(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Process: <p>Process command line information</p>
+        :param _Process: <p>Process command-line information.</p>
         :type Process: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
-        :param _ParentProcess: <p>Command line information of the parent process</p>
+        :param _ParentProcess: <p>Parent process command-line information.</p>
         :type ParentProcess: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
-        :param _AncestorProcess: <p>Command line information of the ancestor process</p>
+        :param _AncestorProcess: <p>Ancestor process command-line information.</p>
         :type AncestorProcess: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         self._Process = None
@@ -193734,7 +196889,7 @@ class RuleContentCmdLine(AbstractModel):
 
     @property
     def Process(self):
-        r"""<p>Process command line information</p>
+        r"""<p>Process command-line information.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         return self._Process
@@ -193745,7 +196900,7 @@ class RuleContentCmdLine(AbstractModel):
 
     @property
     def ParentProcess(self):
-        r"""<p>Command line information of the parent process</p>
+        r"""<p>Parent process command-line information.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         return self._ParentProcess
@@ -193756,7 +196911,7 @@ class RuleContentCmdLine(AbstractModel):
 
     @property
     def AncestorProcess(self):
-        r"""<p>Command line information of the ancestor process</p>
+        r"""<p>Ancestor process command-line information.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         return self._AncestorProcess
@@ -193786,20 +196941,71 @@ class RuleContentCmdLine(AbstractModel):
         
 
 
-class RuleContentFileOperation(AbstractModel):
-    r"""
+class RuleContentContainerEscape(AbstractModel):
+    r"""Container escape allowlist rule (ContentType=container_escape): process path + process command line. The command line is required and only the allow action is supported.
 
     """
 
     def __init__(self):
         r"""
-        :param _Process: 
+        :param _ProcessPath: <p>Process path (regular expression, optional).</p>
+        :type ProcessPath: str
+        :param _CmdLine: <p>Process command line (regular expression, required).</p>
+        :type CmdLine: str
+        """
+        self._ProcessPath = None
+        self._CmdLine = None
+
+    @property
+    def ProcessPath(self):
+        r"""<p>Process path (regular expression, optional).</p>
+        :rtype: str
+        """
+        return self._ProcessPath
+
+    @ProcessPath.setter
+    def ProcessPath(self, ProcessPath):
+        self._ProcessPath = ProcessPath
+
+    @property
+    def CmdLine(self):
+        r"""<p>Process command line (regular expression, required).</p>
+        :rtype: str
+        """
+        return self._CmdLine
+
+    @CmdLine.setter
+    def CmdLine(self, CmdLine):
+        self._CmdLine = CmdLine
+
+
+    def _deserialize(self, params):
+        self._ProcessPath = params.get("ProcessPath")
+        self._CmdLine = params.get("CmdLine")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RuleContentFileOperation(AbstractModel):
+    r"""EDR file operation rules (ContentType=file_operation, added for high-risk command aggregation and noise reduction).
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Process: <p>Command line information of the current process (optional; if not configured, this dimension is not used for matching).</p>
         :type Process: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
-        :param _ParentProcess: 
+        :param _ParentProcess: <p>Command line information of the parent process (optional; if not configured, this dimension is not used for matching).</p>
         :type ParentProcess: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
-        :param _FilePath: 
+        :param _FilePath: <p>Target file path (regular expression).</p>
         :type FilePath: str
-        :param _FileActions: 
+        :param _FileActions: <p>Action list (multiple selections are in OR relationship): read, write, rename, delete, truncate.</p>
         :type FileActions: list of str
         """
         self._Process = None
@@ -193809,7 +197015,7 @@ class RuleContentFileOperation(AbstractModel):
 
     @property
     def Process(self):
-        r"""
+        r"""<p>Command line information of the current process (optional; if not configured, this dimension is not used for matching).</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         return self._Process
@@ -193820,7 +197026,7 @@ class RuleContentFileOperation(AbstractModel):
 
     @property
     def ParentProcess(self):
-        r"""
+        r"""<p>Command line information of the parent process (optional; if not configured, this dimension is not used for matching).</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         return self._ParentProcess
@@ -193831,7 +197037,7 @@ class RuleContentFileOperation(AbstractModel):
 
     @property
     def FilePath(self):
-        r"""
+        r"""<p>Target file path (regular expression).</p>
         :rtype: str
         """
         return self._FilePath
@@ -193842,7 +197048,7 @@ class RuleContentFileOperation(AbstractModel):
 
     @property
     def FileActions(self):
-        r"""
+        r"""<p>Action list (multiple selections are in OR relationship): read, write, rename, delete, truncate.</p>
         :rtype: list of str
         """
         return self._FileActions
@@ -193872,33 +197078,33 @@ class RuleContentFileOperation(AbstractModel):
 
 
 class RuleContentK8sAPI(AbstractModel):
-    r"""
+    r"""Content of the EDR K8s API exception request rule.
 
     """
 
     def __init__(self):
         r"""
-        :param _RequestURI: 
+        :param _RequestURI: <p>Requested resource.</p>
         :type RequestURI: str
-        :param _Verb: 
+        :param _Verb: <p>Operation type.</p>
         :type Verb: str
-        :param _RequestUser: 
+        :param _RequestUser: <p>User who initiated the request.</p>
         :type RequestUser: str
-        :param _UserAgent: 
+        :param _UserAgent: <p>User agent.</p>
         :type UserAgent: str
-        :param _SourceIPS: 
+        :param _SourceIPS: <p>Source IP.</p>
         :type SourceIPS: str
-        :param _ResponseStatusCode: 
+        :param _ResponseStatusCode: <p>Response status code.</p>
         :type ResponseStatusCode: str
-        :param _RequestObject: 
+        :param _RequestObject: <p>Request data.</p>
         :type RequestObject: str
-        :param _ResponseObject: 
+        :param _ResponseObject: <p>Response data.</p>
         :type ResponseObject: str
-        :param _MountHostDir: 
+        :param _MountHostDir: <p>Mount a host directory.</p>
         :type MountHostDir: str
-        :param _PodNameIP: 
+        :param _PodNameIP: <p>Pod name or IP.</p>
         :type PodNameIP: str
-        :param _AuditID: 
+        :param _AuditID: <p>Audit log ID.</p>
         :type AuditID: str
         """
         self._RequestURI = None
@@ -193915,7 +197121,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def RequestURI(self):
-        r"""
+        r"""<p>Requested resource.</p>
         :rtype: str
         """
         return self._RequestURI
@@ -193926,7 +197132,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def Verb(self):
-        r"""
+        r"""<p>Operation type.</p>
         :rtype: str
         """
         return self._Verb
@@ -193937,7 +197143,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def RequestUser(self):
-        r"""
+        r"""<p>User who initiated the request.</p>
         :rtype: str
         """
         return self._RequestUser
@@ -193948,7 +197154,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def UserAgent(self):
-        r"""
+        r"""<p>User agent.</p>
         :rtype: str
         """
         return self._UserAgent
@@ -193959,7 +197165,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def SourceIPS(self):
-        r"""
+        r"""<p>Source IP.</p>
         :rtype: str
         """
         return self._SourceIPS
@@ -193970,7 +197176,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def ResponseStatusCode(self):
-        r"""
+        r"""<p>Response status code.</p>
         :rtype: str
         """
         return self._ResponseStatusCode
@@ -193981,7 +197187,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def RequestObject(self):
-        r"""
+        r"""<p>Request data.</p>
         :rtype: str
         """
         return self._RequestObject
@@ -193992,7 +197198,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def ResponseObject(self):
-        r"""
+        r"""<p>Response data.</p>
         :rtype: str
         """
         return self._ResponseObject
@@ -194003,7 +197209,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def MountHostDir(self):
-        r"""
+        r"""<p>Mount a host directory.</p>
         :rtype: str
         """
         return self._MountHostDir
@@ -194014,7 +197220,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def PodNameIP(self):
-        r"""
+        r"""<p>Pod name or IP.</p>
         :rtype: str
         """
         return self._PodNameIP
@@ -194025,7 +197231,7 @@ class RuleContentK8sAPI(AbstractModel):
 
     @property
     def AuditID(self):
-        r"""
+        r"""<p>Audit log ID.</p>
         :rtype: str
         """
         return self._AuditID
@@ -194047,6 +197253,117 @@ class RuleContentK8sAPI(AbstractModel):
         self._MountHostDir = params.get("MountHostDir")
         self._PodNameIP = params.get("PodNameIP")
         self._AuditID = params.get("AuditID")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RuleContentMemShellScan(AbstractModel):
+    r"""Memory trojan scan allowlist rule content: regular expressions for 5 matching fields (empty means the field is not restricted), fields are combined by LogicalSymbol; at least one must be filled in.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogicalSymbol: <p>Logical operator for memory trojan scan rule matching fields</p><p>Valid values:</p><ul><li>0: and, all filled regular expressions must be matched</li><li>1: or, any filled regular expression must be matched</li></ul>
+        :type LogicalSymbol: int
+        :param _ClassNameRegexp: <p>Regular expression for class name matching</p>
+        :type ClassNameRegexp: str
+        :param _SuperClassNameRegexp: <p>Regular expression for parent class name matching</p>
+        :type SuperClassNameRegexp: str
+        :param _InterfacesRegexp: <p>Regular expression for inherited interface matching</p>
+        :type InterfacesRegexp: str
+        :param _AnnotationsRegexp: <p>Regular expression for annotation matching</p>
+        :type AnnotationsRegexp: str
+        :param _LoaderClassNameRegexp: <p>Class loader to which it belongs</p>
+        :type LoaderClassNameRegexp: str
+        """
+        self._LogicalSymbol = None
+        self._ClassNameRegexp = None
+        self._SuperClassNameRegexp = None
+        self._InterfacesRegexp = None
+        self._AnnotationsRegexp = None
+        self._LoaderClassNameRegexp = None
+
+    @property
+    def LogicalSymbol(self):
+        r"""<p>Logical operator for memory trojan scan rule matching fields</p><p>Valid values:</p><ul><li>0: and, all filled regular expressions must be matched</li><li>1: or, any filled regular expression must be matched</li></ul>
+        :rtype: int
+        """
+        return self._LogicalSymbol
+
+    @LogicalSymbol.setter
+    def LogicalSymbol(self, LogicalSymbol):
+        self._LogicalSymbol = LogicalSymbol
+
+    @property
+    def ClassNameRegexp(self):
+        r"""<p>Regular expression for class name matching</p>
+        :rtype: str
+        """
+        return self._ClassNameRegexp
+
+    @ClassNameRegexp.setter
+    def ClassNameRegexp(self, ClassNameRegexp):
+        self._ClassNameRegexp = ClassNameRegexp
+
+    @property
+    def SuperClassNameRegexp(self):
+        r"""<p>Regular expression for parent class name matching</p>
+        :rtype: str
+        """
+        return self._SuperClassNameRegexp
+
+    @SuperClassNameRegexp.setter
+    def SuperClassNameRegexp(self, SuperClassNameRegexp):
+        self._SuperClassNameRegexp = SuperClassNameRegexp
+
+    @property
+    def InterfacesRegexp(self):
+        r"""<p>Regular expression for inherited interface matching</p>
+        :rtype: str
+        """
+        return self._InterfacesRegexp
+
+    @InterfacesRegexp.setter
+    def InterfacesRegexp(self, InterfacesRegexp):
+        self._InterfacesRegexp = InterfacesRegexp
+
+    @property
+    def AnnotationsRegexp(self):
+        r"""<p>Regular expression for annotation matching</p>
+        :rtype: str
+        """
+        return self._AnnotationsRegexp
+
+    @AnnotationsRegexp.setter
+    def AnnotationsRegexp(self, AnnotationsRegexp):
+        self._AnnotationsRegexp = AnnotationsRegexp
+
+    @property
+    def LoaderClassNameRegexp(self):
+        r"""<p>Class loader to which it belongs</p>
+        :rtype: str
+        """
+        return self._LoaderClassNameRegexp
+
+    @LoaderClassNameRegexp.setter
+    def LoaderClassNameRegexp(self, LoaderClassNameRegexp):
+        self._LoaderClassNameRegexp = LoaderClassNameRegexp
+
+
+    def _deserialize(self, params):
+        self._LogicalSymbol = params.get("LogicalSymbol")
+        self._ClassNameRegexp = params.get("ClassNameRegexp")
+        self._SuperClassNameRegexp = params.get("SuperClassNameRegexp")
+        self._InterfacesRegexp = params.get("InterfacesRegexp")
+        self._AnnotationsRegexp = params.get("AnnotationsRegexp")
+        self._LoaderClassNameRegexp = params.get("LoaderClassNameRegexp")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -194115,13 +197432,13 @@ class RuleContentProcessNetwork(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Process: <p>Current process</p>
+        :param _Process: <p>Current process.</p>
         :type Process: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
-        :param _DstIP: <p>Destination IP (required): enable individually IP/IP range/CIDR. Both IPv4 and IPv6 are supported.</p>
+        :param _DstIP: <p>Destination IP (required): Supports a single IP/IP range/CIDR. Supports IPv4 and IPv6.</p>
         :type DstIP: str
-        :param _ParentProcess: <p>Parent process</p>
+        :param _ParentProcess: <p>Parent process.</p>
         :type ParentProcess: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
-        :param _DstPorts: <p>Destination port list (optional): supports 1-65535, being empty indicates no port limit</p>
+        :param _DstPorts: <p>Destination port list (optional): Supports ports 1-65535. If empty, all ports are allowed.</p>
         :type DstPorts: list of int non-negative
         """
         self._Process = None
@@ -194131,7 +197448,7 @@ class RuleContentProcessNetwork(AbstractModel):
 
     @property
     def Process(self):
-        r"""<p>Current process</p>
+        r"""<p>Current process.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         return self._Process
@@ -194142,7 +197459,7 @@ class RuleContentProcessNetwork(AbstractModel):
 
     @property
     def DstIP(self):
-        r"""<p>Destination IP (required): enable individually IP/IP range/CIDR. Both IPv4 and IPv6 are supported.</p>
+        r"""<p>Destination IP (required): Supports a single IP/IP range/CIDR. Supports IPv4 and IPv6.</p>
         :rtype: str
         """
         return self._DstIP
@@ -194153,7 +197470,7 @@ class RuleContentProcessNetwork(AbstractModel):
 
     @property
     def ParentProcess(self):
-        r"""<p>Parent process</p>
+        r"""<p>Parent process.</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentProcessInfo`
         """
         return self._ParentProcess
@@ -194164,7 +197481,7 @@ class RuleContentProcessNetwork(AbstractModel):
 
     @property
     def DstPorts(self):
-        r"""<p>Destination port list (optional): supports 1-65535, being empty indicates no port limit</p>
+        r"""<p>Destination port list (optional): Supports ports 1-65535. If empty, all ports are allowed.</p>
         :rtype: list of int non-negative
         """
         return self._DstPorts
@@ -194183,6 +197500,102 @@ class RuleContentProcessNetwork(AbstractModel):
             self._ParentProcess = RuleContentProcessInfo()
             self._ParentProcess._deserialize(params.get("ParentProcess"))
         self._DstPorts = params.get("DstPorts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RuleContentRaspAllow(AbstractModel):
+    r"""Content of vulnerability defense / memory trojan injection release rules. The structure aligns with the Agent allowlist INI section.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FilterType: <p>Allowlist method</p><p>Valid values:</p><ul><li>0: Allowlist by malicious signature</li><li>1: Allowlist by request URL</li><li>2: IP/URL blocking (not supported yet)</li></ul>
+        :type FilterType: int
+        :param _MatchMode: <p>Match mode</p><p>Valid values:</p><ul><li>0: Exact match</li><li>1: Prefix match</li><li>2: Suffix match</li><li>4: Any match</li><li>5: Partial match</li><li>6: Regex match</li></ul>
+        :type MatchMode: int
+        :param _Content: <p>Match content.</p>
+        :type Content: str
+        :param _AttackType: <p>Attack type id.</p>
+        :type AttackType: str
+        :param _IP: <p>Source IP or IP/IP range. Supports ipv4. Separate multiple entries with semicolons (;).</p>
+        :type IP: str
+        """
+        self._FilterType = None
+        self._MatchMode = None
+        self._Content = None
+        self._AttackType = None
+        self._IP = None
+
+    @property
+    def FilterType(self):
+        r"""<p>Allowlist method</p><p>Valid values:</p><ul><li>0: Allowlist by malicious signature</li><li>1: Allowlist by request URL</li><li>2: IP/URL blocking (not supported yet)</li></ul>
+        :rtype: int
+        """
+        return self._FilterType
+
+    @FilterType.setter
+    def FilterType(self, FilterType):
+        self._FilterType = FilterType
+
+    @property
+    def MatchMode(self):
+        r"""<p>Match mode</p><p>Valid values:</p><ul><li>0: Exact match</li><li>1: Prefix match</li><li>2: Suffix match</li><li>4: Any match</li><li>5: Partial match</li><li>6: Regex match</li></ul>
+        :rtype: int
+        """
+        return self._MatchMode
+
+    @MatchMode.setter
+    def MatchMode(self, MatchMode):
+        self._MatchMode = MatchMode
+
+    @property
+    def Content(self):
+        r"""<p>Match content.</p>
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def AttackType(self):
+        r"""<p>Attack type id.</p>
+        :rtype: str
+        """
+        return self._AttackType
+
+    @AttackType.setter
+    def AttackType(self, AttackType):
+        self._AttackType = AttackType
+
+    @property
+    def IP(self):
+        r"""<p>Source IP or IP/IP range. Supports ipv4. Separate multiple entries with semicolons (;).</p>
+        :rtype: str
+        """
+        return self._IP
+
+    @IP.setter
+    def IP(self, IP):
+        self._IP = IP
+
+
+    def _deserialize(self, params):
+        self._FilterType = params.get("FilterType")
+        self._MatchMode = params.get("MatchMode")
+        self._Content = params.get("Content")
+        self._AttackType = params.get("AttackType")
+        self._IP = params.get("IP")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -201333,6 +204746,57 @@ class SubnetAsset(AbstractModel):
         self._LastScanTime = params.get("LastScanTime")
         self._IsCore = params.get("IsCore")
         self._IsNewAsset = params.get("IsNewAsset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SuperNodeWithAppIdItem(AbstractModel):
+    r"""Super Node Unique ID
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>User ID</p>
+        :type AppId: int
+        :param _NodeUniqueID: <p>Unique ID of the super node</p>
+        :type NodeUniqueID: str
+        """
+        self._AppId = None
+        self._NodeUniqueID = None
+
+    @property
+    def AppId(self):
+        r"""<p>User ID</p>
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def NodeUniqueID(self):
+        r"""<p>Unique ID of the super node</p>
+        :rtype: str
+        """
+        return self._NodeUniqueID
+
+    @NodeUniqueID.setter
+    def NodeUniqueID(self, NodeUniqueID):
+        self._NodeUniqueID = NodeUniqueID
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._NodeUniqueID = params.get("NodeUniqueID")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -208513,28 +211977,32 @@ class UserDspmInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AppID: APPID
+        :param _AppID: <p>APPID</p>
         :type AppID: int
-        :param _Uin: UIN
+        :param _Uin: <p>UIN</p>
         :type Uin: str
-        :param _NickName: Account nickname
+        :param _NickName: <p>Account nickname.</p>
         :type NickName: str
-        :param _AssetNum: Number of database assets under the account
+        :param _AssetNum: <p>Number of database assets under the account</p>
         :type AssetNum: int
-        :param _UsedAssetNum: Number of security analysis database assets enabled under the account
+        :param _UsedAssetNum: <p>Number of security analysis database assets enabled under the account</p>
         :type UsedAssetNum: int
-        :param _IsShared: Whether it is shared. 1: shared; 2: not shared
+        :param _IsShared: <p>Whether it is shared. 1: shared. 2: not shared.</p>
         :type IsShared: int
-        :param _IsSelfBuy: Whether to purchase separately. 1: separate purchase; 2: not purchased separately
+        :param _IsSelfBuy: <p>Whether to purchase separately. 1: purchased separately; 2: not purchased separately</p>
         :type IsSelfBuy: int
-        :param _ShareFromAppID: Quota source account
+        :param _ShareFromAppID: <p>Quota source account</p>
         :type ShareFromAppID: int
-        :param _CloudType: Cloud type (0: Tencent Cloud; 1: Amazon Web Services; 2: Microsoft Azure; 3: Google Cloud; 4: Alibaba Cloud; 5: Huawei Cloud)
+        :param _CloudType: <p>Cloud type (0: Tencent Cloud 1: Amazon Web Services 2: Microsoft Azure 3: Google Cloud 4: Alibaba Cloud 5: Huawei Cloud)</p>
         :type CloudType: int
-        :param _IsIsolating: Whether the account is isolated
+        :param _IsIsolating: <p>Whether the account is isolated</p>
         :type IsIsolating: bool
-        :param _IsDataCleaning: Whether data clearing is underway
+        :param _IsDataCleaning: <p>Whether data clearing is underway</p>
         :type IsDataCleaning: bool
+        :param _Role: <p>Group account role (member-ordinary member/admin-admin/delegatedAdmin-delegated admin). It is empty for non-group accounts.</p>
+        :type Role: str
+        :param _NodeName: <p>Department name, empty for unassigned departments or non-group accounts</p>
+        :type NodeName: str
         """
         self._AppID = None
         self._Uin = None
@@ -208547,10 +212015,12 @@ class UserDspmInfo(AbstractModel):
         self._CloudType = None
         self._IsIsolating = None
         self._IsDataCleaning = None
+        self._Role = None
+        self._NodeName = None
 
     @property
     def AppID(self):
-        r"""APPID
+        r"""<p>APPID</p>
         :rtype: int
         """
         return self._AppID
@@ -208561,7 +212031,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def Uin(self):
-        r"""UIN
+        r"""<p>UIN</p>
         :rtype: str
         """
         return self._Uin
@@ -208572,7 +212042,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def NickName(self):
-        r"""Account nickname
+        r"""<p>Account nickname.</p>
         :rtype: str
         """
         return self._NickName
@@ -208583,7 +212053,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def AssetNum(self):
-        r"""Number of database assets under the account
+        r"""<p>Number of database assets under the account</p>
         :rtype: int
         """
         return self._AssetNum
@@ -208594,7 +212064,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def UsedAssetNum(self):
-        r"""Number of security analysis database assets enabled under the account
+        r"""<p>Number of security analysis database assets enabled under the account</p>
         :rtype: int
         """
         return self._UsedAssetNum
@@ -208605,7 +212075,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def IsShared(self):
-        r"""Whether it is shared. 1: shared; 2: not shared
+        r"""<p>Whether it is shared. 1: shared. 2: not shared.</p>
         :rtype: int
         """
         return self._IsShared
@@ -208616,7 +212086,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def IsSelfBuy(self):
-        r"""Whether to purchase separately. 1: separate purchase; 2: not purchased separately
+        r"""<p>Whether to purchase separately. 1: purchased separately; 2: not purchased separately</p>
         :rtype: int
         """
         return self._IsSelfBuy
@@ -208627,7 +212097,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def ShareFromAppID(self):
-        r"""Quota source account
+        r"""<p>Quota source account</p>
         :rtype: int
         """
         return self._ShareFromAppID
@@ -208638,7 +212108,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def CloudType(self):
-        r"""Cloud type (0: Tencent Cloud; 1: Amazon Web Services; 2: Microsoft Azure; 3: Google Cloud; 4: Alibaba Cloud; 5: Huawei Cloud)
+        r"""<p>Cloud type (0: Tencent Cloud 1: Amazon Web Services 2: Microsoft Azure 3: Google Cloud 4: Alibaba Cloud 5: Huawei Cloud)</p>
         :rtype: int
         """
         return self._CloudType
@@ -208649,7 +212119,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def IsIsolating(self):
-        r"""Whether the account is isolated
+        r"""<p>Whether the account is isolated</p>
         :rtype: bool
         """
         return self._IsIsolating
@@ -208660,7 +212130,7 @@ class UserDspmInfo(AbstractModel):
 
     @property
     def IsDataCleaning(self):
-        r"""Whether data clearing is underway
+        r"""<p>Whether data clearing is underway</p>
         :rtype: bool
         """
         return self._IsDataCleaning
@@ -208668,6 +212138,28 @@ class UserDspmInfo(AbstractModel):
     @IsDataCleaning.setter
     def IsDataCleaning(self, IsDataCleaning):
         self._IsDataCleaning = IsDataCleaning
+
+    @property
+    def Role(self):
+        r"""<p>Group account role (member-ordinary member/admin-admin/delegatedAdmin-delegated admin). It is empty for non-group accounts.</p>
+        :rtype: str
+        """
+        return self._Role
+
+    @Role.setter
+    def Role(self, Role):
+        self._Role = Role
+
+    @property
+    def NodeName(self):
+        r"""<p>Department name, empty for unassigned departments or non-group accounts</p>
+        :rtype: str
+        """
+        return self._NodeName
+
+    @NodeName.setter
+    def NodeName(self, NodeName):
+        self._NodeName = NodeName
 
 
     def _deserialize(self, params):
@@ -208682,6 +212174,8 @@ class UserDspmInfo(AbstractModel):
         self._CloudType = params.get("CloudType")
         self._IsIsolating = params.get("IsIsolating")
         self._IsDataCleaning = params.get("IsDataCleaning")
+        self._Role = params.get("Role")
+        self._NodeName = params.get("NodeName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -211426,6 +214920,84 @@ class VerifyDspmAssetLoginCodeResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class VipConfigItem(AbstractModel):
+    r"""CKafka route VIP configuration
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Vip: CKafka access address, format: domain name or IP plus port, for example, kafka.example.com:9092
+        :type Vip: str
+        :param _HasPwd: Whether password authentication is required
+Enumeration value:
+0: No password required
+1: Password required
+        :type HasPwd: int
+        :param _EnableSSL: Whether to enable SSL
+Enumeration value:
+0: Disabled
+1: On
+        :type EnableSSL: int
+        """
+        self._Vip = None
+        self._HasPwd = None
+        self._EnableSSL = None
+
+    @property
+    def Vip(self):
+        r"""CKafka access address, format: domain name or IP plus port, for example, kafka.example.com:9092
+        :rtype: str
+        """
+        return self._Vip
+
+    @Vip.setter
+    def Vip(self, Vip):
+        self._Vip = Vip
+
+    @property
+    def HasPwd(self):
+        r"""Whether password authentication is required
+Enumeration value:
+0: No password required
+1: Password required
+        :rtype: int
+        """
+        return self._HasPwd
+
+    @HasPwd.setter
+    def HasPwd(self, HasPwd):
+        self._HasPwd = HasPwd
+
+    @property
+    def EnableSSL(self):
+        r"""Whether to enable SSL
+Enumeration value:
+0: Disabled
+1: On
+        :rtype: int
+        """
+        return self._EnableSSL
+
+    @EnableSSL.setter
+    def EnableSSL(self, EnableSSL):
+        self._EnableSSL = EnableSSL
+
+
+    def _deserialize(self, params):
+        self._Vip = params.get("Vip")
+        self._HasPwd = params.get("HasPwd")
+        self._EnableSSL = params.get("EnableSSL")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class Vpc(AbstractModel):
     r"""VPC List Data
 
@@ -211982,7 +215554,7 @@ class VulDetailInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: <p>Vulnerability ID</p>
+        :param _ID: <p>vulnerability ID</p>
         :type ID: int
         :param _Name: <p>Vulnerability name</p>
         :type Name: str
@@ -211991,33 +215563,33 @@ class VulDetailInfo(AbstractModel):
         :param _Category: Vulnerability category
 Enumeration values:
 LINUX: Linux software vulnerability
-WINDOWS: Windows systems patch
-WEB_CMS: Web-CMS vulnerabilities
+WINDOWS: Windows system patch
+WEB_CMS: Web-CMS vulnerability
 APPLICATION: Application vulnerability
 EMERGENCY: Urgent vulnerability
         :type Category: str
         :param _PublishTime: Vulnerability disclosure time
 Parameter format: YYYY-MM-DD HH:mm:ss
         :type PublishTime: str
-        :param _CheckMethod: <p>Detection mode</p><p>Enumeration value:</p><ul><li>VersionCompare: Version comparison</li><li>POC: POC detection</li></ul>
+        :param _CheckMethod: <p>Detection mode</p><p>Enumeration values:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li></ul>
         :type CheckMethod: str
         :param _DefendStatus: Vulnerability defense status
 Enumeration values:
-ENABLED: On
-NOT_SUPPORTED: Not supported
+ENABLED: enabled
+NOT_SUPPORTED: Unsupported
 NOT_ENABLED: not enabled
         :type DefendStatus: str
         :param _SupportFix: Whether one-click repair is supported
 Enumeration values:
-true: Support
+true: support
 false: Not supported
         :type SupportFix: bool
-        :param _VRPRatingInfo: VPR rating information (including rating result, description, and phased score)
+        :param _VRPRatingInfo: VPR rating information (including rating result, description, and staged score)
         :type VRPRatingInfo: :class:`tencentcloud.csip.v20221121.models.VPRRatingInfo`
         :param _CvssScore: CVSS score
 Valid values: [0.0, 10.0]
         :type CvssScore: float
-        :param _Label: VPR risk tag list (such as exploitation in the wild, EXP available, POC available, public network exposure, no restart required)
+        :param _Label: VPR risk tag list (for example, exploitation in the wild, EXP available, POC available, public network exposure, no restart required)
         :type Label: list of VPRLabel
         :param _Remark: Vulnerability remark
         :type Remark: str
@@ -212025,42 +215597,42 @@ Valid values: [0.0, 10.0]
         :type Summary: str
         :param _DefendHostCount: Number of hosts with vulnerability protection enabled
         :type DefendHostCount: int
-        :param _NotDefendHostCount: Number of hosts with vulnerability defense disabled
+        :param _NotDefendHostCount: Number of hosts for which vulnerability defense is not enabled
         :type NotDefendHostCount: int
         :param _LatestScanTime: Last scan time
 Parameter format: YYYY-MM-DD HH:mm:ss
         :type LatestScanTime: str
         :param _CVSSLevel: CVSS severity level
 Enumeration values:
-INVALID: Invalid
+INVALID: invalid
 INFO: Notification
 LOW: low-risk
 MEDIUM: Medium risk
 HIGH: High risk
-CRITICAL
+CRITICAL: Critical
         :type CVSSLevel: str
         :param _VulAffect: Description list of affected software (each item such as openssl < 1.1.1k)
         :type VulAffect: list of str
-        :param _KVERecord: Whether included in the KVE (Known Vulnerability Exploitation) library
+        :param _KVERecord: Whether it is included in the KVE (known exploited vulnerability) library
 Enumeration values:
-true: Recorded
-false: Not recorded
+true: Included
+false: Not included
         :type KVERecord: bool
-        :param _KVERecordTime: KVE collection time
+        :param _KVERecordTime: KVE ingestion time
 Parameter format: YYYY-MM-DD HH:mm:ss
         :type KVERecordTime: str
-        :param _EPSSScore: EPSS score (vulnerability type probability prediction)
+        :param _EPSSScore: EPSS score (vulnerability exploitation probability prediction)
 Valid values: [0.0, 1.0]
         :type EPSSScore: float
         :param _AffectVendor: Affected vendor list
         :type AffectVendor: list of str
         :param _AffectProduct: List of affected products
         :type AffectProduct: list of str
-        :param _Mechanism: Vulnerability type mechanism description
+        :param _Mechanism: Explanation of vulnerability exploitation mechanisms
         :type Mechanism: str
-        :param _Precondition: Pre-deployment instructions for vulnerability type
+        :param _Precondition: Pre-deployment Instructions for vulnerability type
         :type Precondition: str
-        :param _LatestTrend: Latest vulnerability spread trend data list (by date)
+        :param _LatestTrend: Data list of the latest vulnerability propagation trend by date.
         :type LatestTrend: list of VulSpreadTrend
         :param _FixSolution: <p>Solution</p>
         :type FixSolution: str
@@ -212104,7 +215676,7 @@ Valid values: [0.0, 1.0]
 
     @property
     def ID(self):
-        r"""<p>Vulnerability ID</p>
+        r"""<p>vulnerability ID</p>
         :rtype: int
         """
         return self._ID
@@ -212140,8 +215712,8 @@ Valid values: [0.0, 1.0]
         r"""Vulnerability category
 Enumeration values:
 LINUX: Linux software vulnerability
-WINDOWS: Windows systems patch
-WEB_CMS: Web-CMS vulnerabilities
+WINDOWS: Windows system patch
+WEB_CMS: Web-CMS vulnerability
 APPLICATION: Application vulnerability
 EMERGENCY: Urgent vulnerability
         :rtype: str
@@ -212166,7 +215738,7 @@ Parameter format: YYYY-MM-DD HH:mm:ss
 
     @property
     def CheckMethod(self):
-        r"""<p>Detection mode</p><p>Enumeration value:</p><ul><li>VersionCompare: Version comparison</li><li>POC: POC detection</li></ul>
+        r"""<p>Detection mode</p><p>Enumeration values:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li></ul>
         :rtype: str
         """
         return self._CheckMethod
@@ -212179,8 +215751,8 @@ Parameter format: YYYY-MM-DD HH:mm:ss
     def DefendStatus(self):
         r"""Vulnerability defense status
 Enumeration values:
-ENABLED: On
-NOT_SUPPORTED: Not supported
+ENABLED: enabled
+NOT_SUPPORTED: Unsupported
 NOT_ENABLED: not enabled
         :rtype: str
         """
@@ -212194,7 +215766,7 @@ NOT_ENABLED: not enabled
     def SupportFix(self):
         r"""Whether one-click repair is supported
 Enumeration values:
-true: Support
+true: support
 false: Not supported
         :rtype: bool
         """
@@ -212206,7 +215778,7 @@ false: Not supported
 
     @property
     def VRPRatingInfo(self):
-        r"""VPR rating information (including rating result, description, and phased score)
+        r"""VPR rating information (including rating result, description, and staged score)
         :rtype: :class:`tencentcloud.csip.v20221121.models.VPRRatingInfo`
         """
         return self._VRPRatingInfo
@@ -212229,7 +215801,7 @@ Valid values: [0.0, 10.0]
 
     @property
     def Label(self):
-        r"""VPR risk tag list (such as exploitation in the wild, EXP available, POC available, public network exposure, no restart required)
+        r"""VPR risk tag list (for example, exploitation in the wild, EXP available, POC available, public network exposure, no restart required)
         :rtype: list of VPRLabel
         """
         return self._Label
@@ -212273,7 +215845,7 @@ Valid values: [0.0, 10.0]
 
     @property
     def NotDefendHostCount(self):
-        r"""Number of hosts with vulnerability defense disabled
+        r"""Number of hosts for which vulnerability defense is not enabled
         :rtype: int
         """
         return self._NotDefendHostCount
@@ -212298,12 +215870,12 @@ Parameter format: YYYY-MM-DD HH:mm:ss
     def CVSSLevel(self):
         r"""CVSS severity level
 Enumeration values:
-INVALID: Invalid
+INVALID: invalid
 INFO: Notification
 LOW: low-risk
 MEDIUM: Medium risk
 HIGH: High risk
-CRITICAL
+CRITICAL: Critical
         :rtype: str
         """
         return self._CVSSLevel
@@ -212325,10 +215897,10 @@ CRITICAL
 
     @property
     def KVERecord(self):
-        r"""Whether included in the KVE (Known Vulnerability Exploitation) library
+        r"""Whether it is included in the KVE (known exploited vulnerability) library
 Enumeration values:
-true: Recorded
-false: Not recorded
+true: Included
+false: Not included
         :rtype: bool
         """
         return self._KVERecord
@@ -212339,7 +215911,7 @@ false: Not recorded
 
     @property
     def KVERecordTime(self):
-        r"""KVE collection time
+        r"""KVE ingestion time
 Parameter format: YYYY-MM-DD HH:mm:ss
         :rtype: str
         """
@@ -212351,7 +215923,7 @@ Parameter format: YYYY-MM-DD HH:mm:ss
 
     @property
     def EPSSScore(self):
-        r"""EPSS score (vulnerability type probability prediction)
+        r"""EPSS score (vulnerability exploitation probability prediction)
 Valid values: [0.0, 1.0]
         :rtype: float
         """
@@ -212385,7 +215957,7 @@ Valid values: [0.0, 1.0]
 
     @property
     def Mechanism(self):
-        r"""Vulnerability type mechanism description
+        r"""Explanation of vulnerability exploitation mechanisms
         :rtype: str
         """
         return self._Mechanism
@@ -212396,7 +215968,7 @@ Valid values: [0.0, 1.0]
 
     @property
     def Precondition(self):
-        r"""Pre-deployment instructions for vulnerability type
+        r"""Pre-deployment Instructions for vulnerability type
         :rtype: str
         """
         return self._Precondition
@@ -212407,7 +215979,7 @@ Valid values: [0.0, 1.0]
 
     @property
     def LatestTrend(self):
-        r"""Latest vulnerability spread trend data list (by date)
+        r"""Data list of the latest vulnerability propagation trend by date.
         :rtype: list of VulSpreadTrend
         """
         return self._LatestTrend
@@ -215115,17 +218687,17 @@ class VulScanTask(AbstractModel):
         :type Id: int
         :param _JobId: <p>Task ID.</p>
         :type JobId: str
-        :param _AppId: <p>Associated user appid of the task</p>
+        :param _AppId: <p>appid of the task's associated user</p>
         :type AppId: int
-        :param _TaskType: <p>Task type</p><p>Enumeration value:</p><ul><li>0: One-click scan</li><li>1: Period scanning</li></ul>
+        :param _TaskType: <p>Task type</p><p>Enumeration values:</p><ul><li>0: One-click scan</li><li>1: Period scanning</li></ul>
         :type TaskType: int
-        :param _VulCategory: <p>Vulnerability type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+        :param _VulCategory: <p>Vulnerability classification</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
         :type VulCategory: list of str
         :param _VulName: <p>Vulnerability name</p>
         :type VulName: list of str
-        :param _KbName: <p>kb name.</p>
+        :param _KbName: <p>kb name</p>
         :type KbName: list of str
-        :param _Emergency: <p>Whether an emergency vulnerability</p><p>Enumeration value:</p><ul><li>0: No</li><li>1: Yes</li></ul>
+        :param _Emergency: <p>Whether it is an urgent vulnerability</p><p>Enumeration values:</p><ul><li>0: no</li><li>1: yes</li></ul>
         :type Emergency: int
         :param _Account: <p>Number of accounts to scan (0: all accounts, others: number of accounts)</p>
         :type Account: int
@@ -215133,15 +218705,15 @@ class VulScanTask(AbstractModel):
         :type StartTime: str
         :param _EndTime: <p>Scan end time</p>
         :type EndTime: str
-        :param _Status: <p>Scan status (INITIALIZING: Initialization, SCANNING: Scanning, SUCCESS: Scan successful, TOTAL_FAIL: Total scan failure)</p><p>Enumeration value:</p><ul><li>STOPPED: Stopped</li></ul>
+        :param _Status: <p>Scan status (INITIALIZING: initialization, SCANNING: scanning, SUCCESS: scan successful, TOTAL_FAIL: total scan failure)</p><p>Enumeration values:</p><ul><li>STOPPED: stopped</li></ul>
         :type Status: str
-        :param _Level: <p>Vulnerability threat level</p><p>Enumeration value:</p><ul><li>LOW: Low risk</li><li>MEDIUM: Medium risk</li><li>HIGH: High risk</li><li>CRITICAL: Critical</li></ul>
+        :param _Level: <p>Vulnerability threat level</p><p>Enumeration values:</p><ul><li>LOW: low risk</li><li>MEDIUM: medium risk</li><li>HIGH: high risk</li><li>CRITICAL: critical</li></ul>
         :type Level: list of str
-        :param _Method: <p>Scanning method</p><p>Enumeration value:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li><li>VersionComparePOC: version comparison+POC detection</li></ul>
+        :param _Method: <p>Scan mode</p><p>Enumeration values:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li><li>VersionComparePOC: version comparison + POC detection</li></ul>
         :type Method: list of str
         :param _AssetList: <p>Asset list</p>
         :type AssetList: list of str
-        :param _AssetRange: <p>Asset scope</p><p>Enumeration value:</p><ul><li>0: All assets</li><li>1: Custom assets</li><li>2: Selected excluded assets</li></ul>
+        :param _AssetRange: <p>Asset scope</p><p>Enumeration values:</p><ul><li>0: ALL</li><li>1: Custom assets</li><li>2: Custom Excluded</li></ul>
         :type AssetRange: int
         """
         self._Id = None
@@ -215185,7 +218757,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def AppId(self):
-        r"""<p>Associated user appid of the task</p>
+        r"""<p>appid of the task's associated user</p>
         :rtype: int
         """
         return self._AppId
@@ -215196,7 +218768,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def TaskType(self):
-        r"""<p>Task type</p><p>Enumeration value:</p><ul><li>0: One-click scan</li><li>1: Period scanning</li></ul>
+        r"""<p>Task type</p><p>Enumeration values:</p><ul><li>0: One-click scan</li><li>1: Period scanning</li></ul>
         :rtype: int
         """
         return self._TaskType
@@ -215207,7 +218779,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def VulCategory(self):
-        r"""<p>Vulnerability type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+        r"""<p>Vulnerability classification</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
         :rtype: list of str
         """
         return self._VulCategory
@@ -215229,7 +218801,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def KbName(self):
-        r"""<p>kb name.</p>
+        r"""<p>kb name</p>
         :rtype: list of str
         """
         return self._KbName
@@ -215240,7 +218812,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def Emergency(self):
-        r"""<p>Whether an emergency vulnerability</p><p>Enumeration value:</p><ul><li>0: No</li><li>1: Yes</li></ul>
+        r"""<p>Whether it is an urgent vulnerability</p><p>Enumeration values:</p><ul><li>0: no</li><li>1: yes</li></ul>
         :rtype: int
         """
         return self._Emergency
@@ -215284,7 +218856,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Scan status (INITIALIZING: Initialization, SCANNING: Scanning, SUCCESS: Scan successful, TOTAL_FAIL: Total scan failure)</p><p>Enumeration value:</p><ul><li>STOPPED: Stopped</li></ul>
+        r"""<p>Scan status (INITIALIZING: initialization, SCANNING: scanning, SUCCESS: scan successful, TOTAL_FAIL: total scan failure)</p><p>Enumeration values:</p><ul><li>STOPPED: stopped</li></ul>
         :rtype: str
         """
         return self._Status
@@ -215295,7 +218867,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def Level(self):
-        r"""<p>Vulnerability threat level</p><p>Enumeration value:</p><ul><li>LOW: Low risk</li><li>MEDIUM: Medium risk</li><li>HIGH: High risk</li><li>CRITICAL: Critical</li></ul>
+        r"""<p>Vulnerability threat level</p><p>Enumeration values:</p><ul><li>LOW: low risk</li><li>MEDIUM: medium risk</li><li>HIGH: high risk</li><li>CRITICAL: critical</li></ul>
         :rtype: list of str
         """
         return self._Level
@@ -215306,7 +218878,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def Method(self):
-        r"""<p>Scanning method</p><p>Enumeration value:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li><li>VersionComparePOC: version comparison+POC detection</li></ul>
+        r"""<p>Scan mode</p><p>Enumeration values:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li><li>VersionComparePOC: version comparison + POC detection</li></ul>
         :rtype: list of str
         """
         return self._Method
@@ -215328,7 +218900,7 @@ class VulScanTask(AbstractModel):
 
     @property
     def AssetRange(self):
-        r"""<p>Asset scope</p><p>Enumeration value:</p><ul><li>0: All assets</li><li>1: Custom assets</li><li>2: Selected excluded assets</li></ul>
+        r"""<p>Asset scope</p><p>Enumeration values:</p><ul><li>0: ALL</li><li>1: Custom assets</li><li>2: Custom Excluded</li></ul>
         :rtype: int
         """
         return self._AssetRange
@@ -215384,17 +218956,17 @@ class VulScanTaskDetail(AbstractModel):
         :type PublicIp: str
         :param _PrivateIp: <p>Private ip</p>
         :type PrivateIp: str
-        :param _OS: <p>os</p>
+        :param _OS: <p>Operating system.</p>
         :type OS: str
-        :param _Status: <p>Scan status (SUCCESS: Scan complete/successful, OFFLINE: Client offline, TIMEOUT: Scan timeout, FAILED: Scan failed, UNSUPPORTED: Client version too low/Do not support scanning, TERMINATED: Terminated, TERMINATING: Terminating)</p><p>Enumeration value:</p><ul><li>SCANNING: Scanning</li></ul>
+        :param _Status: <p>Scan status (SUCCESS: scan completed/successful, OFFLINE: client offline, TIMEOUT: scan timeout, FAILED: scan failure, UNSUPPORTED: client version too low/do not support scanning, TERMINATED: terminated, TERMINATING: terminating)</p><p>Enumeration values:</p><ul><li>SCANNING: scan in progress</li></ul>
         :type Status: str
         :param _StartTime: <p>Scan start time</p>
         :type StartTime: str
         :param _EndTime: <p>Scan end time</p>
         :type EndTime: str
-        :param _Vuls: <p>Vulnerability count</p>
+        :param _Vuls: <p>Number of vulnerabilities</p>
         :type Vuls: int
-        :param _Description: <p>Failure reason</p>
+        :param _Description: <p>Reason for failure</p>
         :type Description: str
         """
         self._Id = None
@@ -215478,7 +219050,7 @@ class VulScanTaskDetail(AbstractModel):
 
     @property
     def OS(self):
-        r"""<p>os</p>
+        r"""<p>Operating system.</p>
         :rtype: str
         """
         return self._OS
@@ -215489,7 +219061,7 @@ class VulScanTaskDetail(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Scan status (SUCCESS: Scan complete/successful, OFFLINE: Client offline, TIMEOUT: Scan timeout, FAILED: Scan failed, UNSUPPORTED: Client version too low/Do not support scanning, TERMINATED: Terminated, TERMINATING: Terminating)</p><p>Enumeration value:</p><ul><li>SCANNING: Scanning</li></ul>
+        r"""<p>Scan status (SUCCESS: scan completed/successful, OFFLINE: client offline, TIMEOUT: scan timeout, FAILED: scan failure, UNSUPPORTED: client version too low/do not support scanning, TERMINATED: terminated, TERMINATING: terminating)</p><p>Enumeration values:</p><ul><li>SCANNING: scan in progress</li></ul>
         :rtype: str
         """
         return self._Status
@@ -215522,7 +219094,7 @@ class VulScanTaskDetail(AbstractModel):
 
     @property
     def Vuls(self):
-        r"""<p>Vulnerability count</p>
+        r"""<p>Number of vulnerabilities</p>
         :rtype: int
         """
         return self._Vuls
@@ -215533,7 +219105,7 @@ class VulScanTaskDetail(AbstractModel):
 
     @property
     def Description(self):
-        r"""<p>Failure reason</p>
+        r"""<p>Reason for failure</p>
         :rtype: str
         """
         return self._Description
@@ -215575,7 +219147,7 @@ class VulSpreadTrend(AbstractModel):
         r"""
         :param _Date: <p>Date<br>Parameter format: YYYY-MM-DD</p>
         :type Date: str
-        :param _Trend: <p>Propagation trend numeric value of the date</p>
+        :param _Trend: <p>Propagation trend value on this date</p>
         :type Trend: float
         """
         self._Date = None
@@ -215594,7 +219166,7 @@ class VulSpreadTrend(AbstractModel):
 
     @property
     def Trend(self):
-        r"""<p>Propagation trend numeric value of the date</p>
+        r"""<p>Propagation trend value on this date</p>
         :rtype: float
         """
         return self._Trend
@@ -215699,17 +219271,17 @@ class VulTrend(AbstractModel):
 
 
 class VulVendorProduct(AbstractModel):
-    r"""Vulnerability Impact Manufacturer and Product
+    r"""Vulnerability Impact manufacturer and product
 
     """
 
     def __init__(self):
         r"""
-        :param _Vendor: <p>supplier</p>
+        :param _Vendor: <p>Supplier</p>
         :type Vendor: str
         :param _Product: <p>Product name.</p>
         :type Product: str
-        :param _VersionRange: <p>Affected version</p>
+        :param _VersionRange: <p>Affected versions</p>
         :type VersionRange: list of str
         """
         self._Vendor = None
@@ -215718,7 +219290,7 @@ class VulVendorProduct(AbstractModel):
 
     @property
     def Vendor(self):
-        r"""<p>supplier</p>
+        r"""<p>Supplier</p>
         :rtype: str
         """
         return self._Vendor
@@ -215740,7 +219312,7 @@ class VulVendorProduct(AbstractModel):
 
     @property
     def VersionRange(self):
-        r"""<p>Affected version</p>
+        r"""<p>Affected versions</p>
         :rtype: list of str
         """
         return self._VersionRange
@@ -215777,19 +219349,19 @@ class VulWhitelist(AbstractModel):
         :type Name: str
         :param _Remark: <p>Remarks.</p>
         :type Remark: str
-        :param _AppId: <p>Account</p>
+        :param _AppId: <p>Associated account</p>
         :type AppId: int
         :param _AssetList: <p>Asset list</p>
         :type AssetList: list of str
         :param _UpdateTime: <p>Update time.</p>
         :type UpdateTime: str
-        :param _Switch: <p>Policy switch (0-off, 1-on)</p>
+        :param _Switch: <p>Policy switch (0: off, 1: on)</p>
         :type Switch: int
-        :param _AssetRange: <p>Asset scope</p><p>Enumeration value:</p><ul><li>0: All assets</li><li>1: Self-selected Assets</li><li>2: Select all excluded asset</li></ul>
+        :param _AssetRange: <p>Asset scope</p><p>Enumeration values:</p><ul><li>0: All assets</li><li>1: Custom assets</li><li>2: Select all excluded assets</li></ul>
         :type AssetRange: int
         :param _KBId: <p>Patch KB id</p>
         :type KBId: int
-        :param _VulId: <p>Vulnerability Id</p>
+        :param _VulId: <p>vulnerability Id</p>
         :type VulId: int
         """
         self._Id = None
@@ -215838,7 +219410,7 @@ class VulWhitelist(AbstractModel):
 
     @property
     def AppId(self):
-        r"""<p>Account</p>
+        r"""<p>Associated account</p>
         :rtype: int
         """
         return self._AppId
@@ -215871,7 +219443,7 @@ class VulWhitelist(AbstractModel):
 
     @property
     def Switch(self):
-        r"""<p>Policy switch (0-off, 1-on)</p>
+        r"""<p>Policy switch (0: off, 1: on)</p>
         :rtype: int
         """
         return self._Switch
@@ -215882,7 +219454,7 @@ class VulWhitelist(AbstractModel):
 
     @property
     def AssetRange(self):
-        r"""<p>Asset scope</p><p>Enumeration value:</p><ul><li>0: All assets</li><li>1: Self-selected Assets</li><li>2: Select all excluded asset</li></ul>
+        r"""<p>Asset scope</p><p>Enumeration values:</p><ul><li>0: All assets</li><li>1: Custom assets</li><li>2: Select all excluded assets</li></ul>
         :rtype: int
         """
         return self._AssetRange
@@ -215904,7 +219476,7 @@ class VulWhitelist(AbstractModel):
 
     @property
     def VulId(self):
-        r"""<p>Vulnerability Id</p>
+        r"""<p>vulnerability Id</p>
         :rtype: int
         """
         return self._VulId
@@ -215942,35 +219514,29 @@ class WebhookAssetScope(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AssetRange: Asset scope type (aligned with NotifyAssetRange)
-Enumeration values:
-1: All hosts (removable)
-2: Specified hosts
-3: Select by tag
+        :param _AssetRange: <p>Asset scope type (aligned with NotifyAssetRange)<br>Enumeration values:<br>1: All hosts (removable)<br>2: Selected hosts<br>3: Select by tag</p>
         :type AssetRange: int
-        :param _InstanceIds: quuid list of selected hosts. It takes effect only when AssetRange=2.
+        :param _InstanceIds: <p>List of selected host QUUIDs. It takes effect only when AssetRange=2.</p>
         :type InstanceIds: list of str
-        :param _ExcludedInstanceIds: Excluded host quuid list. This parameter takes effect only when AssetRange is 1.
+        :param _ExcludedInstanceIds: <p>List of excluded host QUUIDs. It takes effect only when AssetRange=1</p>
         :type ExcludedInstanceIds: list of str
-        :param _TagIds: Security center tag ID list. It takes effect only when AssetRange is 3.
+        :param _TagIds: <p>Security center tag ID list. It takes effect only when AssetRange=3.</p>
         :type TagIds: list of int
-        :param _CloudTags: List of Tencent Cloud tags. It takes effect only when AssetRange is set to 3.
-Input parameter limitation: when AssetRange=3, TagIds and CloudTags cannot be empty at the same time.
+        :param _CloudTags: <p>Tencent Cloud tag list. It takes effect only when AssetRange=3<br>Input limit: When AssetRange=3, TagIds and CloudTags cannot be empty at the same time</p>
         :type CloudTags: list of str
+        :param _ProjectIds: <p>Project ID</p>
+        :type ProjectIds: list of int non-negative
         """
         self._AssetRange = None
         self._InstanceIds = None
         self._ExcludedInstanceIds = None
         self._TagIds = None
         self._CloudTags = None
+        self._ProjectIds = None
 
     @property
     def AssetRange(self):
-        r"""Asset scope type (aligned with NotifyAssetRange)
-Enumeration values:
-1: All hosts (removable)
-2: Specified hosts
-3: Select by tag
+        r"""<p>Asset scope type (aligned with NotifyAssetRange)<br>Enumeration values:<br>1: All hosts (removable)<br>2: Selected hosts<br>3: Select by tag</p>
         :rtype: int
         """
         return self._AssetRange
@@ -215981,7 +219547,7 @@ Enumeration values:
 
     @property
     def InstanceIds(self):
-        r"""quuid list of selected hosts. It takes effect only when AssetRange=2.
+        r"""<p>List of selected host QUUIDs. It takes effect only when AssetRange=2.</p>
         :rtype: list of str
         """
         return self._InstanceIds
@@ -215992,7 +219558,7 @@ Enumeration values:
 
     @property
     def ExcludedInstanceIds(self):
-        r"""Excluded host quuid list. This parameter takes effect only when AssetRange is 1.
+        r"""<p>List of excluded host QUUIDs. It takes effect only when AssetRange=1</p>
         :rtype: list of str
         """
         return self._ExcludedInstanceIds
@@ -216003,7 +219569,7 @@ Enumeration values:
 
     @property
     def TagIds(self):
-        r"""Security center tag ID list. It takes effect only when AssetRange is 3.
+        r"""<p>Security center tag ID list. It takes effect only when AssetRange=3.</p>
         :rtype: list of int
         """
         return self._TagIds
@@ -216014,8 +219580,7 @@ Enumeration values:
 
     @property
     def CloudTags(self):
-        r"""List of Tencent Cloud tags. It takes effect only when AssetRange is set to 3.
-Input parameter limitation: when AssetRange=3, TagIds and CloudTags cannot be empty at the same time.
+        r"""<p>Tencent Cloud tag list. It takes effect only when AssetRange=3<br>Input limit: When AssetRange=3, TagIds and CloudTags cannot be empty at the same time</p>
         :rtype: list of str
         """
         return self._CloudTags
@@ -216024,6 +219589,17 @@ Input parameter limitation: when AssetRange=3, TagIds and CloudTags cannot be em
     def CloudTags(self, CloudTags):
         self._CloudTags = CloudTags
 
+    @property
+    def ProjectIds(self):
+        r"""<p>Project ID</p>
+        :rtype: list of int non-negative
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
 
     def _deserialize(self, params):
         self._AssetRange = params.get("AssetRange")
@@ -216031,6 +219607,7 @@ Input parameter limitation: when AssetRange=3, TagIds and CloudTags cannot be em
         self._ExcludedInstanceIds = params.get("ExcludedInstanceIds")
         self._TagIds = params.get("TagIds")
         self._CloudTags = params.get("CloudTags")
+        self._ProjectIds = params.get("ProjectIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

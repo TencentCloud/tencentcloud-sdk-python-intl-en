@@ -417,6 +417,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeletePlatformMiddleware(self, request):
+        r"""This API is used to delete the platform request middleware.
+
+        :param request: Request instance for DeletePlatformMiddleware.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeletePlatformMiddlewareRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeletePlatformMiddlewareResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeletePlatformMiddleware", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeletePlatformMiddlewareResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteProject(self, request):
         r"""Delete a project. In-progress builds prevent deletion.
 
@@ -923,6 +946,52 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribePlatformMiddleware(self, request):
+        r"""This API is used to query the platform request middleware.
+
+        :param request: Request instance for DescribePlatformMiddleware.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddleware", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePlatformMiddlewareToken(self, request):
+        r"""This API is used to query the upload Token of the platform middleware.
+
+        :param request: Request instance for DescribePlatformMiddlewareToken.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareTokenRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareTokenResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddlewareToken", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareTokenResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProjectDatabases(self, request):
         r"""This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
 
@@ -1190,6 +1259,36 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyEventSubscriptions", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPlatformMiddleware(self, request):
+        r"""This API is used to modify the platform request middleware.
+        This API cannot be used to directly upload files or code content. The correct steps are as follows:
+
+        1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
+        2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+        3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
+
+        Otherwise, this API reports an error.
+
+        :param request: Request instance for ModifyPlatformMiddleware.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPlatformMiddleware", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPlatformMiddlewareResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
