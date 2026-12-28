@@ -44,10 +44,10 @@ INVALIDPARAMETERVALUE = 'InvalidParameterValue'
 # The quota limit is exceeded.
 LIMITEXCEEDED = 'LimitExceeded'
 
-# KV storage capacity has reached the upper limit. Writes are temporarily disabled.
+# The KV storage capacity has reached the upper limit, and writes are temporarily prohibited.
 LIMITEXCEEDED_CREATEKVSTORAGEQUOTAEXCEEDED = 'LimitExceeded.CreateKvStorageQuotaExceeded'
 
-# The number of KV operations has reached the quota limit, or the operation is disabled.
+# The number of KV operations has reached the quota limit or the operation is disabled.
 LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = 'LimitExceeded.KVOperationQuotaExceeded'
 
 # The current plan does not support this operation, or the plan quota limit has been reached.

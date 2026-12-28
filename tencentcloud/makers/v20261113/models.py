@@ -186,23 +186,23 @@ class AgentMetricPoint(AbstractModel):
 
 
 class AgentOverviewItem(AbstractModel):
-    r"""Agent overview metric card
+    r"""Agent overview metric card.
 
     """
 
     def __init__(self):
         r"""
-        :param _Key: <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>
+        :param _Key: <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model.</p>
         :type Key: str
-        :param _Label: <p>Metric display name</p>
+        :param _Label: <p>Metric display name.</p>
         :type Label: str
-        :param _Value: <p>Metric value</p>
+        :param _Value: <p>Metric value.</p>
         :type Value: float
-        :param _Unit: <p>Unit, such as % and s</p>
+        :param _Unit: <p>Unit, such as % and s.</p>
         :type Unit: str
-        :param _Yoy: <p>Percentage change compared to the previous period or the same period last year</p>
+        :param _Yoy: <p>Percentage change compared to the previous period or the same period last year.</p>
         :type Yoy: float
-        :param _DeltaSemantic: <p>Change semantics: higherIsBetter or lowerIsBetter</p>
+        :param _DeltaSemantic: <p>Change semantics: higherIsBetter or lowerIsBetter.</p>
         :type DeltaSemantic: str
         """
         self._Key = None
@@ -214,7 +214,7 @@ class AgentOverviewItem(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>
+        r"""<p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model.</p>
         :rtype: str
         """
         return self._Key
@@ -225,7 +225,7 @@ class AgentOverviewItem(AbstractModel):
 
     @property
     def Label(self):
-        r"""<p>Metric display name</p>
+        r"""<p>Metric display name.</p>
         :rtype: str
         """
         return self._Label
@@ -236,7 +236,7 @@ class AgentOverviewItem(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>Metric value</p>
+        r"""<p>Metric value.</p>
         :rtype: float
         """
         return self._Value
@@ -247,7 +247,7 @@ class AgentOverviewItem(AbstractModel):
 
     @property
     def Unit(self):
-        r"""<p>Unit, such as % and s</p>
+        r"""<p>Unit, such as % and s.</p>
         :rtype: str
         """
         return self._Unit
@@ -258,7 +258,7 @@ class AgentOverviewItem(AbstractModel):
 
     @property
     def Yoy(self):
-        r"""<p>Percentage change compared to the previous period or the same period last year</p>
+        r"""<p>Percentage change compared to the previous period or the same period last year.</p>
         :rtype: float
         """
         return self._Yoy
@@ -269,7 +269,7 @@ class AgentOverviewItem(AbstractModel):
 
     @property
     def DeltaSemantic(self):
-        r"""<p>Change semantics: higherIsBetter or lowerIsBetter</p>
+        r"""<p>Change semantics: higherIsBetter or lowerIsBetter.</p>
         :rtype: str
         """
         return self._DeltaSemantic
@@ -297,7 +297,7 @@ class AgentOverviewItem(AbstractModel):
 
 
 class AgentZoneProjectMetric(AbstractModel):
-    r"""Call details of a single Agent project under the site
+    r"""Call details of a single Agent project under the site.
 
     """
 
@@ -307,9 +307,9 @@ class AgentZoneProjectMetric(AbstractModel):
         :type ProjectId: str
         :param _ProjectName: <p>Project name.</p>
         :type ProjectName: str
-        :param _AgentCall: <p>Number of Agent invocations</p>
+        :param _AgentCall: <p>Number of Agent calls.</p>
         :type AgentCall: int
-        :param _ModelCall: <p>Number of model invocations</p>
+        :param _ModelCall: <p>Number of model calls.</p>
         :type ModelCall: int
         """
         self._ProjectId = None
@@ -341,7 +341,7 @@ class AgentZoneProjectMetric(AbstractModel):
 
     @property
     def AgentCall(self):
-        r"""<p>Number of Agent invocations</p>
+        r"""<p>Number of Agent calls.</p>
         :rtype: int
         """
         return self._AgentCall
@@ -352,7 +352,7 @@ class AgentZoneProjectMetric(AbstractModel):
 
     @property
     def ModelCall(self):
-        r"""<p>Number of model invocations</p>
+        r"""<p>Number of model calls.</p>
         :rtype: int
         """
         return self._ModelCall
@@ -378,17 +378,17 @@ class AgentZoneProjectMetric(AbstractModel):
 
 
 class AnalysisFilter(AbstractModel):
-    r"""Analysis query filter conditions
+    r"""Analysis query filter conditions.
 
     """
 
     def __init__(self):
         r"""
-        :param _Key: <p>Filter field name, such as domain, host, and functionName</p>
+        :param _Key: <p>Filter field name, such as domain, host, and functionName.</p>
         :type Key: str
-        :param _Operator: <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>
+        :param _Operator: <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith.</p>
         :type Operator: str
-        :param _Value: <p>List of filter values</p>
+        :param _Value: <p>List of filter values.</p>
         :type Value: list of str
         """
         self._Key = None
@@ -397,7 +397,7 @@ class AnalysisFilter(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>Filter field name, such as domain, host, and functionName</p>
+        r"""<p>Filter field name, such as domain, host, and functionName.</p>
         :rtype: str
         """
         return self._Key
@@ -408,7 +408,7 @@ class AnalysisFilter(AbstractModel):
 
     @property
     def Operator(self):
-        r"""<p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>
+        r"""<p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith.</p>
         :rtype: str
         """
         return self._Operator
@@ -419,7 +419,7 @@ class AnalysisFilter(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>List of filter values</p>
+        r"""<p>List of filter values.</p>
         :rtype: list of str
         """
         return self._Value
@@ -452,11 +452,11 @@ class BindDatabaseRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only databases in the READY state can be bound.</p>
         :type DatabaseId: str
         :param _ProjectId: <p>Project ID.</p><p>Project ID. It must be in the same site as the database.</p>
         :type ProjectId: str
-        :param _Alias: <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+        :param _Alias: <p>Environment variable prefix. It must start with a letter and contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
         :type Alias: str
         """
         self._ZoneId = None
@@ -477,7 +477,7 @@ class BindDatabaseRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+        r"""<p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only databases in the READY state can be bound.</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -499,7 +499,7 @@ class BindDatabaseRequest(AbstractModel):
 
     @property
     def Alias(self):
-        r"""<p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+        r"""<p>Environment variable prefix. It must start with a letter and contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
         :rtype: str
         """
         return self._Alias
@@ -531,15 +531,15 @@ class BindDatabaseResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>
+        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-</p>
         :type BindingId: str
-        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :type DatabaseId: str
-        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
+        :param _ProjectId: <p>Project ID.</p><p>Project ID</p>
         :type ProjectId: str
-        :param _Alias: <p>Prefix of the bound environment variable.</p><p>Alias.</p>
+        :param _Alias: <p>Prefix of the bound environment variable.</p><p>Alias</p>
         :type Alias: str
-        :param _CreatedOn: <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        :param _CreatedOn: <p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
         :type CreatedOn: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -553,7 +553,7 @@ class BindDatabaseResponse(AbstractModel):
 
     @property
     def BindingId(self):
-        r"""<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>
+        r"""<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-</p>
         :rtype: str
         """
         return self._BindingId
@@ -564,7 +564,7 @@ class BindDatabaseResponse(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -575,7 +575,7 @@ class BindDatabaseResponse(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID.</p><p>Project ID.</p>
+        r"""<p>Project ID.</p><p>Project ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -586,7 +586,7 @@ class BindDatabaseResponse(AbstractModel):
 
     @property
     def Alias(self):
-        r"""<p>Prefix of the bound environment variable.</p><p>Alias.</p>
+        r"""<p>Prefix of the bound environment variable.</p><p>Alias</p>
         :rtype: str
         """
         return self._Alias
@@ -597,7 +597,7 @@ class BindDatabaseResponse(AbstractModel):
 
     @property
     def CreatedOn(self):
-        r"""<p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        r"""<p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
         :rtype: str
         """
         return self._CreatedOn
@@ -640,7 +640,7 @@ class BindKVNamespaceToProjectRequest(AbstractModel):
         :type NamespaceId: str
         :param _ProjectId: <p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>
         :type ProjectId: str
-        :param _VarName: <p>Binding variable name, 1–63 letters, digits, or underscores. It cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
+        :param _VarName: <p>Binding variable name. It contains 1 to 63 letters, digits, or underscores, and cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
         :type VarName: str
         """
         self._ZoneId = None
@@ -683,7 +683,7 @@ class BindKVNamespaceToProjectRequest(AbstractModel):
 
     @property
     def VarName(self):
-        r"""<p>Binding variable name, 1–63 letters, digits, or underscores. It cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
+        r"""<p>Binding variable name. It contains 1 to 63 letters, digits, or underscores, and cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
         :rtype: str
         """
         return self._VarName
@@ -743,11 +743,11 @@ class BlobStoragePoint(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SnapshotTime: <p>Snapshot time</p>
+        :param _SnapshotTime: <p>Snapshot time.</p>
         :type SnapshotTime: str
-        :param _TotalSizeBytes: <p>Total storage size (in bytes)</p>
+        :param _TotalSizeBytes: <p>Total storage size, in bytes.</p>
         :type TotalSizeBytes: int
-        :param _ObjectCount: <p>Total number of objects</p>
+        :param _ObjectCount: <p>Total number of objects.</p>
         :type ObjectCount: int
         """
         self._SnapshotTime = None
@@ -756,7 +756,7 @@ class BlobStoragePoint(AbstractModel):
 
     @property
     def SnapshotTime(self):
-        r"""<p>Snapshot time</p>
+        r"""<p>Snapshot time.</p>
         :rtype: str
         """
         return self._SnapshotTime
@@ -767,7 +767,7 @@ class BlobStoragePoint(AbstractModel):
 
     @property
     def TotalSizeBytes(self):
-        r"""<p>Total storage size (in bytes)</p>
+        r"""<p>Total storage size, in bytes.</p>
         :rtype: int
         """
         return self._TotalSizeBytes
@@ -778,7 +778,7 @@ class BlobStoragePoint(AbstractModel):
 
     @property
     def ObjectCount(self):
-        r"""<p>Total number of objects</p>
+        r"""<p>Total number of objects.</p>
         :rtype: int
         """
         return self._ObjectCount
@@ -803,21 +803,21 @@ class BlobStoragePoint(AbstractModel):
 
 
 class BlobTimeSeriesItem(AbstractModel):
-    r"""Blob request and traffic time series points
+    r"""Blob request and traffic time series data points
 
     """
 
     def __init__(self):
         r"""
-        :param _TimeBucket: <p>Time bucket ID</p>
+        :param _TimeBucket: <p>Time bucket identifier.</p>
         :type TimeBucket: str
-        :param _SimpleOps: <p>Number of simple operations (reads)</p>
+        :param _SimpleOps: <p>Number of simple (read) operations.</p>
         :type SimpleOps: int
-        :param _ComplexOps: <p>Number of complex operations (writes)</p>
+        :param _ComplexOps: <p>Number of complex (write) operations.</p>
         :type ComplexOps: int
-        :param _EgressBytes: <p>Outbound public traffic (bytes)</p>
+        :param _EgressBytes: <p>Public network outbound traffic (bytes).</p>
         :type EgressBytes: int
-        :param _IngressBytes: <p>Inbound traffic (bytes)</p>
+        :param _IngressBytes: <p>Inbound traffic (bytes).</p>
         :type IngressBytes: int
         """
         self._TimeBucket = None
@@ -828,7 +828,7 @@ class BlobTimeSeriesItem(AbstractModel):
 
     @property
     def TimeBucket(self):
-        r"""<p>Time bucket ID</p>
+        r"""<p>Time bucket identifier.</p>
         :rtype: str
         """
         return self._TimeBucket
@@ -839,7 +839,7 @@ class BlobTimeSeriesItem(AbstractModel):
 
     @property
     def SimpleOps(self):
-        r"""<p>Number of simple operations (reads)</p>
+        r"""<p>Number of simple (read) operations.</p>
         :rtype: int
         """
         return self._SimpleOps
@@ -850,7 +850,7 @@ class BlobTimeSeriesItem(AbstractModel):
 
     @property
     def ComplexOps(self):
-        r"""<p>Number of complex operations (writes)</p>
+        r"""<p>Number of complex (write) operations.</p>
         :rtype: int
         """
         return self._ComplexOps
@@ -861,7 +861,7 @@ class BlobTimeSeriesItem(AbstractModel):
 
     @property
     def EgressBytes(self):
-        r"""<p>Outbound public traffic (bytes)</p>
+        r"""<p>Public network outbound traffic (bytes).</p>
         :rtype: int
         """
         return self._EgressBytes
@@ -872,7 +872,7 @@ class BlobTimeSeriesItem(AbstractModel):
 
     @property
     def IngressBytes(self):
-        r"""<p>Inbound traffic (bytes)</p>
+        r"""<p>Inbound traffic (bytes).</p>
         :rtype: int
         """
         return self._IngressBytes
@@ -905,11 +905,11 @@ class BlockProjectRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _Status: <p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+        :param _Status: <p>Operation type. Currently, Ban indicates blocking a project, and Normal indicates unblocking a project.</p><p>Valid values:</p><ul><li>Ban: Block a project.</li><li>Normal: Unblock a project.</li></ul>
         :type Status: str
         """
         self._ZoneId = None
@@ -918,7 +918,7 @@ class BlockProjectRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -929,7 +929,7 @@ class BlockProjectRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -940,7 +940,7 @@ class BlockProjectRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+        r"""<p>Operation type. Currently, Ban indicates blocking a project, and Normal indicates unblocking a project.</p><p>Valid values:</p><ul><li>Ban: Block a project.</li><li>Normal: Unblock a project.</li></ul>
         :rtype: str
         """
         return self._Status
@@ -1102,15 +1102,15 @@ class CancelDeploymentResponse(AbstractModel):
 
 
 class CloudFunctionErrorRatePoint(AbstractModel):
-    r"""Time series data point of cloud function and Agent error rate
+    r"""Time series points of cloud function and Agent error rates
 
     """
 
     def __init__(self):
         r"""
-        :param _Ts: <p>Bucket start UTC millisecond timestamp</p>
+        :param _Ts: <p>Bucket start time, UTC timestamp in milliseconds</p>
         :type Ts: int
-        :param _ErrorCount: <p>Number of error requests</p>
+        :param _ErrorCount: <p>Number of failed requests</p>
         :type ErrorCount: int
         :param _TotalCount: <p>Total number of requests</p>
         :type TotalCount: int
@@ -1124,7 +1124,7 @@ class CloudFunctionErrorRatePoint(AbstractModel):
 
     @property
     def Ts(self):
-        r"""<p>Bucket start UTC millisecond timestamp</p>
+        r"""<p>Bucket start time, UTC timestamp in milliseconds</p>
         :rtype: int
         """
         return self._Ts
@@ -1135,7 +1135,7 @@ class CloudFunctionErrorRatePoint(AbstractModel):
 
     @property
     def ErrorCount(self):
-        r"""<p>Number of error requests</p>
+        r"""<p>Number of failed requests</p>
         :rtype: int
         """
         return self._ErrorCount
@@ -1183,17 +1183,17 @@ class CloudFunctionErrorRatePoint(AbstractModel):
 
 
 class CloudFunctionMaxAvgPoint(AbstractModel):
-    r"""Time series point of maximum and average values for cloud functions and Agent
+    r"""Time series points of maximum and average values for cloud functions and agents.
 
     """
 
     def __init__(self):
         r"""
-        :param _Ts: <p>Bucket start UTC timestamp in milliseconds</p>
+        :param _Ts: <p>Bucket start time in UTC milliseconds.</p>
         :type Ts: int
-        :param _Max: <p>Peak value in the interval</p>
+        :param _Max: <p>Peak value in the interval.</p>
         :type Max: float
-        :param _Avg: <p>Average value in the interval. If there is no invocation, the value is null.</p>
+        :param _Avg: <p>Average value in the interval. If there are no invocations, the value is null.</p>
         :type Avg: float
         """
         self._Ts = None
@@ -1202,7 +1202,7 @@ class CloudFunctionMaxAvgPoint(AbstractModel):
 
     @property
     def Ts(self):
-        r"""<p>Bucket start UTC timestamp in milliseconds</p>
+        r"""<p>Bucket start time in UTC milliseconds.</p>
         :rtype: int
         """
         return self._Ts
@@ -1213,7 +1213,7 @@ class CloudFunctionMaxAvgPoint(AbstractModel):
 
     @property
     def Max(self):
-        r"""<p>Peak value in the interval</p>
+        r"""<p>Peak value in the interval.</p>
         :rtype: float
         """
         return self._Max
@@ -1224,7 +1224,7 @@ class CloudFunctionMaxAvgPoint(AbstractModel):
 
     @property
     def Avg(self):
-        r"""<p>Average value in the interval. If there is no invocation, the value is null.</p>
+        r"""<p>Average value in the interval. If there are no invocations, the value is null.</p>
         :rtype: float
         """
         return self._Avg
@@ -1249,17 +1249,17 @@ class CloudFunctionMaxAvgPoint(AbstractModel):
 
 
 class CloudFunctionMemDurationPoint(AbstractModel):
-    r"""Time series data point of cloud function and Agent resource usage
+    r"""Time series data points of resource usage for cloud functions and agents.
 
     """
 
     def __init__(self):
         r"""
-        :param _Ts: <p>Bucket start UTC millisecond timestamp</p>
+        :param _Ts: <p>Bucket start time in UTC milliseconds timestamp.</p>
         :type Ts: int
-        :param _Sum: <p>Resource usage (MB·ms)</p>
+        :param _Sum: <p>Resource usage (MB·ms).</p>
         :type Sum: float
-        :param _GbSeconds: <p>Billing metric GB·s</p>
+        :param _GbSeconds: <p>Billing unit: GB·s.</p>
         :type GbSeconds: float
         """
         self._Ts = None
@@ -1268,7 +1268,7 @@ class CloudFunctionMemDurationPoint(AbstractModel):
 
     @property
     def Ts(self):
-        r"""<p>Bucket start UTC millisecond timestamp</p>
+        r"""<p>Bucket start time in UTC milliseconds timestamp.</p>
         :rtype: int
         """
         return self._Ts
@@ -1279,7 +1279,7 @@ class CloudFunctionMemDurationPoint(AbstractModel):
 
     @property
     def Sum(self):
-        r"""<p>Resource usage (MB·ms)</p>
+        r"""<p>Resource usage (MB·ms).</p>
         :rtype: float
         """
         return self._Sum
@@ -1290,7 +1290,7 @@ class CloudFunctionMemDurationPoint(AbstractModel):
 
     @property
     def GbSeconds(self):
-        r"""<p>Billing metric GB·s</p>
+        r"""<p>Billing unit: GB·s.</p>
         :rtype: float
         """
         return self._GbSeconds
@@ -1321,17 +1321,17 @@ class CloudFunctionMetricsData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Interval: <p>Aggregation granularity: 5min, hour, and day</p>
+        :param _Interval: <p>Aggregation granularity: 5min, hour, and day.</p>
         :type Interval: str
-        :param _Site: <p>Site region: mainland or intl</p>
+        :param _Site: <p>Site region: mainland or intl.</p>
         :type Site: str
-        :param _ProjectType: <p>Project type echo: cloud_function or agent. If not passed, the value is null</p>
+        :param _ProjectType: <p>Project type echo: cloud_function or agent. If not passed, the value is null.</p>
         :type ProjectType: str
         :param _Scope: <p>Query scope</p>
         :type Scope: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsScope`
-        :param _StartTime: <p>Aligned query start UTC millisecond timestamp</p>
+        :param _StartTime: <p>Aligned query start UTC timestamp in milliseconds</p>
         :type StartTime: int
-        :param _EndTime: <p>Aligned query end UTC millisecond timestamp</p>
+        :param _EndTime: <p>Aligned query end UTC timestamp in milliseconds</p>
         :type EndTime: int
         :param _Series: <p>Time series data of each metric</p>
         :type Series: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsSeries`
@@ -1346,7 +1346,7 @@ class CloudFunctionMetricsData(AbstractModel):
 
     @property
     def Interval(self):
-        r"""<p>Aggregation granularity: 5min, hour, and day</p>
+        r"""<p>Aggregation granularity: 5min, hour, and day.</p>
         :rtype: str
         """
         return self._Interval
@@ -1357,7 +1357,7 @@ class CloudFunctionMetricsData(AbstractModel):
 
     @property
     def Site(self):
-        r"""<p>Site region: mainland or intl</p>
+        r"""<p>Site region: mainland or intl.</p>
         :rtype: str
         """
         return self._Site
@@ -1368,7 +1368,7 @@ class CloudFunctionMetricsData(AbstractModel):
 
     @property
     def ProjectType(self):
-        r"""<p>Project type echo: cloud_function or agent. If not passed, the value is null</p>
+        r"""<p>Project type echo: cloud_function or agent. If not passed, the value is null.</p>
         :rtype: str
         """
         return self._ProjectType
@@ -1390,7 +1390,7 @@ class CloudFunctionMetricsData(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Aligned query start UTC millisecond timestamp</p>
+        r"""<p>Aligned query start UTC timestamp in milliseconds</p>
         :rtype: int
         """
         return self._StartTime
@@ -1401,7 +1401,7 @@ class CloudFunctionMetricsData(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>Aligned query end UTC millisecond timestamp</p>
+        r"""<p>Aligned query end UTC timestamp in milliseconds</p>
         :rtype: int
         """
         return self._EndTime
@@ -1445,17 +1445,17 @@ class CloudFunctionMetricsData(AbstractModel):
 
 
 class CloudFunctionMetricsScope(AbstractModel):
-    r"""Scope of time series metric query for cloud functions and agents
+    r"""Scope of time series metric query for cloud functions and agents.
 
     """
 
     def __init__(self):
         r"""
-        :param _AppId: <p>Account AppId</p>
+        :param _AppId: <p>Account AppId.</p>
         :type AppId: str
-        :param _ZoneId: <p>Site ID</p>
+        :param _ZoneId: <p>Site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
         """
         self._AppId = None
@@ -1464,7 +1464,7 @@ class CloudFunctionMetricsScope(AbstractModel):
 
     @property
     def AppId(self):
-        r"""<p>Account AppId</p>
+        r"""<p>Account AppId.</p>
         :rtype: str
         """
         return self._AppId
@@ -1475,7 +1475,7 @@ class CloudFunctionMetricsScope(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Site ID</p>
+        r"""<p>Site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -1486,7 +1486,7 @@ class CloudFunctionMetricsScope(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -1511,7 +1511,7 @@ class CloudFunctionMetricsScope(AbstractModel):
 
 
 class CloudFunctionMetricsSeries(AbstractModel):
-    r"""Time series collection of cloud function and Agent metrics (returned as needed based on the Metrics parameter)
+    r"""Time series collection of metrics for cloud functions and agents (returned as needed based on the Metrics parameter)
 
     """
 
@@ -1527,7 +1527,7 @@ class CloudFunctionMetricsSeries(AbstractModel):
         :type MemDuration: list of CloudFunctionMemDurationPoint
         :param _StatusCode: <p>Status code distribution time series</p>
         :type StatusCode: list of CloudFunctionStatusCodePoint
-        :param _PathTop: <p>Top list of request paths</p>
+        :param _PathTop: <p>Top request paths</p>
         :type PathTop: list of CloudFunctionPathTopItem
         :param _ErrorRate: <p>Error rate time series</p>
         :type ErrorRate: list of CloudFunctionErrorRatePoint
@@ -1597,7 +1597,7 @@ class CloudFunctionMetricsSeries(AbstractModel):
 
     @property
     def PathTop(self):
-        r"""<p>Top list of request paths</p>
+        r"""<p>Top request paths</p>
         :rtype: list of CloudFunctionPathTopItem
         """
         return self._PathTop
@@ -1672,15 +1672,15 @@ class CloudFunctionMetricsSeries(AbstractModel):
 
 
 class CloudFunctionPathTopItem(AbstractModel):
-    r"""Top items of cloud function and Agent request paths
+    r"""Top request paths of cloud functions and agents.
 
     """
 
     def __init__(self):
         r"""
-        :param _Path: <p>Request path</p>
+        :param _Path: <p>Request path.</p>
         :type Path: str
-        :param _Calls: <p>Number of invocations</p>
+        :param _Calls: <p>Number of calls.</p>
         :type Calls: int
         """
         self._Path = None
@@ -1688,7 +1688,7 @@ class CloudFunctionPathTopItem(AbstractModel):
 
     @property
     def Path(self):
-        r"""<p>Request path</p>
+        r"""<p>Request path.</p>
         :rtype: str
         """
         return self._Path
@@ -1699,7 +1699,7 @@ class CloudFunctionPathTopItem(AbstractModel):
 
     @property
     def Calls(self):
-        r"""<p>Number of invocations</p>
+        r"""<p>Number of calls.</p>
         :rtype: int
         """
         return self._Calls
@@ -1723,21 +1723,21 @@ class CloudFunctionPathTopItem(AbstractModel):
 
 
 class CloudFunctionProjectRequestCountData(AbstractModel):
-    r"""Response body of cloud function and Agent request count aggregated by project
+    r"""Response body of cloud function and Agent request counts aggregated by project
 
     """
 
     def __init__(self):
         r"""
-        :param _Site: <p>Site region: mainland or intl</p>
+        :param _Site: <p>Site region. Valid values: mainland and intl.</p>
         :type Site: str
-        :param _Scope: <p>Query scope</p>
+        :param _Scope: <p>Query scope.</p>
         :type Scope: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountScope`
-        :param _StartTime: <p>Aligned query start UTC millisecond timestamp</p>
+        :param _StartTime: <p>Aligned query start UTC timestamp in milliseconds.</p>
         :type StartTime: int
-        :param _EndTime: <p>Aligned query end UTC millisecond timestamp</p>
+        :param _EndTime: <p>Aligned query end UTC timestamp in milliseconds.</p>
         :type EndTime: int
-        :param _Items: <p>List of projects sorted by request count in descending order, up to 1,000 entries</p>
+        :param _Items: <p>List of projects sorted by request count in descending order, with a maximum of 1,000 entries.</p>
         :type Items: list of CloudFunctionProjectRequestCountItem
         """
         self._Site = None
@@ -1748,7 +1748,7 @@ class CloudFunctionProjectRequestCountData(AbstractModel):
 
     @property
     def Site(self):
-        r"""<p>Site region: mainland or intl</p>
+        r"""<p>Site region. Valid values: mainland and intl.</p>
         :rtype: str
         """
         return self._Site
@@ -1759,7 +1759,7 @@ class CloudFunctionProjectRequestCountData(AbstractModel):
 
     @property
     def Scope(self):
-        r"""<p>Query scope</p>
+        r"""<p>Query scope.</p>
         :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountScope`
         """
         return self._Scope
@@ -1770,7 +1770,7 @@ class CloudFunctionProjectRequestCountData(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Aligned query start UTC millisecond timestamp</p>
+        r"""<p>Aligned query start UTC timestamp in milliseconds.</p>
         :rtype: int
         """
         return self._StartTime
@@ -1781,7 +1781,7 @@ class CloudFunctionProjectRequestCountData(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>Aligned query end UTC millisecond timestamp</p>
+        r"""<p>Aligned query end UTC timestamp in milliseconds.</p>
         :rtype: int
         """
         return self._EndTime
@@ -1792,7 +1792,7 @@ class CloudFunctionProjectRequestCountData(AbstractModel):
 
     @property
     def Items(self):
-        r"""<p>List of projects sorted by request count in descending order, up to 1,000 entries</p>
+        r"""<p>List of projects sorted by request count in descending order, with a maximum of 1,000 entries.</p>
         :rtype: list of CloudFunctionProjectRequestCountItem
         """
         return self._Items
@@ -1826,15 +1826,15 @@ class CloudFunctionProjectRequestCountData(AbstractModel):
 
 
 class CloudFunctionProjectRequestCountItem(AbstractModel):
-    r"""Summary of cloud function and Agent request counts for a single project
+    r"""Aggregated number of cloud function and Agent requests for a single project.
 
     """
 
     def __init__(self):
         r"""
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _RequestCount: <p>Total number of requests within the time range</p>
+        :param _RequestCount: <p>Total number of requests within the time range.</p>
         :type RequestCount: int
         """
         self._ProjectId = None
@@ -1842,7 +1842,7 @@ class CloudFunctionProjectRequestCountItem(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -1853,7 +1853,7 @@ class CloudFunctionProjectRequestCountItem(AbstractModel):
 
     @property
     def RequestCount(self):
-        r"""<p>Total number of requests within the time range</p>
+        r"""<p>Total number of requests within the time range.</p>
         :rtype: int
         """
         return self._RequestCount
@@ -1877,7 +1877,7 @@ class CloudFunctionProjectRequestCountItem(AbstractModel):
 
 
 class CloudFunctionProjectRequestCountScope(AbstractModel):
-    r"""Query scope for the number of cloud function and Agent requests aggregated by project
+    r"""Scope for querying the number of cloud function and Agent requests aggregated by project
 
     """
 
@@ -1943,13 +1943,13 @@ class CloudFunctionProjectRequestCountScope(AbstractModel):
 
 
 class CloudFunctionRequestCountPoint(AbstractModel):
-    r"""Time series point of cloud function and Agent request count
+    r"""Time series point of cloud function and Agent requests
 
     """
 
     def __init__(self):
         r"""
-        :param _Ts: <p>Bucket start UTC millisecond timestamp</p>
+        :param _Ts: <p>Bucket start UTC timestamp in milliseconds</p>
         :type Ts: int
         :param _Value: <p>Number of calls</p>
         :type Value: int
@@ -1959,7 +1959,7 @@ class CloudFunctionRequestCountPoint(AbstractModel):
 
     @property
     def Ts(self):
-        r"""<p>Bucket start UTC millisecond timestamp</p>
+        r"""<p>Bucket start UTC timestamp in milliseconds</p>
         :rtype: int
         """
         return self._Ts
@@ -1994,7 +1994,7 @@ class CloudFunctionRequestCountPoint(AbstractModel):
 
 
 class CloudFunctionStatusCodePoint(AbstractModel):
-    r"""Time series point of cloud function and Agent application-layer status code distribution
+    r"""Time series points of status code distribution at the cloud function and Agent application layer
 
     """
 
@@ -2090,7 +2090,7 @@ class CloudFunctionStatusCodePoint(AbstractModel):
 
 
 class CosCredentials(AbstractModel):
-    r"""COS Temporary Key
+    r"""COS temporary key
 
     """
 
@@ -2162,17 +2162,17 @@ class CreateDatabaseRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _Name: <p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+        :param _Name: <p>Database name. It must be 1–31 characters long, start with a lowercase letter, and contain only lowercase letters, digits, or underscores. Reserved words are not allowed.</p><p>Database name. It can contain up to 31 characters and must match ^[a-z][a-z0-9_]{0,30}$. Reserved words are not allowed.</p>
         :type Name: str
         :param _DatabaseRegion: <p>Database region: ap-guangzhou or ap-singapore. It cannot be replaced by the common parameter Region.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore.</p>
         :type DatabaseRegion: str
         :param _ProjectId: <p>ID of the project to bind. If omitted, no project is bound.</p><p>Project ID. If not specified, no project is bound. If specified, the project is bound after the database becomes READY, and the alias defaults to Name.</p>
         :type ProjectId: str
-        :param _Alias: <p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+        :param _Alias: <p>Binding alias. It takes effect only when ProjectId is specified. Default value: Name. It must be unique within the same project.</p><p>It takes effect only when ProjectId is also specified. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
         :type Alias: str
-        :param _DisplayName: <p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+        :param _DisplayName: <p>Display name. It can contain up to 128 characters. Default value: Name.</p><p>Display name. It can contain up to 128 characters. Default value: Name.</p>
         :type DisplayName: str
         """
         self._ZoneId = None
@@ -2184,7 +2184,7 @@ class CreateDatabaseRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        r"""<p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -2195,7 +2195,7 @@ class CreateDatabaseRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+        r"""<p>Database name. It must be 1–31 characters long, start with a lowercase letter, and contain only lowercase letters, digits, or underscores. Reserved words are not allowed.</p><p>Database name. It can contain up to 31 characters and must match ^[a-z][a-z0-9_]{0,30}$. Reserved words are not allowed.</p>
         :rtype: str
         """
         return self._Name
@@ -2228,7 +2228,7 @@ class CreateDatabaseRequest(AbstractModel):
 
     @property
     def Alias(self):
-        r"""<p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+        r"""<p>Binding alias. It takes effect only when ProjectId is specified. Default value: Name. It must be unique within the same project.</p><p>It takes effect only when ProjectId is also specified. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
         :rtype: str
         """
         return self._Alias
@@ -2239,7 +2239,7 @@ class CreateDatabaseRequest(AbstractModel):
 
     @property
     def DisplayName(self):
-        r"""<p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+        r"""<p>Display name. It can contain up to 128 characters. Default value: Name.</p><p>Display name. It can contain up to 128 characters. Default value: Name.</p>
         :rtype: str
         """
         return self._DisplayName
@@ -2279,17 +2279,17 @@ class CreateDatabaseResponse(AbstractModel):
         :type Name: str
         :param _DisplayName: <p>Display name of the database.</p><p>Display name</p>
         :type DisplayName: str
-        :param _Plan: <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :param _Plan: <p>Active plan based on which the quota is calculated.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
         :type Plan: str
-        :param _Region: <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :param _Region: <p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
         :type Region: str
         :param _ZoneId: <p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
         :type ZoneId: str
         :param _Status: <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
         :type Status: str
-        :param _FailureCode: <p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>
+        :param _FailureCode: <p>Error code for database creation failure, for example, ProvisionFailed. It is null when the operation succeeds.</p><p>Error code. It is empty when the operation succeeds</p>
         :type FailureCode: str
-        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>
+        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
         :type StorageOverLimit: bool
         :param _DataApiHost: <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
         :type DataApiHost: str
@@ -2297,9 +2297,9 @@ class CreateDatabaseResponse(AbstractModel):
         :type DataApiUrl: str
         :param _PublishableKey: <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
         :type PublishableKey: str
-        :param _CreatedOn: <p>Creation time.</p><p>Creation time in ISO 8601 format</p>
+        :param _CreatedOn: <p>Creation time.</p><p>Creation time, in ISO 8601 format.</p>
         :type CreatedOn: str
-        :param _ModifiedOn: <p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>
+        :param _ModifiedOn: <p>Last modification time.</p><p>Last modification time, in ISO 8601 format.</p>
         :type ModifiedOn: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2355,7 +2355,7 @@ class CreateDatabaseResponse(AbstractModel):
 
     @property
     def Plan(self):
-        r"""<p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        r"""<p>Active plan based on which the quota is calculated.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
         :rtype: str
         """
         return self._Plan
@@ -2366,7 +2366,7 @@ class CreateDatabaseResponse(AbstractModel):
 
     @property
     def Region(self):
-        r"""<p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        r"""<p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
         :rtype: str
         """
         return self._Region
@@ -2399,7 +2399,7 @@ class CreateDatabaseResponse(AbstractModel):
 
     @property
     def FailureCode(self):
-        r"""<p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>
+        r"""<p>Error code for database creation failure, for example, ProvisionFailed. It is null when the operation succeeds.</p><p>Error code. It is empty when the operation succeeds</p>
         :rtype: str
         """
         return self._FailureCode
@@ -2410,7 +2410,7 @@ class CreateDatabaseResponse(AbstractModel):
 
     @property
     def StorageOverLimit(self):
-        r"""<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>
+        r"""<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
         :rtype: bool
         """
         return self._StorageOverLimit
@@ -2454,7 +2454,7 @@ class CreateDatabaseResponse(AbstractModel):
 
     @property
     def CreatedOn(self):
-        r"""<p>Creation time.</p><p>Creation time in ISO 8601 format</p>
+        r"""<p>Creation time.</p><p>Creation time, in ISO 8601 format.</p>
         :rtype: str
         """
         return self._CreatedOn
@@ -2465,7 +2465,7 @@ class CreateDatabaseResponse(AbstractModel):
 
     @property
     def ModifiedOn(self):
-        r"""<p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>
+        r"""<p>Last modification time.</p><p>Last modification time, in ISO 8601 format.</p>
         :rtype: str
         """
         return self._ModifiedOn
@@ -2511,31 +2511,31 @@ class CreateDeploymentRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _ViaMeta: <p>Trigger source. Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, Gitlab</p>
+        :param _ViaMeta: <p>Trigger source. Valid values: Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, and Gitlab.</p>
         :type ViaMeta: str
-        :param _Env: <p>Environment slug. Production, Preview, or custom environment</p>
+        :param _Env: <p>Environment slug. Valid values: Production, Preview, or a custom environment.</p>
         :type Env: str
-        :param _Provider: <p>Code source. For upload artifact, pass Upload.</p>
+        :param _Provider: <p>Code source. Pass in Upload for uploaded artifacts.</p>
         :type Provider: str
-        :param _DistType: <p>Artifact type. Zip or Folder</p>
+        :param _DistType: <p>Artifact type. Valid values: Zip and Folder.</p>
         :type DistType: str
-        :param _TempBucketPath: <p>Object path of the uploaded artifact in the temporary bucket</p>
+        :param _TempBucketPath: <p>Object path of the uploaded artifact in the temporary bucket.</p>
         :type TempBucketPath: str
-        :param _RepoBranch: <p>Build branch</p>
+        :param _RepoBranch: <p>Build branch.</p>
         :type RepoBranch: str
-        :param _RepoCommitHash: <p>Submit hash</p>
+        :param _RepoCommitHash: <p>Commit hash.</p>
         :type RepoCommitHash: str
-        :param _RepoCommitMsg: <p>Commit description</p>
+        :param _RepoCommitMsg: <p>Commit message.</p>
         :type RepoCommitMsg: str
-        :param _BuildFrom: <p>Build source</p>
+        :param _BuildFrom: <p>Build source.</p>
         :type BuildFrom: str
-        :param _TemplateId: <p>Template ID</p>
+        :param _TemplateId: <p>Template ID.</p>
         :type TemplateId: str
-        :param _CiSpec: <p>Build specification. The current server still reads from edgeone.json. This field is reserved for now.</p>
+        :param _CiSpec: <p>Build specifications. Currently, the server still reads from edgeone.json. This field is reserved for now.</p>
         :type CiSpec: str
         """
         self._ZoneId = None
@@ -2554,7 +2554,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -2565,7 +2565,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -2576,7 +2576,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def ViaMeta(self):
-        r"""<p>Trigger source. Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, Gitlab</p>
+        r"""<p>Trigger source. Valid values: Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, and Gitlab.</p>
         :rtype: str
         """
         return self._ViaMeta
@@ -2587,7 +2587,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Environment slug. Production, Preview, or custom environment</p>
+        r"""<p>Environment slug. Valid values: Production, Preview, or a custom environment.</p>
         :rtype: str
         """
         return self._Env
@@ -2598,7 +2598,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def Provider(self):
-        r"""<p>Code source. For upload artifact, pass Upload.</p>
+        r"""<p>Code source. Pass in Upload for uploaded artifacts.</p>
         :rtype: str
         """
         return self._Provider
@@ -2609,7 +2609,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def DistType(self):
-        r"""<p>Artifact type. Zip or Folder</p>
+        r"""<p>Artifact type. Valid values: Zip and Folder.</p>
         :rtype: str
         """
         return self._DistType
@@ -2620,7 +2620,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def TempBucketPath(self):
-        r"""<p>Object path of the uploaded artifact in the temporary bucket</p>
+        r"""<p>Object path of the uploaded artifact in the temporary bucket.</p>
         :rtype: str
         """
         return self._TempBucketPath
@@ -2631,7 +2631,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def RepoBranch(self):
-        r"""<p>Build branch</p>
+        r"""<p>Build branch.</p>
         :rtype: str
         """
         return self._RepoBranch
@@ -2642,7 +2642,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def RepoCommitHash(self):
-        r"""<p>Submit hash</p>
+        r"""<p>Commit hash.</p>
         :rtype: str
         """
         return self._RepoCommitHash
@@ -2653,7 +2653,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def RepoCommitMsg(self):
-        r"""<p>Commit description</p>
+        r"""<p>Commit message.</p>
         :rtype: str
         """
         return self._RepoCommitMsg
@@ -2664,7 +2664,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def BuildFrom(self):
-        r"""<p>Build source</p>
+        r"""<p>Build source.</p>
         :rtype: str
         """
         return self._BuildFrom
@@ -2675,7 +2675,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def TemplateId(self):
-        r"""<p>Template ID</p>
+        r"""<p>Template ID.</p>
         :rtype: str
         """
         return self._TemplateId
@@ -2686,7 +2686,7 @@ class CreateDeploymentRequest(AbstractModel):
 
     @property
     def CiSpec(self):
-        r"""<p>Build specification. The current server still reads from edgeone.json. This field is reserved for now.</p>
+        r"""<p>Build specifications. Currently, the server still reads from edgeone.json. This field is reserved for now.</p>
         :rtype: str
         """
         return self._CiSpec
@@ -2727,7 +2727,7 @@ class CreateDeploymentResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeploymentId: <p>Deployment ID</p>
+        :param _DeploymentId: <p>Deployment ID.</p>
         :type DeploymentId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2737,7 +2737,7 @@ class CreateDeploymentResponse(AbstractModel):
 
     @property
     def DeploymentId(self):
-        r"""<p>Deployment ID</p>
+        r"""<p>Deployment ID.</p>
         :rtype: str
         """
         return self._DeploymentId
@@ -2774,15 +2774,15 @@ class CreateEnvironmentRequest(AbstractModel):
         :type ZoneId: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _Name: <p>Environment name, 2 to 32 characters</p>
+        :param _Name: <p>Environment name, 2–32 characters</p>
         :type Name: str
-        :param _Slug: <p>Environment identifier, 2 to 32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It must be unique within the project (case-insensitive). If not passed, it is automatically generated from Name</p>
+        :param _Slug: <p>Environment identifier, 2–32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It is unique within a project (case-insensitive). If not passed, it is automatically generated from Name.</p>
         :type Slug: str
-        :param _Branches: <p>List of associated Git branch rules. glob wildcards are supported, and each rule can be up to 255 characters. The rules cannot overlap with branch rules of other environments in the project. If not passed, the default is empty</p>
+        :param _Branches: <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Branch rules cannot overlap with those of other environments in the project. If not passed, it is empty by default.</p>
         :type Branches: list of str
-        :param _AutoDeploy: <p>Whether to automatically deploy when associated branches are pushed. Default value: false</p>
+        :param _AutoDeploy: <p>Whether to automatically deploy when a push is made to the associated branch. Default value: false.</p>
         :type AutoDeploy: bool
-        :param _EnvVars: <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment</p>
+        :param _EnvVars: <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment.</p>
         :type EnvVars: list of EnvironmentVariableInput
         """
         self._ZoneId = None
@@ -2817,7 +2817,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Environment name, 2 to 32 characters</p>
+        r"""<p>Environment name, 2–32 characters</p>
         :rtype: str
         """
         return self._Name
@@ -2828,7 +2828,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def Slug(self):
-        r"""<p>Environment identifier, 2 to 32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It must be unique within the project (case-insensitive). If not passed, it is automatically generated from Name</p>
+        r"""<p>Environment identifier, 2–32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It is unique within a project (case-insensitive). If not passed, it is automatically generated from Name.</p>
         :rtype: str
         """
         return self._Slug
@@ -2839,7 +2839,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def Branches(self):
-        r"""<p>List of associated Git branch rules. glob wildcards are supported, and each rule can be up to 255 characters. The rules cannot overlap with branch rules of other environments in the project. If not passed, the default is empty</p>
+        r"""<p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Branch rules cannot overlap with those of other environments in the project. If not passed, it is empty by default.</p>
         :rtype: list of str
         """
         return self._Branches
@@ -2850,7 +2850,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def AutoDeploy(self):
-        r"""<p>Whether to automatically deploy when associated branches are pushed. Default value: false</p>
+        r"""<p>Whether to automatically deploy when a push is made to the associated branch. Default value: false.</p>
         :rtype: bool
         """
         return self._AutoDeploy
@@ -2861,7 +2861,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def EnvVars(self):
-        r"""<p>Environment-specific environment variables. After creation, the scope is fixed to the current environment</p>
+        r"""<p>Environment-specific environment variables. After creation, the scope is fixed to the current environment.</p>
         :rtype: list of EnvironmentVariableInput
         """
         return self._EnvVars
@@ -2901,7 +2901,7 @@ class CreateEnvironmentResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Slug: <p>Identifier of the created environment</p>
+        :param _Slug: <p>ID of the created environment.</p>
         :type Slug: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -2911,7 +2911,7 @@ class CreateEnvironmentResponse(AbstractModel):
 
     @property
     def Slug(self):
-        r"""<p>Identifier of the created environment</p>
+        r"""<p>ID of the created environment.</p>
         :rtype: str
         """
         return self._Slug
@@ -2946,17 +2946,17 @@ class CreateEventSubscriptionsRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _EventTypes: <p>List of subscribed event types. At least 1 event type is required. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
+        :param _EventTypes: <p>List of subscribed event types, at least 1. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
         :type EventTypes: list of str
-        :param _NotificationType: <p>Notification method. Valid values: webhook (Webhook push) and internal (in-app message)</p>
+        :param _NotificationType: <p>Notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
         :type NotificationType: str
-        :param _ProjectIds: <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If not specified, all projects under the site are subscribed (including projects created later)</p>
+        :param _ProjectIds: <p>List of subscribed project IDs, with a length of 6 to 64 for each ID. If not passed, all projects under the site are subscribed (including projects created later)</p>
         :type ProjectIds: list of str
-        :param _TargetUrl: <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. This parameter is required when NotificationType is webhook</p>
+        :param _TargetUrl: <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. Required when NotificationType is webhook.</p>
         :type TargetUrl: str
-        :param _WebhookToken: <p>Webhook authentication Token, 8 to 128 characters in length. It is carried during push for the receiver to verify the source. If not specified, it is automatically generated and returned in the output parameters</p>
+        :param _WebhookToken: <p>Webhook authentication Token, with a length of 8 to 128. It is carried during push for the receiver to verify the source. If not passed, it is automatically generated and returned in the output parameters.</p>
         :type WebhookToken: str
-        :param _IsActive: <p>Whether to enable the subscription. Default value: true</p>
+        :param _IsActive: <p>Whether to enable the subscription. Default value: true.</p>
         :type IsActive: bool
         """
         self._ZoneId = None
@@ -2980,7 +2980,7 @@ class CreateEventSubscriptionsRequest(AbstractModel):
 
     @property
     def EventTypes(self):
-        r"""<p>List of subscribed event types. At least 1 event type is required. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
+        r"""<p>List of subscribed event types, at least 1. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
         :rtype: list of str
         """
         return self._EventTypes
@@ -2991,7 +2991,7 @@ class CreateEventSubscriptionsRequest(AbstractModel):
 
     @property
     def NotificationType(self):
-        r"""<p>Notification method. Valid values: webhook (Webhook push) and internal (in-app message)</p>
+        r"""<p>Notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
         :rtype: str
         """
         return self._NotificationType
@@ -3002,7 +3002,7 @@ class CreateEventSubscriptionsRequest(AbstractModel):
 
     @property
     def ProjectIds(self):
-        r"""<p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If not specified, all projects under the site are subscribed (including projects created later)</p>
+        r"""<p>List of subscribed project IDs, with a length of 6 to 64 for each ID. If not passed, all projects under the site are subscribed (including projects created later)</p>
         :rtype: list of str
         """
         return self._ProjectIds
@@ -3013,7 +3013,7 @@ class CreateEventSubscriptionsRequest(AbstractModel):
 
     @property
     def TargetUrl(self):
-        r"""<p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. This parameter is required when NotificationType is webhook</p>
+        r"""<p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. Required when NotificationType is webhook.</p>
         :rtype: str
         """
         return self._TargetUrl
@@ -3024,7 +3024,7 @@ class CreateEventSubscriptionsRequest(AbstractModel):
 
     @property
     def WebhookToken(self):
-        r"""<p>Webhook authentication Token, 8 to 128 characters in length. It is carried during push for the receiver to verify the source. If not specified, it is automatically generated and returned in the output parameters</p>
+        r"""<p>Webhook authentication Token, with a length of 8 to 128. It is carried during push for the receiver to verify the source. If not passed, it is automatically generated and returned in the output parameters.</p>
         :rtype: str
         """
         return self._WebhookToken
@@ -3035,7 +3035,7 @@ class CreateEventSubscriptionsRequest(AbstractModel):
 
     @property
     def IsActive(self):
-        r"""<p>Whether to enable the subscription. Default value: true</p>
+        r"""<p>Whether to enable the subscription. Default value: true.</p>
         :rtype: bool
         """
         return self._IsActive
@@ -3070,9 +3070,9 @@ class CreateEventSubscriptionsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SubscriptionId: <p>Subscription ID</p>
+        :param _SubscriptionId: <p>Subscription ID.</p>
         :type SubscriptionId: str
-        :param _WebhookToken: <p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs</p>
+        :param _WebhookToken: <p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs.</p>
         :type WebhookToken: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3083,7 +3083,7 @@ class CreateEventSubscriptionsResponse(AbstractModel):
 
     @property
     def SubscriptionId(self):
-        r"""<p>Subscription ID</p>
+        r"""<p>Subscription ID.</p>
         :rtype: str
         """
         return self._SubscriptionId
@@ -3094,7 +3094,7 @@ class CreateEventSubscriptionsResponse(AbstractModel):
 
     @property
     def WebhookToken(self):
-        r"""<p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs</p>
+        r"""<p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs.</p>
         :rtype: str
         """
         return self._WebhookToken
@@ -3130,7 +3130,7 @@ class CreateKVNamespaceRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :type ZoneId: str
-        :param _Name: <p>Namespace name, 1–50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, and cannot be consecutive.</p>
+        :param _Name: <p>Namespace name. It must contain 1 to 50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, or appear consecutively.</p>
         :type Name: str
         """
         self._ZoneId = None
@@ -3149,7 +3149,7 @@ class CreateKVNamespaceRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Namespace name, 1–50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, and cannot be consecutive.</p>
+        r"""<p>Namespace name. It must contain 1 to 50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, or appear consecutively.</p>
         :rtype: str
         """
         return self._Name
@@ -3256,13 +3256,13 @@ class CreateProjectRequest(AbstractModel):
         :type RepoName: str
         :param _RepoBranch: <p>Production branch.</p>
         :type RepoBranch: str
-        :param _EnvVars: <p>Initial environment variable.</p>
+        :param _EnvVars: <p>Initial environment variables.</p>
         :type EnvVars: list of EnvVar
         :param _Namespace: <p>Coding namespace. Used when Provider is Coding.</p>
         :type Namespace: str
         :param _CodingProjectId: <p>Coding project ID. Used when Provider is Coding.</p>
         :type CodingProjectId: int
-        :param _BuildMachine: <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+        :param _BuildMachine: <p>Build specifications.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro plan and above. If declared in a lower-tier plan, it will be processed as standard and a prompt to upgrade will be issued.</li></ul>
         :type BuildMachine: str
         """
         self._ZoneId = None
@@ -3476,7 +3476,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def EnvVars(self):
-        r"""<p>Initial environment variable.</p>
+        r"""<p>Initial environment variables.</p>
         :rtype: list of EnvVar
         """
         return self._EnvVars
@@ -3509,7 +3509,7 @@ class CreateProjectRequest(AbstractModel):
 
     @property
     def BuildMachine(self):
-        r"""<p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+        r"""<p>Build specifications.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro plan and above. If declared in a lower-tier plan, it will be processed as standard and a prompt to upgrade will be issued.</li></ul>
         :rtype: str
         """
         return self._BuildMachine
@@ -3610,9 +3610,9 @@ class CreateTenantTokenRequest(AbstractModel):
         :type ZoneId: str
         :param _Name: <p>Token name, 1 to 128 characters.</p>
         :type Name: str
-        :param _TenantId: <p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+        :param _TenantId: <p>Tenant ID, up to 64 characters. A sub-token can only access projects created with the same TenantId.</p>
         :type TenantId: str
-        :param _Expired: <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+        :param _Expired: <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000]</p><p>Unit: second</p>
         :type Expired: int
         """
         self._ZoneId = None
@@ -3644,7 +3644,7 @@ class CreateTenantTokenRequest(AbstractModel):
 
     @property
     def TenantId(self):
-        r"""<p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+        r"""<p>Tenant ID, up to 64 characters. A sub-token can only access projects created with the same TenantId.</p>
         :rtype: str
         """
         return self._TenantId
@@ -3655,7 +3655,7 @@ class CreateTenantTokenRequest(AbstractModel):
 
     @property
     def Expired(self):
-        r"""<p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+        r"""<p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000]</p><p>Unit: second</p>
         :rtype: int
         """
         return self._Expired
@@ -3689,11 +3689,11 @@ class CreateTenantTokenResponse(AbstractModel):
         r"""
         :param _TokenData: <p>Issued sub-token</p>
         :type TokenData: :class:`tencentcloud.makers.v20261113.models.TenantTokenData`
-        :param _AppId: <p>AppId of the account</p>
+        :param _AppId: <p>Account AppId</p>
         :type AppId: int
-        :param _Uin: <p>Uin of the root account</p>
+        :param _Uin: <p>Root account Uin</p>
         :type Uin: str
-        :param _SubAccountUin: <p>Uin of the caller sub-account</p>
+        :param _SubAccountUin: <p>Caller sub-account Uin</p>
         :type SubAccountUin: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3717,7 +3717,7 @@ class CreateTenantTokenResponse(AbstractModel):
 
     @property
     def AppId(self):
-        r"""<p>AppId of the account</p>
+        r"""<p>Account AppId</p>
         :rtype: int
         """
         return self._AppId
@@ -3728,7 +3728,7 @@ class CreateTenantTokenResponse(AbstractModel):
 
     @property
     def Uin(self):
-        r"""<p>Uin of the root account</p>
+        r"""<p>Root account Uin</p>
         :rtype: str
         """
         return self._Uin
@@ -3739,7 +3739,7 @@ class CreateTenantTokenResponse(AbstractModel):
 
     @property
     def SubAccountUin(self):
-        r"""<p>Uin of the caller sub-account</p>
+        r"""<p>Caller sub-account Uin</p>
         :rtype: str
         """
         return self._SubAccountUin
@@ -3777,13 +3777,13 @@ class CreateZoneCustomDomainRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Site ID</p>
+        :param _ZoneId: <p>Zone ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _Domain: <p>Custom domain name</p>
+        :param _Domain: <p>Custom domain name.</p>
         :type Domain: str
-        :param _Env: <p>Environment slug. If not passed, it is determined by the backend.</p>
+        :param _Env: <p>Environment slug. If not specified, it is determined by the backend.</p>
         :type Env: str
         """
         self._ZoneId = None
@@ -3793,7 +3793,7 @@ class CreateZoneCustomDomainRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Site ID</p>
+        r"""<p>Zone ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -3804,7 +3804,7 @@ class CreateZoneCustomDomainRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -3815,7 +3815,7 @@ class CreateZoneCustomDomainRequest(AbstractModel):
 
     @property
     def Domain(self):
-        r"""<p>Custom domain name</p>
+        r"""<p>Custom domain name.</p>
         :rtype: str
         """
         return self._Domain
@@ -3826,7 +3826,7 @@ class CreateZoneCustomDomainRequest(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Environment slug. If not passed, it is determined by the backend.</p>
+        r"""<p>Environment slug. If not specified, it is determined by the backend.</p>
         :rtype: str
         """
         return self._Env
@@ -3858,9 +3858,9 @@ class CreateZoneCustomDomainResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Domain: <p>Domain name.</p>
+        :param _Domain: <p>Domain name</p>
         :type Domain: str
-        :param _Id: <p>Domain configuration ID</p>
+        :param _Id: <p>Domain name configuration ID</p>
         :type Id: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -3871,7 +3871,7 @@ class CreateZoneCustomDomainResponse(AbstractModel):
 
     @property
     def Domain(self):
-        r"""<p>Domain name.</p>
+        r"""<p>Domain name</p>
         :rtype: str
         """
         return self._Domain
@@ -3882,7 +3882,7 @@ class CreateZoneCustomDomainResponse(AbstractModel):
 
     @property
     def Id(self):
-        r"""<p>Domain configuration ID</p>
+        r"""<p>Domain name configuration ID</p>
         :rtype: str
         """
         return self._Id
@@ -3910,19 +3910,19 @@ class CreateZoneCustomDomainResponse(AbstractModel):
 
 
 class CustomDomainInput(AbstractModel):
-    r"""Domain item for binding a custom domain
+    r"""Domain item for binding a custom domain name
 
     """
 
     def __init__(self):
         r"""
-        :param _Domain: <p>Domain name.</p>
+        :param _Domain: <p>Domain name</p>
         :type Domain: str
         :param _CertificateId: <p>Certificate ID</p>
         :type CertificateId: str
-        :param _Status: <p>Verification status. Verify, Pass, Fail</p>
+        :param _Status: <p>Verification status. Valid values: Verify, Pass, and Fail.</p>
         :type Status: str
-        :param _NoCertificate: <p>Whether not to apply for a certificate.</p>
+        :param _NoCertificate: <p>Whether to not apply for a certificate</p>
         :type NoCertificate: bool
         """
         self._Domain = None
@@ -3932,7 +3932,7 @@ class CustomDomainInput(AbstractModel):
 
     @property
     def Domain(self):
-        r"""<p>Domain name.</p>
+        r"""<p>Domain name</p>
         :rtype: str
         """
         return self._Domain
@@ -3954,7 +3954,7 @@ class CustomDomainInput(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Verification status. Verify, Pass, Fail</p>
+        r"""<p>Verification status. Valid values: Verify, Pass, and Fail.</p>
         :rtype: str
         """
         return self._Status
@@ -3965,7 +3965,7 @@ class CustomDomainInput(AbstractModel):
 
     @property
     def NoCertificate(self):
-        r"""<p>Whether not to apply for a certificate.</p>
+        r"""<p>Whether to not apply for a certificate</p>
         :rtype: bool
         """
         return self._NoCertificate
@@ -3997,14 +3997,14 @@ class CustomDomainItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Domain: <p>Domain name.</p>
+        :param _Domain: <p>Domain name</p>
         :type Domain: str
         """
         self._Domain = None
 
     @property
     def Domain(self):
-        r"""<p>Domain name.</p>
+        r"""<p>Domain name</p>
         :rtype: str
         """
         return self._Domain
@@ -4035,27 +4035,27 @@ class Database(AbstractModel):
         r"""
         :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits.</p>
         :type DatabaseId: str
-        :param _Name: <p>Database name</p>
+        :param _Name: <p>Database name.</p>
         :type Name: str
-        :param _DisplayName: <p>Display name</p>
+        :param _DisplayName: <p>Display name.</p>
         :type DisplayName: str
-        :param _Plan: <p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        :param _Plan: <p>Plan derived by site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
         :type Plan: str
         :param _Region: <p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
         :type Region: str
-        :param _ZoneId: <p>Site to which the database belongs</p>
+        :param _ZoneId: <p>Site to which the database belongs.</p>
         :type ZoneId: str
         :param _Status: <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
         :type Status: str
-        :param _FailureCode: <p>Failure code. Empty when the operation succeeds.</p>
+        :param _FailureCode: <p>Failure code. Empty if the operation succeeds.</p>
         :type FailureCode: str
         :param _StorageOverLimit: <p>Whether the database is set to read-only when the storage quota is reached. If the query fails, this parameter is set to false.</p>
         :type StorageOverLimit: bool
-        :param _DataApiHost: <p>Data API hostname. This parameter is not returned if the region is unknown.</p>
+        :param _DataApiHost: <p>Data API hostname. Not returned if the region is unknown.</p>
         :type DataApiHost: str
-        :param _DataApiUrl: <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>
+        :param _DataApiUrl: <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. Not returned if the region is unknown.</p>
         :type DataApiUrl: str
-        :param _PublishableKey: <p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>
+        :param _PublishableKey: <p>Public Data API key, starting with pk_. Not returned if it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
         :type PublishableKey: str
         :param _CreatedOn: <p>Creation time in ISO 8601 format.</p>
         :type CreatedOn: str
@@ -4090,7 +4090,7 @@ class Database(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Database name</p>
+        r"""<p>Database name.</p>
         :rtype: str
         """
         return self._Name
@@ -4101,7 +4101,7 @@ class Database(AbstractModel):
 
     @property
     def DisplayName(self):
-        r"""<p>Display name</p>
+        r"""<p>Display name.</p>
         :rtype: str
         """
         return self._DisplayName
@@ -4112,7 +4112,7 @@ class Database(AbstractModel):
 
     @property
     def Plan(self):
-        r"""<p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+        r"""<p>Plan derived by site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
         :rtype: str
         """
         return self._Plan
@@ -4134,7 +4134,7 @@ class Database(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Site to which the database belongs</p>
+        r"""<p>Site to which the database belongs.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -4156,7 +4156,7 @@ class Database(AbstractModel):
 
     @property
     def FailureCode(self):
-        r"""<p>Failure code. Empty when the operation succeeds.</p>
+        r"""<p>Failure code. Empty if the operation succeeds.</p>
         :rtype: str
         """
         return self._FailureCode
@@ -4178,7 +4178,7 @@ class Database(AbstractModel):
 
     @property
     def DataApiHost(self):
-        r"""<p>Data API hostname. This parameter is not returned if the region is unknown.</p>
+        r"""<p>Data API hostname. Not returned if the region is unknown.</p>
         :rtype: str
         """
         return self._DataApiHost
@@ -4189,7 +4189,7 @@ class Database(AbstractModel):
 
     @property
     def DataApiUrl(self):
-        r"""<p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>
+        r"""<p>Data API URL, in the format of https://{DataApiHost}/rest/v1. Not returned if the region is unknown.</p>
         :rtype: str
         """
         return self._DataApiUrl
@@ -4200,7 +4200,7 @@ class Database(AbstractModel):
 
     @property
     def PublishableKey(self):
-        r"""<p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>
+        r"""<p>Public Data API key, starting with pk_. Not returned if it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
         :rtype: str
         """
         return self._PublishableKey
@@ -4339,13 +4339,13 @@ class DatabaseBinding(AbstractModel):
 
 
 class DatabaseFilter(AbstractModel):
-    r"""Filtering conditions for the database list.
+    r"""Database list filter criteria
 
     """
 
     def __init__(self):
         r"""
-        :param _Name: <p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>
+        :param _Name: <p>Database name prefix match. LIKE wildcards are escaped. Maximum length: 64.</p>
         :type Name: str
         :param _Status: <p>Exact match. Valid values: CREATING, READY, MIGRATING, DELETING, and FAILED. DELETED is not accepted.</p>
         :type Status: str
@@ -4361,7 +4361,7 @@ class DatabaseFilter(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>
+        r"""<p>Database name prefix match. LIKE wildcards are escaped. Maximum length: 64.</p>
         :rtype: str
         """
         return self._Name
@@ -4420,7 +4420,7 @@ class DatabaseFilter(AbstractModel):
 
 
 class DatabaseTable(AbstractModel):
-    r"""Tables or views under public.
+    r"""Table or view under public.
 
     """
 
@@ -4477,9 +4477,9 @@ class DeleteDatabaseRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
         :type DatabaseId: str
         """
         self._ZoneId = None
@@ -4487,7 +4487,7 @@ class DeleteDatabaseRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -4498,7 +4498,7 @@ class DeleteDatabaseRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -4530,7 +4530,7 @@ class DeleteDatabaseResponse(AbstractModel):
         r"""
         :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
         :type DatabaseId: str
-        :param _Status: <p>DELETED on success.</p><p>DELETED on success</p>
+        :param _Status: <p>DELETED if the operation is successful.</p><p>DELETED if the operation is successful.</p>
         :type Status: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -4552,7 +4552,7 @@ class DeleteDatabaseResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>DELETED on success.</p><p>DELETED on success</p>
+        r"""<p>DELETED if the operation is successful.</p><p>DELETED if the operation is successful.</p>
         :rtype: str
         """
         return self._Status
@@ -4586,11 +4586,11 @@ class DeleteEnvironmentRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _Slug: <p>Identifier of the environment to delete (case-insensitive)</p>
+        :param _Slug: <p>Identifier of the environment to delete (case-insensitive).</p>
         :type Slug: str
         """
         self._ZoneId = None
@@ -4599,7 +4599,7 @@ class DeleteEnvironmentRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -4610,7 +4610,7 @@ class DeleteEnvironmentRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -4621,7 +4621,7 @@ class DeleteEnvironmentRequest(AbstractModel):
 
     @property
     def Slug(self):
-        r"""<p>Identifier of the environment to delete (case-insensitive)</p>
+        r"""<p>Identifier of the environment to delete (case-insensitive).</p>
         :rtype: str
         """
         return self._Slug
@@ -4682,7 +4682,7 @@ class DeleteEventSubscriptionsRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _SubscriptionIds: <p>List of subscription IDs to delete. Each ID is a numeric string. You can specify up to 100 IDs</p>
+        :param _SubscriptionIds: <p>List of subscription IDs to delete. Each item is a numeric string. A maximum of 100 items is allowed.</p>
         :type SubscriptionIds: list of str
         """
         self._ZoneId = None
@@ -4701,7 +4701,7 @@ class DeleteEventSubscriptionsRequest(AbstractModel):
 
     @property
     def SubscriptionIds(self):
-        r"""<p>List of subscription IDs to delete. Each ID is a numeric string. You can specify up to 100 IDs</p>
+        r"""<p>List of subscription IDs to delete. Each item is a numeric string. A maximum of 100 items is allowed.</p>
         :rtype: list of str
         """
         return self._SubscriptionIds
@@ -4840,9 +4840,9 @@ class DeleteKVRecordRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :type ZoneId: str
-        :param _NamespaceId: <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        :param _NamespaceId: <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
         :type NamespaceId: str
-        :param _Key: <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+        :param _Key: <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
         :type Key: str
         """
         self._ZoneId = None
@@ -4862,7 +4862,7 @@ class DeleteKVRecordRequest(AbstractModel):
 
     @property
     def NamespaceId(self):
-        r"""<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        r"""<p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._NamespaceId
@@ -4873,7 +4873,7 @@ class DeleteKVRecordRequest(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+        r"""<p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
         :rtype: str
         """
         return self._Key
@@ -5026,11 +5026,11 @@ class DeleteProjectCustomDomainsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _CustomDomains: <p>Domain to unbind</p>
+        :param _CustomDomains: <p>Domain name to unbind.</p>
         :type CustomDomains: list of str
         """
         self._ZoneId = None
@@ -5039,7 +5039,7 @@ class DeleteProjectCustomDomainsRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -5050,7 +5050,7 @@ class DeleteProjectCustomDomainsRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -5061,7 +5061,7 @@ class DeleteProjectCustomDomainsRequest(AbstractModel):
 
     @property
     def CustomDomains(self):
-        r"""<p>Domain to unbind</p>
+        r"""<p>Domain name to unbind.</p>
         :rtype: list of str
         """
         return self._CustomDomains
@@ -5124,7 +5124,7 @@ class DeleteProjectEnvsRequest(AbstractModel):
         :type ZoneId: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _EnvVars: <p>Environment variables to delete. Pass Key (or Id). Value is required but not used for matching.</p>
+        :param _EnvVars: <p>Environment variables to delete. Pass the Key (or Id). Value is required but is not used for matching.</p>
         :type EnvVars: list of EnvVar
         """
         self._ZoneId = None
@@ -5155,7 +5155,7 @@ class DeleteProjectEnvsRequest(AbstractModel):
 
     @property
     def EnvVars(self):
-        r"""<p>Environment variables to delete. Pass Key (or Id). Value is required but not used for matching.</p>
+        r"""<p>Environment variables to delete. Pass the Key (or Id). Value is required but is not used for matching.</p>
         :rtype: list of EnvVar
         """
         return self._EnvVars
@@ -5219,9 +5219,9 @@ class DeleteProjectRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
         """
         self._ZoneId = None
@@ -5229,7 +5229,7 @@ class DeleteProjectRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -5240,7 +5240,7 @@ class DeleteProjectRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -5302,7 +5302,7 @@ class DeleteTokensRequest(AbstractModel):
         :type ZoneId: str
         :param _TokenIds: <p>List of Token IDs to delete.</p>
         :type TokenIds: list of str
-        :param _TenantId: <p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+        :param _TenantId: <p>Tenant ID. If specified, all sub-tokens under this tenant will be invalidated.</p>
         :type TenantId: str
         """
         self._ZoneId = None
@@ -5333,7 +5333,7 @@ class DeleteTokensRequest(AbstractModel):
 
     @property
     def TenantId(self):
-        r"""<p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+        r"""<p>Tenant ID. If specified, all sub-tokens under this tenant will be invalidated.</p>
         :rtype: str
         """
         return self._TenantId
@@ -5413,33 +5413,33 @@ class Deployment(AbstractModel):
         :type ProjectId: str
         :param _Status: <p>Success,Failed,Process,Invalid,Pending,Timeout,Cancelled</p>
         :type Status: str
-        :param _OriginalStatus: <p>Original status before deployment removal</p>
+        :param _OriginalStatus: <p>Original status of the deployment before removal</p>
         :type OriginalStatus: str
-        :param _Code: <p>Build exit code. 0 indicates success</p>
+        :param _Code: <p>Build exit code. 0 indicates success.</p>
         :type Code: int
-        :param _BuildCost: <p>Build duration, in milliseconds.</p>
+        :param _BuildCost: <p>Build duration in milliseconds.</p>
         :type BuildCost: str
         :param _ViaMeta: <p>Trigger source. Github, ReDeploy, Api, Coding, Gitee, Upload, Gitlab</p>
         :type ViaMeta: str
-        :param _Env: <p>Environment slug</p>
+        :param _Env: <p>Environment slug.</p>
         :type Env: str
-        :param _RepoBranch: <p>Branch</p>
+        :param _RepoBranch: <p>Branch.</p>
         :type RepoBranch: str
-        :param _RepoCommitHash: <p>Submit hash</p>
+        :param _RepoCommitHash: <p>Commit hash.</p>
         :type RepoCommitHash: str
-        :param _RepoCommitMsg: <p>Commit description</p>
+        :param _RepoCommitMsg: <p>Commit message.</p>
         :type RepoCommitMsg: str
-        :param _PreviewUrl: <p>Access address of this deployment</p>
+        :param _PreviewUrl: <p>Access URL of this deployment.</p>
         :type PreviewUrl: str
-        :param _ProjectUrl: <p>Default domain address of the project</p>
+        :param _ProjectUrl: <p>Default domain URL of the project.</p>
         :type ProjectUrl: str
-        :param _UsedInProd: <p>Whether it is the current production version</p>
+        :param _UsedInProd: <p>Indicates whether it is the current production version.</p>
         :type UsedInProd: bool
-        :param _CoverUrl: <p>Address of a cover</p>
+        :param _CoverUrl: <p>Cover URL.</p>
         :type CoverUrl: str
-        :param _MetaData: <p>Routing configuration, JSON string</p>
+        :param _MetaData: <p>Route configuration, a JSON string.</p>
         :type MetaData: str
-        :param _DplRepoUrl: <p>Repository address used for this deployment</p>
+        :param _DplRepoUrl: <p>Repository URL used for this deployment.</p>
         :type DplRepoUrl: str
         :param _CreatedOn: <p>Creation time.</p>
         :type CreatedOn: str
@@ -5501,7 +5501,7 @@ class Deployment(AbstractModel):
 
     @property
     def OriginalStatus(self):
-        r"""<p>Original status before deployment removal</p>
+        r"""<p>Original status of the deployment before removal</p>
         :rtype: str
         """
         return self._OriginalStatus
@@ -5512,7 +5512,7 @@ class Deployment(AbstractModel):
 
     @property
     def Code(self):
-        r"""<p>Build exit code. 0 indicates success</p>
+        r"""<p>Build exit code. 0 indicates success.</p>
         :rtype: int
         """
         return self._Code
@@ -5523,7 +5523,7 @@ class Deployment(AbstractModel):
 
     @property
     def BuildCost(self):
-        r"""<p>Build duration, in milliseconds.</p>
+        r"""<p>Build duration in milliseconds.</p>
         :rtype: str
         """
         return self._BuildCost
@@ -5545,7 +5545,7 @@ class Deployment(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Environment slug</p>
+        r"""<p>Environment slug.</p>
         :rtype: str
         """
         return self._Env
@@ -5556,7 +5556,7 @@ class Deployment(AbstractModel):
 
     @property
     def RepoBranch(self):
-        r"""<p>Branch</p>
+        r"""<p>Branch.</p>
         :rtype: str
         """
         return self._RepoBranch
@@ -5567,7 +5567,7 @@ class Deployment(AbstractModel):
 
     @property
     def RepoCommitHash(self):
-        r"""<p>Submit hash</p>
+        r"""<p>Commit hash.</p>
         :rtype: str
         """
         return self._RepoCommitHash
@@ -5578,7 +5578,7 @@ class Deployment(AbstractModel):
 
     @property
     def RepoCommitMsg(self):
-        r"""<p>Commit description</p>
+        r"""<p>Commit message.</p>
         :rtype: str
         """
         return self._RepoCommitMsg
@@ -5589,7 +5589,7 @@ class Deployment(AbstractModel):
 
     @property
     def PreviewUrl(self):
-        r"""<p>Access address of this deployment</p>
+        r"""<p>Access URL of this deployment.</p>
         :rtype: str
         """
         return self._PreviewUrl
@@ -5600,7 +5600,7 @@ class Deployment(AbstractModel):
 
     @property
     def ProjectUrl(self):
-        r"""<p>Default domain address of the project</p>
+        r"""<p>Default domain URL of the project.</p>
         :rtype: str
         """
         return self._ProjectUrl
@@ -5611,7 +5611,7 @@ class Deployment(AbstractModel):
 
     @property
     def UsedInProd(self):
-        r"""<p>Whether it is the current production version</p>
+        r"""<p>Indicates whether it is the current production version.</p>
         :rtype: bool
         """
         return self._UsedInProd
@@ -5622,7 +5622,7 @@ class Deployment(AbstractModel):
 
     @property
     def CoverUrl(self):
-        r"""<p>Address of a cover</p>
+        r"""<p>Cover URL.</p>
         :rtype: str
         """
         return self._CoverUrl
@@ -5633,7 +5633,7 @@ class Deployment(AbstractModel):
 
     @property
     def MetaData(self):
-        r"""<p>Routing configuration, JSON string</p>
+        r"""<p>Route configuration, a JSON string.</p>
         :rtype: str
         """
         return self._MetaData
@@ -5644,7 +5644,7 @@ class Deployment(AbstractModel):
 
     @property
     def DplRepoUrl(self):
-        r"""<p>Repository address used for this deployment</p>
+        r"""<p>Repository URL used for this deployment.</p>
         :rtype: str
         """
         return self._DplRepoUrl
@@ -5766,17 +5766,17 @@ class DescribeAgentMetricsByZoneRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _StartTime: <p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+        :param _StartTime: <p>Start time in Unix seconds. It is used together with EndTime. If not specified, TimeRange takes effect.</p>
         :type StartTime: int
         :param _EndTime: <p>End time in Unix seconds</p>
         :type EndTime: int
-        :param _TimeRange: <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+        :param _TimeRange: <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default value: 24hour.</p>
         :type TimeRange: str
-        :param _Environment: <p>Environment filter: all, production, preview. Default: all</p>
+        :param _Environment: <p>Environment filter: all, production, preview. Default value: all.</p>
         :type Environment: str
-        :param _Offset: <p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+        :param _Offset: <p>Page number, starting from 0. Skipped entries = Offset × Limit. This parameter applies only to Projects details.</p>
         :type Offset: int
-        :param _Limit: <p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+        :param _Limit: <p>Maximum number of items per page (1–100, default: 10). This parameter applies only to Projects details.</p>
         :type Limit: int
         """
         self._ZoneId = None
@@ -5800,7 +5800,7 @@ class DescribeAgentMetricsByZoneRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+        r"""<p>Start time in Unix seconds. It is used together with EndTime. If not specified, TimeRange takes effect.</p>
         :rtype: int
         """
         return self._StartTime
@@ -5822,7 +5822,7 @@ class DescribeAgentMetricsByZoneRequest(AbstractModel):
 
     @property
     def TimeRange(self):
-        r"""<p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+        r"""<p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default value: 24hour.</p>
         :rtype: str
         """
         return self._TimeRange
@@ -5833,7 +5833,7 @@ class DescribeAgentMetricsByZoneRequest(AbstractModel):
 
     @property
     def Environment(self):
-        r"""<p>Environment filter: all, production, preview. Default: all</p>
+        r"""<p>Environment filter: all, production, preview. Default value: all.</p>
         :rtype: str
         """
         return self._Environment
@@ -5844,7 +5844,7 @@ class DescribeAgentMetricsByZoneRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+        r"""<p>Page number, starting from 0. Skipped entries = Offset × Limit. This parameter applies only to Projects details.</p>
         :rtype: int
         """
         return self._Offset
@@ -5855,7 +5855,7 @@ class DescribeAgentMetricsByZoneRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+        r"""<p>Maximum number of items per page (1–100, default: 10). This parameter applies only to Projects details.</p>
         :rtype: int
         """
         return self._Limit
@@ -5898,7 +5898,7 @@ class DescribeAgentMetricsByZoneResponse(AbstractModel):
         :type Total: int
         :param _Projects: <p>Detailed list of the current page grouped by project</p>
         :type Projects: list of AgentZoneProjectMetric
-        :param _HitLimit: <p>Whether the APM single-return limit is reached</p>
+        :param _HitLimit: <p>Indicates whether the APM single-return limit is reached</p>
         :type HitLimit: bool
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -5956,7 +5956,7 @@ class DescribeAgentMetricsByZoneResponse(AbstractModel):
 
     @property
     def HitLimit(self):
-        r"""<p>Whether the APM single-return limit is reached</p>
+        r"""<p>Indicates whether the APM single-return limit is reached</p>
         :rtype: bool
         """
         return self._HitLimit
@@ -6010,7 +6010,7 @@ class DescribeBlobStatsRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _Granularity: <p>Aggregation granularity: 5min, 1hour, or 1day</p>
+        :param _Granularity: <p>Aggregation granularity. Valid values: 5min, 1hour, and 1day.</p>
         :type Granularity: str
         :param _StartTime: <p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>
         :type StartTime: str
@@ -6041,7 +6041,7 @@ class DescribeBlobStatsRequest(AbstractModel):
 
     @property
     def Granularity(self):
-        r"""<p>Aggregation granularity: 5min, 1hour, or 1day</p>
+        r"""<p>Aggregation granularity. Valid values: 5min, 1hour, and 1day.</p>
         :rtype: str
         """
         return self._Granularity
@@ -6119,9 +6119,9 @@ class DescribeBlobStatsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TimeSeries: <p>Request and traffic time series list</p>
+        :param _TimeSeries: <p>List of request and traffic time series.</p>
         :type TimeSeries: list of BlobTimeSeriesItem
-        :param _Storage: <p>Storage capacity snapshot curve</p>
+        :param _Storage: <p>Storage capacity snapshot curve.</p>
         :type Storage: list of BlobStoragePoint
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -6132,7 +6132,7 @@ class DescribeBlobStatsResponse(AbstractModel):
 
     @property
     def TimeSeries(self):
-        r"""<p>Request and traffic time series list</p>
+        r"""<p>List of request and traffic time series.</p>
         :rtype: list of BlobTimeSeriesItem
         """
         return self._TimeSeries
@@ -6143,7 +6143,7 @@ class DescribeBlobStatsResponse(AbstractModel):
 
     @property
     def Storage(self):
-        r"""<p>Storage capacity snapshot curve</p>
+        r"""<p>Storage capacity snapshot curve.</p>
         :rtype: list of BlobStoragePoint
         """
         return self._Storage
@@ -6187,21 +6187,21 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _StartTime: <p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+        :param _StartTime: <p>Start time in strict ISO 8601 format with an explicit time zone (Z or ±HH:mm).</p>
         :type StartTime: str
-        :param _EndTime: <p>End time in the same format as StartTime</p>
+        :param _EndTime: <p>End time in the same format as StartTime.</p>
         :type EndTime: str
-        :param _Interval: <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+        :param _Interval: <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days).</p>
         :type Interval: str
-        :param _Metrics: <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+        :param _Metrics: <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate.</p>
         :type Metrics: list of str
-        :param _ProjectId: <p>Project ID, filter by single project</p>
+        :param _ProjectId: <p>Project ID. Filters by a single project.</p>
         :type ProjectId: str
-        :param _ProjectType: <p>Project type: cloud_function, agent</p>
+        :param _ProjectType: <p>Project type: cloud_function, agent.</p>
         :type ProjectType: str
-        :param _Env: <p>Deployment environment slug (case-sensitive): Production, Preview</p>
+        :param _Env: <p>Deployment environment slug (case-sensitive): Production, Preview.</p>
         :type Env: str
         """
         self._ZoneId = None
@@ -6215,7 +6215,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -6226,7 +6226,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+        r"""<p>Start time in strict ISO 8601 format with an explicit time zone (Z or ±HH:mm).</p>
         :rtype: str
         """
         return self._StartTime
@@ -6237,7 +6237,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>End time in the same format as StartTime</p>
+        r"""<p>End time in the same format as StartTime.</p>
         :rtype: str
         """
         return self._EndTime
@@ -6248,7 +6248,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def Interval(self):
-        r"""<p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+        r"""<p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days).</p>
         :rtype: str
         """
         return self._Interval
@@ -6259,7 +6259,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def Metrics(self):
-        r"""<p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+        r"""<p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate.</p>
         :rtype: list of str
         """
         return self._Metrics
@@ -6270,7 +6270,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID, filter by single project</p>
+        r"""<p>Project ID. Filters by a single project.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -6281,7 +6281,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def ProjectType(self):
-        r"""<p>Project type: cloud_function, agent</p>
+        r"""<p>Project type: cloud_function, agent.</p>
         :rtype: str
         """
         return self._ProjectType
@@ -6292,7 +6292,7 @@ class DescribeCloudFunctionMetricsRequest(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Deployment environment slug (case-sensitive): Production, Preview</p>
+        r"""<p>Deployment environment slug (case-sensitive): Production, Preview.</p>
         :rtype: str
         """
         return self._Env
@@ -6375,11 +6375,11 @@ class DescribeCloudFunctionProjectRequestCountRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _StartTime: <p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+        :param _StartTime: <p>Start time in strict ISO 8601 format with an explicit time zone. The maximum span is 32 days.</p>
         :type StartTime: str
-        :param _EndTime: <p>End time in the same format as StartTime</p>
+        :param _EndTime: <p>End time in the same format as StartTime.</p>
         :type EndTime: str
-        :param _ProjectType: <p>Project type: cloud_function, agent</p>
+        :param _ProjectType: <p>Project type: cloud_function or agent.</p>
         :type ProjectType: str
         """
         self._ZoneId = None
@@ -6400,7 +6400,7 @@ class DescribeCloudFunctionProjectRequestCountRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+        r"""<p>Start time in strict ISO 8601 format with an explicit time zone. The maximum span is 32 days.</p>
         :rtype: str
         """
         return self._StartTime
@@ -6411,7 +6411,7 @@ class DescribeCloudFunctionProjectRequestCountRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>End time in the same format as StartTime</p>
+        r"""<p>End time in the same format as StartTime.</p>
         :rtype: str
         """
         return self._EndTime
@@ -6422,7 +6422,7 @@ class DescribeCloudFunctionProjectRequestCountRequest(AbstractModel):
 
     @property
     def ProjectType(self):
-        r"""<p>Project type: cloud_function, agent</p>
+        r"""<p>Project type: cloud_function or agent.</p>
         :rtype: str
         """
         return self._ProjectType
@@ -6454,7 +6454,7 @@ class DescribeCloudFunctionProjectRequestCountResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: <p>Aggregated request count result by project</p>
+        :param _Data: <p>Aggregated request count of the project</p>
         :type Data: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountData`
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -6464,7 +6464,7 @@ class DescribeCloudFunctionProjectRequestCountResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""<p>Aggregated request count result by project</p>
+        r"""<p>Aggregated request count of the project</p>
         :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountData`
         """
         return self._Data
@@ -6499,11 +6499,11 @@ class DescribeCosTempTokenRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectName: <p>Project name. The temporary path is concatenated based on it.</p>
+        :param _ProjectName: <p>Project name. Temporary paths are concatenated based on it.</p>
         :type ProjectName: str
-        :param _ProjectId: <p>Project ID. Used to reverse-check the project name when ProjectName is not passed in.</p>
+        :param _ProjectId: <p>Project ID. If ProjectName is not passed, it is used to look up the project name.</p>
         :type ProjectId: str
         """
         self._ZoneId = None
@@ -6512,7 +6512,7 @@ class DescribeCosTempTokenRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -6523,7 +6523,7 @@ class DescribeCosTempTokenRequest(AbstractModel):
 
     @property
     def ProjectName(self):
-        r"""<p>Project name. The temporary path is concatenated based on it.</p>
+        r"""<p>Project name. Temporary paths are concatenated based on it.</p>
         :rtype: str
         """
         return self._ProjectName
@@ -6534,7 +6534,7 @@ class DescribeCosTempTokenRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID. Used to reverse-check the project name when ProjectName is not passed in.</p>
+        r"""<p>Project ID. If ProjectName is not passed, it is used to look up the project name.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -6569,11 +6569,11 @@ class DescribeCosTempTokenResponse(AbstractModel):
         :type Bucket: str
         :param _Region: <p>COS region</p>
         :type Region: str
-        :param _TargetPath: <p>Upload path, format: appId/projectName/timestamp</p>
+        :param _TargetPath: <p>Upload path in the format of appId/projectName/timestamp</p>
         :type TargetPath: str
-        :param _ExpiredTime: <p>Temporary key expiration time in Unix seconds</p>
+        :param _ExpiredTime: <p>Expiration time of the temporary key, in Unix seconds</p>
         :type ExpiredTime: int
-        :param _Expiration: <p>Time when the temporary key expires in ISO 8601</p>
+        :param _Expiration: <p>Expiration time of the temporary key, in ISO 8601 format</p>
         :type Expiration: str
         :param _Credentials: <p>Temporary key</p>
         :type Credentials: :class:`tencentcloud.makers.v20261113.models.CosCredentials`
@@ -6612,7 +6612,7 @@ class DescribeCosTempTokenResponse(AbstractModel):
 
     @property
     def TargetPath(self):
-        r"""<p>Upload path, format: appId/projectName/timestamp</p>
+        r"""<p>Upload path in the format of appId/projectName/timestamp</p>
         :rtype: str
         """
         return self._TargetPath
@@ -6623,7 +6623,7 @@ class DescribeCosTempTokenResponse(AbstractModel):
 
     @property
     def ExpiredTime(self):
-        r"""<p>Temporary key expiration time in Unix seconds</p>
+        r"""<p>Expiration time of the temporary key, in Unix seconds</p>
         :rtype: int
         """
         return self._ExpiredTime
@@ -6634,7 +6634,7 @@ class DescribeCosTempTokenResponse(AbstractModel):
 
     @property
     def Expiration(self):
-        r"""<p>Time when the temporary key expires in ISO 8601</p>
+        r"""<p>Expiration time of the temporary key, in ISO 8601 format</p>
         :rtype: str
         """
         return self._Expiration
@@ -6685,9 +6685,9 @@ class DescribeDatabaseBindingsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :param _ZoneId: <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>Database ID.</p>
+        :param _DatabaseId: <p>Database ID</p>
         :type DatabaseId: str
         """
         self._ZoneId = None
@@ -6695,7 +6695,7 @@ class DescribeDatabaseBindingsRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        r"""<p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -6706,7 +6706,7 @@ class DescribeDatabaseBindingsRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>Database ID.</p>
+        r"""<p>Database ID</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -6736,7 +6736,7 @@ class DescribeDatabaseBindingsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Bindings: <p>Binding list.</p>
+        :param _Bindings: <p>Binding list</p>
         :type Bindings: list of DatabaseBinding
         :param _TotalCount: <p>Total quantity.</p>
         :type TotalCount: int
@@ -6749,7 +6749,7 @@ class DescribeDatabaseBindingsResponse(AbstractModel):
 
     @property
     def Bindings(self):
-        r"""<p>Binding list.</p>
+        r"""<p>Binding list</p>
         :rtype: list of DatabaseBinding
         """
         return self._Bindings
@@ -6801,7 +6801,7 @@ class DescribeDatabaseDetailRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, which consists of "makers-" plus 8 lowercase letters or digits.</p>
         :type DatabaseId: str
         """
         self._ZoneId = None
@@ -6820,7 +6820,7 @@ class DescribeDatabaseDetailRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, which consists of "makers-" plus 8 lowercase letters or digits.</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -6850,35 +6850,35 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of "makers-" plus 8 lowercase letters or digits.</p>
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits</p>
         :type DatabaseId: str
-        :param _Name: <p>Database name.</p><p>Database name.</p>
+        :param _Name: <p>Database name.</p><p>Database name</p>
         :type Name: str
-        :param _DisplayName: <p>Display name of the database.</p><p>Display name.</p>
+        :param _DisplayName: <p>Display name of the database.</p><p>Display name</p>
         :type DisplayName: str
         :param _Plan: <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
         :type Plan: str
-        :param _Region: <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        :param _Region: <p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
         :type Region: str
-        :param _ZoneId: <p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>
+        :param _ZoneId: <p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
         :type ZoneId: str
-        :param _Status: <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+        :param _Status: <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
         :type Status: str
-        :param _FailureCode: <p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>
+        :param _FailureCode: <p>Error code for database creation failure, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Error code. It is empty when the creation succeeds</p>
         :type FailureCode: str
-        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>
+        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
         :type StorageOverLimit: bool
         :param _DataApiHost: <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
         :type DataApiHost: str
-        :param _DataApiUrl: <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+        :param _DataApiUrl: <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, in the format of https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
         :type DataApiUrl: str
         :param _PublishableKey: <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
         :type PublishableKey: str
-        :param _CreatedOn: <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        :param _CreatedOn: <p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
         :type CreatedOn: str
-        :param _ModifiedOn: <p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>
+        :param _ModifiedOn: <p>Last modification time.</p><p>Last modification time, in ISO 8601 format</p>
         :type ModifiedOn: str
-        :param _StorageUsedBytes: <p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>
+        :param _StorageUsedBytes: <p>Actual disk usage of the database, in bytes. It is returned only when the database is READY and the usage is read. The default value is not 0.</p>
         :type StorageUsedBytes: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -6902,7 +6902,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of "makers-" plus 8 lowercase letters or digits.</p>
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -6913,7 +6913,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Database name.</p><p>Database name.</p>
+        r"""<p>Database name.</p><p>Database name</p>
         :rtype: str
         """
         return self._Name
@@ -6924,7 +6924,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def DisplayName(self):
-        r"""<p>Display name of the database.</p><p>Display name.</p>
+        r"""<p>Display name of the database.</p><p>Display name</p>
         :rtype: str
         """
         return self._DisplayName
@@ -6946,7 +6946,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def Region(self):
-        r"""<p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+        r"""<p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
         :rtype: str
         """
         return self._Region
@@ -6957,7 +6957,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>
+        r"""<p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
         :rtype: str
         """
         return self._ZoneId
@@ -6968,7 +6968,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+        r"""<p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
         :rtype: str
         """
         return self._Status
@@ -6979,7 +6979,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def FailureCode(self):
-        r"""<p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>
+        r"""<p>Error code for database creation failure, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Error code. It is empty when the creation succeeds</p>
         :rtype: str
         """
         return self._FailureCode
@@ -6990,7 +6990,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def StorageOverLimit(self):
-        r"""<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>
+        r"""<p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
         :rtype: bool
         """
         return self._StorageOverLimit
@@ -7012,7 +7012,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def DataApiUrl(self):
-        r"""<p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+        r"""<p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, in the format of https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
         :rtype: str
         """
         return self._DataApiUrl
@@ -7034,7 +7034,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def CreatedOn(self):
-        r"""<p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+        r"""<p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
         :rtype: str
         """
         return self._CreatedOn
@@ -7045,7 +7045,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def ModifiedOn(self):
-        r"""<p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>
+        r"""<p>Last modification time.</p><p>Last modification time, in ISO 8601 format</p>
         :rtype: str
         """
         return self._ModifiedOn
@@ -7056,7 +7056,7 @@ class DescribeDatabaseDetailResponse(AbstractModel):
 
     @property
     def StorageUsedBytes(self):
-        r"""<p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>
+        r"""<p>Actual disk usage of the database, in bytes. It is returned only when the database is READY and the usage is read. The default value is not 0.</p>
         :rtype: int
         """
         return self._StorageUsedBytes
@@ -7105,7 +7105,7 @@ class DescribeDatabaseObjectsRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>Database ID. The database must be READY.</p>
+        :param _DatabaseId: <p>Database ID. The database must be in the READY state.</p>
         :type DatabaseId: str
         """
         self._ZoneId = None
@@ -7124,7 +7124,7 @@ class DescribeDatabaseObjectsRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>Database ID. The database must be READY.</p>
+        r"""<p>Database ID. The database must be in the READY state.</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -7156,7 +7156,7 @@ class DescribeDatabaseObjectsResponse(AbstractModel):
         r"""
         :param _DatabaseId: <p>Database ID.</p>
         :type DatabaseId: str
-        :param _Tables: <p>Tables and views under public.</p>
+        :param _Tables: <p>Tables and views in the public schema.</p>
         :type Tables: list of DatabaseTable
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -7178,7 +7178,7 @@ class DescribeDatabaseObjectsResponse(AbstractModel):
 
     @property
     def Tables(self):
-        r"""<p>Tables and views under public.</p>
+        r"""<p>Tables and views in the public schema.</p>
         :rtype: list of DatabaseTable
         """
         return self._Tables
@@ -7253,13 +7253,13 @@ class DescribeDatabaseQuotaResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Plan: <p>Echoes the input plan. Default value: plan-free.</p>
+        :param _Plan: <p>Echoes the input plan. Defaults to plan-free.</p>
         :type Plan: str
         :param _Limit: <p>Maximum number of databases for this plan. For allowlisted AppIds, the value is 9007199254740991, indicating no upper limit.</p>
         :type Limit: int
-        :param _Used: <p>Number of undeleted databases under this AppId.</p>
+        :param _Used: <p>Number of undeleted databases under this AppId</p>
         :type Used: int
-        :param _StorageQuotaMb: <p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
+        :param _StorageQuotaMb: <p>Maximum storage per database for the plan (MB)</p><p>Default value: 100</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
         :type StorageQuotaMb: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -7272,7 +7272,7 @@ class DescribeDatabaseQuotaResponse(AbstractModel):
 
     @property
     def Plan(self):
-        r"""<p>Echoes the input plan. Default value: plan-free.</p>
+        r"""<p>Echoes the input plan. Defaults to plan-free.</p>
         :rtype: str
         """
         return self._Plan
@@ -7294,7 +7294,7 @@ class DescribeDatabaseQuotaResponse(AbstractModel):
 
     @property
     def Used(self):
-        r"""<p>Number of undeleted databases under this AppId.</p>
+        r"""<p>Number of undeleted databases under this AppId</p>
         :rtype: int
         """
         return self._Used
@@ -7305,7 +7305,7 @@ class DescribeDatabaseQuotaResponse(AbstractModel):
 
     @property
     def StorageQuotaMb(self):
-        r"""<p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
+        r"""<p>Maximum storage per database for the plan (MB)</p><p>Default value: 100</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
         :rtype: int
         """
         return self._StorageQuotaMb
@@ -7341,7 +7341,7 @@ class DescribeDatabasesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :param _ZoneId: <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
         :param _PageNumber: <p>Page number, starting from 1. Ignored if PageSize is not specified.</p>
         :type PageNumber: int
@@ -7357,7 +7357,7 @@ class DescribeDatabasesRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        r"""<p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -7426,7 +7426,7 @@ class DescribeDatabasesResponse(AbstractModel):
         r"""
         :param _Databases: <p>Database list</p>
         :type Databases: list of Database
-        :param _TotalCount: <p>Total number of filtered entries, ignoring pagination</p>
+        :param _TotalCount: <p>Total number of filtered records, ignoring pagination</p>
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -7448,7 +7448,7 @@ class DescribeDatabasesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of filtered entries, ignoring pagination</p>
+        r"""<p>Total number of filtered records, ignoring pagination</p>
         :rtype: int
         """
         return self._TotalCount
@@ -7487,11 +7487,11 @@ class DescribeDeploymentLogRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _DeploymentId: <p>Deployment ID</p>
+        :param _DeploymentId: <p>Deployment ID.</p>
         :type DeploymentId: str
         """
         self._ZoneId = None
@@ -7500,7 +7500,7 @@ class DescribeDeploymentLogRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -7511,7 +7511,7 @@ class DescribeDeploymentLogRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -7522,7 +7522,7 @@ class DescribeDeploymentLogRequest(AbstractModel):
 
     @property
     def DeploymentId(self):
-        r"""<p>Deployment ID</p>
+        r"""<p>Deployment ID.</p>
         :rtype: str
         """
         return self._DeploymentId
@@ -7553,7 +7553,7 @@ class DescribeDeploymentLogResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LogUrl: <p>Build log address</p>
+        :param _LogUrl: <p>Build log URL.</p>
         :type LogUrl: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -7563,7 +7563,7 @@ class DescribeDeploymentLogResponse(AbstractModel):
 
     @property
     def LogUrl(self):
-        r"""<p>Build log address</p>
+        r"""<p>Build log URL.</p>
         :rtype: str
         """
         return self._LogUrl
@@ -7600,7 +7600,7 @@ class DescribeDeploymentsRequest(AbstractModel):
         :type ZoneId: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _DeploymentIds: <p>Query by deployment ID</p>
+        :param _DeploymentIds: <p>Query by deployment ID.</p>
         :type DeploymentIds: list of str
         :param _Filters: <p>Filter conditions.</p>
         :type Filters: list of DeploymentFilter
@@ -7652,7 +7652,7 @@ class DescribeDeploymentsRequest(AbstractModel):
 
     @property
     def DeploymentIds(self):
-        r"""<p>Query by deployment ID</p>
+        r"""<p>Query by deployment ID.</p>
         :rtype: list of str
         """
         return self._DeploymentIds
@@ -7835,9 +7835,9 @@ class DescribeEnvironmentsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers zone ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
         """
         self._ZoneId = None
@@ -7845,7 +7845,7 @@ class DescribeEnvironmentsRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers zone ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -7856,7 +7856,7 @@ class DescribeEnvironmentsRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -7888,7 +7888,7 @@ class DescribeEnvironmentsResponse(AbstractModel):
         r"""
         :param _TotalCount: <p>Total.</p>
         :type TotalCount: int
-        :param _Environments: <p>Environment list</p>
+        :param _Environments: <p>List of environments.</p>
         :type Environments: list of Environment
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -7910,7 +7910,7 @@ class DescribeEnvironmentsResponse(AbstractModel):
 
     @property
     def Environments(self):
-        r"""<p>Environment list</p>
+        r"""<p>List of environments.</p>
         :rtype: list of Environment
         """
         return self._Environments
@@ -7949,19 +7949,19 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _PageNumber: <p>Page number, starting from 1</p>
+        :param _PageNumber: <p>Page number, starting from 1.</p>
         :type PageNumber: int
-        :param _PageSize: <p>Number of entries per page. Valid values: 1 to 100</p>
+        :param _PageSize: <p>Number of entries per page. Valid range: 1–100.</p>
         :type PageSize: int
-        :param _ProjectId: <p>Filter by project ID. Returns records that subscribe to the specified project or to all projects</p>
+        :param _ProjectId: <p>Filters by project ID and returns records that subscribe to this project or to all projects.</p>
         :type ProjectId: str
-        :param _EventType: <p>Filter by event type. Returns subscriptions that include the specified event type. Valid values are the same as EventTypes in CreateEventSubscriptions</p>
+        :param _EventType: <p>Filters by event type and returns subscriptions that include this event type. Valid values are the same as EventTypes in CreateEventSubscriptions.</p>
         :type EventType: str
-        :param _NotificationType: <p>Filter by notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
+        :param _NotificationType: <p>Filters by notification method. Valid values: webhook (Webhook push) and internal (in-site message).</p>
         :type NotificationType: str
-        :param _IsActive: <p>Filter by enabled status</p>
+        :param _IsActive: <p>Filters by enablement status.</p>
         :type IsActive: bool
         """
         self._ZoneId = None
@@ -7974,7 +7974,7 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -7985,7 +7985,7 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     @property
     def PageNumber(self):
-        r"""<p>Page number, starting from 1</p>
+        r"""<p>Page number, starting from 1.</p>
         :rtype: int
         """
         return self._PageNumber
@@ -7996,7 +7996,7 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     @property
     def PageSize(self):
-        r"""<p>Number of entries per page. Valid values: 1 to 100</p>
+        r"""<p>Number of entries per page. Valid range: 1–100.</p>
         :rtype: int
         """
         return self._PageSize
@@ -8007,7 +8007,7 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Filter by project ID. Returns records that subscribe to the specified project or to all projects</p>
+        r"""<p>Filters by project ID and returns records that subscribe to this project or to all projects.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -8018,7 +8018,7 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     @property
     def EventType(self):
-        r"""<p>Filter by event type. Returns subscriptions that include the specified event type. Valid values are the same as EventTypes in CreateEventSubscriptions</p>
+        r"""<p>Filters by event type and returns subscriptions that include this event type. Valid values are the same as EventTypes in CreateEventSubscriptions.</p>
         :rtype: str
         """
         return self._EventType
@@ -8029,7 +8029,7 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     @property
     def NotificationType(self):
-        r"""<p>Filter by notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
+        r"""<p>Filters by notification method. Valid values: webhook (Webhook push) and internal (in-site message).</p>
         :rtype: str
         """
         return self._NotificationType
@@ -8040,7 +8040,7 @@ class DescribeEventSubscriptionsRequest(AbstractModel):
 
     @property
     def IsActive(self):
-        r"""<p>Filter by enabled status</p>
+        r"""<p>Filters by enablement status.</p>
         :rtype: bool
         """
         return self._IsActive
@@ -8140,13 +8140,13 @@ class DescribeKVBindingsRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :type ZoneId: str
-        :param _NamespaceId: <p>Filters by exact namespace ID. It must contain at least one non-whitespace character.</p>
+        :param _NamespaceId: <p>Filters by the exact namespace ID. It must contain at least one non-whitespace character.</p>
         :type NamespaceId: str
-        :param _ProjectId: <p>Filters by exact project ID of the current site. It must contain at least one non-whitespace character.</p>
+        :param _ProjectId: <p>Filters by the exact project ID of the current site. It must contain at least one non-whitespace character.</p>
         :type ProjectId: str
         :param _Offset: <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
         :type Offset: int
-        :param _Limit: <p>Maximum number of rows to return per page. The value is an integer ranging from 1 to 100. Default value: 20.</p>
+        :param _Limit: <p>Maximum number of rows to return per page. The value is an integer from 1 to 100. Default value: 20.</p>
         :type Limit: int
         """
         self._ZoneId = None
@@ -8168,7 +8168,7 @@ class DescribeKVBindingsRequest(AbstractModel):
 
     @property
     def NamespaceId(self):
-        r"""<p>Filters by exact namespace ID. It must contain at least one non-whitespace character.</p>
+        r"""<p>Filters by the exact namespace ID. It must contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._NamespaceId
@@ -8179,7 +8179,7 @@ class DescribeKVBindingsRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Filters by exact project ID of the current site. It must contain at least one non-whitespace character.</p>
+        r"""<p>Filters by the exact project ID of the current site. It must contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -8201,7 +8201,7 @@ class DescribeKVBindingsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Maximum number of rows to return per page. The value is an integer ranging from 1 to 100. Default value: 20.</p>
+        r"""<p>Maximum number of rows to return per page. The value is an integer from 1 to 100. Default value: 20.</p>
         :rtype: int
         """
         return self._Limit
@@ -8234,9 +8234,9 @@ class DescribeKVBindingsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+        :param _TotalCount: <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit</p>
         :type TotalCount: int
-        :param _Bindings: <p>List of bindings on this page. If there are no results on this page, an empty array is returned.</p>
+        :param _Bindings: <p>List of bindings on this page. If there are no results on this page, it is an empty array.</p>
         :type Bindings: list of KVBindingItem
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -8247,7 +8247,7 @@ class DescribeKVBindingsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+        r"""<p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit</p>
         :rtype: int
         """
         return self._TotalCount
@@ -8258,7 +8258,7 @@ class DescribeKVBindingsResponse(AbstractModel):
 
     @property
     def Bindings(self):
-        r"""<p>List of bindings on this page. If there are no results on this page, an empty array is returned.</p>
+        r"""<p>List of bindings on this page. If there are no results on this page, it is an empty array.</p>
         :rtype: list of KVBindingItem
         """
         return self._Bindings
@@ -8299,13 +8299,13 @@ class DescribeKVKeysRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :type ZoneId: str
-        :param _NamespaceId: <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        :param _NamespaceId: <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
         :type NamespaceId: str
-        :param _Prefix: <p>Filter by key prefix. Omit this parameter to disable filtering. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+        :param _Prefix: <p>Key prefix filter. Omit this parameter if no filtering is needed. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
         :type Prefix: str
-        :param _Cursor: <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit this parameter for the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as-is. Do not pass an empty string.</p>
+        :param _Cursor: <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit it on the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as is. Do not pass an empty string.</p>
         :type Cursor: str
-        :param _Limit: <p>Maximum number of keys to return per page. If omitted, the default value is 20. Valid range: 1–1000.</p>
+        :param _Limit: <p>Maximum number of keys to return per page. If omitted, the default value is 20. The value range is 1–1000.</p>
         :type Limit: int
         """
         self._ZoneId = None
@@ -8327,7 +8327,7 @@ class DescribeKVKeysRequest(AbstractModel):
 
     @property
     def NamespaceId(self):
-        r"""<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        r"""<p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._NamespaceId
@@ -8338,7 +8338,7 @@ class DescribeKVKeysRequest(AbstractModel):
 
     @property
     def Prefix(self):
-        r"""<p>Filter by key prefix. Omit this parameter to disable filtering. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+        r"""<p>Key prefix filter. Omit this parameter if no filtering is needed. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
         :rtype: str
         """
         return self._Prefix
@@ -8349,7 +8349,7 @@ class DescribeKVKeysRequest(AbstractModel):
 
     @property
     def Cursor(self):
-        r"""<p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit this parameter for the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as-is. Do not pass an empty string.</p>
+        r"""<p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit it on the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as is. Do not pass an empty string.</p>
         :rtype: str
         """
         return self._Cursor
@@ -8360,7 +8360,7 @@ class DescribeKVKeysRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Maximum number of keys to return per page. If omitted, the default value is 20. Valid range: 1–1000.</p>
+        r"""<p>Maximum number of keys to return per page. If omitted, the default value is 20. The value range is 1–1000.</p>
         :rtype: int
         """
         return self._Limit
@@ -8393,9 +8393,9 @@ class DescribeKVKeysResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Keys: <p>List of matched key names, excluding values. If no key is matched, an empty array is returned.</p>
+        :param _Keys: <p>List of matched key names, excluding values. An empty array is returned if no key matches.</p>
         :type Keys: list of str
-        :param _NextCursor: <p>If there is a next page, pass this value as the Cursor for the next request. If this is the last page, this parameter is an empty string.</p>
+        :param _NextCursor: <p>If there is a next page, pass this value as the Cursor for the next request. It is an empty string on the last page.</p>
         :type NextCursor: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -8406,7 +8406,7 @@ class DescribeKVKeysResponse(AbstractModel):
 
     @property
     def Keys(self):
-        r"""<p>List of matched key names, excluding values. If no key is matched, an empty array is returned.</p>
+        r"""<p>List of matched key names, excluding values. An empty array is returned if no key matches.</p>
         :rtype: list of str
         """
         return self._Keys
@@ -8417,7 +8417,7 @@ class DescribeKVKeysResponse(AbstractModel):
 
     @property
     def NextCursor(self):
-        r"""<p>If there is a next page, pass this value as the Cursor for the next request. If this is the last page, this parameter is an empty string.</p>
+        r"""<p>If there is a next page, pass this value as the Cursor for the next request. It is an empty string on the last page.</p>
         :rtype: str
         """
         return self._NextCursor
@@ -8451,15 +8451,15 @@ class DescribeKVNamespacesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character</p>
+        :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :type ZoneId: str
-        :param _NamespaceId: <p>Exact filter for namespace ID. It must contain at least one non-whitespace character</p>
+        :param _NamespaceId: <p>Exact match filter for namespace ID. It must contain at least one non-whitespace character.</p>
         :type NamespaceId: str
-        :param _Name: <p>Exact match filter by name. LIKE fuzzy match is not supported. It must contain 1–63 ASCII letters, digits, underscores, or hyphens</p>
+        :param _Name: <p>Exact match filter by name. Fuzzy match with LIKE is not supported. The value must be 1–63 ASCII letters, digits, underscores, or hyphens.</p>
         :type Name: str
-        :param _Offset: <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default: 0</p>
+        :param _Offset: <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
         :type Offset: int
-        :param _Limit: <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default: 20</p>
+        :param _Limit: <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default value: 20.</p>
         :type Limit: int
         """
         self._ZoneId = None
@@ -8470,7 +8470,7 @@ class DescribeKVNamespacesRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character</p>
+        r"""<p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -8481,7 +8481,7 @@ class DescribeKVNamespacesRequest(AbstractModel):
 
     @property
     def NamespaceId(self):
-        r"""<p>Exact filter for namespace ID. It must contain at least one non-whitespace character</p>
+        r"""<p>Exact match filter for namespace ID. It must contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._NamespaceId
@@ -8492,7 +8492,7 @@ class DescribeKVNamespacesRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Exact match filter by name. LIKE fuzzy match is not supported. It must contain 1–63 ASCII letters, digits, underscores, or hyphens</p>
+        r"""<p>Exact match filter by name. Fuzzy match with LIKE is not supported. The value must be 1–63 ASCII letters, digits, underscores, or hyphens.</p>
         :rtype: str
         """
         return self._Name
@@ -8503,7 +8503,7 @@ class DescribeKVNamespacesRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default: 0</p>
+        r"""<p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
         :rtype: int
         """
         return self._Offset
@@ -8514,7 +8514,7 @@ class DescribeKVNamespacesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default: 20</p>
+        r"""<p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default value: 20.</p>
         :rtype: int
         """
         return self._Limit
@@ -8547,9 +8547,9 @@ class DescribeKVNamespacesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+        :param _TotalCount: <p>Total number of rows that meet all filter conditions, unaffected by Offset and Limit.</p>
         :type TotalCount: int
-        :param _Namespaces: <p>List of namespaces on this page. If there are no results on this page, it is an empty array.</p>
+        :param _Namespaces: <p>List of namespaces on this page. If there are no results on this page, an empty array is returned.</p>
         :type Namespaces: list of KVNamespaceItem
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -8560,7 +8560,7 @@ class DescribeKVNamespacesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+        r"""<p>Total number of rows that meet all filter conditions, unaffected by Offset and Limit.</p>
         :rtype: int
         """
         return self._TotalCount
@@ -8571,7 +8571,7 @@ class DescribeKVNamespacesResponse(AbstractModel):
 
     @property
     def Namespaces(self):
-        r"""<p>List of namespaces on this page. If there are no results on this page, it is an empty array.</p>
+        r"""<p>List of namespaces on this page. If there are no results on this page, an empty array is returned.</p>
         :rtype: list of KVNamespaceItem
         """
         return self._Namespaces
@@ -8612,7 +8612,7 @@ class DescribeKVRecordRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :type ZoneId: str
-        :param _NamespaceId: <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        :param _NamespaceId: <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
         :type NamespaceId: str
         :param _Key: <p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
         :type Key: str
@@ -8634,7 +8634,7 @@ class DescribeKVRecordRequest(AbstractModel):
 
     @property
     def NamespaceId(self):
-        r"""<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        r"""<p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._NamespaceId
@@ -8676,9 +8676,9 @@ class DescribeKVRecordResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Found: <p>true if the key exists; false only when the key is confirmed to not exist</p>
+        :param _Found: <p>true if the key exists; false only if the key is confirmed not to exist</p>
         :type Found: bool
-        :param _Value: <p>Text if the key exists. Empty text is also considered a hit. null only when the key is confirmed to be missing</p>
+        :param _Value: <p>Text if the key exists, and empty text is also considered a hit; null only if the key is confirmed missing</p>
         :type Value: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -8689,7 +8689,7 @@ class DescribeKVRecordResponse(AbstractModel):
 
     @property
     def Found(self):
-        r"""<p>true if the key exists; false only when the key is confirmed to not exist</p>
+        r"""<p>true if the key exists; false only if the key is confirmed not to exist</p>
         :rtype: bool
         """
         return self._Found
@@ -8700,7 +8700,7 @@ class DescribeKVRecordResponse(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>Text if the key exists. Empty text is also considered a hit. null only when the key is confirmed to be missing</p>
+        r"""<p>Text if the key exists, and empty text is also considered a hit; null only if the key is confirmed missing</p>
         :rtype: str
         """
         return self._Value
@@ -8770,7 +8770,7 @@ class DescribePlatformMiddlewareResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Scripts: <p>List of middleware.</p>
+        :param _Scripts: <p>Middleware list.</p>
         :type Scripts: list of MiddlewareScript
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -8780,7 +8780,7 @@ class DescribePlatformMiddlewareResponse(AbstractModel):
 
     @property
     def Scripts(self):
-        r"""<p>List of middleware.</p>
+        r"""<p>Middleware list.</p>
         :rtype: list of MiddlewareScript
         """
         return self._Scripts
@@ -8875,9 +8875,9 @@ class DescribePlatformMiddlewareTokenResponse(AbstractModel):
         :type Region: str
         :param _SourceKey: <p>Actual upload path, which is passed in when calling ModifyPlatformMiddleware.</p>
         :type SourceKey: str
-        :param _TmpSecretId: <p>Tencent Cloud COS bucket temporary secret ID.</p>
+        :param _TmpSecretId: <p>Temporary secret ID of the Tencent Cloud COS bucket.</p>
         :type TmpSecretId: str
-        :param _TmpSecretKey: <p>Tencent Cloud COS bucket temporary secret Key.</p>
+        :param _TmpSecretKey: <p>Temporary secret Key of the Tencent Cloud COS bucket.</p>
         :type TmpSecretKey: str
         :param _SessionToken: <p>Tencent Cloud COS Token.</p>
         :type SessionToken: str
@@ -8933,7 +8933,7 @@ class DescribePlatformMiddlewareTokenResponse(AbstractModel):
 
     @property
     def TmpSecretId(self):
-        r"""<p>Tencent Cloud COS bucket temporary secret ID.</p>
+        r"""<p>Temporary secret ID of the Tencent Cloud COS bucket.</p>
         :rtype: str
         """
         return self._TmpSecretId
@@ -8944,7 +8944,7 @@ class DescribePlatformMiddlewareTokenResponse(AbstractModel):
 
     @property
     def TmpSecretKey(self):
-        r"""<p>Tencent Cloud COS bucket temporary secret Key.</p>
+        r"""<p>Temporary secret Key of the Tencent Cloud COS bucket.</p>
         :rtype: str
         """
         return self._TmpSecretKey
@@ -9017,9 +9017,9 @@ class DescribeProjectDatabasesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
+        :param _ProjectId: <p>Project ID.</p><p>Project ID</p>
         :type ProjectId: str
         """
         self._ZoneId = None
@@ -9027,7 +9027,7 @@ class DescribeProjectDatabasesRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -9038,7 +9038,7 @@ class DescribeProjectDatabasesRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID.</p><p>Project ID.</p>
+        r"""<p>Project ID.</p><p>Project ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -9070,7 +9070,7 @@ class DescribeProjectDatabasesResponse(AbstractModel):
         r"""
         :param _Databases: <p>Undeleted databases bound to the project.</p><p>Bound databases</p>
         :type Databases: list of ProjectDatabase
-        :param _TotalCount: <p>Total number of matched entries.</p><p>Total number of entries</p>
+        :param _TotalCount: <p>Total number of matched entries.</p><p>Total count</p>
         :type TotalCount: int
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -9092,7 +9092,7 @@ class DescribeProjectDatabasesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>Total number of matched entries.</p><p>Total number of entries</p>
+        r"""<p>Total number of matched entries.</p><p>Total count</p>
         :rtype: int
         """
         return self._TotalCount
@@ -9135,7 +9135,7 @@ class DescribeProjectEnvsRequest(AbstractModel):
         :type ZoneId: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _Env: <p>Only return the variables of the environment slug</p>
+        :param _Env: <p>Only return variables for this environment slug.</p>
         :type Env: str
         """
         self._ZoneId = None
@@ -9166,7 +9166,7 @@ class DescribeProjectEnvsRequest(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Only return the variables of the environment slug</p>
+        r"""<p>Only return variables for this environment slug.</p>
         :rtype: str
         """
         return self._Env
@@ -9247,19 +9247,19 @@ class DescribeProjectsRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _Offset: <p>Page number offset, starting from 0. The backend skips Offset * Limit entries</p>
+        :param _Offset: <p>Page offset, starting from 0. The backend skips Offset * Limit records.</p>
         :type Offset: int
-        :param _Limit: <p>Number of items per page. Maximum value: 100.</p>
+        :param _Limit: <p>Number of entries per page. Maximum value: 100.</p>
         :type Limit: int
-        :param _Filters: <p>Filter criteria. Name parameter values: ProjectId, Name, Status, Provider</p>
+        :param _Filters: <p>Filter conditions. Valid values of Name: ProjectId, Name, Status, and Provider.</p>
         :type Filters: list of ProjectFilter
         :param _ProjectIds: <p>Query by project ID</p>
         :type ProjectIds: list of str
-        :param _OrderBy: <p>Sorting field. CreatedOn, ModifiedOn. Default: CreatedOn</p>
+        :param _OrderBy: <p>Sorting field. Valid values: CreatedOn and ModifiedOn. Default value: CreatedOn.</p>
         :type OrderBy: str
-        :param _OrderType: <p>Sorting order. Asc, Desc, ASC, DESC. Default: DESC</p>
+        :param _OrderType: <p>Sorting order. Valid values: Asc, Desc, ASC, and DESC. Default value: DESC.</p>
         :type OrderType: str
-        :param _Source: <p>Source. Only return the Upload project on drop</p>
+        :param _Source: <p>Source. Only Upload projects are returned when the value is drop.</p>
         :type Source: str
         :param _Query: <p>Fuzzy search by project name</p>
         :type Query: str
@@ -9287,7 +9287,7 @@ class DescribeProjectsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>Page number offset, starting from 0. The backend skips Offset * Limit entries</p>
+        r"""<p>Page offset, starting from 0. The backend skips Offset * Limit records.</p>
         :rtype: int
         """
         return self._Offset
@@ -9298,7 +9298,7 @@ class DescribeProjectsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>Number of items per page. Maximum value: 100.</p>
+        r"""<p>Number of entries per page. Maximum value: 100.</p>
         :rtype: int
         """
         return self._Limit
@@ -9309,7 +9309,7 @@ class DescribeProjectsRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<p>Filter criteria. Name parameter values: ProjectId, Name, Status, Provider</p>
+        r"""<p>Filter conditions. Valid values of Name: ProjectId, Name, Status, and Provider.</p>
         :rtype: list of ProjectFilter
         """
         return self._Filters
@@ -9331,7 +9331,7 @@ class DescribeProjectsRequest(AbstractModel):
 
     @property
     def OrderBy(self):
-        r"""<p>Sorting field. CreatedOn, ModifiedOn. Default: CreatedOn</p>
+        r"""<p>Sorting field. Valid values: CreatedOn and ModifiedOn. Default value: CreatedOn.</p>
         :rtype: str
         """
         return self._OrderBy
@@ -9342,7 +9342,7 @@ class DescribeProjectsRequest(AbstractModel):
 
     @property
     def OrderType(self):
-        r"""<p>Sorting order. Asc, Desc, ASC, DESC. Default: DESC</p>
+        r"""<p>Sorting order. Valid values: Asc, Desc, ASC, and DESC. Default value: DESC.</p>
         :rtype: str
         """
         return self._OrderType
@@ -9353,7 +9353,7 @@ class DescribeProjectsRequest(AbstractModel):
 
     @property
     def Source(self):
-        r"""<p>Source. Only return the Upload project on drop</p>
+        r"""<p>Source. Only Upload projects are returned when the value is drop.</p>
         :rtype: str
         """
         return self._Source
@@ -9408,7 +9408,7 @@ class DescribeProjectsResponse(AbstractModel):
         r"""
         :param _TotalCount: <p>Total.</p>
         :type TotalCount: int
-        :param _Projects: <p>Project list</p>
+        :param _Projects: <p>List of projects.</p>
         :type Projects: list of Project
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -9430,7 +9430,7 @@ class DescribeProjectsResponse(AbstractModel):
 
     @property
     def Projects(self):
-        r"""<p>Project list</p>
+        r"""<p>List of projects.</p>
         :rtype: list of Project
         """
         return self._Projects
@@ -9471,17 +9471,17 @@ class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _StartTime: <p>Start time in ISO 8601 with a time zone</p>
+        :param _StartTime: <p>Start time in ISO 8601 format with a time zone.</p>
         :type StartTime: str
-        :param _EndTime: <p>End time in ISO 8601 with a time zone</p>
+        :param _EndTime: <p>End time in ISO 8601 format with a time zone.</p>
         :type EndTime: str
-        :param _Interval: <p>Time granularity: min, 5min, hour, day</p>
+        :param _Interval: <p>Time granularity: min, 5min, hour, and day.</p>
         :type Interval: str
-        :param _MetricNames: <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+        :param _MetricNames: <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics.</p>
         :type MetricNames: list of str
         :param _Filters: <p>List of filter conditions</p>
         :type Filters: list of AnalysisFilter
-        :param _Area: <p>Statistical region: global, mainland, overseas</p>
+        :param _Area: <p>Statistical region: global, mainland, and overseas.</p>
         :type Area: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
@@ -9514,7 +9514,7 @@ class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start time in ISO 8601 with a time zone</p>
+        r"""<p>Start time in ISO 8601 format with a time zone.</p>
         :rtype: str
         """
         return self._StartTime
@@ -9525,7 +9525,7 @@ class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>End time in ISO 8601 with a time zone</p>
+        r"""<p>End time in ISO 8601 format with a time zone.</p>
         :rtype: str
         """
         return self._EndTime
@@ -9536,7 +9536,7 @@ class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
 
     @property
     def Interval(self):
-        r"""<p>Time granularity: min, 5min, hour, day</p>
+        r"""<p>Time granularity: min, 5min, hour, and day.</p>
         :rtype: str
         """
         return self._Interval
@@ -9547,7 +9547,7 @@ class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
 
     @property
     def MetricNames(self):
-        r"""<p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+        r"""<p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics.</p>
         :rtype: list of str
         """
         return self._MetricNames
@@ -9569,7 +9569,7 @@ class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>Statistical region: global, mainland, overseas</p>
+        r"""<p>Statistical region: global, mainland, and overseas.</p>
         :rtype: str
         """
         return self._Area
@@ -9695,13 +9695,13 @@ class DescribeTimingFunctionRequestCountDataRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _StartTime: <p>Start time in ISO 8601 format with timezone</p>
+        :param _StartTime: <p>Start time in ISO 8601 format with time zone.</p>
         :type StartTime: str
-        :param _EndTime: <p>End time in ISO 8601 format with timezone</p>
+        :param _EndTime: <p>End time in ISO 8601 format with time zone.</p>
         :type EndTime: str
-        :param _Interval: <p>Time granularity: min, 5min, hour, day</p>
+        :param _Interval: <p>Time granularity: min, 5min, hour, and day.</p>
         :type Interval: str
-        :param _Area: <p>Statistical region: global, mainland, overseas</p>
+        :param _Area: <p>Statistical region: global, mainland, and overseas.</p>
         :type Area: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
@@ -9732,7 +9732,7 @@ class DescribeTimingFunctionRequestCountDataRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start time in ISO 8601 format with timezone</p>
+        r"""<p>Start time in ISO 8601 format with time zone.</p>
         :rtype: str
         """
         return self._StartTime
@@ -9743,7 +9743,7 @@ class DescribeTimingFunctionRequestCountDataRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>End time in ISO 8601 format with timezone</p>
+        r"""<p>End time in ISO 8601 format with time zone.</p>
         :rtype: str
         """
         return self._EndTime
@@ -9754,7 +9754,7 @@ class DescribeTimingFunctionRequestCountDataRequest(AbstractModel):
 
     @property
     def Interval(self):
-        r"""<p>Time granularity: min, 5min, hour, day</p>
+        r"""<p>Time granularity: min, 5min, hour, and day.</p>
         :rtype: str
         """
         return self._Interval
@@ -9765,7 +9765,7 @@ class DescribeTimingFunctionRequestCountDataRequest(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>Statistical region: global, mainland, overseas</p>
+        r"""<p>Statistical region: global, mainland, and overseas.</p>
         :rtype: str
         """
         return self._Area
@@ -9834,7 +9834,7 @@ class DescribeTimingFunctionRequestCountDataResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: <p>Three curves: Total requests/successful executions/failed executions</p>
+        :param _Data: <p>Three curves: total requests, successful executions, and abnormal executions.</p>
         :type Data: list of GroupedTypeValueItem
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -9844,7 +9844,7 @@ class DescribeTimingFunctionRequestCountDataResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""<p>Three curves: Total requests/successful executions/failed executions</p>
+        r"""<p>Three curves: total requests, successful executions, and abnormal executions.</p>
         :rtype: list of GroupedTypeValueItem
         """
         return self._Data
@@ -9884,21 +9884,21 @@ class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _StartTime: <p>Start time in ISO 8601 format with a time zone</p>
+        :param _StartTime: <p>Start time, in ISO 8601 format with time zone</p>
         :type StartTime: str
-        :param _EndTime: <p>End time in ISO 8601 format with a time zone</p>
+        :param _EndTime: <p>End time, in ISO 8601 format with time zone</p>
         :type EndTime: str
-        :param _Interval: <p>Time granularity: min, 5min, hour, and day</p>
+        :param _Interval: <p>Time granularity: min, 5min, hour, day</p>
         :type Interval: str
         :param _Filters: <p>List of filter conditions</p>
         :type Filters: list of AnalysisFilter
-        :param _Area: <p>Statistical region: global, mainland, and overseas</p>
+        :param _Area: <p>Statistical region: global, mainland, overseas</p>
         :type Area: str
-        :param _ProjectId: <p>Project ID, used to filter by a single project</p>
+        :param _ProjectId: <p>Project ID, filter by a single project</p>
         :type ProjectId: str
         :param _Env: <p>Deployment environment slug</p>
         :type Env: str
-        :param _Hosts: <p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+        :param _Hosts: <p>Specified list of domain names (takes precedence over automatic domain lookup by ProjectId)</p>
         :type Hosts: list of str
         """
         self._ZoneId = None
@@ -9924,7 +9924,7 @@ class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start time in ISO 8601 format with a time zone</p>
+        r"""<p>Start time, in ISO 8601 format with time zone</p>
         :rtype: str
         """
         return self._StartTime
@@ -9935,7 +9935,7 @@ class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>End time in ISO 8601 format with a time zone</p>
+        r"""<p>End time, in ISO 8601 format with time zone</p>
         :rtype: str
         """
         return self._EndTime
@@ -9946,7 +9946,7 @@ class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
 
     @property
     def Interval(self):
-        r"""<p>Time granularity: min, 5min, hour, and day</p>
+        r"""<p>Time granularity: min, 5min, hour, day</p>
         :rtype: str
         """
         return self._Interval
@@ -9968,7 +9968,7 @@ class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>Statistical region: global, mainland, and overseas</p>
+        r"""<p>Statistical region: global, mainland, overseas</p>
         :rtype: str
         """
         return self._Area
@@ -9979,7 +9979,7 @@ class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID, used to filter by a single project</p>
+        r"""<p>Project ID, filter by a single project</p>
         :rtype: str
         """
         return self._ProjectId
@@ -10001,7 +10001,7 @@ class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
 
     @property
     def Hosts(self):
-        r"""<p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+        r"""<p>Specified list of domain names (takes precedence over automatic domain lookup by ProjectId)</p>
         :rtype: list of str
         """
         return self._Hosts
@@ -10095,7 +10095,7 @@ class DescribeZoneCustomDomainsRequest(AbstractModel):
         :type ZoneId: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _CustomDomains: <p>Only query these domain names. If not passed, return the domain name under the project.</p>
+        :param _CustomDomains: <p>Only query these domains. If not specified, all domains under the project are returned.</p>
         :type CustomDomains: list of CustomDomainInput
         """
         self._ZoneId = None
@@ -10126,7 +10126,7 @@ class DescribeZoneCustomDomainsRequest(AbstractModel):
 
     @property
     def CustomDomains(self):
-        r"""<p>Only query these domain names. If not passed, return the domain name under the project.</p>
+        r"""<p>Only query these domains. If not specified, all domains under the project are returned.</p>
         :rtype: list of CustomDomainInput
         """
         return self._CustomDomains
@@ -10164,7 +10164,7 @@ class DescribeZoneCustomDomainsResponse(AbstractModel):
         r"""
         :param _TotalCount: <p>Total.</p>
         :type TotalCount: int
-        :param _PagesDomains: <p>Domain name list.</p>
+        :param _PagesDomains: <p>Domain list.</p>
         :type PagesDomains: list of ZoneDomain
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -10186,7 +10186,7 @@ class DescribeZoneCustomDomainsResponse(AbstractModel):
 
     @property
     def PagesDomains(self):
-        r"""<p>Domain name list.</p>
+        r"""<p>Domain list.</p>
         :rtype: list of ZoneDomain
         """
         return self._PagesDomains
@@ -10227,11 +10227,11 @@ class DescribeZoneL7AnalysisDataRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _StartTime: <p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+        :param _StartTime: <p>Start time in ISO 8601 format with time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
         :type StartTime: str
-        :param _EndTime: <p>End time in ISO 8601 format with a time zone</p>
+        :param _EndTime: <p>End time in ISO 8601 format with time zone</p>
         :type EndTime: str
-        :param _Interval: <p>Time granularity: min, 5min, hour, and day</p>
+        :param _Interval: <p>Time granularity: min, 5min, hour, day</p>
         :type Interval: str
         :param _MetricNames: <p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>
         :type MetricNames: list of str
@@ -10255,7 +10255,7 @@ class DescribeZoneL7AnalysisDataRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+        r"""<p>Start time in ISO 8601 format with time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
         :rtype: str
         """
         return self._StartTime
@@ -10266,7 +10266,7 @@ class DescribeZoneL7AnalysisDataRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>End time in ISO 8601 format with a time zone</p>
+        r"""<p>End time in ISO 8601 format with time zone</p>
         :rtype: str
         """
         return self._EndTime
@@ -10277,7 +10277,7 @@ class DescribeZoneL7AnalysisDataRequest(AbstractModel):
 
     @property
     def Interval(self):
-        r"""<p>Time granularity: min, 5min, hour, and day</p>
+        r"""<p>Time granularity: min, 5min, hour, day</p>
         :rtype: str
         """
         return self._Interval
@@ -10363,17 +10363,17 @@ class DescribeZoneL7AnalysisDataResponse(AbstractModel):
 
 
 class DnsVerification(AbstractModel):
-    r"""DNS ownership verification record
+    r"""DNS ownership verification record.
 
     """
 
     def __init__(self):
         r"""
-        :param _RecordType: <p>Record type, TXT</p>
+        :param _RecordType: <p>Record type. Valid value: TXT.</p>
         :type RecordType: str
-        :param _Subdomain: <p>Host record</p>
+        :param _Subdomain: <p>Host record.</p>
         :type Subdomain: str
-        :param _RecordValue: <p>Record value</p>
+        :param _RecordValue: <p>Record value.</p>
         :type RecordValue: str
         """
         self._RecordType = None
@@ -10382,7 +10382,7 @@ class DnsVerification(AbstractModel):
 
     @property
     def RecordType(self):
-        r"""<p>Record type, TXT</p>
+        r"""<p>Record type. Valid value: TXT.</p>
         :rtype: str
         """
         return self._RecordType
@@ -10393,7 +10393,7 @@ class DnsVerification(AbstractModel):
 
     @property
     def Subdomain(self):
-        r"""<p>Host record</p>
+        r"""<p>Host record.</p>
         :rtype: str
         """
         return self._Subdomain
@@ -10404,7 +10404,7 @@ class DnsVerification(AbstractModel):
 
     @property
     def RecordValue(self):
-        r"""<p>Record value</p>
+        r"""<p>Record value.</p>
         :rtype: str
         """
         return self._RecordValue
@@ -10429,21 +10429,21 @@ class DnsVerification(AbstractModel):
 
 
 class EnvVar(AbstractModel):
-    r"""Environment variables. If Env is omitted or an empty array, it indicates global. When writing, it is expanded to all current environments of the project.
+    r"""Environment variable. If Env is omitted or an empty array, it indicates global, and when written, it expands to all current environments of the project.
 
     """
 
     def __init__(self):
         r"""
-        :param _Key: <p>Variable name, up to 255 characters.</p>
+        :param _Key: <p>Variable name, up to 255 characters</p>
         :type Key: str
-        :param _Value: <p>Variable value, up to 1000 characters.</p>
+        :param _Value: <p>Variable value, up to 1000 characters</p>
         :type Value: str
         :param _Id: <p>Variable ID. Do not pass this parameter when creating.</p>
         :type Id: int
-        :param _Comment: <p>Remarks, up to 255 characters.</p>
+        :param _Comment: <p>Remarks, up to 255 characters</p>
         :type Comment: str
-        :param _Env: <p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>
+        :param _Env: <p>slug of the environment where the variable takes effect, such as Production and Preview. Environments of multiple lines with the same Key cannot overlap.</p>
         :type Env: list of str
         """
         self._Key = None
@@ -10454,7 +10454,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>Variable name, up to 255 characters.</p>
+        r"""<p>Variable name, up to 255 characters</p>
         :rtype: str
         """
         return self._Key
@@ -10465,7 +10465,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>Variable value, up to 1000 characters.</p>
+        r"""<p>Variable value, up to 1000 characters</p>
         :rtype: str
         """
         return self._Value
@@ -10487,7 +10487,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Comment(self):
-        r"""<p>Remarks, up to 255 characters.</p>
+        r"""<p>Remarks, up to 255 characters</p>
         :rtype: str
         """
         return self._Comment
@@ -10498,7 +10498,7 @@ class EnvVar(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>
+        r"""<p>slug of the environment where the variable takes effect, such as Production and Preview. Environments of multiple lines with the same Key cannot overlap.</p>
         :rtype: list of str
         """
         return self._Env
@@ -10537,11 +10537,11 @@ class Environment(AbstractModel):
         :type Name: str
         :param _Type: <p>Production,Preview,Custom</p>
         :type Type: str
-        :param _Branches: <p>Associate a branch. Wildcards are supported.</p>
+        :param _Branches: <p>Associated branch. Wildcards are supported.</p>
         :type Branches: list of str
-        :param _AutoDeploy: <p>Whether to deploy automatically. Production is always true</p>
+        :param _AutoDeploy: <p>Indicates whether to deploy automatically. The value is always true for Production.</p>
         :type AutoDeploy: bool
-        :param _CustomDomains: <p>Bound custom domain name</p>
+        :param _CustomDomains: <p>Bound custom domain name.</p>
         :type CustomDomains: list of str
         :param _EnvVars: <p>Environment variable.</p>
         :type EnvVars: list of EnvironmentEnvVar
@@ -10595,7 +10595,7 @@ class Environment(AbstractModel):
 
     @property
     def Branches(self):
-        r"""<p>Associate a branch. Wildcards are supported.</p>
+        r"""<p>Associated branch. Wildcards are supported.</p>
         :rtype: list of str
         """
         return self._Branches
@@ -10606,7 +10606,7 @@ class Environment(AbstractModel):
 
     @property
     def AutoDeploy(self):
-        r"""<p>Whether to deploy automatically. Production is always true</p>
+        r"""<p>Indicates whether to deploy automatically. The value is always true for Production.</p>
         :rtype: bool
         """
         return self._AutoDeploy
@@ -10617,7 +10617,7 @@ class Environment(AbstractModel):
 
     @property
     def CustomDomains(self):
-        r"""<p>Bound custom domain name</p>
+        r"""<p>Bound custom domain name.</p>
         :rtype: list of str
         """
         return self._CustomDomains
@@ -10686,21 +10686,21 @@ class Environment(AbstractModel):
 
 
 class EnvironmentEnvVar(AbstractModel):
-    r"""Variable in the environment.
+    r"""Variables on the environment.
 
     """
 
     def __init__(self):
         r"""
-        :param _Id: <p>Variable ID</p>
+        :param _Id: <p>Variable ID.</p>
         :type Id: int
-        :param _Key: <p>Variable name</p>
+        :param _Key: <p>Variable name.</p>
         :type Key: str
-        :param _Value: <p>Variable value</p>
+        :param _Value: <p>Variable value.</p>
         :type Value: str
         :param _Comment: <p>Remarks.</p>
         :type Comment: str
-        :param _Env: <p>Effective environment slug</p>
+        :param _Env: <p>slug of the environment where the variable takes effect.</p>
         :type Env: list of str
         """
         self._Id = None
@@ -10711,7 +10711,7 @@ class EnvironmentEnvVar(AbstractModel):
 
     @property
     def Id(self):
-        r"""<p>Variable ID</p>
+        r"""<p>Variable ID.</p>
         :rtype: int
         """
         return self._Id
@@ -10722,7 +10722,7 @@ class EnvironmentEnvVar(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>Variable name</p>
+        r"""<p>Variable name.</p>
         :rtype: str
         """
         return self._Key
@@ -10733,7 +10733,7 @@ class EnvironmentEnvVar(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>Variable value</p>
+        r"""<p>Variable value.</p>
         :rtype: str
         """
         return self._Value
@@ -10755,7 +10755,7 @@ class EnvironmentEnvVar(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Effective environment slug</p>
+        r"""<p>slug of the environment where the variable takes effect.</p>
         :rtype: list of str
         """
         return self._Env
@@ -10788,13 +10788,13 @@ class EnvironmentVariableInput(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: <p>Environment variable ID. Only used by ModifyEnvironment: Passing the ID of an existing variable modifies the variable by ID (the Key can be changed). CreateEnvironment ignores this field</p>
+        :param _Id: <p>Environment variable ID. Only used by ModifyEnvironment: Pass in the ID of an existing variable to modify it by ID (Key can be changed); CreateEnvironment ignores this field.</p>
         :type Id: int
-        :param _Key: <p>Variable name, up to 255 characters, and must be unique within the same request</p>
+        :param _Key: <p>Variable name, up to 255 characters, must be unique within the same request.</p>
         :type Key: str
-        :param _Value: <p>Variable value, up to 1,000 characters</p>
+        :param _Value: <p>Variable value, up to 1000 characters.</p>
         :type Value: str
-        :param _Comment: <p>Remarks, up to 255 characters</p>
+        :param _Comment: <p>Remarks, up to 255 characters.</p>
         :type Comment: str
         """
         self._Id = None
@@ -10804,7 +10804,7 @@ class EnvironmentVariableInput(AbstractModel):
 
     @property
     def Id(self):
-        r"""<p>Environment variable ID. Only used by ModifyEnvironment: Passing the ID of an existing variable modifies the variable by ID (the Key can be changed). CreateEnvironment ignores this field</p>
+        r"""<p>Environment variable ID. Only used by ModifyEnvironment: Pass in the ID of an existing variable to modify it by ID (Key can be changed); CreateEnvironment ignores this field.</p>
         :rtype: int
         """
         return self._Id
@@ -10815,7 +10815,7 @@ class EnvironmentVariableInput(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>Variable name, up to 255 characters, and must be unique within the same request</p>
+        r"""<p>Variable name, up to 255 characters, must be unique within the same request.</p>
         :rtype: str
         """
         return self._Key
@@ -10826,7 +10826,7 @@ class EnvironmentVariableInput(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>Variable value, up to 1,000 characters</p>
+        r"""<p>Variable value, up to 1000 characters.</p>
         :rtype: str
         """
         return self._Value
@@ -10837,7 +10837,7 @@ class EnvironmentVariableInput(AbstractModel):
 
     @property
     def Comment(self):
-        r"""<p>Remarks, up to 255 characters</p>
+        r"""<p>Remarks, up to 255 characters.</p>
         :rtype: str
         """
         return self._Comment
@@ -10863,29 +10863,29 @@ class EnvironmentVariableInput(AbstractModel):
 
 
 class EventSubscription(AbstractModel):
-    r"""Event subscription details
+    r"""Event subscription details.
 
     """
 
     def __init__(self):
         r"""
-        :param _SubscriptionId: <p>Subscription ID</p>
+        :param _SubscriptionId: <p>Subscription ID.</p>
         :type SubscriptionId: str
-        :param _ZoneId: <p>Site ID</p>
+        :param _ZoneId: <p>Site ID.</p>
         :type ZoneId: str
-        :param _ProjectIds: <p>List of subscribed project IDs. null indicates all projects under the site are subscribed</p>
+        :param _ProjectIds: <p>List of project IDs subscribed. A null value indicates all projects under the site are subscribed.</p>
         :type ProjectIds: list of str
-        :param _EventTypes: <p>List of subscribed event types</p>
+        :param _EventTypes: <p>List of subscribed event types.</p>
         :type EventTypes: list of str
-        :param _NotificationType: <p>Notification method: webhook (Webhook push) or internal (inbox message)</p>
+        :param _NotificationType: <p>Notification method: webhook (Webhook push) or internal (in-site message).</p>
         :type NotificationType: str
-        :param _TargetUrl: <p>Webhook push URL. null for non-webhook methods</p>
+        :param _TargetUrl: <p>Webhook push URL. It is null for non-webhook methods.</p>
         :type TargetUrl: str
         :param _IsActive: <p>Whether to enable.</p>
         :type IsActive: bool
-        :param _CreatedAt: <p>Creation time in ISO 8601 format (UTC)</p>
+        :param _CreatedAt: <p>Creation time in ISO 8601 format (UTC).</p>
         :type CreatedAt: str
-        :param _UpdatedAt: <p>Update time in ISO 8601 format (UTC)</p>
+        :param _UpdatedAt: <p>Update time in ISO 8601 format (UTC).</p>
         :type UpdatedAt: str
         """
         self._SubscriptionId = None
@@ -10900,7 +10900,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def SubscriptionId(self):
-        r"""<p>Subscription ID</p>
+        r"""<p>Subscription ID.</p>
         :rtype: str
         """
         return self._SubscriptionId
@@ -10911,7 +10911,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Site ID</p>
+        r"""<p>Site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -10922,7 +10922,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def ProjectIds(self):
-        r"""<p>List of subscribed project IDs. null indicates all projects under the site are subscribed</p>
+        r"""<p>List of project IDs subscribed. A null value indicates all projects under the site are subscribed.</p>
         :rtype: list of str
         """
         return self._ProjectIds
@@ -10933,7 +10933,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def EventTypes(self):
-        r"""<p>List of subscribed event types</p>
+        r"""<p>List of subscribed event types.</p>
         :rtype: list of str
         """
         return self._EventTypes
@@ -10944,7 +10944,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def NotificationType(self):
-        r"""<p>Notification method: webhook (Webhook push) or internal (inbox message)</p>
+        r"""<p>Notification method: webhook (Webhook push) or internal (in-site message).</p>
         :rtype: str
         """
         return self._NotificationType
@@ -10955,7 +10955,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def TargetUrl(self):
-        r"""<p>Webhook push URL. null for non-webhook methods</p>
+        r"""<p>Webhook push URL. It is null for non-webhook methods.</p>
         :rtype: str
         """
         return self._TargetUrl
@@ -10977,7 +10977,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def CreatedAt(self):
-        r"""<p>Creation time in ISO 8601 format (UTC)</p>
+        r"""<p>Creation time in ISO 8601 format (UTC).</p>
         :rtype: str
         """
         return self._CreatedAt
@@ -10988,7 +10988,7 @@ class EventSubscription(AbstractModel):
 
     @property
     def UpdatedAt(self):
-        r"""<p>Update time in ISO 8601 format (UTC)</p>
+        r"""<p>Update time in ISO 8601 format (UTC).</p>
         :rtype: str
         """
         return self._UpdatedAt
@@ -11027,13 +11027,13 @@ class ExecuteDatabaseStatementRequest(AbstractModel):
         r"""
         :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
         :type DatabaseId: str
-        :param _Scope: <p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+        :param _Scope: <p>Only ADMIN is supported. The historical lowercase admin is also compatible.</p>
         :type Scope: str
         :param _SQL: <p>SQL statement to execute, up to 10,000 characters. When executed through the console, each statement has a timeout of 15 seconds and returns up to 200 rows.</p>
         :type SQL: str
         :param _Parameters: <p>Binding parameters, as a JSON array string. Only one SQL statement is allowed when this parameter is used.</p>
         :type Parameters: str
-        :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p>
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p>
         :type ZoneId: str
         """
         self._DatabaseId = None
@@ -11055,7 +11055,7 @@ class ExecuteDatabaseStatementRequest(AbstractModel):
 
     @property
     def Scope(self):
-        r"""<p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+        r"""<p>Only ADMIN is supported. The historical lowercase admin is also compatible.</p>
         :rtype: str
         """
         return self._Scope
@@ -11088,7 +11088,7 @@ class ExecuteDatabaseStatementRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Workspace ID. It must belong to the current account.</p>
+        r"""<p>Workspace ID, which must belong to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -11121,9 +11121,9 @@ class ExecuteDatabaseStatementResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p>
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p>
         :type DatabaseId: str
-        :param _Scope: <p>Actual execution scope. ADMIN is returned.</p>
+        :param _Scope: <p>Actual execution scope. The value ADMIN is returned.</p>
         :type Scope: str
         :param _Command: <p>PostgreSQL command tag of the last statement.</p>
         :type Command: str
@@ -11131,7 +11131,7 @@ class ExecuteDatabaseStatementResponse(AbstractModel):
         :type RowCount: int
         :param _Rows: <p>Row results of the last statement, as a JSON array string.</p>
         :type Rows: str
-        :param _Truncated: <p>Indicates whether the results of the last statement are truncated.</p>
+        :param _Truncated: <p>Whether the result of the last statement is truncated.</p>
         :type Truncated: bool
         :param _Results: <p>JSON array string of row-by-row results. The decoded Rows is an array.</p>
         :type Results: str
@@ -11149,7 +11149,7 @@ class ExecuteDatabaseStatementResponse(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-managed PostgreSQL database.</p>
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -11160,7 +11160,7 @@ class ExecuteDatabaseStatementResponse(AbstractModel):
 
     @property
     def Scope(self):
-        r"""<p>Actual execution scope. ADMIN is returned.</p>
+        r"""<p>Actual execution scope. The value ADMIN is returned.</p>
         :rtype: str
         """
         return self._Scope
@@ -11204,7 +11204,7 @@ class ExecuteDatabaseStatementResponse(AbstractModel):
 
     @property
     def Truncated(self):
-        r"""<p>Indicates whether the results of the last statement are truncated.</p>
+        r"""<p>Whether the result of the last statement is truncated.</p>
         :rtype: bool
         """
         return self._Truncated
@@ -11248,15 +11248,15 @@ class ExecuteDatabaseStatementResponse(AbstractModel):
 
 
 class FileVerification(AbstractModel):
-    r"""File ownership verification info
+    r"""File ownership verification information.
 
     """
 
     def __init__(self):
         r"""
-        :param _Path: <p>Verification file path</p>
+        :param _Path: <p>Verification file path.</p>
         :type Path: str
-        :param _Content: <p>Verify file content</p>
+        :param _Content: <p>Verification file content.</p>
         :type Content: str
         """
         self._Path = None
@@ -11264,7 +11264,7 @@ class FileVerification(AbstractModel):
 
     @property
     def Path(self):
-        r"""<p>Verification file path</p>
+        r"""<p>Verification file path.</p>
         :rtype: str
         """
         return self._Path
@@ -11275,7 +11275,7 @@ class FileVerification(AbstractModel):
 
     @property
     def Content(self):
-        r"""<p>Verify file content</p>
+        r"""<p>Verification file content.</p>
         :rtype: str
         """
         return self._Content
@@ -11299,15 +11299,15 @@ class FileVerification(AbstractModel):
 
 
 class ForceRedirectConfig(AbstractModel):
-    r"""Forced HTTPS redirection
+    r"""Forced HTTPS redirect
 
     """
 
     def __init__(self):
         r"""
-        :param _Switch: <p>on or off</p>
+        :param _Switch: on or off
         :type Switch: str
-        :param _RedirectStatusCode: <p>301,302,307,308</p>
+        :param _RedirectStatusCode: 301,302,307,308
         :type RedirectStatusCode: int
         """
         self._Switch = None
@@ -11315,7 +11315,7 @@ class ForceRedirectConfig(AbstractModel):
 
     @property
     def Switch(self):
-        r"""<p>on or off</p>
+        r"""on or off
         :rtype: str
         """
         return self._Switch
@@ -11326,7 +11326,7 @@ class ForceRedirectConfig(AbstractModel):
 
     @property
     def RedirectStatusCode(self):
-        r"""<p>301,302,307,308</p>
+        r"""301,302,307,308
         :rtype: int
         """
         return self._RedirectStatusCode
@@ -11350,17 +11350,17 @@ class ForceRedirectConfig(AbstractModel):
 
 
 class GroupedTypeValueItem(AbstractModel):
-    r"""Grouped time series curve (such as status code category or execution status)
+    r"""Grouped time series curves (such as status code categories or execution statuses)
 
     """
 
     def __init__(self):
         r"""
-        :param _Type: <p>Group identifier, such as 1XX–5XX or total/ok/exception</p>
+        :param _Type: <p>Group identifier, such as 1XX–5XX or total/ok/exception.</p>
         :type Type: str
-        :param _Legend: <p>Curve legend name</p>
+        :param _Legend: <p>Legend name of the curve.</p>
         :type Legend: str
-        :param _TypeValue: <p>List of metric time series in this group</p>
+        :param _TypeValue: <p>List of metric time series in this group.</p>
         :type TypeValue: list of MetricTypeValue
         """
         self._Type = None
@@ -11369,7 +11369,7 @@ class GroupedTypeValueItem(AbstractModel):
 
     @property
     def Type(self):
-        r"""<p>Group identifier, such as 1XX–5XX or total/ok/exception</p>
+        r"""<p>Group identifier, such as 1XX–5XX or total/ok/exception.</p>
         :rtype: str
         """
         return self._Type
@@ -11380,7 +11380,7 @@ class GroupedTypeValueItem(AbstractModel):
 
     @property
     def Legend(self):
-        r"""<p>Curve legend name</p>
+        r"""<p>Legend name of the curve.</p>
         :rtype: str
         """
         return self._Legend
@@ -11391,7 +11391,7 @@ class GroupedTypeValueItem(AbstractModel):
 
     @property
     def TypeValue(self):
-        r"""<p>List of metric time series in this group</p>
+        r"""<p>List of metric time series in this group.</p>
         :rtype: list of MetricTypeValue
         """
         return self._TypeValue
@@ -11427,13 +11427,13 @@ class HstsConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Switch: <p>on or off</p>
+        :param _Switch: on or off
         :type Switch: str
-        :param _MaxAge: <p>Valid period in seconds.</p>
+        :param _MaxAge: Validity period, in seconds
         :type MaxAge: int
-        :param _IncludeSubDomains: <p>on or off</p>
+        :param _IncludeSubDomains: on or off
         :type IncludeSubDomains: str
-        :param _Preload: <p>on or off</p>
+        :param _Preload: on or off
         :type Preload: str
         """
         self._Switch = None
@@ -11443,7 +11443,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def Switch(self):
-        r"""<p>on or off</p>
+        r"""on or off
         :rtype: str
         """
         return self._Switch
@@ -11454,7 +11454,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def MaxAge(self):
-        r"""<p>Valid period in seconds.</p>
+        r"""Validity period, in seconds
         :rtype: int
         """
         return self._MaxAge
@@ -11465,7 +11465,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def IncludeSubDomains(self):
-        r"""<p>on or off</p>
+        r"""on or off
         :rtype: str
         """
         return self._IncludeSubDomains
@@ -11476,7 +11476,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def Preload(self):
-        r"""<p>on or off</p>
+        r"""on or off
         :rtype: str
         """
         return self._Preload
@@ -11502,7 +11502,7 @@ class HstsConfig(AbstractModel):
 
 
 class KVBindingItem(AbstractModel):
-    r"""Binding relationship between a KV namespace and a project
+    r"""Binding relationship between a KV namespace and a project.
 
     """
 
@@ -11512,7 +11512,7 @@ class KVBindingItem(AbstractModel):
         :type NamespaceId: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _VarName: <p>Name of the variable bound to this namespace in the project</p>
+        :param _VarName: <p>Name of the variable bound to this namespace in the project.</p>
         :type VarName: str
         """
         self._NamespaceId = None
@@ -11543,7 +11543,7 @@ class KVBindingItem(AbstractModel):
 
     @property
     def VarName(self):
-        r"""<p>Name of the variable bound to this namespace in the project</p>
+        r"""<p>Name of the variable bound to this namespace in the project.</p>
         :rtype: str
         """
         return self._VarName
@@ -11568,15 +11568,15 @@ class KVBindingItem(AbstractModel):
 
 
 class KVNamespaceItem(AbstractModel):
-    r"""KV namespace metadata
+    r"""KV namespace metadata.
 
     """
 
     def __init__(self):
         r"""
-        :param _NamespaceId: <p>Namespace ID</p>
+        :param _NamespaceId: <p>Namespace ID.</p>
         :type NamespaceId: str
-        :param _Name: <p>Namespace name</p>
+        :param _Name: <p>Namespace name.</p>
         :type Name: str
         """
         self._NamespaceId = None
@@ -11584,7 +11584,7 @@ class KVNamespaceItem(AbstractModel):
 
     @property
     def NamespaceId(self):
-        r"""<p>Namespace ID</p>
+        r"""<p>Namespace ID.</p>
         :rtype: str
         """
         return self._NamespaceId
@@ -11595,7 +11595,7 @@ class KVNamespaceItem(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Namespace name</p>
+        r"""<p>Namespace name.</p>
         :rtype: str
         """
         return self._Name
@@ -11668,13 +11668,13 @@ class MetricTypeValue(AbstractModel):
         r"""
         :param _MetricName: <p>Metric name.</p>
         :type MetricName: str
-        :param _Sum: <p>Cumulative value over the interval</p>
+        :param _Sum: <p>Cumulative value over the interval.</p>
         :type Sum: float
-        :param _Max: <p>Maximum value over the interval</p>
+        :param _Max: <p>Maximum value over the interval.</p>
         :type Max: float
-        :param _Avg: <p>Average value over the interval</p>
+        :param _Avg: <p>Average value over the interval.</p>
         :type Avg: float
-        :param _Detail: <p>Time series detail points</p>
+        :param _Detail: <p>Time series data points.</p>
         :type Detail: list of TimingDetail
         """
         self._MetricName = None
@@ -11696,7 +11696,7 @@ class MetricTypeValue(AbstractModel):
 
     @property
     def Sum(self):
-        r"""<p>Cumulative value over the interval</p>
+        r"""<p>Cumulative value over the interval.</p>
         :rtype: float
         """
         return self._Sum
@@ -11707,7 +11707,7 @@ class MetricTypeValue(AbstractModel):
 
     @property
     def Max(self):
-        r"""<p>Maximum value over the interval</p>
+        r"""<p>Maximum value over the interval.</p>
         :rtype: float
         """
         return self._Max
@@ -11718,7 +11718,7 @@ class MetricTypeValue(AbstractModel):
 
     @property
     def Avg(self):
-        r"""<p>Average value over the interval</p>
+        r"""<p>Average value over the interval.</p>
         :rtype: float
         """
         return self._Avg
@@ -11729,7 +11729,7 @@ class MetricTypeValue(AbstractModel):
 
     @property
     def Detail(self):
-        r"""<p>Time series detail points</p>
+        r"""<p>Time series data points.</p>
         :rtype: list of TimingDetail
         """
         return self._Detail
@@ -11865,11 +11865,11 @@ class ModifyDatabaseBindingRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
         :type DatabaseId: str
-        :param _ProjectId: <p>Project ID.</p><p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
         :type ProjectId: str
-        :param _Alias: <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+        :param _Alias: <p>Environment variable prefix, which must start with a letter and can contain only letters, digits, and underscores. It can contain up to 63 characters and must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project.</p>
         :type Alias: str
         """
         self._ZoneId = None
@@ -11890,7 +11890,7 @@ class ModifyDatabaseBindingRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -11901,7 +11901,7 @@ class ModifyDatabaseBindingRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID.</p><p>Project ID</p>
+        r"""<p>Project ID.</p><p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -11912,7 +11912,7 @@ class ModifyDatabaseBindingRequest(AbstractModel):
 
     @property
     def Alias(self):
-        r"""<p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+        r"""<p>Environment variable prefix, which must start with a letter and can contain only letters, digits, and underscores. It can contain up to 63 characters and must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project.</p>
         :rtype: str
         """
         return self._Alias
@@ -11950,7 +11950,7 @@ class ModifyDatabaseBindingResponse(AbstractModel):
         :type DatabaseId: str
         :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
         :type ProjectId: str
-        :param _Alias: <p>Bound environment variable prefix.</p><p>Alias.</p>
+        :param _Alias: <p>Prefix of the bound environment variable.</p><p>Alias.</p>
         :type Alias: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -11996,7 +11996,7 @@ class ModifyDatabaseBindingResponse(AbstractModel):
 
     @property
     def Alias(self):
-        r"""<p>Bound environment variable prefix.</p><p>Alias.</p>
+        r"""<p>Prefix of the bound environment variable.</p><p>Alias.</p>
         :rtype: str
         """
         return self._Alias
@@ -12025,8 +12025,8 @@ class ModifyDatabaseBindingResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
-class ModifyEnvironmentRequest(AbstractModel):
-    r"""ModifyEnvironment request structure.
+class ModifyDomainHttpConfigRequest(AbstractModel):
+    r"""ModifyDomainHttpConfig request structure.
 
     """
 
@@ -12034,26 +12034,26 @@ class ModifyEnvironmentRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
-        :type ProjectId: str
-        :param _Slug: <p>Identifier of the environment to modify (case-insensitive). Built-in environments: Production and Preview</p>
-        :type Slug: str
-        :param _Name: <p>Environment name, 2 to 32 characters. Built-in environments cannot be modified</p>
-        :type Name: str
-        :param _Branches: <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project</p>
-        :type Branches: list of str
-        :param _AutoDeploy: <p>Indicates whether to deploy automatically when associated branches are pushed. This parameter does not take effect for the Production environment</p>
-        :type AutoDeploy: bool
-        :param _EnvVars: <p>Environment-specific environment variables. If this parameter is not passed, the variables remain unchanged. If it is passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added</p>
-        :type EnvVars: list of EnvironmentVariableInput
+        :param _Domain: <p>Domain name whose HTTP configuration is to be modified</p>
+        :type Domain: str
+        :param _Ipv6: <p>IPv6 switch</p>
+        :type Ipv6: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        :param _Http2: <p>HTTP/2 switch</p>
+        :type Http2: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        :param _OcspStapling: <p>OCSP stapling switch</p>
+        :type OcspStapling: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        :param _ForceRedirect: <p>Forced HTTPS redirect</p>
+        :type ForceRedirect: :class:`tencentcloud.makers.v20261113.models.ForceRedirectConfig`
+        :param _Hsts: <p>HSTS configuration</p>
+        :type Hsts: :class:`tencentcloud.makers.v20261113.models.HstsConfig`
         """
         self._ZoneId = None
-        self._ProjectId = None
-        self._Slug = None
-        self._Name = None
-        self._Branches = None
-        self._AutoDeploy = None
-        self._EnvVars = None
+        self._Domain = None
+        self._Ipv6 = None
+        self._Http2 = None
+        self._OcspStapling = None
+        self._ForceRedirect = None
+        self._Hsts = None
 
     @property
     def ZoneId(self):
@@ -12067,8 +12067,172 @@ class ModifyEnvironmentRequest(AbstractModel):
         self._ZoneId = ZoneId
 
     @property
+    def Domain(self):
+        r"""<p>Domain name whose HTTP configuration is to be modified</p>
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def Ipv6(self):
+        r"""<p>IPv6 switch</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        """
+        return self._Ipv6
+
+    @Ipv6.setter
+    def Ipv6(self, Ipv6):
+        self._Ipv6 = Ipv6
+
+    @property
+    def Http2(self):
+        r"""<p>HTTP/2 switch</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        """
+        return self._Http2
+
+    @Http2.setter
+    def Http2(self, Http2):
+        self._Http2 = Http2
+
+    @property
+    def OcspStapling(self):
+        r"""<p>OCSP stapling switch</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        """
+        return self._OcspStapling
+
+    @OcspStapling.setter
+    def OcspStapling(self, OcspStapling):
+        self._OcspStapling = OcspStapling
+
+    @property
+    def ForceRedirect(self):
+        r"""<p>Forced HTTPS redirect</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ForceRedirectConfig`
+        """
+        return self._ForceRedirect
+
+    @ForceRedirect.setter
+    def ForceRedirect(self, ForceRedirect):
+        self._ForceRedirect = ForceRedirect
+
+    @property
+    def Hsts(self):
+        r"""<p>HSTS configuration</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.HstsConfig`
+        """
+        return self._Hsts
+
+    @Hsts.setter
+    def Hsts(self, Hsts):
+        self._Hsts = Hsts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Domain = params.get("Domain")
+        if params.get("Ipv6") is not None:
+            self._Ipv6 = SwitchConfig()
+            self._Ipv6._deserialize(params.get("Ipv6"))
+        if params.get("Http2") is not None:
+            self._Http2 = SwitchConfig()
+            self._Http2._deserialize(params.get("Http2"))
+        if params.get("OcspStapling") is not None:
+            self._OcspStapling = SwitchConfig()
+            self._OcspStapling._deserialize(params.get("OcspStapling"))
+        if params.get("ForceRedirect") is not None:
+            self._ForceRedirect = ForceRedirectConfig()
+            self._ForceRedirect._deserialize(params.get("ForceRedirect"))
+        if params.get("Hsts") is not None:
+            self._Hsts = HstsConfig()
+            self._Hsts._deserialize(params.get("Hsts"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDomainHttpConfigResponse(AbstractModel):
+    r"""ModifyDomainHttpConfig response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEnvironmentRequest(AbstractModel):
+    r"""ModifyEnvironment request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers site ID.</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>Project ID.</p>
+        :type ProjectId: str
+        :param _Slug: <p>ID of the environment to modify (case-insensitive). Valid values for built-in environments: Production and Preview.</p>
+        :type Slug: str
+        :param _Name: <p>Environment name, 2–32 characters. Built-in environments cannot be modified.</p>
+        :type Name: str
+        :param _Branches: <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project.</p>
+        :type Branches: list of str
+        :param _AutoDeploy: <p>Indicates whether to automatically deploy when associated branches are pushed. This parameter does not take effect for the Production environment.</p>
+        :type AutoDeploy: bool
+        :param _EnvVars: <p>Environment-specific environment variables. If not passed, the existing variables remain unchanged. If passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added.</p>
+        :type EnvVars: list of EnvironmentVariableInput
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Slug = None
+        self._Name = None
+        self._Branches = None
+        self._AutoDeploy = None
+        self._EnvVars = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers site ID.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -12079,7 +12243,7 @@ class ModifyEnvironmentRequest(AbstractModel):
 
     @property
     def Slug(self):
-        r"""<p>Identifier of the environment to modify (case-insensitive). Built-in environments: Production and Preview</p>
+        r"""<p>ID of the environment to modify (case-insensitive). Valid values for built-in environments: Production and Preview.</p>
         :rtype: str
         """
         return self._Slug
@@ -12090,7 +12254,7 @@ class ModifyEnvironmentRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Environment name, 2 to 32 characters. Built-in environments cannot be modified</p>
+        r"""<p>Environment name, 2–32 characters. Built-in environments cannot be modified.</p>
         :rtype: str
         """
         return self._Name
@@ -12101,7 +12265,7 @@ class ModifyEnvironmentRequest(AbstractModel):
 
     @property
     def Branches(self):
-        r"""<p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project</p>
+        r"""<p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project.</p>
         :rtype: list of str
         """
         return self._Branches
@@ -12112,7 +12276,7 @@ class ModifyEnvironmentRequest(AbstractModel):
 
     @property
     def AutoDeploy(self):
-        r"""<p>Indicates whether to deploy automatically when associated branches are pushed. This parameter does not take effect for the Production environment</p>
+        r"""<p>Indicates whether to automatically deploy when associated branches are pushed. This parameter does not take effect for the Production environment.</p>
         :rtype: bool
         """
         return self._AutoDeploy
@@ -12123,7 +12287,7 @@ class ModifyEnvironmentRequest(AbstractModel):
 
     @property
     def EnvVars(self):
-        r"""<p>Environment-specific environment variables. If this parameter is not passed, the variables remain unchanged. If it is passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added</p>
+        r"""<p>Environment-specific environment variables. If not passed, the existing variables remain unchanged. If passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added.</p>
         :rtype: list of EnvironmentVariableInput
         """
         return self._EnvVars
@@ -12191,19 +12355,19 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _SubscriptionId: <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions</p>
+        :param _SubscriptionId: <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions.</p>
         :type SubscriptionId: str
-        :param _ProjectIds: <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the entire list is replaced. If not specified, the existing list remains unchanged</p>
+        :param _ProjectIds: <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the existing list is replaced as a whole. If not specified, the list remains unchanged.</p>
         :type ProjectIds: list of str
-        :param _EventTypes: <p>List of subscribed event types. If specified, at least 1 event type is required and the entire list is replaced. If not specified, the existing list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued)</p>
+        :param _EventTypes: <p>List of subscribed event types. If specified, at least one event type is required and the existing list is replaced as a whole. If not specified, the list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued).</p>
         :type EventTypes: list of str
-        :param _TargetUrl: <p>Webhook push URL, up to 500 characters in length. If not specified, the existing URL remains unchanged</p>
+        :param _TargetUrl: <p>Webhook push URL, up to 500 characters. If not specified, it remains unchanged.</p>
         :type TargetUrl: str
-        :param _WebhookToken: <p>Webhook authentication token, 8 to 128 characters in length. If not specified, the existing token remains unchanged</p>
+        :param _WebhookToken: <p>Webhook authentication Token, 8 to 128 characters in length. If not specified, it remains unchanged.</p>
         :type WebhookToken: str
-        :param _IsActive: <p>Whether to enable the subscription. If not specified, the existing setting remains unchanged</p>
+        :param _IsActive: <p>Whether to enable the subscription. If not specified, it remains unchanged.</p>
         :type IsActive: bool
         """
         self._ZoneId = None
@@ -12216,7 +12380,7 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -12227,7 +12391,7 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     @property
     def SubscriptionId(self):
-        r"""<p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions</p>
+        r"""<p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions.</p>
         :rtype: str
         """
         return self._SubscriptionId
@@ -12238,7 +12402,7 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     @property
     def ProjectIds(self):
-        r"""<p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the entire list is replaced. If not specified, the existing list remains unchanged</p>
+        r"""<p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the existing list is replaced as a whole. If not specified, the list remains unchanged.</p>
         :rtype: list of str
         """
         return self._ProjectIds
@@ -12249,7 +12413,7 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     @property
     def EventTypes(self):
-        r"""<p>List of subscribed event types. If specified, at least 1 event type is required and the entire list is replaced. If not specified, the existing list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued)</p>
+        r"""<p>List of subscribed event types. If specified, at least one event type is required and the existing list is replaced as a whole. If not specified, the list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued).</p>
         :rtype: list of str
         """
         return self._EventTypes
@@ -12260,7 +12424,7 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     @property
     def TargetUrl(self):
-        r"""<p>Webhook push URL, up to 500 characters in length. If not specified, the existing URL remains unchanged</p>
+        r"""<p>Webhook push URL, up to 500 characters. If not specified, it remains unchanged.</p>
         :rtype: str
         """
         return self._TargetUrl
@@ -12271,7 +12435,7 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     @property
     def WebhookToken(self):
-        r"""<p>Webhook authentication token, 8 to 128 characters in length. If not specified, the existing token remains unchanged</p>
+        r"""<p>Webhook authentication Token, 8 to 128 characters in length. If not specified, it remains unchanged.</p>
         :rtype: str
         """
         return self._WebhookToken
@@ -12282,7 +12446,7 @@ class ModifyEventSubscriptionsRequest(AbstractModel):
 
     @property
     def IsActive(self):
-        r"""<p>Whether to enable the subscription. If not specified, the existing setting remains unchanged</p>
+        r"""<p>Whether to enable the subscription. If not specified, it remains unchanged.</p>
         :rtype: bool
         """
         return self._IsActive
@@ -12317,7 +12481,7 @@ class ModifyEventSubscriptionsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SubscriptionId: <p>ID of the modified subscription</p>
+        :param _SubscriptionId: <p>ID of the modified subscription.</p>
         :type SubscriptionId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -12327,7 +12491,7 @@ class ModifyEventSubscriptionsResponse(AbstractModel):
 
     @property
     def SubscriptionId(self):
-        r"""<p>ID of the modified subscription</p>
+        r"""<p>ID of the modified subscription.</p>
         :rtype: str
         """
         return self._SubscriptionId
@@ -12364,7 +12528,7 @@ class ModifyPlatformMiddlewareRequest(AbstractModel):
         :type ZoneId: str
         :param _FileName: <p>Name of the uploaded middleware file.</p>
         :type FileName: str
-        :param _SourceKey: <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to use the above API to query the COS temporary secret key and then upload the middleware content to the platform COS bucket.</p>
+        :param _SourceKey: <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to query the COS temporary key using the above API and then upload the middleware content to the platform COS bucket.</p>
         :type SourceKey: str
         """
         self._ZoneId = None
@@ -12395,7 +12559,7 @@ class ModifyPlatformMiddlewareRequest(AbstractModel):
 
     @property
     def SourceKey(self):
-        r"""<p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to use the above API to query the COS temporary secret key and then upload the middleware content to the platform COS bucket.</p>
+        r"""<p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to query the COS temporary key using the above API and then upload the middleware content to the platform COS bucket.</p>
         :rtype: str
         """
         return self._SourceKey
@@ -12529,11 +12693,11 @@ class ModifyProjectEnvsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID</p>
+        :param _ZoneId: <p>Makers site ID.</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _EnvVars: <p>Environment variable to write to</p>
+        :param _EnvVars: <p>Environment variables to write.</p>
         :type EnvVars: list of EnvVar
         """
         self._ZoneId = None
@@ -12542,7 +12706,7 @@ class ModifyProjectEnvsRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID</p>
+        r"""<p>Makers site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -12553,7 +12717,7 @@ class ModifyProjectEnvsRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -12564,7 +12728,7 @@ class ModifyProjectEnvsRequest(AbstractModel):
 
     @property
     def EnvVars(self):
-        r"""<p>Environment variable to write to</p>
+        r"""<p>Environment variables to write.</p>
         :rtype: list of EnvVar
         """
         return self._EnvVars
@@ -12846,7 +13010,7 @@ class ModifyZoneCustomDomainEnvRequest(AbstractModel):
         :type ZoneId: str
         :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _Domain: <p>Domain name.</p>
+        :param _Domain: <p>Domain name</p>
         :type Domain: str
         :param _Env: <p>Target environment slug</p>
         :type Env: str
@@ -12880,7 +13044,7 @@ class ModifyZoneCustomDomainEnvRequest(AbstractModel):
 
     @property
     def Domain(self):
-        r"""<p>Domain name.</p>
+        r"""<p>Domain name</p>
         :rtype: str
         """
         return self._Domain
@@ -12925,7 +13089,7 @@ class ModifyZoneCustomDomainEnvResponse(AbstractModel):
         r"""
         :param _Domain: <p>Domain name.</p>
         :type Domain: str
-        :param _Env: <p>Environment slug after toggling</p>
+        :param _Env: <p>slug of the environment after switching.</p>
         :type Env: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -12947,7 +13111,7 @@ class ModifyZoneCustomDomainEnvResponse(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Environment slug after toggling</p>
+        r"""<p>slug of the environment after switching.</p>
         :rtype: str
         """
         return self._Env
@@ -12975,20 +13139,20 @@ class ModifyZoneCustomDomainEnvResponse(AbstractModel):
 
 
 class NsVerification(AbstractModel):
-    r"""NS ownership verification info. Makers is currently always null.
+    r"""NS ownership verification information. Makers is currently always null.
 
     """
 
     def __init__(self):
         r"""
-        :param _NameServers: <p>NS server</p>
+        :param _NameServers: <p>NS server.</p>
         :type NameServers: list of str
         """
         self._NameServers = None
 
     @property
     def NameServers(self):
-        r"""<p>NS server</p>
+        r"""<p>NS server.</p>
         :rtype: list of str
         """
         return self._NameServers
@@ -13011,7 +13175,7 @@ class NsVerification(AbstractModel):
 
 
 class OwnershipVerification(AbstractModel):
-    r"""Domain name ownership verification info
+    r"""Domain ownership verification information
 
     """
 
@@ -13083,70 +13247,72 @@ class OwnershipVerification(AbstractModel):
 
 
 class Project(AbstractModel):
-    r"""Project. The fields are consistent with the actual return of DescribeProjects.
+    r"""Project. The fields are consistent with the actual response of DescribeProjects.
 
     """
 
     def __init__(self):
         r"""
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
         :param _Name: <p>Project name.</p>
         :type Name: str
-        :param _Status: <p>Project status. Normal, Ban, Unlink, Process, Pending, Offline</p>
+        :param _Status: <p>Project status. Valid values: Normal, Ban, Unlink, Process, Pending, and Offline.</p>
         :type Status: str
-        :param _ZoneId: <p>Site ID</p>
+        :param _ZoneId: <p>Site ID.</p>
         :type ZoneId: str
-        :param _Area: <p>Acceleration region. mainland, overseas, global</p>
+        :param _Area: <p>Acceleration region. Valid values: mainland, overseas, and global.</p>
         :type Area: str
-        :param _Provider: <p>Code source. Github, Gitee, Coding, Upload, Gitlab, Bitbucket, Cnb</p>
+        :param _Provider: <p>Code source. Valid values: Github, Gitee, Coding, Upload, Gitlab, Bitbucket, and Cnb.</p>
         :type Provider: str
-        :param _Channel: <p>Create Source. Template, Custom, CLI, Guest</p>
+        :param _Channel: <p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>
         :type Channel: str
         :param _PresetDomain: <p>Preset domain name.</p>
         :type PresetDomain: str
-        :param _PresetDomainStatus: <p>Preset domain name status</p>
+        :param _PresetDomainStatus: <p>Preset domain name status.</p>
         :type PresetDomainStatus: str
-        :param _RootDir: <p>Project root directory</p>
+        :param _RootDir: <p>Project root directory.</p>
         :type RootDir: str
-        :param _OutputDir: <p>Build artifact directory</p>
+        :param _OutputDir: <p>Build artifact directory.</p>
         :type OutputDir: str
-        :param _BuildCmd: <p>Build command</p>
+        :param _BuildCmd: <p>Build command.</p>
         :type BuildCmd: str
-        :param _InstallCmd: <p>Installation command</p>
+        :param _InstallCmd: <p>Install command.</p>
         :type InstallCmd: str
-        :param _Framework: <p>Framework</p>
+        :param _Framework: <p>Framework.</p>
         :type Framework: str
-        :param _NodejsVersion: <p>Node.js version</p>
+        :param _NodejsVersion: <p>Node.js version.</p>
         :type NodejsVersion: str
-        :param _RepoUrl: <p>Repository address</p>
+        :param _RepoUrl: <p>Repository URL.</p>
         :type RepoUrl: str
-        :param _RepoOwner: <p>Repository owner</p>
+        :param _RepoOwner: <p>Repository owner.</p>
         :type RepoOwner: str
-        :param _RepoName: <p>Repository name</p>
+        :param _RepoName: <p>Repository name.</p>
         :type RepoName: str
-        :param _RepoBranch: <p>Production branch</p>
+        :param _RepoBranch: <p>Production branch.</p>
         :type RepoBranch: str
-        :param _RepoPreBranches: <p>Preview Branch</p>
+        :param _RepoPreBranches: <p>Preview branch.</p>
         :type RepoPreBranches: list of str
-        :param _Regions: <p>Deployment region</p>
+        :param _Regions: <p>Deployment region.</p>
         :type Regions: :class:`tencentcloud.makers.v20261113.models.Regions`
         :param _EnvVars: <p>Environment variable.</p>
         :type EnvVars: list of ProjectEnvVar
-        :param _CustomDomains: <p>Custom domain name</p>
+        :param _CustomDomains: <p>Custom domain.</p>
         :type CustomDomains: list of CustomDomainItem
-        :param _Deployment: <p>Last deployment</p>
+        :param _Deployment: <p>Latest deployment.</p>
         :type Deployment: :class:`tencentcloud.makers.v20261113.models.ProjectDeployment`
-        :param _IsAgent: <p>Whether it is an Agent project. 1: yes, 0: no</p>
+        :param _IsAgent: <p>Whether it is an Agent project. 1: Yes; 0: No.</p>
         :type IsAgent: int
-        :param _AgentFramework: <p>Agent framework. Non-Agent project is empty</p>
+        :param _AgentFramework: <p>Agent framework. This field is empty for non-Agent projects.</p>
         :type AgentFramework: str
-        :param _IsTld: <p>Whether it hits a user-level wildcard domain name. 1: yes, 0: no</p>
+        :param _IsTld: <p>Whether a user-level wildcard domain is matched. 1: Yes; 0: No.</p>
         :type IsTld: int
         :param _CreatedOn: <p>Creation time.</p>
         :type CreatedOn: str
         :param _ModifiedOn: <p>Update time.</p>
         :type ModifiedOn: str
+        :param _BuildMachine: <p>Build specification customer contract.</p><p>Enumeration values:</p><ul><li>standard: 4C6G, default tier, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower-tier plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul><p>Default value: standard.</p>
+        :type BuildMachine: str
         """
         self._ProjectId = None
         self._Name = None
@@ -13177,10 +13343,11 @@ class Project(AbstractModel):
         self._IsTld = None
         self._CreatedOn = None
         self._ModifiedOn = None
+        self._BuildMachine = None
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -13202,7 +13369,7 @@ class Project(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Project status. Normal, Ban, Unlink, Process, Pending, Offline</p>
+        r"""<p>Project status. Valid values: Normal, Ban, Unlink, Process, Pending, and Offline.</p>
         :rtype: str
         """
         return self._Status
@@ -13213,7 +13380,7 @@ class Project(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Site ID</p>
+        r"""<p>Site ID.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -13224,7 +13391,7 @@ class Project(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>Acceleration region. mainland, overseas, global</p>
+        r"""<p>Acceleration region. Valid values: mainland, overseas, and global.</p>
         :rtype: str
         """
         return self._Area
@@ -13235,7 +13402,7 @@ class Project(AbstractModel):
 
     @property
     def Provider(self):
-        r"""<p>Code source. Github, Gitee, Coding, Upload, Gitlab, Bitbucket, Cnb</p>
+        r"""<p>Code source. Valid values: Github, Gitee, Coding, Upload, Gitlab, Bitbucket, and Cnb.</p>
         :rtype: str
         """
         return self._Provider
@@ -13246,7 +13413,7 @@ class Project(AbstractModel):
 
     @property
     def Channel(self):
-        r"""<p>Create Source. Template, Custom, CLI, Guest</p>
+        r"""<p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>
         :rtype: str
         """
         return self._Channel
@@ -13268,7 +13435,7 @@ class Project(AbstractModel):
 
     @property
     def PresetDomainStatus(self):
-        r"""<p>Preset domain name status</p>
+        r"""<p>Preset domain name status.</p>
         :rtype: str
         """
         return self._PresetDomainStatus
@@ -13279,7 +13446,7 @@ class Project(AbstractModel):
 
     @property
     def RootDir(self):
-        r"""<p>Project root directory</p>
+        r"""<p>Project root directory.</p>
         :rtype: str
         """
         return self._RootDir
@@ -13290,7 +13457,7 @@ class Project(AbstractModel):
 
     @property
     def OutputDir(self):
-        r"""<p>Build artifact directory</p>
+        r"""<p>Build artifact directory.</p>
         :rtype: str
         """
         return self._OutputDir
@@ -13301,7 +13468,7 @@ class Project(AbstractModel):
 
     @property
     def BuildCmd(self):
-        r"""<p>Build command</p>
+        r"""<p>Build command.</p>
         :rtype: str
         """
         return self._BuildCmd
@@ -13312,7 +13479,7 @@ class Project(AbstractModel):
 
     @property
     def InstallCmd(self):
-        r"""<p>Installation command</p>
+        r"""<p>Install command.</p>
         :rtype: str
         """
         return self._InstallCmd
@@ -13323,7 +13490,7 @@ class Project(AbstractModel):
 
     @property
     def Framework(self):
-        r"""<p>Framework</p>
+        r"""<p>Framework.</p>
         :rtype: str
         """
         return self._Framework
@@ -13334,7 +13501,7 @@ class Project(AbstractModel):
 
     @property
     def NodejsVersion(self):
-        r"""<p>Node.js version</p>
+        r"""<p>Node.js version.</p>
         :rtype: str
         """
         return self._NodejsVersion
@@ -13345,7 +13512,7 @@ class Project(AbstractModel):
 
     @property
     def RepoUrl(self):
-        r"""<p>Repository address</p>
+        r"""<p>Repository URL.</p>
         :rtype: str
         """
         return self._RepoUrl
@@ -13356,7 +13523,7 @@ class Project(AbstractModel):
 
     @property
     def RepoOwner(self):
-        r"""<p>Repository owner</p>
+        r"""<p>Repository owner.</p>
         :rtype: str
         """
         return self._RepoOwner
@@ -13367,7 +13534,7 @@ class Project(AbstractModel):
 
     @property
     def RepoName(self):
-        r"""<p>Repository name</p>
+        r"""<p>Repository name.</p>
         :rtype: str
         """
         return self._RepoName
@@ -13378,7 +13545,7 @@ class Project(AbstractModel):
 
     @property
     def RepoBranch(self):
-        r"""<p>Production branch</p>
+        r"""<p>Production branch.</p>
         :rtype: str
         """
         return self._RepoBranch
@@ -13389,7 +13556,7 @@ class Project(AbstractModel):
 
     @property
     def RepoPreBranches(self):
-        r"""<p>Preview Branch</p>
+        r"""<p>Preview branch.</p>
         :rtype: list of str
         """
         return self._RepoPreBranches
@@ -13400,7 +13567,7 @@ class Project(AbstractModel):
 
     @property
     def Regions(self):
-        r"""<p>Deployment region</p>
+        r"""<p>Deployment region.</p>
         :rtype: :class:`tencentcloud.makers.v20261113.models.Regions`
         """
         return self._Regions
@@ -13422,7 +13589,7 @@ class Project(AbstractModel):
 
     @property
     def CustomDomains(self):
-        r"""<p>Custom domain name</p>
+        r"""<p>Custom domain.</p>
         :rtype: list of CustomDomainItem
         """
         return self._CustomDomains
@@ -13433,7 +13600,7 @@ class Project(AbstractModel):
 
     @property
     def Deployment(self):
-        r"""<p>Last deployment</p>
+        r"""<p>Latest deployment.</p>
         :rtype: :class:`tencentcloud.makers.v20261113.models.ProjectDeployment`
         """
         return self._Deployment
@@ -13444,7 +13611,7 @@ class Project(AbstractModel):
 
     @property
     def IsAgent(self):
-        r"""<p>Whether it is an Agent project. 1: yes, 0: no</p>
+        r"""<p>Whether it is an Agent project. 1: Yes; 0: No.</p>
         :rtype: int
         """
         return self._IsAgent
@@ -13455,7 +13622,7 @@ class Project(AbstractModel):
 
     @property
     def AgentFramework(self):
-        r"""<p>Agent framework. Non-Agent project is empty</p>
+        r"""<p>Agent framework. This field is empty for non-Agent projects.</p>
         :rtype: str
         """
         return self._AgentFramework
@@ -13466,7 +13633,7 @@ class Project(AbstractModel):
 
     @property
     def IsTld(self):
-        r"""<p>Whether it hits a user-level wildcard domain name. 1: yes, 0: no</p>
+        r"""<p>Whether a user-level wildcard domain is matched. 1: Yes; 0: No.</p>
         :rtype: int
         """
         return self._IsTld
@@ -13496,6 +13663,17 @@ class Project(AbstractModel):
     @ModifiedOn.setter
     def ModifiedOn(self, ModifiedOn):
         self._ModifiedOn = ModifiedOn
+
+    @property
+    def BuildMachine(self):
+        r"""<p>Build specification customer contract.</p><p>Enumeration values:</p><ul><li>standard: 4C6G, default tier, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower-tier plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul><p>Default value: standard.</p>
+        :rtype: str
+        """
+        return self._BuildMachine
+
+    @BuildMachine.setter
+    def BuildMachine(self, BuildMachine):
+        self._BuildMachine = BuildMachine
 
 
     def _deserialize(self, params):
@@ -13542,6 +13720,7 @@ class Project(AbstractModel):
         self._IsTld = params.get("IsTld")
         self._CreatedOn = params.get("CreatedOn")
         self._ModifiedOn = params.get("ModifiedOn")
+        self._BuildMachine = params.get("BuildMachine")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13559,7 +13738,7 @@ class ProjectDatabase(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p>
+        :param _BindingId: <p>Binding record ID, starting with pgbind-</p>
         :type BindingId: str
         :param _DatabaseId: <p>Database ID</p>
         :type DatabaseId: str
@@ -13569,11 +13748,11 @@ class ProjectDatabase(AbstractModel):
         :type DisplayName: str
         :param _Status: <p>Database status</p>
         :type Status: str
-        :param _StorageOverLimit: <p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>
+        :param _StorageOverLimit: <p>Whether the storage is set to read-only due to exceeding the limit</p>
         :type StorageOverLimit: bool
         :param _Alias: <p>Environment variable prefix</p>
         :type Alias: str
-        :param _DataApiUrl: <p>Data API address. This parameter is not returned if it does not exist.</p>
+        :param _DataApiUrl: <p>Data API address. It is not returned if it does not exist.</p>
         :type DataApiUrl: str
         """
         self._BindingId = None
@@ -13587,7 +13766,7 @@ class ProjectDatabase(AbstractModel):
 
     @property
     def BindingId(self):
-        r"""<p>Binding record ID, starting with pgbind-.</p>
+        r"""<p>Binding record ID, starting with pgbind-</p>
         :rtype: str
         """
         return self._BindingId
@@ -13642,7 +13821,7 @@ class ProjectDatabase(AbstractModel):
 
     @property
     def StorageOverLimit(self):
-        r"""<p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>
+        r"""<p>Whether the storage is set to read-only due to exceeding the limit</p>
         :rtype: bool
         """
         return self._StorageOverLimit
@@ -13664,7 +13843,7 @@ class ProjectDatabase(AbstractModel):
 
     @property
     def DataApiUrl(self):
-        r"""<p>Data API address. This parameter is not returned if it does not exist.</p>
+        r"""<p>Data API address. It is not returned if it does not exist.</p>
         :rtype: str
         """
         return self._DataApiUrl
@@ -13694,39 +13873,39 @@ class ProjectDatabase(AbstractModel):
 
 
 class ProjectDeployment(AbstractModel):
-    r"""Last deployment of the project
+    r"""Latest deployment of the project.
 
     """
 
     def __init__(self):
         r"""
-        :param _DeploymentId: <p>Deployment ID</p>
+        :param _DeploymentId: <p>Deployment ID.</p>
         :type DeploymentId: str
-        :param _ProjectId: <p>Project ID</p>
+        :param _ProjectId: <p>Project ID.</p>
         :type ProjectId: str
-        :param _Status: <p>Deployment state</p>
+        :param _Status: <p>Deployment status.</p>
         :type Status: str
         :param _BuildCost: <p>Build duration, in milliseconds.</p>
         :type BuildCost: str
         :param _ViaMeta: <p>Trigger source.</p>
         :type ViaMeta: str
-        :param _Env: <p>Environment slug</p>
+        :param _Env: <p>Environment slug.</p>
         :type Env: str
-        :param _RepoBranch: <p>Branch</p>
+        :param _RepoBranch: <p>Branch.</p>
         :type RepoBranch: str
-        :param _RepoCommitHash: <p>Submit hash</p>
+        :param _RepoCommitHash: <p>Commit hash.</p>
         :type RepoCommitHash: str
-        :param _RepoCommitMsg: <p>Commit description</p>
+        :param _RepoCommitMsg: <p>Commit message.</p>
         :type RepoCommitMsg: str
-        :param _PreviewUrl: <p>Preview address</p>
+        :param _PreviewUrl: <p>Preview URL.</p>
         :type PreviewUrl: str
-        :param _CoverUrl: <p>Address of a cover</p>
+        :param _CoverUrl: <p>Cover URL.</p>
         :type CoverUrl: str
         :param _CreatedOn: <p>Creation time.</p>
         :type CreatedOn: str
         :param _ModifiedOn: <p>Update time.</p>
         :type ModifiedOn: str
-        :param _DplRepoUrl: <p>Repository address used for this deployment</p>
+        :param _DplRepoUrl: <p>Repository URL used for this deployment.</p>
         :type DplRepoUrl: str
         """
         self._DeploymentId = None
@@ -13746,7 +13925,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def DeploymentId(self):
-        r"""<p>Deployment ID</p>
+        r"""<p>Deployment ID.</p>
         :rtype: str
         """
         return self._DeploymentId
@@ -13757,7 +13936,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID</p>
+        r"""<p>Project ID.</p>
         :rtype: str
         """
         return self._ProjectId
@@ -13768,7 +13947,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Deployment state</p>
+        r"""<p>Deployment status.</p>
         :rtype: str
         """
         return self._Status
@@ -13801,7 +13980,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def Env(self):
-        r"""<p>Environment slug</p>
+        r"""<p>Environment slug.</p>
         :rtype: str
         """
         return self._Env
@@ -13812,7 +13991,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def RepoBranch(self):
-        r"""<p>Branch</p>
+        r"""<p>Branch.</p>
         :rtype: str
         """
         return self._RepoBranch
@@ -13823,7 +14002,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def RepoCommitHash(self):
-        r"""<p>Submit hash</p>
+        r"""<p>Commit hash.</p>
         :rtype: str
         """
         return self._RepoCommitHash
@@ -13834,7 +14013,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def RepoCommitMsg(self):
-        r"""<p>Commit description</p>
+        r"""<p>Commit message.</p>
         :rtype: str
         """
         return self._RepoCommitMsg
@@ -13845,7 +14024,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def PreviewUrl(self):
-        r"""<p>Preview address</p>
+        r"""<p>Preview URL.</p>
         :rtype: str
         """
         return self._PreviewUrl
@@ -13856,7 +14035,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def CoverUrl(self):
-        r"""<p>Address of a cover</p>
+        r"""<p>Cover URL.</p>
         :rtype: str
         """
         return self._CoverUrl
@@ -13889,7 +14068,7 @@ class ProjectDeployment(AbstractModel):
 
     @property
     def DplRepoUrl(self):
-        r"""<p>Repository address used for this deployment</p>
+        r"""<p>Repository URL used for this deployment.</p>
         :rtype: str
         """
         return self._DplRepoUrl
@@ -13925,7 +14104,7 @@ class ProjectDeployment(AbstractModel):
 
 
 class ProjectEnvVar(AbstractModel):
-    r"""Environment variables returned in the project list, only keys and values
+    r"""Environment variables returned in the project list, containing only keys and values.
 
     """
 
@@ -13976,13 +14155,13 @@ class ProjectEnvVar(AbstractModel):
 
 
 class ProjectFilter(AbstractModel):
-    r"""List filter criteria of a project. The Values of the same condition are connected with each other by OR.
+    r"""Filter conditions for the project list. Values within the same condition are ORed.
 
     """
 
     def __init__(self):
         r"""
-        :param _Name: <p>Filter field. ProjectId, Name, Status, Provider</p>
+        :param _Name: <p>Filter field. Valid values: ProjectId, Name, Status, and Provider.</p>
         :type Name: str
         :param _Values: <p>Filter value</p>
         :type Values: list of str
@@ -13992,7 +14171,7 @@ class ProjectFilter(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>Filter field. ProjectId, Name, Status, Provider</p>
+        r"""<p>Filter field. Valid values: ProjectId, Name, Status, and Provider.</p>
         :rtype: str
         """
         return self._Name
@@ -14037,7 +14216,7 @@ class PutKVRecordRequest(AbstractModel):
         :type ZoneId: str
         :param _NamespaceId: <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
         :type NamespaceId: str
-        :param _Key: <p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
+        :param _Key: <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
         :type Key: str
         :param _Value: <p>Non-empty UTF-8 text, 1–1048576 bytes (1 MiB). Unpaired UTF-16 surrogates are not allowed. Submit the text directly without Base64 encoding.</p>
         :type Value: str
@@ -14071,7 +14250,7 @@ class PutKVRecordRequest(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
+        r"""<p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
         :rtype: str
         """
         return self._Key
@@ -14142,7 +14321,7 @@ class Regions(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Mainland: <p>Chinese mainland</p>
+        :param _Mainland: <p>Chinese mainland region</p>
         :type Mainland: list of str
         :param _Overseas: <p>Overseas region</p>
         :type Overseas: list of str
@@ -14152,7 +14331,7 @@ class Regions(AbstractModel):
 
     @property
     def Mainland(self):
-        r"""<p>Chinese mainland</p>
+        r"""<p>Chinese mainland region</p>
         :rtype: list of str
         """
         return self._Mainland
@@ -14193,11 +14372,11 @@ class RevealDatabaseCredentialRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
         :type DatabaseId: str
-        :param _Scope: <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+        :param _Scope: <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not passed, the default value `authenticator` is used.</p>
         :type Scope: str
         """
         self._ZoneId = None
@@ -14206,7 +14385,7 @@ class RevealDatabaseCredentialRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -14217,7 +14396,7 @@ class RevealDatabaseCredentialRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+        r"""<p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -14228,7 +14407,7 @@ class RevealDatabaseCredentialRequest(AbstractModel):
 
     @property
     def Scope(self):
-        r"""<p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+        r"""<p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not passed, the default value `authenticator` is used.</p>
         :rtype: str
         """
         return self._Scope
@@ -14259,17 +14438,17 @@ class RevealDatabaseCredentialResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :type DatabaseId: str
-        :param _Scope: <p>Fixed to authenticator.</p><p>Fixed authenticator.</p>
+        :param _Scope: <p>Fixed value: authenticator.</p><p>Fixed value: authenticator</p>
         :type Scope: str
-        :param _PublishableKey: <p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>
+        :param _PublishableKey: <p>Public key of Data API, starting with pk_. This field is not returned if it does not exist.</p><p>Starts with pk_. This field is not returned if it does not exist in the ledger.</p>
         :type PublishableKey: str
-        :param _SecretKey: <p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>
+        :param _SecretKey: <p>Used only on the server side, starting with sk_. This field is not returned if it does not exist.</p><p>Starts with sk_. It can only be stored on the server side. This field is not returned if it does not exist in the ledger.</p>
         :type SecretKey: str
-        :param _DataApiHost: <p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>
+        :param _DataApiHost: <p>Hostname of Data API. This field is not returned if it is unavailable.</p><p>Hostname of Data API</p>
         :type DataApiHost: str
-        :param _DataApiUrl: <p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>
+        :param _DataApiUrl: <p>Data API URL. This field is not returned if it is unavailable.</p><p>https://{DataApiHost}/rest/v1</p>
         :type DataApiUrl: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -14284,7 +14463,7 @@ class RevealDatabaseCredentialResponse(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -14295,7 +14474,7 @@ class RevealDatabaseCredentialResponse(AbstractModel):
 
     @property
     def Scope(self):
-        r"""<p>Fixed to authenticator.</p><p>Fixed authenticator.</p>
+        r"""<p>Fixed value: authenticator.</p><p>Fixed value: authenticator</p>
         :rtype: str
         """
         return self._Scope
@@ -14306,7 +14485,7 @@ class RevealDatabaseCredentialResponse(AbstractModel):
 
     @property
     def PublishableKey(self):
-        r"""<p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>
+        r"""<p>Public key of Data API, starting with pk_. This field is not returned if it does not exist.</p><p>Starts with pk_. This field is not returned if it does not exist in the ledger.</p>
         :rtype: str
         """
         return self._PublishableKey
@@ -14317,7 +14496,7 @@ class RevealDatabaseCredentialResponse(AbstractModel):
 
     @property
     def SecretKey(self):
-        r"""<p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>
+        r"""<p>Used only on the server side, starting with sk_. This field is not returned if it does not exist.</p><p>Starts with sk_. It can only be stored on the server side. This field is not returned if it does not exist in the ledger.</p>
         :rtype: str
         """
         return self._SecretKey
@@ -14328,7 +14507,7 @@ class RevealDatabaseCredentialResponse(AbstractModel):
 
     @property
     def DataApiHost(self):
-        r"""<p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>
+        r"""<p>Hostname of Data API. This field is not returned if it is unavailable.</p><p>Hostname of Data API</p>
         :rtype: str
         """
         return self._DataApiHost
@@ -14339,7 +14518,7 @@ class RevealDatabaseCredentialResponse(AbstractModel):
 
     @property
     def DataApiUrl(self):
-        r"""<p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>
+        r"""<p>Data API URL. This field is not returned if it is unavailable.</p><p>https://{DataApiHost}/rest/v1</p>
         :rtype: str
         """
         return self._DataApiUrl
@@ -14377,11 +14556,11 @@ class RevertDeploymentRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Makers site ID.</p>
+        :param _ZoneId: <p>Makers site ID</p>
         :type ZoneId: str
-        :param _ProjectId: <p>Project ID.</p>
+        :param _ProjectId: <p>Project ID</p>
         :type ProjectId: str
-        :param _DeploymentId: <p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
+        :param _DeploymentId: <p>Target deployment ID. The deployment must have the Env set to Production and the Status set to Success.</p>
         :type DeploymentId: str
         """
         self._ZoneId = None
@@ -14390,7 +14569,7 @@ class RevertDeploymentRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Makers site ID.</p>
+        r"""<p>Makers site ID</p>
         :rtype: str
         """
         return self._ZoneId
@@ -14401,7 +14580,7 @@ class RevertDeploymentRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID.</p>
+        r"""<p>Project ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -14412,7 +14591,7 @@ class RevertDeploymentRequest(AbstractModel):
 
     @property
     def DeploymentId(self):
-        r"""<p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
+        r"""<p>Target deployment ID. The deployment must have the Env set to Production and the Status set to Success.</p>
         :rtype: str
         """
         return self._DeploymentId
@@ -14443,7 +14622,7 @@ class RevertDeploymentResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeploymentId: <p>ID of the production deployment after the switch</p>
+        :param _DeploymentId: <p>ID of the production deployment after the switch.</p>
         :type DeploymentId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -14453,7 +14632,7 @@ class RevertDeploymentResponse(AbstractModel):
 
     @property
     def DeploymentId(self):
-        r"""<p>ID of the production deployment after the switch</p>
+        r"""<p>ID of the production deployment after the switch.</p>
         :rtype: str
         """
         return self._DeploymentId
@@ -14554,7 +14733,7 @@ class RotateDatabaseCredentialResponse(AbstractModel):
         r"""
         :param _DatabaseId: <p>ID of the database whose credential has been rotated.</p>
         :type DatabaseId: str
-        :param _CredentialType: <p>Scope of this rotation, which is the same as the requested value.</p>
+        :param _CredentialType: <p>Scope of this rotation, consistent with the requested value.</p>
         :type CredentialType: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -14576,7 +14755,7 @@ class RotateDatabaseCredentialResponse(AbstractModel):
 
     @property
     def CredentialType(self):
-        r"""<p>Scope of this rotation, which is the same as the requested value.</p>
+        r"""<p>Scope of this rotation, consistent with the requested value.</p>
         :rtype: str
         """
         return self._CredentialType
@@ -14610,14 +14789,14 @@ class SwitchConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Switch: <p>on or off</p>
+        :param _Switch: on or off
         :type Switch: str
         """
         self._Switch = None
 
     @property
     def Switch(self):
-        r"""<p>on or off</p>
+        r"""on or off
         :rtype: str
         """
         return self._Switch
@@ -14640,7 +14819,7 @@ class SwitchConfig(AbstractModel):
 
 
 class TenantTokenData(AbstractModel):
-    r"""Sub-API Token
+    r"""Sub API Token.
 
     """
 
@@ -14654,7 +14833,7 @@ class TenantTokenData(AbstractModel):
         :type Name: str
         :param _Type: <p>Token type. It is always tenant.</p>
         :type Type: str
-        :param _Active: <p>Last active time, in Unix seconds. It is empty if never used.</p>
+        :param _Active: <p>Last active time, in Unix seconds. Empty if never used.</p>
         :type Active: int
         :param _Expired: <p>Expiration time, in Unix seconds.</p>
         :type Expired: int
@@ -14715,7 +14894,7 @@ class TenantTokenData(AbstractModel):
 
     @property
     def Active(self):
-        r"""<p>Last active time, in Unix seconds. It is empty if never used.</p>
+        r"""<p>Last active time, in Unix seconds. Empty if never used.</p>
         :rtype: int
         """
         return self._Active
@@ -14766,15 +14945,15 @@ class TenantTokenData(AbstractModel):
 
 
 class TimingDetail(AbstractModel):
-    r"""Time series data point
+    r"""Time series data point.
 
     """
 
     def __init__(self):
         r"""
-        :param _Timestamp: <p>Unix timestamp in seconds</p>
+        :param _Timestamp: <p>Unix timestamp in seconds.</p>
         :type Timestamp: int
-        :param _Value: <p>Metric value at this time point</p>
+        :param _Value: <p>Metric value at the time point.</p>
         :type Value: float
         """
         self._Timestamp = None
@@ -14782,7 +14961,7 @@ class TimingDetail(AbstractModel):
 
     @property
     def Timestamp(self):
-        r"""<p>Unix timestamp in seconds</p>
+        r"""<p>Unix timestamp in seconds.</p>
         :rtype: int
         """
         return self._Timestamp
@@ -14793,7 +14972,7 @@ class TimingDetail(AbstractModel):
 
     @property
     def Value(self):
-        r"""<p>Metric value at this time point</p>
+        r"""<p>Metric value at the time point.</p>
         :rtype: float
         """
         return self._Value
@@ -14823,9 +15002,9 @@ class UnbindDatabaseRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        :param _ZoneId: <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :type ZoneId: str
-        :param _DatabaseId: <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :type DatabaseId: str
         :param _ProjectId: <p>Project ID.</p><p>Project ID</p>
         :type ProjectId: str
@@ -14836,7 +15015,7 @@ class UnbindDatabaseRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+        r"""<p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
         :rtype: str
         """
         return self._ZoneId
@@ -14847,7 +15026,7 @@ class UnbindDatabaseRequest(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -14889,11 +15068,11 @@ class UnbindDatabaseResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+        :param _BindingId: <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID</p>
         :type BindingId: str
-        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        :param _DatabaseId: <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :type DatabaseId: str
-        :param _ProjectId: <p>Project ID.</p><p>Project ID.</p>
+        :param _ProjectId: <p>Project ID.</p><p>Project ID</p>
         :type ProjectId: str
         :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
         :type RequestId: str
@@ -14905,7 +15084,7 @@ class UnbindDatabaseResponse(AbstractModel):
 
     @property
     def BindingId(self):
-        r"""<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+        r"""<p>Binding record ID, starting with pgbind-.</p><p>Binding record ID</p>
         :rtype: str
         """
         return self._BindingId
@@ -14916,7 +15095,7 @@ class UnbindDatabaseResponse(AbstractModel):
 
     @property
     def DatabaseId(self):
-        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+        r"""<p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
         :rtype: str
         """
         return self._DatabaseId
@@ -14927,7 +15106,7 @@ class UnbindDatabaseResponse(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""<p>Project ID.</p><p>Project ID.</p>
+        r"""<p>Project ID.</p><p>Project ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -14964,7 +15143,7 @@ class UnbindKVNamespaceFromProjectRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
         :type ZoneId: str
-        :param _NamespaceId: <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        :param _NamespaceId: <p>ID of the KV namespace under this site. It must contain at least one non-whitespace character.</p>
         :type NamespaceId: str
         :param _ProjectId: <p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>
         :type ProjectId: str
@@ -14986,7 +15165,7 @@ class UnbindKVNamespaceFromProjectRequest(AbstractModel):
 
     @property
     def NamespaceId(self):
-        r"""<p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+        r"""<p>ID of the KV namespace under this site. It must contain at least one non-whitespace character.</p>
         :rtype: str
         """
         return self._NamespaceId
@@ -15050,7 +15229,7 @@ class UnbindKVNamespaceFromProjectResponse(AbstractModel):
 
 
 class ZoneDomain(AbstractModel):
-    r"""Custom domain name under the site
+    r"""Custom domain names under the site
 
     """
 
@@ -15058,7 +15237,7 @@ class ZoneDomain(AbstractModel):
         r"""
         :param _Type: <p>Custom or Preset</p>
         :type Type: str
-        :param _Domain: <p>Domain name.</p>
+        :param _Domain: <p>Domain name</p>
         :type Domain: str
         :param _Status: <p>Domain name status</p>
         :type Status: str
@@ -15070,7 +15249,7 @@ class ZoneDomain(AbstractModel):
         :type Area: str
         :param _Cname: <p>CNAME</p>
         :type Cname: str
-        :param _MainDomain: <p>Primary domain name.</p>
+        :param _MainDomain: <p>Main domain name</p>
         :type MainDomain: str
         :param _Ipv6: <p>IPv6</p>
         :type Ipv6: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
@@ -15113,7 +15292,7 @@ class ZoneDomain(AbstractModel):
 
     @property
     def Domain(self):
-        r"""<p>Domain name.</p>
+        r"""<p>Domain name</p>
         :rtype: str
         """
         return self._Domain
@@ -15179,7 +15358,7 @@ class ZoneDomain(AbstractModel):
 
     @property
     def MainDomain(self):
-        r"""<p>Primary domain name.</p>
+        r"""<p>Main domain name</p>
         :rtype: str
         """
         return self._MainDomain

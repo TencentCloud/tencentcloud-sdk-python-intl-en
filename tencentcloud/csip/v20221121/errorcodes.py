@@ -143,10 +143,10 @@ RESOURCESSOLDOUT = 'ResourcesSoldOut'
 # Unauthorized operation.
 UNAUTHORIZEDOPERATION = 'UnauthorizedOperation'
 
-# Unauthorized operation. The CloudAudit service is not authorized.
+# Unauthorized operation for the CloudAudit product.
 UNAUTHORIZEDOPERATION_CLOUDAUDIT = 'UnauthorizedOperation.CloudAudit'
 
-# Unauthorized operation. The COS service is not authorized.
+# Unauthorized operation for the COS product.
 UNAUTHORIZEDOPERATION_COS = 'UnauthorizedOperation.Cos'
 
 # UnauthorizedOperation.NoPermission

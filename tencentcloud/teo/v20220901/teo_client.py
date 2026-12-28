@@ -176,6 +176,29 @@ class TeoClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CheckResource(self, request):
+        r"""This API is used to check whether a resource exists.
+
+        :param request: Request instance for CheckResource.
+        :type request: :class:`tencentcloud.teo.v20220901.models.CheckResourceRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.CheckResourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CheckResource", params, headers=headers)
+            response = json.loads(body)
+            model = models.CheckResourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ConfirmMultiPathGatewayOriginACL(self, request):
         r"""This API is used to confirm that the latest origin-pull IP ranges have been updated to the origin server firewall when the origin-pull IP ranges of the multi-channel security acceleration gateway change.
 

@@ -279,6 +279,121 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def BatchModifyLocalImageBuildRiskWhitelist(self, request):
+        r"""This API is used to modify the risk allowlist for local image build instructions in batches.
+
+        :param request: Request instance for BatchModifyLocalImageBuildRiskWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageBuildRiskWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageBuildRiskWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BatchModifyLocalImageBuildRiskWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.BatchModifyLocalImageBuildRiskWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def BatchModifyLocalImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to modify the allowlist of sensitive files in local images in batches.
+
+        :param request: Request instance for BatchModifyLocalImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BatchModifyLocalImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.BatchModifyLocalImageSensitiveFileWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def BatchModifyLocalImageTimedScanTaskConfig(self, request):
+        r"""This API is used to modify the local image scheduled scan task configuration in batches.
+
+        :param request: Request instance for BatchModifyLocalImageTimedScanTaskConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageTimedScanTaskConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageTimedScanTaskConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BatchModifyLocalImageTimedScanTaskConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.BatchModifyLocalImageTimedScanTaskConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def BatchModifyLocalImageVirusWhitelist(self, request):
+        r"""This API is used to modify the trojan allowlist for local images in batches.
+
+        :param request: Request instance for BatchModifyLocalImageVirusWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageVirusWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageVirusWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BatchModifyLocalImageVirusWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.BatchModifyLocalImageVirusWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def BatchModifyLocalImageVulWhitelist(self, request):
+        r"""This API is used to modify the local image vulnerability allowlist in batches.
+
+        :param request: Request instance for BatchModifyLocalImageVulWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageVulWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.BatchModifyLocalImageVulWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BatchModifyLocalImageVulWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.BatchModifyLocalImageVulWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CancelEdrAlertIgnore(self, request):
         r"""Cancel a permanently ignored EDR multi-behavior alarm. Remove the corresponding host and rule record from the AI-Link permanent ignore allowlist and restore the alarm status to PENDING.
 
@@ -1960,6 +2075,52 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateImageBuildRiskListExportJob(self, request):
+        r"""This API is used to create an export task for image build instruction risks.
+
+        :param request: Request instance for CreateImageBuildRiskListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateImageBuildRiskListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateImageBuildRiskListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateImageBuildRiskListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateImageBuildRiskListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateImageBuildRiskWhitelist(self, request):
+        r"""This API is used to create a risk allowlist for container image build instructions.
+
+        :param request: Request instance for CreateImageBuildRiskWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateImageBuildRiskWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateImageBuildRiskWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateImageBuildRiskWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateImageBuildRiskWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateImageComponentListExportJob(self, request):
         r"""Create an image component list export task.
 
@@ -2089,6 +2250,52 @@ class CsipClient(AbstractClient):
             body = self.call("CreateImageRegistryTimedScanTaskConfig", params, headers=headers)
             response = json.loads(body)
             model = models.CreateImageRegistryTimedScanTaskConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateImageSensitiveFileListExportJob(self, request):
+        r"""This API is used to create an export task for the list of sensitive files in images.
+
+        :param request: Request instance for CreateImageSensitiveFileListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateImageSensitiveFileListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateImageSensitiveFileListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateImageSensitiveFileListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateImageSensitiveFileListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to create a sensitive file allowlist for container images.
+
+        :param request: Request instance for CreateImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateImageSensitiveFileWhitelistResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2250,6 +2457,466 @@ class CsipClient(AbstractClient):
             body = self.call("CreateImageVulWhitelist", params, headers=headers)
             response = json.loads(body)
             model = models.CreateImageVulWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageAssetComponentListExportJob(self, request):
+        r"""This API is used to create a task to export the component list from local image assets.
+
+        :param request: Request instance for CreateLocalImageAssetComponentListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssetComponentListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssetComponentListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageAssetComponentListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageAssetComponentListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageAssetComponentRelatedImageListExportJob(self, request):
+        r"""This API is used to create a task to export the list of images associated with local image components.
+
+        :param request: Request instance for CreateLocalImageAssetComponentRelatedImageListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssetComponentRelatedImageListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssetComponentRelatedImageListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageAssetComponentRelatedImageListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageAssetComponentRelatedImageListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageAssetListExportJob(self, request):
+        r"""This API is used to create an export task for the local image asset list.
+
+        :param request: Request instance for CreateLocalImageAssetListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssetListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssetListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageAssetListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageAssetListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageAssociatedClusterListExportJob(self, request):
+        r"""This API is used to create a local image associated cluster information export task.
+
+        :param request: Request instance for CreateLocalImageAssociatedClusterListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedClusterListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedClusterListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageAssociatedClusterListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageAssociatedClusterListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageAssociatedContainerListExportJob(self, request):
+        r"""This API is used to create an export task for container assets associated with local images.
+
+        :param request: Request instance for CreateLocalImageAssociatedContainerListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedContainerListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedContainerListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageAssociatedContainerListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageAssociatedContainerListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageAssociatedHostListExportJob(self, request):
+        r"""This API is used to create a task to export the list of host assets associated with local images.
+
+        :param request: Request instance for CreateLocalImageAssociatedHostListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedHostListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedHostListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageAssociatedHostListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageAssociatedHostListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageAssociatedSuperNodeListExportJob(self, request):
+        r"""This API is used to create an export task for local images associated with super nodes.
+
+        :param request: Request instance for CreateLocalImageAssociatedSuperNodeListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedSuperNodeListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageAssociatedSuperNodeListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageAssociatedSuperNodeListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageAssociatedSuperNodeListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageBuildRiskListExportJob(self, request):
+        r"""This API is used to create a local image build instruction risk list export task.
+
+        :param request: Request instance for CreateLocalImageBuildRiskListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageBuildRiskListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageBuildRiskListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageBuildRiskListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageBuildRiskListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageBuildRiskWhitelist(self, request):
+        r"""This API is used to create a risk allowlist for local image build instructions.
+
+        :param request: Request instance for CreateLocalImageBuildRiskWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageBuildRiskWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageBuildRiskWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageBuildRiskWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageBuildRiskWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageComponentListExportJob(self, request):
+        r"""This API is used to create a task for exporting the local image component list.
+
+        :param request: Request instance for CreateLocalImageComponentListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageComponentListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageComponentListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageComponentListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageComponentListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageScanTask(self, request):
+        r"""This API is used to create a local image scan task.
+
+        :param request: Request instance for CreateLocalImageScanTask.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageScanTaskRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageScanTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageScanTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageScanTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageSensitiveFileListExportJob(self, request):
+        r"""This API is used to create a task for exporting a list of sensitive files from a local image.
+
+        :param request: Request instance for CreateLocalImageSensitiveFileListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageSensitiveFileListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageSensitiveFileListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageSensitiveFileListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageSensitiveFileListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to add sensitive files to the local image allowlist.
+
+        :param request: Request instance for CreateLocalImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageSensitiveFileWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageSyncTask(self, request):
+        r"""This API is used to create a local image sync task.
+
+        :param request: Request instance for CreateLocalImageSyncTask.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageSyncTaskRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageSyncTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageSyncTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageSyncTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageTimedScanTaskConfig(self, request):
+        r"""This API is used to create a scan task configuration for local images.
+
+        :param request: Request instance for CreateLocalImageTimedScanTaskConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageTimedScanTaskConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageTimedScanTaskConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageTimedScanTaskConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageTimedScanTaskConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageVirusListExportJob(self, request):
+        r"""This API is used to create a task to export the list of trojans and viruses in local images.
+
+        :param request: Request instance for CreateLocalImageVirusListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVirusListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVirusListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageVirusListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageVirusListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageVirusWhitelist(self, request):
+        r"""This API is used to create a trojan allowlist for local images.
+
+        :param request: Request instance for CreateLocalImageVirusWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVirusWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVirusWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageVirusWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageVirusWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageVulListExportJob(self, request):
+        r"""This API is used to create a local image vulnerability list export task.
+
+        :param request: Request instance for CreateLocalImageVulListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVulListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVulListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageVulListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageVulListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageVulSummaryListExportJob(self, request):
+        r"""This API is used to create a local image vulnerability overview list export task.
+
+        :param request: Request instance for CreateLocalImageVulSummaryListExportJob.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVulSummaryListExportJobRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVulSummaryListExportJobResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageVulSummaryListExportJob", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageVulSummaryListExportJobResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateLocalImageVulWhitelist(self, request):
+        r"""This API is used to create a vulnerability allowlist for local images.
+
+        :param request: Request instance for CreateLocalImageVulWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVulWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CreateLocalImageVulWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLocalImageVulWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLocalImageVulWhitelistResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -3457,6 +4124,52 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteImageBuildRiskWhitelist(self, request):
+        r"""This API is used to delete risk allowlist entries for container image build instructions.
+
+        :param request: Request instance for DeleteImageBuildRiskWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteImageBuildRiskWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteImageBuildRiskWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteImageBuildRiskWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteImageBuildRiskWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteImageCICDAccessToken(self, request):
+        r"""This API is used to delete the CICD access token for image scanning.
+
+        :param request: Request instance for DeleteImageCICDAccessToken.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteImageCICDAccessTokenRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteImageCICDAccessTokenResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteImageCICDAccessToken", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteImageCICDAccessTokenResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteImageRegistry(self, request):
         r"""Delete image repository information.
 
@@ -3526,6 +4239,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to delete the sensitive file allowlist for container images.
+
+        :param request: Request instance for DeleteImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteImageSensitiveFileWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteImageSensitiveWhitelist(self, request):
         r"""This API is used to delete an allowlist for sensitive information from a container image.
 
@@ -3586,6 +4322,144 @@ class CsipClient(AbstractClient):
             body = self.call("DeleteImageVulWhitelist", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteImageVulWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteLocalImageBuildRiskWhitelist(self, request):
+        r"""This API is used to delete the local image build instruction risk allowlist.
+
+        :param request: Request instance for DeleteLocalImageBuildRiskWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageBuildRiskWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageBuildRiskWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteLocalImageBuildRiskWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteLocalImageBuildRiskWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteLocalImageScanTask(self, request):
+        r"""This API is used to delete a local image scan task.
+
+        :param request: Request instance for DeleteLocalImageScanTask.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageScanTaskRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageScanTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteLocalImageScanTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteLocalImageScanTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteLocalImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to delete sensitive files from the local image allowlist.
+
+        :param request: Request instance for DeleteLocalImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteLocalImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteLocalImageSensitiveFileWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteLocalImageTimedScanTaskConfig(self, request):
+        r"""This API is used to delete a scheduled scan task configuration for local images.
+
+        :param request: Request instance for DeleteLocalImageTimedScanTaskConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageTimedScanTaskConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageTimedScanTaskConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteLocalImageTimedScanTaskConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteLocalImageTimedScanTaskConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteLocalImageVirusWhitelist(self, request):
+        r"""This API is used to delete a trojan allowlist entry for local images.
+
+        :param request: Request instance for DeleteLocalImageVirusWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageVirusWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageVirusWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteLocalImageVirusWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteLocalImageVirusWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteLocalImageVulWhitelist(self, request):
+        r"""This API is used to delete vulnerabilities from the allowlist for local images.
+
+        :param request: Request instance for DeleteLocalImageVulWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageVulWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DeleteLocalImageVulWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteLocalImageVulWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteLocalImageVulWhitelistResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -7048,6 +7922,38 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeClusterContainerWebServiceList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeClusterContainerWebServiceListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeClusterDefendQuotaInfo(self, request):
+        r"""This API is used to query cluster protection quota information, which displays the available host flagship edition licenses and container protection cores for each account before enabling container protection.
+
+        Returns results grouped by quota source: accounts that share the same host flagship edition license pool and the same container protection core pool are grouped together. For each group, the order account, purchased quantity, usage, remaining quantity, and shared account list of the two types of quotas are returned.
+
+        Additional notes:
+        1. If an account has a valid order, its own order quota is used. Otherwise, the order quota shared with the account is used. Host flagship edition licenses and container protection cores are shared separately, and the two types of quotas for the same account may come from different order accounts;
+        2. The usage is the total usage of the order account and all shared accounts, which is consistent with the quota verification scope when cluster protection is enabled;
+        3. Accounts without valid orders for either type of quota are grouped separately, and `HasOrder` returns `false`;
+        4. If `AppIDList` contains an account that the current account does not have permission to access, an `InvalidParameter` error is returned;
+        5. For the two types of quotas, whether elastic scaling of orders is enabled (`ElasticEnabled`) is returned separately, regardless of the billing mode. For hosts, the value is taken from the general auto-scaling switch; for containers, it is taken from the container elastic scaling switch. A value of `true` only indicates that the switch is enabled for the order. Whether the excess quota can continue to be used and whether it is billed on a pay-as-you-go basis also depend on the order status, expiration time, and activation of postpaid resources, which are determined by the quota verification and billing process when protection is enabled.
+
+        :param request: Request instance for DescribeClusterDefendQuotaInfo.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeClusterDefendQuotaInfoRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeClusterDefendQuotaInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeClusterDefendQuotaInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeClusterDefendQuotaInfoResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -10692,6 +11598,52 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeImageBuildRiskDetail(self, request):
+        r"""This API is used to query the risk details of image build instructions.
+
+        :param request: Request instance for DescribeImageBuildRiskDetail.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeImageBuildRiskDetailRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeImageBuildRiskDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeImageBuildRiskDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeImageBuildRiskDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeImageCICDAccessTokenList(self, request):
+        r"""This API is used to query the list of CICD access tokens for image scanning.
+
+        :param request: Request instance for DescribeImageCICDAccessTokenList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeImageCICDAccessTokenListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeImageCICDAccessTokenListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeImageCICDAccessTokenList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeImageCICDAccessTokenListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeImageComponentList(self, request):
         r"""Queries the image component list.
 
@@ -10959,6 +11911,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeImageRegistryTimedScanTaskPreview", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeImageRegistryTimedScanTaskPreviewResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to query the sensitive file allowlist for container images.
+
+        :param request: Request instance for DescribeImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeImageSensitiveFileWhitelistResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -11382,6 +12357,98 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeLocalImageAssetComponentList(self, request):
+        r"""This API is used to query the component list in local image assets.
+
+        :param request: Request instance for DescribeLocalImageAssetComponentList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageAssetComponentListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageAssetComponentListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLocalImageAssetComponentList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLocalImageAssetComponentListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLocalImageAssociatedAssetCount(self, request):
+        r"""This API is used to query the number of assets associated with a local image.
+
+        :param request: Request instance for DescribeLocalImageAssociatedAssetCount.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageAssociatedAssetCountRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageAssociatedAssetCountResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLocalImageAssociatedAssetCount", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLocalImageAssociatedAssetCountResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLocalImageAssociatedContainerList(self, request):
+        r"""This API is used to query the container assets associated with local images.
+
+        :param request: Request instance for DescribeLocalImageAssociatedContainerList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageAssociatedContainerListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageAssociatedContainerListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLocalImageAssociatedContainerList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLocalImageAssociatedContainerListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLocalImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to query the sensitive file allowlist for local images.
+
+        :param request: Request instance for DescribeLocalImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLocalImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLocalImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLocalImageSensitiveFileWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLogAnalysisAccessAutoSyncConfig(self, request):
         r"""This API is used to query the automatic synchronization policy for the log storage configuration of the current group. After this feature is enabled, the log ingestion and storage configurations of the source account are automatically synchronized to existing and newly managed group member accounts.
 
@@ -11649,6 +12716,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeLogAnalysisPayInfo", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeLogAnalysisPayInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisSearch(self, request):
+        r"""This API is used to search and analyze logs. v3
+
+        :param request: Request instance for DescribeLogAnalysisSearch.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisSearchRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisSearchResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisSearch", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisSearchResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -13819,6 +14909,38 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeSecurityScoreRule", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeSecurityScoreRuleResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeShareQuotaInfo(self, request):
+        r"""This API is used to query the shared quota information of each billing module under the current account, which is used to display the "Edit Shared Quota" dialog.
+
+        This API is used to return the list of accounts with which each module is currently shared, the set of accounts that can be shared with the selected account, the account information of the selected account, and the reason why the account cannot be shared in a single-account scenario. To query quota values (total and used), call DescribeCSCPayInfo.
+
+        Additional notes:
+        1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a parameter error is returned;
+        2. The target account set is the group member accounts converted from the common parameter MemberId (if MemberId is not passed, it degrades to the current logged-in account), which is used to calculate the set of accounts that can be shared with each module and must be within the organization member scope;
+        3. The accounts that can be shared with have excluded the operator, accounts that have already purchased the module quota, and accounts that have already been shared the module quota by other accounts;
+        4. For modules for which the operator has no valid orders, HasOrder returns false, the module cannot be shared (grayed out on the frontend), and the set of accounts that can be shared with is not calculated;
+        5. When the target account is a single member, NonShareableReason returns the reason why the account cannot be shared with the corresponding module (NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER), and an empty string when sharing is allowed. When the target account consists of multiple members, per-account reasons are not returned, and this field is an empty string.
+
+        :param request: Request instance for DescribeShareQuotaInfo.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeShareQuotaInfoRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeShareQuotaInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeShareQuotaInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeShareQuotaInfoResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -17037,6 +18159,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyImageCICDAccessToken(self, request):
+        r"""This API is used to modify the CICD access Token for image scanning.
+
+        :param request: Request instance for ModifyImageCICDAccessToken.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyImageCICDAccessTokenRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyImageCICDAccessTokenResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyImageCICDAccessToken", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyImageCICDAccessTokenResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyImageRegistry(self, request):
         r"""Modify image repository information.
 
@@ -17143,6 +18288,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyImageVulWhitelist", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyImageVulWhitelistResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLocalImageSensitiveFileWhitelist(self, request):
+        r"""This API is used to modify the sensitive file allowlist for local images.
+
+        :param request: Request instance for ModifyLocalImageSensitiveFileWhitelist.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLocalImageSensitiveFileWhitelistRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLocalImageSensitiveFileWhitelistResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLocalImageSensitiveFileWhitelist", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLocalImageSensitiveFileWhitelistResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

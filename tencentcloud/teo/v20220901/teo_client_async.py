@@ -145,6 +145,24 @@ class TeoClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CheckResource(
+            self,
+            request: models.CheckResourceRequest,
+            opts: Dict = None,
+    ) -> models.CheckResourceResponse:
+        """
+        This API is used to check whether a resource exists.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CheckResource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CheckResourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ConfirmMultiPathGatewayOriginACL(
             self,
             request: models.ConfirmMultiPathGatewayOriginACLRequest,

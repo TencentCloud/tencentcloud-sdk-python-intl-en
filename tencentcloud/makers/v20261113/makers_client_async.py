@@ -31,7 +31,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.BindDatabaseResponse:
         """
-        This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+        This API is used to bind a READY database to a project in the same site. On the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
         """
         
         kwargs = {}
@@ -49,7 +49,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.BindKVNamespaceToProjectResponse:
         """
-        This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+        This API is used to bind a new KV namespace under the current account and site to a live project at the same site by variable name. Old KV namespaces are not accepted. No business fields are returned on success.
         """
         
         kwargs = {}
@@ -85,7 +85,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CancelDeploymentResponse:
         """
-        This API is used to cancel a deployment in the Pending or Process state.
+        This API is used to cancel a deployment in the `Pending` or `Process` state.
         """
         
         kwargs = {}
@@ -103,7 +103,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateDatabaseResponse:
         """
-        This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+        This API is used to create a platform-managed PostgreSQL instance. It is completed synchronously, and Status is READY on success. Use DatabaseRegion instead of the common parameter Region for the database region. You can optionally bind it to a project after it is ready.
         """
         
         kwargs = {}
@@ -121,7 +121,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateDeploymentResponse:
         """
-        This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.
+        This API is used to create a deployment. When uploading artifacts, pass `Upload` for `ViaMeta` and `Provider`, and pass the path of the uploaded object for `TempBucketPath`.
         """
         
         kwargs = {}
@@ -139,7 +139,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateEnvironmentResponse:
         """
-        This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+        This API is used to create a custom environment (Custom type) for a project. You can specify the environment Slug, associated Git branch, auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
         """
         
         kwargs = {}
@@ -157,7 +157,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateEventSubscriptionsResponse:
         """
-        This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+        This API is used to create an event subscription at a site. When events such as project deployment, project changes, and domain changes occur, notifications are pushed according to the notification method. Only one subscription can be created for each notification method at each site. For the Webhook method, you need to provide a push URL. When pushing, the WebhookToken is used by the receiver to verify the source. If it is not specified, it is automatically generated.
         """
         
         kwargs = {}
@@ -175,7 +175,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateKVNamespaceResponse:
         """
-        This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+        This API is used to create a new KV namespace in an explicitly specified site and return its `NamespaceId`. `NamespaceId` cannot be passed in during creation.
         """
         
         kwargs = {}
@@ -211,7 +211,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateTenantTokenResponse:
         """
-        This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+        This API is used to issue a sub API Token for a tenant (Type is tenant). A sub Token can only access projects with the same TenantId. A tenant can have only one sub Token. Issuing it again renews it based on the new Expired value and returns the same Token. You can delete it by TenantId using the DeleteTokens API.
         """
         
         kwargs = {}
@@ -229,7 +229,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateZoneCustomDomainResponse:
         """
-        Bind a custom domain name to a specified environment of a project.
+        This API is used to bind a custom domain to a specified environment of a project.
         """
         
         kwargs = {}
@@ -247,7 +247,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteDatabaseResponse:
         """
-        This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+        This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the deletion succeeds directly. If it is in the MIGRATING state, the deletion is rejected.
         """
         
         kwargs = {}
@@ -265,7 +265,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteEnvironmentResponse:
         """
-        This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+        This API is used to delete a custom environment of a project. Built-in environments (Production and Preview) cannot be deleted. After deletion, the deployment records under this environment are moved to the Preview environment. Environment variables that apply only to this environment are deleted, and for variables shared by multiple environments, only the scope of this environment is removed.
         """
         
         kwargs = {}
@@ -283,7 +283,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteEventSubscriptionsResponse:
         """
-        This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+        This API is used to delete event subscriptions under a site in batches. A maximum of 100 subscriptions can be deleted at a time, and duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
         """
         
         kwargs = {}
@@ -301,7 +301,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteKVNamespaceResponse:
         """
-        This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+        This API is used to delete a new KV namespace that is no longer bound to any project in a specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
         """
         
         kwargs = {}
@@ -319,7 +319,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteKVRecordResponse:
         """
-        This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+        This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed not to exist, the operation is also considered successful. However, if the namespace does not exist, you do not have the required permissions, or a service error occurs, the operation is not considered successful.
         """
         
         kwargs = {}
@@ -337,7 +337,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeletePlatformMiddlewareResponse:
         """
-        This API is used to delete the platform request middleware.
+        This API is used to delete platform request middleware.
         """
         
         kwargs = {}
@@ -355,7 +355,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteProjectResponse:
         """
-        Delete a project. In-progress builds prevent deletion.
+        This API is used to delete a project. In-progress builds prevent the deletion.
         """
         
         kwargs = {}
@@ -373,7 +373,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteProjectCustomDomainsResponse:
         """
-        Unbind a custom domain name from a project by domain name.
+        This API is used to unbind a custom domain from a project by domain.
         """
         
         kwargs = {}
@@ -391,7 +391,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteProjectEnvsResponse:
         """
-        Delete environment variables by EnvVars. Match by Id or Key. Value is required but not used for matching. You can pass any value.
+        This API is used to delete environment variables by EnvVars. Matching is performed by Id or Key. Value is required but not used for matching, and any value can be passed.
         """
         
         kwargs = {}
@@ -409,7 +409,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteTokensResponse:
         """
-        This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+        This API is used to delete an API token by TokenId, or revoke all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
         """
         
         kwargs = {}
@@ -427,7 +427,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeAgentMetricsByZoneResponse:
         """
-        This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+        This API is used to query site-level KPI overviews, time series charts, and project-based paginated details for Agent calls, model calls, error rates, average latency, and Token consumption.
         """
         
         kwargs = {}
@@ -445,7 +445,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeBlobStatsResponse:
         """
-        This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+        This API is used to query the read/write request counts, upstream/downstream traffic time series, and storage capacity snapshot curves of blobs under a site or a specified project.
         """
         
         kwargs = {}
@@ -463,7 +463,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeCloudFunctionMetricsResponse:
         """
-        This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+        This API is used to query the time series data of cloud function or Agent invocations, execution duration, memory usage, resource usage, status code distribution, error rate, and Top paths.
         """
         
         kwargs = {}
@@ -499,7 +499,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeCosTempTokenResponse:
         """
-        Get the COS bucket, region, target path, and temporary key for uploading artifacts.
+        This API is used to obtain the COS bucket, region, target path, and temporary credentials for uploading artifacts.
         """
         
         kwargs = {}
@@ -517,7 +517,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeDatabaseBindingsResponse:
         """
-        This API is used to list the projects bound to a database in descending order by binding time.
+        This API is used to list the projects bound to a library in descending order by binding time.
         """
         
         kwargs = {}
@@ -553,7 +553,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeDatabaseObjectsResponse:
         """
-        This API is used to list tables and views under the public schema. The database must be in the READY state.
+        This API is used to list tables and views under `public`. The database must be `READY`.
         """
         
         kwargs = {}
@@ -571,7 +571,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeDatabaseQuotaResponse:
         """
-        This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+        This API is used to query the account database quota. Used counts undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
         """
         
         kwargs = {}
@@ -589,7 +589,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeDatabasesResponse:
         """
-        This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+        This API is used to list the databases that are not deleted under the specified AppId, in descending order by creation time. If PageSize is not specified, all databases are returned.
         """
         
         kwargs = {}
@@ -607,7 +607,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeDeploymentLogResponse:
         """
-        Return the access address of the build log.
+        This API is used to return the access URL of build logs.
         """
         
         kwargs = {}
@@ -625,7 +625,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeDeploymentsResponse:
         """
-        Query deployment records of a project.
+        This API is used to query the deployment records of a project.
         """
         
         kwargs = {}
@@ -643,7 +643,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeEnvironmentsResponse:
         """
-        Query environments in a project, including built-in Production, Preview, and custom environments.
+        This API is used to query environments in a project, including the built-in Production and Preview environments and custom environments.
         """
         
         kwargs = {}
@@ -661,7 +661,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeEventSubscriptionsResponse:
         """
-        This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+        This API is used to paginate event subscriptions under a site. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
         """
         
         kwargs = {}
@@ -679,7 +679,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeKVBindingsResponse:
         """
-        This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+        This API is used to query the new KV project bindings of the current account in a specified site. If all filter conditions are omitted, all new KV bindings of the site are listed. If both NamespaceId and ProjectId are passed in, the intersection is returned. When querying by ProjectId, project validation may return ResourceNotFound.
         """
         
         kwargs = {}
@@ -697,7 +697,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeKVKeysResponse:
         """
-        This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+        This API is used to list key names by page in a specified namespace, with optional prefix filtering. It does not return values. Stop paging when NextCursor is an empty string.
         """
         
         kwargs = {}
@@ -715,7 +715,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeKVNamespacesResponse:
         """
-        This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+        This API is used to query the new KV namespaces of the current account under a specified site. If all filters are omitted, all new KV namespaces under the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name must be an exact match, and LIKE fuzzy matching is not supported.
         """
         
         kwargs = {}
@@ -733,7 +733,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeKVRecordResponse:
         """
-        This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+        This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed not to exist. A lack of permissions, a nonexistent namespace, or a service error is not considered a missing key.
         """
         
         kwargs = {}
@@ -751,7 +751,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribePlatformMiddlewareResponse:
         """
-        This API is used to query the platform request middleware.
+        This API is used to query platform request middleware.
         """
         
         kwargs = {}
@@ -769,7 +769,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribePlatformMiddlewareTokenResponse:
         """
-        This API is used to query the upload Token of the platform middleware.
+        This API is used to query the upload Token for platform middleware.
         """
         
         kwargs = {}
@@ -787,7 +787,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeProjectDatabasesResponse:
         """
-        This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+        This API is used to list the libraries bound to a project in descending order by binding time. Deleted libraries are not displayed.
         """
         
         kwargs = {}
@@ -805,7 +805,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeProjectEnvsResponse:
         """
-        Query project environment variables. If Env is not specified, return all application scopes.
+        This API is used to query project environment variables. If `Env` is not passed in, variables in all scopes are returned.
         """
         
         kwargs = {}
@@ -823,7 +823,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeProjectsResponse:
         """
-        This API is used to query projects under a site by page. Offset is the page number offset, and the backend skips Offset * Limit items.
+        This API is used to query projects under a site by page. Offset is the page offset, and the backend skips Offset * Limit items.
         """
         
         kwargs = {}
@@ -841,7 +841,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeTimingFunctionAnalysisDataResponse:
         """
-        This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+        This API is used to query the execution count, CPU time, wall-clock time, and percentile time series data of edge functions under a site or project.
         """
         
         kwargs = {}
@@ -895,7 +895,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeZoneCustomDomainsResponse:
         """
-        Queries the custom and preset domain names of a project under a site.
+        This API is used to query the custom domain names and preset domain names of a project under a site.
         """
         
         kwargs = {}
@@ -913,7 +913,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeZoneL7AnalysisDataResponse:
         """
-        This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+        This API is used to query Makers site-level L7 access time series data (traffic, requests, and bandwidth). The usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
         """
         
         kwargs = {}
@@ -949,7 +949,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyDatabaseBindingResponse:
         """
-        This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+        This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, `ResourceNotFound` is returned.
         """
         
         kwargs = {}
@@ -961,13 +961,31 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyDomainHttpConfig(
+            self,
+            request: models.ModifyDomainHttpConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDomainHttpConfigResponse:
+        """
+        This API is used to modify the HTTP configuration of a domain name, including IPv6, HTTP/2, OCSP stapling, forced HTTPS redirect, and HSTS. Configuration items that are not passed in remain unchanged.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDomainHttpConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDomainHttpConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyEnvironment(
             self,
             request: models.ModifyEnvironmentRequest,
             opts: Dict = None,
     ) -> models.ModifyEnvironmentResponse:
         """
-        This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+        This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The names of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always automatically deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible in this environment are replaced.
         """
         
         kwargs = {}
@@ -985,7 +1003,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyEventSubscriptionsResponse:
         """
-        This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+        This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by SubscriptionId, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If ProjectIds or EventTypes are passed in, they are replaced as a whole. At least one modifiable field must be passed in.
         """
         
         kwargs = {}
@@ -1003,11 +1021,11 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyPlatformMiddlewareResponse:
         """
-        This API is used to modify the platform request middleware.
+        This API is used to modify platform request middleware.
         This API cannot be used to directly upload files or code content. The correct steps are as follows:
 
-        1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
-        2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+        1. Use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary key.
+        2. Use the temporary key obtained in step 1 to upload the middleware content to the platform COS bucket.
         3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
 
         Otherwise, this API reports an error.
@@ -1046,7 +1064,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyProjectEnvsResponse:
         """
-        Write environment variables based on the passed-in EnvVars.
+        This API is used to write environment variables based on the passed-in `EnvVars`.
         """
         
         kwargs = {}
@@ -1064,7 +1082,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyZoneCustomDomainEnvResponse:
         """
-        Switch a bound custom domain name to another environment.
+        This API is used to switch a bound custom domain to another environment.
         """
         
         kwargs = {}
@@ -1082,7 +1100,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.PutKVRecordResponse:
         """
-        This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+        This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only block writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned on success.
         """
         
         kwargs = {}
@@ -1100,7 +1118,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.RevealDatabaseCredentialResponse:
         """
-        This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+        This API is used to deliver the pk_, sk_, and URL of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
         """
         
         kwargs = {}
@@ -1118,7 +1136,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.RevertDeploymentResponse:
         """
-        This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+        This API is used to switch the production environment to a specified historical deployment. The preset domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
         """
         
         kwargs = {}
@@ -1136,7 +1154,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.RotateDatabaseCredentialResponse:
         """
-        This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+        This API is used to update the key information `PUBLISHABLE_KEY` and `SECRET_KEY`. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
         """
         
         kwargs = {}
@@ -1172,7 +1190,7 @@ class MakersClient(AbstractClient):
             opts: Dict = None,
     ) -> models.UnbindKVNamespaceFromProjectResponse:
         """
-        This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+        This API is used to unbind a new KV namespace from a project under a specified site. If both are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return ResourceNotFound. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned on success.
         """
         
         kwargs = {}

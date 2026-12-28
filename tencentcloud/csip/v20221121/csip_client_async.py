@@ -223,6 +223,96 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def BatchModifyLocalImageBuildRiskWhitelist(
+            self,
+            request: models.BatchModifyLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageBuildRiskWhitelistResponse:
+        """
+        This API is used to modify the risk allowlist for local image build instructions in batches.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.BatchModifyLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to modify the allowlist of sensitive files in local images in batches.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageTimedScanTaskConfig(
+            self,
+            request: models.BatchModifyLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageTimedScanTaskConfigResponse:
+        """
+        This API is used to modify the local image scheduled scan task configuration in batches.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageVirusWhitelist(
+            self,
+            request: models.BatchModifyLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageVirusWhitelistResponse:
+        """
+        This API is used to modify the trojan allowlist for local images in batches.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageVulWhitelist(
+            self,
+            request: models.BatchModifyLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageVulWhitelistResponse:
+        """
+        This API is used to modify the local image vulnerability allowlist in batches.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CancelEdrAlertIgnore(
             self,
             request: models.CancelEdrAlertIgnoreRequest,
@@ -1539,6 +1629,42 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateImageBuildRiskListExportJob(
+            self,
+            request: models.CreateImageBuildRiskListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageBuildRiskListExportJobResponse:
+        """
+        This API is used to create an export task for image build instruction risks.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageBuildRiskListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageBuildRiskListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageBuildRiskWhitelist(
+            self,
+            request: models.CreateImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageBuildRiskWhitelistResponse:
+        """
+        This API is used to create a risk allowlist for container image build instructions.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateImageComponentListExportJob(
             self,
             request: models.CreateImageComponentListExportJobRequest,
@@ -1642,6 +1768,42 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "CreateImageRegistryTimedScanTaskConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateImageRegistryTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageSensitiveFileListExportJob(
+            self,
+            request: models.CreateImageSensitiveFileListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageSensitiveFileListExportJobResponse:
+        """
+        This API is used to create an export task for the list of sensitive files in images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageSensitiveFileListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageSensitiveFileListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageSensitiveFileWhitelist(
+            self,
+            request: models.CreateImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to create a sensitive file allowlist for container images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageSensitiveFileWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1768,6 +1930,366 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "CreateImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssetComponentListExportJob(
+            self,
+            request: models.CreateLocalImageAssetComponentListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssetComponentListExportJobResponse:
+        """
+        This API is used to create a task to export the component list from local image assets.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssetComponentListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssetComponentListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssetComponentRelatedImageListExportJob(
+            self,
+            request: models.CreateLocalImageAssetComponentRelatedImageListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssetComponentRelatedImageListExportJobResponse:
+        """
+        This API is used to create a task to export the list of images associated with local image components.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssetComponentRelatedImageListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssetComponentRelatedImageListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssetListExportJob(
+            self,
+            request: models.CreateLocalImageAssetListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssetListExportJobResponse:
+        """
+        This API is used to create an export task for the local image asset list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssetListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssetListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedClusterListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedClusterListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedClusterListExportJobResponse:
+        """
+        This API is used to create a local image associated cluster information export task.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedClusterListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedClusterListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedContainerListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedContainerListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedContainerListExportJobResponse:
+        """
+        This API is used to create an export task for container assets associated with local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedContainerListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedContainerListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedHostListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedHostListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedHostListExportJobResponse:
+        """
+        This API is used to create a task to export the list of host assets associated with local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedHostListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedHostListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedSuperNodeListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedSuperNodeListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedSuperNodeListExportJobResponse:
+        """
+        This API is used to create an export task for local images associated with super nodes.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedSuperNodeListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedSuperNodeListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageBuildRiskListExportJob(
+            self,
+            request: models.CreateLocalImageBuildRiskListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageBuildRiskListExportJobResponse:
+        """
+        This API is used to create a local image build instruction risk list export task.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageBuildRiskListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageBuildRiskListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageBuildRiskWhitelist(
+            self,
+            request: models.CreateLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageBuildRiskWhitelistResponse:
+        """
+        This API is used to create a risk allowlist for local image build instructions.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageComponentListExportJob(
+            self,
+            request: models.CreateLocalImageComponentListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageComponentListExportJobResponse:
+        """
+        This API is used to create a task for exporting the local image component list.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageComponentListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageComponentListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageScanTask(
+            self,
+            request: models.CreateLocalImageScanTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageScanTaskResponse:
+        """
+        This API is used to create a local image scan task.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageScanTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageScanTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageSensitiveFileListExportJob(
+            self,
+            request: models.CreateLocalImageSensitiveFileListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageSensitiveFileListExportJobResponse:
+        """
+        This API is used to create a task for exporting a list of sensitive files from a local image.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageSensitiveFileListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageSensitiveFileListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.CreateLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to add sensitive files to the local image allowlist.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageSyncTask(
+            self,
+            request: models.CreateLocalImageSyncTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageSyncTaskResponse:
+        """
+        This API is used to create a local image sync task.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageSyncTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageSyncTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageTimedScanTaskConfig(
+            self,
+            request: models.CreateLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageTimedScanTaskConfigResponse:
+        """
+        This API is used to create a scan task configuration for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVirusListExportJob(
+            self,
+            request: models.CreateLocalImageVirusListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVirusListExportJobResponse:
+        """
+        This API is used to create a task to export the list of trojans and viruses in local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVirusListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVirusListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVirusWhitelist(
+            self,
+            request: models.CreateLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVirusWhitelistResponse:
+        """
+        This API is used to create a trojan allowlist for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVulListExportJob(
+            self,
+            request: models.CreateLocalImageVulListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVulListExportJobResponse:
+        """
+        This API is used to create a local image vulnerability list export task.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVulListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVulListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVulSummaryListExportJob(
+            self,
+            request: models.CreateLocalImageVulSummaryListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVulSummaryListExportJobResponse:
+        """
+        This API is used to create a local image vulnerability overview list export task.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVulSummaryListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVulSummaryListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVulWhitelist(
+            self,
+            request: models.CreateLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVulWhitelistResponse:
+        """
+        This API is used to create a vulnerability allowlist for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVulWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -2711,6 +3233,42 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteImageBuildRiskWhitelist(
+            self,
+            request: models.DeleteImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteImageBuildRiskWhitelistResponse:
+        """
+        This API is used to delete risk allowlist entries for container image build instructions.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteImageCICDAccessToken(
+            self,
+            request: models.DeleteImageCICDAccessTokenRequest,
+            opts: Dict = None,
+    ) -> models.DeleteImageCICDAccessTokenResponse:
+        """
+        This API is used to delete the CICD access token for image scanning.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteImageCICDAccessToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteImageCICDAccessTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteImageRegistry(
             self,
             request: models.DeleteImageRegistryRequest,
@@ -2765,6 +3323,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteImageSensitiveFileWhitelist(
+            self,
+            request: models.DeleteImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to delete the sensitive file allowlist for container images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteImageSensitiveWhitelist(
             self,
             request: models.DeleteImageSensitiveWhitelistRequest,
@@ -2814,6 +3390,114 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DeleteImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageBuildRiskWhitelist(
+            self,
+            request: models.DeleteLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageBuildRiskWhitelistResponse:
+        """
+        This API is used to delete the local image build instruction risk allowlist.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageScanTask(
+            self,
+            request: models.DeleteLocalImageScanTaskRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageScanTaskResponse:
+        """
+        This API is used to delete a local image scan task.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageScanTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageScanTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.DeleteLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to delete sensitive files from the local image allowlist.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageTimedScanTaskConfig(
+            self,
+            request: models.DeleteLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageTimedScanTaskConfigResponse:
+        """
+        This API is used to delete a scheduled scan task configuration for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageVirusWhitelist(
+            self,
+            request: models.DeleteLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageVirusWhitelistResponse:
+        """
+        This API is used to delete a trojan allowlist entry for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageVulWhitelist(
+            self,
+            request: models.DeleteLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageVulWhitelistResponse:
+        """
+        This API is used to delete vulnerabilities from the allowlist for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageVulWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -5526,6 +6210,33 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeClusterContainerWebServiceList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeClusterContainerWebServiceListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeClusterDefendQuotaInfo(
+            self,
+            request: models.DescribeClusterDefendQuotaInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeClusterDefendQuotaInfoResponse:
+        """
+        This API is used to query cluster protection quota information, which displays the available host flagship edition licenses and container protection cores for each account before enabling container protection.
+
+        Returns results grouped by quota source: accounts that share the same host flagship edition license pool and the same container protection core pool are grouped together. For each group, the order account, purchased quantity, usage, remaining quantity, and shared account list of the two types of quotas are returned.
+
+        Additional notes:
+        1. If an account has a valid order, its own order quota is used. Otherwise, the order quota shared with the account is used. Host flagship edition licenses and container protection cores are shared separately, and the two types of quotas for the same account may come from different order accounts;
+        2. The usage is the total usage of the order account and all shared accounts, which is consistent with the quota verification scope when cluster protection is enabled;
+        3. Accounts without valid orders for either type of quota are grouped separately, and `HasOrder` returns `false`;
+        4. If `AppIDList` contains an account that the current account does not have permission to access, an `InvalidParameter` error is returned;
+        5. For the two types of quotas, whether elastic scaling of orders is enabled (`ElasticEnabled`) is returned separately, regardless of the billing mode. For hosts, the value is taken from the general auto-scaling switch; for containers, it is taken from the container elastic scaling switch. A value of `true` only indicates that the switch is enabled for the order. Whether the excess quota can continue to be used and whether it is billed on a pay-as-you-go basis also depend on the order status, expiration time, and activation of postpaid resources, which are determined by the quota verification and billing process when protection is enabled.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeClusterDefendQuotaInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeClusterDefendQuotaInfoResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -8376,6 +9087,42 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeImageBuildRiskDetail(
+            self,
+            request: models.DescribeImageBuildRiskDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageBuildRiskDetailResponse:
+        """
+        This API is used to query the risk details of image build instructions.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageBuildRiskDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageBuildRiskDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageCICDAccessTokenList(
+            self,
+            request: models.DescribeImageCICDAccessTokenListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageCICDAccessTokenListResponse:
+        """
+        This API is used to query the list of CICD access tokens for image scanning.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageCICDAccessTokenList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageCICDAccessTokenListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeImageComponentList(
             self,
             request: models.DescribeImageComponentListRequest,
@@ -8587,6 +9334,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeImageRegistryTimedScanTaskPreview"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeImageRegistryTimedScanTaskPreviewResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageSensitiveFileWhitelist(
+            self,
+            request: models.DescribeImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to query the sensitive file allowlist for container images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageSensitiveFileWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -8916,6 +9681,78 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLocalImageAssetComponentList(
+            self,
+            request: models.DescribeLocalImageAssetComponentListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssetComponentListResponse:
+        """
+        This API is used to query the component list in local image assets.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssetComponentList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssetComponentListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssociatedAssetCount(
+            self,
+            request: models.DescribeLocalImageAssociatedAssetCountRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssociatedAssetCountResponse:
+        """
+        This API is used to query the number of assets associated with a local image.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssociatedAssetCount"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssociatedAssetCountResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssociatedContainerList(
+            self,
+            request: models.DescribeLocalImageAssociatedContainerListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssociatedContainerListResponse:
+        """
+        This API is used to query the container assets associated with local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssociatedContainerList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssociatedContainerListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.DescribeLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to query the sensitive file allowlist for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLogAnalysisAccessAutoSyncConfig(
             self,
             request: models.DescribeLogAnalysisAccessAutoSyncConfigRequest,
@@ -9127,6 +9964,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeLogAnalysisPayInfo"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeLogAnalysisPayInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisSearch(
+            self,
+            request: models.DescribeLogAnalysisSearchRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisSearchResponse:
+        """
+        This API is used to search and analyze logs. v3
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisSearch"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisSearchResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10827,6 +11682,33 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeSecurityScoreRule"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeSecurityScoreRuleResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeShareQuotaInfo(
+            self,
+            request: models.DescribeShareQuotaInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeShareQuotaInfoResponse:
+        """
+        This API is used to query the shared quota information of each billing module under the current account, which is used to display the "Edit Shared Quota" dialog.
+
+        This API is used to return the list of accounts with which each module is currently shared, the set of accounts that can be shared with the selected account, the account information of the selected account, and the reason why the account cannot be shared in a single-account scenario. To query quota values (total and used), call DescribeCSCPayInfo.
+
+        Additional notes:
+        1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a parameter error is returned;
+        2. The target account set is the group member accounts converted from the common parameter MemberId (if MemberId is not passed, it degrades to the current logged-in account), which is used to calculate the set of accounts that can be shared with each module and must be within the organization member scope;
+        3. The accounts that can be shared with have excluded the operator, accounts that have already purchased the module quota, and accounts that have already been shared the module quota by other accounts;
+        4. For modules for which the operator has no valid orders, HasOrder returns false, the module cannot be shared (grayed out on the frontend), and the set of accounts that can be shared with is not calculated;
+        5. When the target account is a single member, NonShareableReason returns the reason why the account cannot be shared with the corresponding module (NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER), and an empty string when sharing is allowed. When the target account consists of multiple members, per-account reasons are not returned, and this field is an empty string.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeShareQuotaInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeShareQuotaInfoResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13346,6 +14228,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyImageCICDAccessToken(
+            self,
+            request: models.ModifyImageCICDAccessTokenRequest,
+            opts: Dict = None,
+    ) -> models.ModifyImageCICDAccessTokenResponse:
+        """
+        This API is used to modify the CICD access Token for image scanning.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyImageCICDAccessToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyImageCICDAccessTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyImageRegistry(
             self,
             request: models.ModifyImageRegistryRequest,
@@ -13431,6 +14331,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.ModifyLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLocalImageSensitiveFileWhitelistResponse:
+        """
+        This API is used to modify the sensitive file allowlist for local images.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLocalImageSensitiveFileWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
