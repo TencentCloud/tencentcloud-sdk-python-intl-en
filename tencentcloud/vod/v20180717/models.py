@@ -850,7 +850,7 @@ class AdaptiveDynamicStreamingInfoItem(AbstractModel):
 
 
 class AdaptiveDynamicStreamingTaskInput(AbstractModel):
-    r"""Input parameter type for video to adaptive bitrate stream
+    r"""Input parameter type for adaptive bitrate streaming of a video.
 
     """
 
@@ -860,20 +860,19 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         :type Definition: int
         :param _WatermarkSet: <p>Watermark list. Up to 10 image or text watermarks are supported.</p>
         :type WatermarkSet: list of WatermarkInput
-        :param _TraceWatermark: <p>Traceable watermark.</p>
+        :param _TraceWatermark: <p>Traceability watermark.</p>
         :type TraceWatermark: :class:`tencentcloud.vod.v20180717.models.TraceWatermarkInput`
         :param _CopyRightWatermark: <p>Copyright watermark.</p>
         :type CopyRightWatermark: :class:`tencentcloud.vod.v20180717.models.CopyRightWatermarkInput`
         :param _BlindWatermark: <p>Digital watermark.</p>
         :type BlindWatermark: :class:`tencentcloud.vod.v20180717.models.BlindWatermarkInput`
-        :param _SubtitleSet: <p>External subtitle list. The element is Subtitle ID. Supports multiple subtitles, up to 16.</p>
+        :param _SubtitleSet: <p>External subtitle list, whose elements are subtitle IDs. Up to 16 subtitles are supported.</p>
         :type SubtitleSet: list of str
-        :param _SubtitleInfoSet: <p>Subtitle suppression information list. Up to 2 supported.</p>
+        :param _SubtitleInfoSet: <p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>
         :type SubtitleInfoSet: list of SubtitleInfoInput
-        :param _DrmInfo: <p>Third-party DRM encryption information. It is not currently supported to initiate tasks using third-party DRM information via task flow.</p>
+        :param _DrmInfo: <p>Third-party DRM encryption information. Currently, initiating tasks with third-party DRM information through task flows is not supported.</p>
         :type DrmInfo: :class:`tencentcloud.vod.v20180717.models.ThirdPartyDrmInfo`
-        :param _OutputObjectPath: <p>The save path of the output file.</p>
-<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        :param _OutputObjectPath: <p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> application</p>
         :type OutputObjectPath: str
         """
         self._Definition = None
@@ -910,7 +909,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
 
     @property
     def TraceWatermark(self):
-        r"""<p>Traceable watermark.</p>
+        r"""<p>Traceability watermark.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.TraceWatermarkInput`
         """
         return self._TraceWatermark
@@ -943,7 +942,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
 
     @property
     def SubtitleSet(self):
-        r"""<p>External subtitle list. The element is Subtitle ID. Supports multiple subtitles, up to 16.</p>
+        r"""<p>External subtitle list, whose elements are subtitle IDs. Up to 16 subtitles are supported.</p>
         :rtype: list of str
         """
         return self._SubtitleSet
@@ -954,7 +953,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
 
     @property
     def SubtitleInfoSet(self):
-        r"""<p>Subtitle suppression information list. Up to 2 supported.</p>
+        r"""<p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>
         :rtype: list of SubtitleInfoInput
         """
         return self._SubtitleInfoSet
@@ -965,7 +964,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
 
     @property
     def DrmInfo(self):
-        r"""<p>Third-party DRM encryption information. It is not currently supported to initiate tasks using third-party DRM information via task flow.</p>
+        r"""<p>Third-party DRM encryption information. Currently, initiating tasks with third-party DRM information through task flows is not supported.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.ThirdPartyDrmInfo`
         """
         return self._DrmInfo
@@ -976,8 +975,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
 
     @property
     def OutputObjectPath(self):
-        r"""<p>The save path of the output file.</p>
-<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        r"""<p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> application</p>
         :rtype: str
         """
         return self._OutputObjectPath
@@ -105196,7 +105194,7 @@ class TranscodeTask2017(AbstractModel):
 
 
 class TranscodeTaskInput(AbstractModel):
-    r"""Transcode task input parameter type
+    r"""Transcoding task input parameter type
 
     """
 
@@ -105206,26 +105204,25 @@ class TranscodeTaskInput(AbstractModel):
         :type Definition: int
         :param _WatermarkSet: <p>Watermark list. Up to 10 image or text watermarks are supported.</p>
         :type WatermarkSet: list of WatermarkInput
-        :param _TraceWatermark: <p>Traceable watermark.</p>
+        :param _TraceWatermark: <p>Source tracing watermark.</p>
         :type TraceWatermark: :class:`tencentcloud.vod.v20180717.models.TraceWatermarkInput`
         :param _CopyRightWatermark: <p>Copyright watermark.</p>
         :type CopyRightWatermark: :class:`tencentcloud.vod.v20180717.models.CopyRightWatermarkInput`
         :param _BlindWatermark: <p>Digital watermark.</p>
         :type BlindWatermark: :class:`tencentcloud.vod.v20180717.models.BlindWatermarkInput`
-        :param _MosaicSet: <p>Mosaic list. Up to 10 images are supported.</p>
+        :param _MosaicSet: <p>Mosaic list. Up to 10 mosaics are supported.</p>
         :type MosaicSet: list of MosaicInput
-        :param _HeadTailSet: <p>Opening and ending content list. Up to 10 supported.</p>
+        :param _HeadTailSet: <p>Opening and ending credits list. Up to 10 opening and ending credits are supported.</p>
         :type HeadTailSet: list of HeadTailTaskInput
-        :param _StartTimeOffset: <p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the start position of the original video;</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from the position n seconds before the end of the original video.</li>
+        :param _StartTimeOffset: <p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the beginning of the original video.</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video.</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>
         :type StartTimeOffset: float
         :param _EndTimeOffset: <p>End time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video lasts until the end of the original video.</li><li>If the value is greater than 0 (assuming n), the transcoded video lasts until the nth second of the original video.</li><li>If the value is less than 0 (assuming -n), the transcoded video lasts until n seconds before the end of the original video.</li>
         :type EndTimeOffset: float
         :param _OverrideParameter: <p>Custom video transcoding parameters.</p>
         :type OverrideParameter: :class:`tencentcloud.vod.v20180717.models.OverrideTranscodeParameter`
-        :param _SubtitleInfoSet: <p>Subtitle suppression information list. Up to 2 supported.</p>
+        :param _SubtitleInfoSet: <p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>
         :type SubtitleInfoSet: list of SubtitleInfoInput
-        :param _OutputObjectPath: <p>The save path of the output file.</p>
-<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        :param _OutputObjectPath: <p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> application</p>
         :type OutputObjectPath: str
         """
         self._Definition = None
@@ -105265,7 +105262,7 @@ class TranscodeTaskInput(AbstractModel):
 
     @property
     def TraceWatermark(self):
-        r"""<p>Traceable watermark.</p>
+        r"""<p>Source tracing watermark.</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.TraceWatermarkInput`
         """
         return self._TraceWatermark
@@ -105298,7 +105295,7 @@ class TranscodeTaskInput(AbstractModel):
 
     @property
     def MosaicSet(self):
-        r"""<p>Mosaic list. Up to 10 images are supported.</p>
+        r"""<p>Mosaic list. Up to 10 mosaics are supported.</p>
         :rtype: list of MosaicInput
         """
         return self._MosaicSet
@@ -105309,7 +105306,7 @@ class TranscodeTaskInput(AbstractModel):
 
     @property
     def HeadTailSet(self):
-        r"""<p>Opening and ending content list. Up to 10 supported.</p>
+        r"""<p>Opening and ending credits list. Up to 10 opening and ending credits are supported.</p>
         :rtype: list of HeadTailTaskInput
         """
         return self._HeadTailSet
@@ -105320,7 +105317,7 @@ class TranscodeTaskInput(AbstractModel):
 
     @property
     def StartTimeOffset(self):
-        r"""<p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the start position of the original video;</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from the position n seconds before the end of the original video.</li>
+        r"""<p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the beginning of the original video.</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video.</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>
         :rtype: float
         """
         return self._StartTimeOffset
@@ -105353,7 +105350,7 @@ class TranscodeTaskInput(AbstractModel):
 
     @property
     def SubtitleInfoSet(self):
-        r"""<p>Subtitle suppression information list. Up to 2 supported.</p>
+        r"""<p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>
         :rtype: list of SubtitleInfoInput
         """
         return self._SubtitleInfoSet
@@ -105364,8 +105361,7 @@ class TranscodeTaskInput(AbstractModel):
 
     @property
     def OutputObjectPath(self):
-        r"""<p>The save path of the output file.</p>
-<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+        r"""<p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> application</p>
         :rtype: str
         """
         return self._OutputObjectPath

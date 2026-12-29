@@ -2903,6 +2903,29 @@ class TeoClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeInferenceServiceInstances(self, request):
+        r"""This API is used to query the instance list of a specified inference service. It is commonly used to view the deployed instances of an inference service and their running status.
+
+        :param request: Request instance for DescribeInferenceServiceInstances.
+        :type request: :class:`tencentcloud.teo.v20220901.models.DescribeInferenceServiceInstancesRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.DescribeInferenceServiceInstancesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeInferenceServiceInstances", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeInferenceServiceInstancesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeInferenceServiceMonitorData(self, request):
         r"""This API is used to query the monitoring data of inference services, supporting indicators such as CPU, memory, GPU, video memory utilization, and instance count. You can specify the time range and aggregation granularity, and query data from the most recent 30 days.
 

@@ -27575,6 +27575,200 @@ class DescribeInferenceServiceDeploymentRecordsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeInferenceServiceInstancesRequest(AbstractModel):
+    r"""DescribeInferenceServiceInstances request structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Site ID.</p>
+        :type ZoneId: str
+        :param _ServiceId: <p>Inference service ID.</p>
+        :type ServiceId: str
+        :param _Filters: <p>Filter criteria. There is an AND relationship between different criteria. The maximum number of Filters.Values is 20. If this parameter is not specified, all instances that meet other query criteria under the current inference service are returned.</p><p>Input parameter limits:<br>Filter.Name: Filter criterion name. The following values are currently supported:</p><ul><li>Status: Filters by status.</li></ul>
+        :type Filters: list of Filter
+        :param _SortBy: <p>Sorting field.</p><p>Valid values:</p><ul><li>CreateTime: Instance creation time.</li></ul><p>Default value: CreateTime</p>
+        :type SortBy: str
+        :param _SortOrder: <p>Sorting order.</p><p>Valid values:</p><ul><li>Asc: Ascending order;</li><li>Desc: Descending order.</li></ul><p>Default value: Desc.</p>
+        :type SortOrder: str
+        :param _Offset: <p>Offset of paginated query.</p><p>Default value: 0.</p>
+        :type Offset: int
+        :param _Limit: <p>Number limit of paginated query.</p><p>Default value: 20.</p><p>Maximum value: 1000.</p>
+        :type Limit: int
+        """
+        self._ZoneId = None
+        self._ServiceId = None
+        self._Filters = None
+        self._SortBy = None
+        self._SortOrder = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Site ID.</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ServiceId(self):
+        r"""<p>Inference service ID.</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def Filters(self):
+        r"""<p>Filter criteria. There is an AND relationship between different criteria. The maximum number of Filters.Values is 20. If this parameter is not specified, all instances that meet other query criteria under the current inference service are returned.</p><p>Input parameter limits:<br>Filter.Name: Filter criterion name. The following values are currently supported:</p><ul><li>Status: Filters by status.</li></ul>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def SortBy(self):
+        r"""<p>Sorting field.</p><p>Valid values:</p><ul><li>CreateTime: Instance creation time.</li></ul><p>Default value: CreateTime</p>
+        :rtype: str
+        """
+        return self._SortBy
+
+    @SortBy.setter
+    def SortBy(self, SortBy):
+        self._SortBy = SortBy
+
+    @property
+    def SortOrder(self):
+        r"""<p>Sorting order.</p><p>Valid values:</p><ul><li>Asc: Ascending order;</li><li>Desc: Descending order.</li></ul><p>Default value: Desc.</p>
+        :rtype: str
+        """
+        return self._SortOrder
+
+    @SortOrder.setter
+    def SortOrder(self, SortOrder):
+        self._SortOrder = SortOrder
+
+    @property
+    def Offset(self):
+        r"""<p>Offset of paginated query.</p><p>Default value: 0.</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>Number limit of paginated query.</p><p>Default value: 20.</p><p>Maximum value: 1000.</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ServiceId = params.get("ServiceId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._SortBy = params.get("SortBy")
+        self._SortOrder = params.get("SortOrder")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeInferenceServiceInstancesResponse(AbstractModel):
+    r"""DescribeInferenceServiceInstances response structure.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>Total number of instances that meet the current query criteria.</p>
+        :type TotalCount: int
+        :param _Instances: <p>List of instances of the inference service.</p>
+        :type Instances: list of InferenceServiceInstance
+        :param _RequestId: The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Instances = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>Total number of instances that meet the current query criteria.</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Instances(self):
+        r"""<p>List of instances of the inference service.</p>
+        :rtype: list of InferenceServiceInstance
+        """
+        return self._Instances
+
+    @Instances.setter
+    def Instances(self, Instances):
+        self._Instances = Instances
+
+    @property
+    def RequestId(self):
+        r"""The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Instances") is not None:
+            self._Instances = []
+            for item in params.get("Instances"):
+                obj = InferenceServiceInstance()
+                obj._deserialize(item)
+                self._Instances.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeInferenceServiceMonitorDataRequest(AbstractModel):
     r"""DescribeInferenceServiceMonitorData request structure.
 
@@ -46078,6 +46272,72 @@ class InferenceServiceDeploymentRecord(AbstractModel):
             self._InferenceServiceConfig._deserialize(params.get("InferenceServiceConfig"))
         self._CreateTime = params.get("CreateTime")
         self._ActiveStatus = params.get("ActiveStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InferenceServiceInstance(AbstractModel):
+    r"""Instance information of the inference service.
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>Instance ID.</p>
+        :type InstanceId: str
+        :param _Status: <p>Instance status.</p><p>Valid values:</p><ul><li>Pending: Pending;</li><li>Running: Running;</li><li>Succeeded: Succeeded;</li><li>Failed: Failed;</li><li>Unknown: Unknown.</li></ul>
+        :type Status: str
+        :param _CreateTime: <p>Creation time.</p>
+        :type CreateTime: str
+        """
+        self._InstanceId = None
+        self._Status = None
+        self._CreateTime = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>Instance ID.</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Status(self):
+        r"""<p>Instance status.</p><p>Valid values:</p><ul><li>Pending: Pending;</li><li>Running: Running;</li><li>Succeeded: Succeeded;</li><li>Failed: Failed;</li><li>Unknown: Unknown.</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def CreateTime(self):
+        r"""<p>Creation time.</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._Status = params.get("Status")
+        self._CreateTime = params.get("CreateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

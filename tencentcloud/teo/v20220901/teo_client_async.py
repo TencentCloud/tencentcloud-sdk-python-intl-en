@@ -2292,6 +2292,24 @@ class TeoClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeInferenceServiceInstances(
+            self,
+            request: models.DescribeInferenceServiceInstancesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeInferenceServiceInstancesResponse:
+        """
+        This API is used to query the instance list of a specified inference service. It is commonly used to view the deployed instances of an inference service and their running status.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeInferenceServiceInstances"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeInferenceServiceInstancesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeInferenceServiceMonitorData(
             self,
             request: models.DescribeInferenceServiceMonitorDataRequest,
