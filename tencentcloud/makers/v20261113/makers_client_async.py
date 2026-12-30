@@ -763,6 +763,42 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribePlatformMiddlewareEnvs(
+            self,
+            request: models.DescribePlatformMiddlewareEnvsRequest,
+            opts: Dict = None,
+    ) -> models.DescribePlatformMiddlewareEnvsResponse:
+        """
+        This API is used to query the list of environment variables of the platform request middleware in a specified workspace (site), in reverse chronological order by creation time. For encrypted variables, the Value is always returned as an empty string. Environment variables are injected into the env of fetch(request, env, ctx), with a maximum of 64 variables.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePlatformMiddlewareEnvs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePlatformMiddlewareEnvsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePlatformMiddlewareKvBinds(
+            self,
+            request: models.DescribePlatformMiddlewareKvBindsRequest,
+            opts: Dict = None,
+    ) -> models.DescribePlatformMiddlewareKvBindsResponse:
+        """
+        This API is used to query the KV namespace binding list of the platform request middleware in a specified workspace (site). The bound variable names are injected into the runtime as global variables with the js_binding prefix for middleware scripts to call KV methods. The NamespaceId is the OeKvNsId used in other KV APIs.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePlatformMiddlewareKvBinds"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePlatformMiddlewareKvBindsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribePlatformMiddlewareToken(
             self,
             request: models.DescribePlatformMiddlewareTokenRequest,
@@ -1035,6 +1071,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "ModifyPlatformMiddleware"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyPlatformMiddlewareResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPlatformMiddlewareEnvs(
+            self,
+            request: models.ModifyPlatformMiddlewareEnvsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPlatformMiddlewareEnvsResponse:
+        """
+        This API is used to fully overwrite the environment variables of the platform request middleware for the site based on the complete target list, with a maximum of 64 items. Variables that are not passed in will be deleted. After a successful save, if the middleware has been published, the original text will be re-read from COS and the js_mod will be recompiled and delivered, without refreshing the wildcard domain. On success, the same Envs structure as the query API is returned.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPlatformMiddlewareEnvs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPlatformMiddlewareEnvsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPlatformMiddlewareKvBinds(
+            self,
+            request: models.ModifyPlatformMiddlewareKvBindsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPlatformMiddlewareKvBindsResponse:
+        """
+        This API is used to fully overwrite the KV bindings of the platform request middleware for the site based on the complete target list, and refresh all platform wildcard domains of the site. Pass an empty array to clear all bindings. A namespace can be bound only once in the same site, and variable names cannot be duplicated.
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPlatformMiddlewareKvBinds"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPlatformMiddlewareKvBindsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -969,6 +969,52 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribePlatformMiddlewareEnvs(self, request):
+        r"""This API is used to query the list of environment variables of the platform request middleware in a specified workspace (site), in reverse chronological order by creation time. For encrypted variables, the Value is always returned as an empty string. Environment variables are injected into the env of fetch(request, env, ctx), with a maximum of 64 variables.
+
+        :param request: Request instance for DescribePlatformMiddlewareEnvs.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareEnvsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareEnvsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddlewareEnvs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareEnvsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePlatformMiddlewareKvBinds(self, request):
+        r"""This API is used to query the KV namespace binding list of the platform request middleware in a specified workspace (site). The bound variable names are injected into the runtime as global variables with the js_binding prefix for middleware scripts to call KV methods. The NamespaceId is the OeKvNsId used in other KV APIs.
+
+        :param request: Request instance for DescribePlatformMiddlewareKvBinds.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareKvBindsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareKvBindsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddlewareKvBinds", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareKvBindsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribePlatformMiddlewareToken(self, request):
         r"""This API is used to query the upload Token for platform middleware.
 
@@ -1312,6 +1358,52 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyPlatformMiddleware", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyPlatformMiddlewareResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPlatformMiddlewareEnvs(self, request):
+        r"""This API is used to fully overwrite the environment variables of the platform request middleware for the site based on the complete target list, with a maximum of 64 items. Variables that are not passed in will be deleted. After a successful save, if the middleware has been published, the original text will be re-read from COS and the js_mod will be recompiled and delivered, without refreshing the wildcard domain. On success, the same Envs structure as the query API is returned.
+
+        :param request: Request instance for ModifyPlatformMiddlewareEnvs.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareEnvsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareEnvsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPlatformMiddlewareEnvs", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPlatformMiddlewareEnvsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPlatformMiddlewareKvBinds(self, request):
+        r"""This API is used to fully overwrite the KV bindings of the platform request middleware for the site based on the complete target list, and refresh all platform wildcard domains of the site. Pass an empty array to clear all bindings. A namespace can be bound only once in the same site, and variable names cannot be duplicated.
+
+        :param request: Request instance for ModifyPlatformMiddlewareKvBinds.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareKvBindsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareKvBindsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPlatformMiddlewareKvBinds", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPlatformMiddlewareKvBindsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
